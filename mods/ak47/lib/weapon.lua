@@ -92,7 +92,9 @@ return function(native, fx, sound, is_solid)
     -- The whole body dips a pixel on the magazine slap and the bolt rack.
     local progress = W.reload_progress()
     local dip = (progress and ((progress > 0.52 and progress < 0.60) or (progress > 0.80 and progress < 0.88))) and 1 or 0
-    local left, top = p.x - 8, p.y + BODY_TOP + dip
+    -- Whole game pixels: the armed player is drawn on the world's pixel grid.
+    local left = math.floor(p.x + 0.5) - 8
+    local top = math.floor(p.y + BODY_TOP + 0.5) + dip
     local grip_x = s.face > 0 and (left + gx + 0.5) or (left + 16 - gx - 0.5)
     local grip_y = top + gy + 0.5
     local ox, oy = rotate(-GRIP_X, -GRIP_Y, s.face, angle)    -- grip -> gun sprite centre
@@ -304,6 +306,8 @@ return function(native, fx, sound, is_solid)
     local s, cfg = W.state, W.cfg
     local p = players[s.holder]
     s.kick, s.pop = s.kick * 0.72, s.pop * 0.8
+    if s.kick < 0.06 then s.kick = 0 end                -- settle exactly, not almost
+    if s.pop < 0.04 then s.pop = 0 end
     if s.flash > 0 then s.flash = s.flash - 1 end
     if s.cool > 0 then s.cool = s.cool - 1 end
     if s.jitter > 0 then s.jitter = s.jitter - 1 end

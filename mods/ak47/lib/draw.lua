@@ -6,6 +6,8 @@ return function(weapon, fx)
   local cam, sw, sh, scale = nil, 960, 640, 4
   local frame = 0
 
+  local function round(v) return math.floor(v + 0.5) end
+
   -- Built-in white primitives from the game's misc sheet.
   local MISC_ARROW = 15
 
@@ -21,20 +23,29 @@ return function(weapon, fx)
   -- World -> screen. The game draws the world 5.5 pixels below where the raw
   -- camera position suggests (measured against a standing player's sprite).
   local VIEW_SHIFT_Y = 5.5
+  -- The result is rounded to whole screen pixels. Sprites and plain pixels both
+  -- go through this, so a sprite cell and a pixel placed at whole game-pixel
+  -- positions always land on exactly the same grid (flooring one and letting the
+  -- renderer round the other left them a quarter of a game pixel apart).
   local function w2s(x, y)
-    return (x - cam.x) * scale + sw / 2, (y - cam.y + VIEW_SHIFT_Y) * scale + sh / 2
+    return math.floor((x - cam.x) * scale + sw / 2 + 0.5),
+           math.floor((y - cam.y + VIEW_SHIFT_Y) * scale + sh / 2 + 0.5)
   end
 
   -- One game pixel (or a size x size block) centred on a world position.
+  -- The pixel is snapped to the world's pixel grid, never drawn between pixels.
   local function pixel(x, y, size, r, g, b, a)
-    local sx, sy = w2s(x, y)
+    local sx, sy = w2s(math.floor(x), math.floor(y))
     local side = size * scale
-    mod.ui.rect(math.floor(sx - side / 2), math.floor(sy - side / 2), side, side, r, g, b, a or 1)
+    mod.ui.rect(sx, sy, side, side, r, g, b, a or 1)
   end
 
   -- A cell of the mod's sheet, centred on a world position. `degrees` follows the
   -- weapon convention (negative = muzzle up, for a gun facing `face`).
+  -- An unrotated cell is snapped to the pixel grid; a rotating one keeps its exact
+  -- pivot so it does not wobble.
   local function cell(index, x, y, face, degrees, size)
+    if (degrees or 0) % 90 == 0 then x, y = math.floor(x + 0.5), math.floor(y + 0.5) end
     local sx, sy = w2s(x, y)
     mod.ui.draw_sprite({ sheet = "ak", index = index }, sx, sy, {
       scale = scale * (size or 1), flip = face < 0,      -- mirror with flip; a negative scale turns it upside down
@@ -77,7 +88,6 @@ return function(weapon, fx)
   end
 
   local function sign(v) return v > 0 and 1 or (v < 0 and -1 or 0) end
-  local function round(v) return math.floor(v + 0.5) end
 
   -- The armed player. While the game's own body is hidden (see main.lua) the mod
   -- draws the body from assets/body.png, then the gun, then both arms as single
@@ -282,9 +292,9 @@ return function(weapon, fx)
     if sx < 0 or sx > sw then                          -- off screen: edge arrow at the gun's height
       local dir = sx > sw / 2 and 1 or -1
       local y = math.max(50, math.min(sh - 50, sy))
-      go_arrow(dir > 0 and (sw - 62 + bob) or (62 - bob), y, dir, 2.8, r, g, b)
+      go_arrow(round(dir > 0 and (sw - 62 + bob) or (62 - bob)), round(y), dir, 2.8, r, g, b)
     else                                               -- on screen: hover above it
-      down_arrow(sx, math.max(70, sy - 22 + bob), 2, r, g, b)
+      down_arrow(round(sx), round(math.max(70, sy - 22 + bob)), 2, r, g, b)
     end
   end
 

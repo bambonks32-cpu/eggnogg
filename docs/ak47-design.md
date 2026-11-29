@@ -30,7 +30,8 @@ stop the native punch) was dropped; it is in the git history before this file's 
 | Bullets | Fast visible tracers. One bullet kills. Swords do not block them. |
 | Ammo | 8 rounds. **No ammo counter.** Pulling the trigger when empty dry-fires: the gun rattles, clicks and smokes, then the reload starts by itself. |
 | Reload | About 1 second, acted out by the character: the body hunches over the gun, the near arm goes to the hip, carries a magazine up into the gun, racks the bolt and returns to the grip; the body dips on the slap and the rack. |
-| Rotation | Only the gun rotates (aim, recoil, dry-fire rattle), like the game's rapiers. Positions are whole pixels. |
+| Rotation | Only the gun rotates (aim, recoil, dry-fire rattle), like the game's rapiers. |
+| Pixel grid | The armed player is drawn at whole game-pixel positions, and the body, gun and arms all go through one rounded world-to-screen transform, so they share a single grid that matches the floor tiles. Particles, tracers, casings and a resting gun snap to the same grid; recoil and the pickup pop settle to exactly zero. Measured in screenshots: every edge of the body, gun and arms falls on the same 4-screen-pixel phase. |
 | Throw | Attack during a reload throws the gun. A thrown gun stuns and knocks back; it never kills. |
 | Losing it | Dropped on death; fumbled if touched while reloading; dropped on picking up a sword; thrown. Still to do: knocked out by a punch, kick or sword strike. |
 | Bullets also hit | Mines (detonate), loose swords (knocked away), corpses (shoved). |

@@ -97,7 +97,11 @@ function fx.update(is_solid)
           p.vy, ny = -p.vy * p.bounce, p.y
           p.vx = p.vx * 0.7
           if p.spin then p.spin = p.spin * 0.5 end
-          if math.abs(p.vy) < 0.25 then p.vy, p.gravity, p.spin = 0, 0, 0 end
+          if math.abs(p.vy) < 0.25 then
+            p.vy, p.vx, p.gravity, p.spin = 0, 0, 0, 0
+            if p.angle then p.angle = math.floor(p.angle / 90 + 0.5) * 90 end
+            nx, ny = math.floor(nx + 0.5), math.floor(ny + 0.5)
+          end
         end
       end
       p.x, p.y = nx, ny
