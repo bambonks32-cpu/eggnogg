@@ -37,7 +37,7 @@ return function(weapon, fx)
   local function cell(index, x, y, face, degrees, size)
     local sx, sy = w2s(x, y)
     mod.ui.draw_sprite({ sheet = "ak", index = index }, sx, sy, {
-      scale_x = scale * (size or 1) * (face < 0 and -1 or 1), scale_y = scale * (size or 1),
+      scale = scale * (size or 1), flip = face < 0,      -- mirror with flip; a negative scale turns it upside down
       angle = (degrees or 0) * (face < 0 and -1 or 1),   -- screen angles turn clockwise
     })
   end

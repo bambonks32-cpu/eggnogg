@@ -10,7 +10,7 @@ return function(native, fx, sound, is_solid)
   -- Where the gun sits relative to the player, and where its parts are relative
   -- to the gun's centre (x forward, y down, in game pixels).
   -- A player's position is at the feet; the sprite reaches about 15 pixels up.
-  local HAND_X, HAND_Y = 2, -5           -- grip at the hip: fired from the waist
+  local HAND_X, HAND_Y = 2, -3           -- grip at the hip: fired from the waist
   local GRIP_X, GRIP_Y = -3.5, 0.5
   local MUZZLE_X, MUZZLE_Y = 8, -1.5
   local EJECT_X, EJECT_Y = 0, -2
