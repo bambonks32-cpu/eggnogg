@@ -1,0 +1,61 @@
+# --- EGGNOGG+ game files: never commit (not ours to distribute) ---
+eggnoggplus*
+EGGNOGG*/
+/data/
+font8x8.png
+glow.png
+misc.png
+sprites.png
+tiles.png
+tune*.txt
+greetz.txt
+
+# --- Binaries of any kind (game, Yule runtime, SDL, LuaJIT, installers) ---
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+*.msi
+*.zip
+*.7z
+*.rar
+
+# --- Reverse-engineering databases and dumps (they embed the game binary) ---
+*.gpr
+*.rep/
+*.gzf
+*.i64
+*.idb
+*.bndb
+*.exe.c
+*.exe.xml
+*.asm.dump
+/research/private/
+
+# --- Third-party checkouts (e.g. loaf's Yule source): reference, do not vendor ---
+/vendor/
+/third_party/
+/yule-src/
+
+# --- Runtime state written by the game or Yule ---
+storage.cfg
+binds.cfg
+modframework.cfg
+online_hub*.cfg
+console_history.txt
+*.log
+update_staging/
+update_channels/
+
+# --- Build and packaging output ---
+/dist/
+/build/
+__pycache__/
+*.pyc
+
+# --- Secrets ---
+.env
+.env.*
+*.key
+*.pem

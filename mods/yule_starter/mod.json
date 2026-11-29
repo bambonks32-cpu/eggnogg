@@ -1,0 +1,12 @@
+{
+  "id": "yule_starter",
+  "name": "Yule Starter",
+  "version": "0.1.0",
+  "author": "bambonks32-cpu",
+  "description": "Skeleton mod: a toggleable overlay with settings, storage and a keybind.",
+  "api_version": 1,
+  "entry": "main.lua",
+  "config": "config.cfg",
+  "storage": "storage.cfg",
+  "binds": "binds.cfg"
+}
