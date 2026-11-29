@@ -76,3 +76,32 @@ need a small addition to Yule (for example a `map.play_sound` call); worth raisi
 | `maps/ak47_arena/` | First AK map: `data.json`, `data.map`, `entities.json`, `map.lua`, `ak47.png`. |
 | `mods/ak47/` | Global local-play mod (second phase). |
 | `art/ak47/` | Source for the placeholder art and the script that generates the sheet. |
+
+## Status of the AK map kit (2026-11-29)
+
+Tested in the real game (EGGNOGG+ with Yule 2.1.1 under Wine) using scripted matches
+(`tools/cloud/test_map.sh`), checked by screenshots:
+
+| Feature | Result |
+| --- | --- |
+| Warning marker, timed drop, landing on floor and platforms | Works |
+| Arrows over both players pointing at the unheld gun | Works |
+| Empty-handed pickup by touch | Works |
+| Full auto at 4 shots per second, tracers, muzzle flash, shell casings | Works |
+| One-bullet kill | Works |
+| Aim diagonal up / forward / diagonal down | Works |
+| Ammo counter, 8-round magazine, automatic reload with reload bar | Works |
+| Throw by pressing attack during a reload | Works (the gun leaves the hand and becomes loose) |
+| Thrown gun shoving the other player | Written, not tested |
+| Gun dropped when the holder dies | Written, not tested |
+| Fumble when touched during a reload | Written, not tested |
+| Dropping the gun when the holder picks up a sword | Written, not tested |
+| Bullets detonating mines | Written, not tested |
+| Random room and random time | Written; tests forced the position and time |
+| Online match between two players | Not tested (needs two real installs) |
+| Knocked out of the hand by a hit | Not written (needs research) |
+| Bullets shoving corpses and swords | Not written (needs an experiment) |
+| Gunshot sound, screen shake | Not possible from a map script today |
+
+Known side effect: attack still performs the native punch or kick while the gun fires, so
+down + attack also does a slide kick.
