@@ -7,13 +7,30 @@ return function(native, fx, sound, is_solid)
   local CMD_ATTACK, CMD_UP, CMD_DOWN = 0x01, 0x10, 0x20
   local GRAVITY = 0.15
 
-  -- Where the gun sits relative to the player, and where its parts are relative
-  -- to the gun's centre (x forward, y down, in game pixels).
-  -- A player's position is at the feet; the sprite reaches about 15 pixels up.
-  local HAND_X, HAND_Y = 2, -3           -- grip at the hip: fired from the waist
+  -- Gun parts relative to the gun sprite's centre (x forward, y down, game pixels).
   local GRIP_X, GRIP_Y = -3.5, 0.5
   local MUZZLE_X, MUZZLE_Y = 8, -1.5
   local EJECT_X, EJECT_Y = 0, -2
+
+  -- A player's position is at the feet: the 16x16 body cell is centred on x and
+  -- ends at the feet (bottom edge 0.15 below y, measured in the game).
+  local BODY_TOP = -15.85
+
+  -- For each body frame the game shows (sprite number): the pixel of the cell
+  -- where the gun's grip goes, the front shoulder pixel, and the column of that
+  -- frame in assets/body.png. Whole pixels only, so the gun always sits on the
+  -- body's own pixel grid and moves with the run cycle.
+  local ANCHORS = {
+    [24] = { gx = 8,  gy = 11, sx = 8,  sy = 7, column = 0 },   -- idle
+    [25] = { gx = 9,  gy = 11, sx = 9,  sy = 7, column = 1 },   -- idle, breathing
+    [26] = { gx = 8,  gy = 11, sx = 8,  sy = 7, column = 2 },   -- skid / turn
+    [8]  = { gx = 8,  gy = 10, sx = 8,  sy = 6, column = 3 },   -- run, rising
+    [9]  = { gx = 10, gy = 10, sx = 10, sy = 6, column = 4 },   -- run, falling
+    [10] = { gx = 10, gy = 11, sx = 10, sy = 7, column = 5 },   -- run
+  }
+  local FALLBACK_ANCHOR = { gx = 8, gy = 11, sx = 8, sy = 7 }    -- unknown frame: native body stays
+  -- Standing reload: a hunched body frame replaces the idle ones.
+  local RELOAD_ANCHOR = { gx = 8, gy = 11, sx = 8, sy = 8, column = 6 }
 
   local W = { state = nil }
 
@@ -56,14 +73,47 @@ return function(native, fx, sound, is_solid)
     return angle
   end
 
+  -- Everything needed to place and draw a held gun for player p.
+  -- Cell coordinates are for a body facing right; mirror x for facing left.
+  function W.pose(p)
+    local s = W.state
+    local anchor = ANCHORS[p.sprite]
+    if anchor then s.last_anchor = anchor end
+    local replace = anchor ~= nil
+    anchor = anchor or s.last_anchor or FALLBACK_ANCHOR
+    local reloading = W.reload_progress()
+    if replace and reloading and reloading > 0.08 and reloading < 0.9 and anchor.column <= 2 then
+      anchor = RELOAD_ANCHOR
+    end
+    local angle = W.held_angle()
+    local kick = math.floor(s.kick * 2 + 0.5)                -- recoil in whole pixels
+    local jolt = s.jitter > 0 and (s.jitter % 2 == 0 and -1 or 0) or 0
+    local gx, gy = anchor.gx - kick, anchor.gy + jolt
+    -- The whole body dips a pixel on the magazine slap and the bolt rack.
+    local progress = W.reload_progress()
+    local dip = (progress and ((progress > 0.52 and progress < 0.60) or (progress > 0.80 and progress < 0.88))) and 1 or 0
+    local left, top = p.x - 8, p.y + BODY_TOP + dip
+    local grip_x = s.face > 0 and (left + gx + 0.5) or (left + 16 - gx - 0.5)
+    local grip_y = top + gy + 0.5
+    local ox, oy = rotate(-GRIP_X, -GRIP_Y, s.face, angle)    -- grip -> gun sprite centre
+    return {
+      replace = replace, column = anchor.column, face = s.face, angle = angle,
+      gx = gx, gy = gy, sx = anchor.sx, sy = anchor.sy, left = left, top = top,
+      cx = grip_x + ox, cy = grip_y + oy,
+    }
+  end
+
   -- Centre of a held gun in world space.
   function W.held_centre(p)
+    local pose = W.pose(p)
+    return pose.cx, pose.cy, pose.angle
+  end
+
+  -- Should the mod draw this player's body itself (and the game hide its own)?
+  function W.replaces_body(index, p)
     local s = W.state
-    local angle = W.held_angle()
-    local gx, gy = rotate(GRIP_X, GRIP_Y, s.face, angle)
-    local kx = -s.face * s.kick * 2
-    local jy = s.jitter > 0 and (s.jitter % 2 == 0 and -1 or 1) or 0
-    return p.x + s.face * HAND_X - gx + kx, p.y + HAND_Y - gy + jy, angle
+    return s ~= nil and s.mode == "held" and s.holder == index and p ~= nil and not p.dead
+       and ANCHORS[p.sprite] ~= nil
   end
 
   function W.reload_progress()
@@ -157,6 +207,7 @@ return function(native, fx, sound, is_solid)
           s.vy, s.vx, s.spin = -s.vy * 0.38, s.vx * 0.6, s.spin * 0.5
         else                               -- settle
           s.vy, s.vx, s.spin, s.angle, s.resting, s.thrower = 0, 0, 0, 0, true, nil
+          nx, ny = math.floor(nx + 0.5), math.floor(ny + 0.5)     -- rest on the pixel grid
         end
       elseif s.vy < 0 and is_solid(nx, ny - 3) then
         s.vy = 0

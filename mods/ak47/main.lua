@@ -25,6 +25,11 @@ if not sheet and not tostring(sheet_err):find("waiting", 1, true) then
   mod.warn("could not load assets/ak47.png: " .. tostring(sheet_err))
 end
 
+local body_sheet, body_err = mod.assets.load_spritesheet("akbody", "assets/body.png", { cell_w = 16, cell_h = 16 })
+if not body_sheet and not tostring(body_err):find("waiting", 1, true) then
+  mod.warn("could not load assets/body.png: " .. tostring(body_err))
+end
+
 local CONFIG_KEYS = {
   enabled = true, magazine = 8, fire_ticks = 15, reload_ticks = 60, bullet_speed = 7.0,
   drop_min_seconds = 5, drop_max_seconds = 15, drop_anywhere = false,
@@ -58,6 +63,16 @@ local CMD = { attack = 0x01, jump = 0x02, right = 0x04, left = 0x08, up = 0x10, 
 local in_match, match_tick, frames = false, 0, 0
 local last_cmd = { [0] = 0, [1] = 0 }
 local players = {}
+local body_hidden = { [0] = false, [1] = false }
+
+-- While a player holds the gun the mod draws their body itself, so the game's
+-- own body (and its separate fist arms) must be hidden. Always undo it.
+local function set_body_hidden(index, hidden)
+  if body_hidden[index] ~= hidden then
+    body_hidden[index] = hidden
+    mod.game.set_player_body_hidden(index, hidden)
+  end
+end
 
 local function scenario_cmd(index, t)
   local mask = 0
@@ -81,6 +96,8 @@ mod.on_tick(function()
   local playing = mod.ui.state_name() == "game" and config.get("enabled", true)
   if not playing then
     in_match = false
+    set_body_hidden(0, false)
+    set_body_hidden(1, false)
     return
   end
   if not in_match then
@@ -113,6 +130,9 @@ mod.on_tick(function()
   end
 
   local forced = weapon.tick(players, cmds, pressed, view)
+  for index = 0, 1 do
+    set_body_hidden(index, weapon.replaces_body(index, players[index]))
+  end
   for index = 0, 1 do
     local mask = forced[index]
     if mask == nil and dev then mask = cmds[index] end
@@ -147,7 +167,10 @@ mod.on_frame(function()
 end)
 
 mod.on_unload(function()
-  for index = 0, 1 do mod.game.input_clear(index) end
+  for index = 0, 1 do
+    mod.game.input_clear(index)
+    set_body_hidden(index, false)
+  end
 end)
 
 mod.on_load(function()

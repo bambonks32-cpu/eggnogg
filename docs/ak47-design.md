@@ -24,12 +24,13 @@ stop the native punch) was dropped; it is in the git history before this file's 
 | Arrival | Random time, in the current room or a neighbour (anywhere, with `drop_anywhere`). A warning first, then it falls in. |
 | Indicator | Built like the game's GO arrow, labelled "AK". On the screen edge nearest the gun, at the gun's own height. Hovers over the gun when it is on screen. |
 | Pickup | Touch it empty-handed (no sword). |
-| Hold | At the hip, both hands on the gun: hip fire. |
+| Hold | At the hip, both hands on the gun: hip fire. While a player holds the gun the mod hides the game's body and draws its own arm-less body frames, then draws the arms pixel by pixel from the shoulders to the gun. The grip is pinned to a whole-pixel hand position on every body frame, so the gun sits on the body's pixel grid and moves with the run cycle. |
 | Fire | Full auto while attack is held, 4 shots per second. The holder cannot punch. |
 | Aim | Up / down: diagonal up, forward, diagonal down. |
 | Bullets | Fast visible tracers. One bullet kills. Swords do not block them. |
 | Ammo | 8 rounds. **No ammo counter.** Pulling the trigger when empty dry-fires: the gun rattles, clicks and smokes, then the reload starts by itself. |
-| Reload | About 1 second, acted out: magazine drops, hand fetches a new one, bolt racks. |
+| Reload | About 1 second, acted out by the character: the body hunches over the gun, the near arm goes to the hip, carries a magazine up into the gun, racks the bolt and returns to the grip; the body dips on the slap and the rack. |
+| Rotation | Only the gun rotates (aim, recoil, dry-fire rattle), like the game's rapiers. Positions are whole pixels. |
 | Throw | Attack during a reload throws the gun. A thrown gun stuns and knocks back; it never kills. |
 | Losing it | Dropped on death; fumbled if touched while reloading; dropped on picking up a sword; thrown. Still to do: knocked out by a punch, kick or sword strike. |
 | Bullets also hit | Mines (detonate), loose swords (knocked away), corpses (shoved). |
@@ -46,6 +47,7 @@ Tunables are in `mods/ak47/config.cfg` and appear in Options → Mods → AK-47.
 | Drawing | `lib/draw.lua` | World-space overlay at the game's pixel scale: gun, hands in the player's skin colour, reload animation, tracers, indicator. |
 | Sound | `lib/sound.lua`, `assets/*.wav` | Generated 8-bit effects (`art/ak47/make_sounds.py`). |
 | Art | `assets/ak47.png` | Generated from ASCII grids (`art/ak47/make_sheet.py`). |
+| Body frames | `assets/body.png` | Arm-less versions of the six frames a bare-fisted player uses, plus a hunched reload frame, as skin / clothing / dark masks (`art/ak47/make_body.py`). |
 
 Two facts measured in the game that the code depends on: a player's position is at the feet
 (the sprite reaches about 15 pixels up), and the game draws the world 5.5 pixels lower than
@@ -62,6 +64,7 @@ Checked in the real game (Yule 2.1.1 under Wine) with scripted matches
 | GO-style indicator on the screen edge at the gun's height | Works |
 | Empty-handed pickup with pop and sparkles | Works |
 | Hip-fire pose, both facings; diagonal aim | Works |
+| Own body frames with pixel-built arms; gun follows idle, run and jump frames | Works facing right and running left; other states fall back to the game's body |
 | Full auto, tracers, muzzle flash, casings, smoke, recoil, screen shake call | Works (shake amount not judged by eye) |
 | Kill through the game's own death routine | Works |
 | Holder cannot punch while armed | Works |

@@ -12,6 +12,7 @@ local bit = require("bit")
 local native = {}
 
 local U8, I8, U32, F32 = ffi.typeof("uint8_t*"), ffi.typeof("int8_t*"), ffi.typeof("uint32_t*"), ffi.typeof("float*")
+local I32 = ffi.typeof("int32_t*")
 
 local ADDR_PLAYER_ARRAY = 0x542058     -- two pointers to the player "things"
 local ADDR_THINGS = 0x542080           -- 16 native things (players, swords, hazards)
@@ -46,6 +47,7 @@ function native.player(index)
     x = f32(ptr + OFS_X)[0], y = f32(ptr + OFS_Y)[0],
     vx = f32(ptr + OFS_VX)[0], vy = f32(ptr + OFS_VY)[0],
     state = state, dead = is_dead_state(state),
+    sprite = ffi.cast(I32, ptr + 0x04)[0],     -- body frame the game is showing (cell in sprites.png)
     has_sword = bytes[OFS_HAS_SWORD] == 0,   -- the game stores "unarmed", so 0 means armed
     facing = facing > 0 and 1 or (facing < 0 and -1 or 0),
   }

@@ -70,49 +70,113 @@ return function(weapon, fx)
     end
   end
 
-  local function skin_colour(index)
-    local c = mod.game.player_colour(index, 0)   -- 0 = skin, 1 = clothing
+  local function colour(index, clothing)
+    local c = mod.game.player_colour(index, clothing and 1 or 0)   -- 0 = skin, 1 = clothing
     if type(c) == "table" then return c[1] or 1, c[2] or 1, c[3] or 1 end
     return 1, 1, 1
   end
 
-  -- The gun in a player's hands: both hands are drawn in the player's skin
-  -- colour, and the front hand acts out the reload.
+  local function sign(v) return v > 0 and 1 or (v < 0 and -1 or 0) end
+  local function round(v) return math.floor(v + 0.5) end
+
+  -- The armed player. While the game's own body is hidden (see main.lua) the mod
+  -- draws the body from assets/body.png, then the gun, then both arms as single
+  -- skin-coloured pixels running from the shoulders to the hands. Everything is
+  -- placed in whole pixels of the body cell, so nothing sits between pixels; only
+  -- the gun itself rotates (aim, recoil, dry-fire rattle), like the game's rapiers.
   local function draw_held(s, p)
-    local cx, cy, angle = weapon.held_centre(p)
+    local q = weapon.pose(p)
     local progress = weapon.reload_progress()
-    local size = 1 + s.pop * 0.5
+    local sr, sg, sb = colour(p.index, false)
+
+    -- A pixel of the body cell (facing-right coordinates) -> world position.
+    local function world(px, py)
+      local x = q.face > 0 and (q.left + px + 0.5) or (q.left + 16 - px - 0.5)
+      return x, q.top + py + 0.5
+    end
+    local function dot(px, py, r, g, b)
+      local x, y = world(px, py)
+      pixel(x, y, 1, r, g, b)
+    end
+    local function limb(x0, y0, x1, y1)                 -- whole-pixel line, shoulder to hand
+      local dx, dy = math.abs(x1 - x0), math.abs(y1 - y0)
+      local stepx, stepy = sign(x1 - x0), sign(y1 - y0)
+      local err = dx - dy
+      for _ = 0, 32 do
+        dot(x0, y0, sr, sg, sb)
+        if x0 == x1 and y0 == y1 then break end
+        local e2 = 2 * err
+        if e2 > -dy then err, x0 = err - dy, x0 + stepx end
+        if e2 < dx then err, y0 = err + dx, y0 + stepy end
+      end
+    end
+    -- A point on the gun, given relative to the grip in gun space -> cell pixel.
+    local function on_gun(lx, ly)
+      local a = math.rad(q.angle)
+      return q.gx + round(lx * math.cos(a) - ly * math.sin(a)), q.gy + round(lx * math.sin(a) + ly * math.cos(a))
+    end
+
+    if q.replace and q.column then
+      local bx, by = q.left + 8, q.top + 8
+      local sx, sy = w2s(bx, by)
+      local cr, cg, cb = colour(p.index, true)
+      local opts = { scale = scale, flip = q.face < 0 }
+      opts.tint = { cr, cg, cb, 1 }
+      mod.ui.draw_sprite({ sheet = "akbody", index = 8 + q.column }, sx, sy, opts)
+      opts.tint = { sr, sg, sb, 1 }
+      mod.ui.draw_sprite({ sheet = "akbody", index = q.column }, sx, sy, opts)
+      opts.tint = { 0.125, 0.125, 0.125, 1 }
+      mod.ui.draw_sprite({ sheet = "akbody", index = 16 + q.column }, sx, sy, opts)
+    end
+
     local mag_out = progress ~= nil and progress < 0.55
-    cell(mag_out and 1 or 0, cx, cy, s.face, angle, size)
+    cell(mag_out and 1 or 0, q.cx, q.cy, q.face, q.angle, 1 + s.pop * 0.5)
 
     if s.flash > 0 and s.flash_x then
       local aim = s.aim * 45
-      local ox, oy = weapon.rotate(4, 0, s.face, aim)
-      cell(s.flash >= 2 and 4 or 5, s.flash_x + ox, s.flash_y + oy, s.face, aim)
+      local ox, oy = weapon.rotate(4, 0, q.face, aim)
+      cell(s.flash >= 2 and 4 or 5, s.flash_x + ox, s.flash_y + oy, q.face, aim)
     end
 
-    local r, g, b = skin_colour(p.index)
-    local function hand(lx, ly)
-      local ox, oy = weapon.rotate(lx, ly, s.face, angle)
-      pixel(cx + ox, cy + oy, 1, r, g, b)
-      return cx + ox, cy + oy
+    -- Far arm first: sprites are drawn over plain pixels, so it ends up behind
+    -- the body and gun with only the hand showing under the handguard.
+    local fx2, fy2 = on_gun(5, 0)
+    limb(q.sx, q.sy, fx2, fy2)
+
+    -- Near arm, on top of everything: normally shoulder -> grip. During a
+    -- reload it acts the whole thing out: down to the hip for a magazine, up
+    -- into the magazine well, across to the bolt, rack, back to the grip.
+    local hx, hy = q.gx, q.gy
+    local carrying = false
+    if progress then
+      local hip_x, hip_y = q.sx - 3, q.gy - 1
+      local well_x, well_y = on_gun(3, 2)
+      local bolt_x, bolt_y = on_gun(4, -3)
+      local function between(ax, ay, bx2, by2, t)
+        t = math.max(0, math.min(1, t))
+        return round(ax + (bx2 - ax) * t), round(ay + (by2 - ay) * t)
+      end
+      if progress < 0.10 then                            -- gun tips up first
+      elseif progress < 0.30 then
+        hx, hy = between(q.gx, q.gy, hip_x, hip_y, (progress - 0.10) / 0.20)
+      elseif progress < 0.52 then                        -- bring the magazine up
+        hx, hy = between(hip_x, hip_y, well_x, well_y, (progress - 0.30) / 0.22)
+        carrying = true
+      elseif progress < 0.58 then                        -- slap it in
+        hx, hy = well_x, well_y - 1
+      elseif progress < 0.78 then
+        hx, hy = between(well_x, well_y - 1, bolt_x, bolt_y, (progress - 0.58) / 0.20)
+      elseif progress < 0.88 then                        -- rack the bolt back
+        hx, hy = bolt_x - 2, bolt_y
+      else
+        hx, hy = between(bolt_x, bolt_y, q.gx, q.gy, (progress - 0.88) / 0.12)
+      end
     end
-    hand(-3.5, 0.5)                                    -- rear hand on the grip
-    if progress == nil then
-      hand(1.5, 0.5)                                   -- front hand under the handguard
-    elseif progress < 0.3 then                         -- reach down for a fresh magazine
-      local t = progress / 0.3
-      hand(1.5 - 3 * t, 0.5 + 6 * t)
-    elseif progress < 0.55 then                        -- bring it up into the gun
-      local t = (progress - 0.3) / 0.25
-      local hx, hy = hand(-1.5 + 1 * t, 6.5 - 4 * t)
-      cell(2, hx + s.face * 0.5, hy - 1, s.face, angle)
-    elseif progress < 0.85 then                        -- reach for the bolt
-      local t = (progress - 0.55) / 0.3
-      hand(-0.5 + 1 * t, 2.5 - 4 * t)
-    else                                               -- rack it and return
-      local t = (progress - 0.85) / 0.15
-      hand(0.5 - 2 * (1 - t), -1.5 + 2 * t)
+    mod.ui.flush()
+    limb(q.sx - 1, q.sy, hx, hy)
+    if carrying then
+      local mx, my = world(hx, hy)
+      cell(2, mx, my - 1.5, q.face, q.angle)
     end
   end
 
