@@ -59,3 +59,6 @@ __pycache__/
 .env.*
 *.key
 *.pem
+
+# --- Local test install built by tools/cloud/fetch_game.sh ---
+/.game/

@@ -67,8 +67,9 @@ callbacks against a stubbed Yule API to catch syntax errors and nil calls.
 
 ## Status of the skeleton
 
-The skeleton has passed both offline checks and its API calls were compared against the
-function signatures in Yule's source. **It has not been run in the game yet.**
+The skeleton passes both offline checks and has been run in the real game: EGGNOGG+ with
+Yule 2.1.1 under Wine (see `tools/cloud/`). It loaded without errors and the overlay drew on
+the main menu. Settings, rebinding and behaviour inside a match have not been exercised.
 
 ## Starting a new mod
 

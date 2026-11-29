@@ -15,6 +15,8 @@ This repository is standalone. It does not share code or history with any other 
 | `mods/` | Our Lua mods, one folder each, laid out as they install. Start with `mods/README.md`. |
 | `maps/` | Our map packages (`data.json`, `data.map`, optional `map.lua`, `entities.json`). |
 | `tools/` | `modtool.py` (validate and package a mod), `mock_yule.lua` (offline smoke test). |
+| `tools/cloud/` | Run the real game on Linux without a screen: `setup_wine.sh`, `fetch_game.sh`, `run_game.sh`. |
+| `docs/ak47-design.md` | Design of the AK-47 mod. |
 | `framework/` | Work on Yule itself: proposals, patches, notes for upstream. |
 | `research/` | Reverse-engineering notes about the game. |
 
@@ -45,3 +47,24 @@ python3 tools/modtool.py package mods/yule_starter
 ```
 
 Then follow `mods/README.md` to install and test in the game.
+
+## Running the game in a Linux session
+
+The game and Yule are not stored in this repository. These scripts build a throwaway test
+install in `.game/` (git-ignored) and run it under Wine on a virtual screen:
+
+```bash
+sudo tools/cloud/setup_wine.sh
+```
+
+```bash
+tools/cloud/fetch_game.sh
+```
+
+```bash
+tools/cloud/run_game.sh 25 shot.png
+```
+
+`fetch_game.sh` downloads the free Windows build from madgarden's itch.io page and the Yule
+runtime from loaf's release channel (hash-checked). Copy a mod into `.game/yule/mods/` or a
+map into `.game/yule/maps/` before launching.
