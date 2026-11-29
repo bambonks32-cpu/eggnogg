@@ -98,25 +98,63 @@ return function(weapon, fx)
       local x, y = world(px, py)
       pixel(x, y, 1, r, g, b)
     end
-    -- An arm: two pixels thick, like the arms in the game's own sprites, from a
-    -- shoulder inside the shirt to the hand. (tx, ty) is the direction it thickens in.
-    local function limb(x0, y0, x1, y1, tx, ty)
+    local function fist(px, py)                          -- 2x2, like the game's fists
+      dot(px, py, sr, sg, sb); dot(px + 1, py, sr, sg, sb)
+      dot(px, py + 1, sr, sg, sb); dot(px + 1, py + 1, sr, sg, sb)
+    end
+
+    -- One arm segment between two joints, one pixel step at a time. A thick
+    -- segment is two pixels wide: widened sideways when it runs mostly up and
+    -- down, downward when it runs mostly along.
+    local function segment(x0, y0, x1, y1, thick)
       local dx, dy = math.abs(x1 - x0), math.abs(y1 - y0)
+      local wide_x, wide_y = 0, 0
+      if thick then if dy >= dx then wide_x = 1 else wide_y = 1 end end
       local stepx, stepy = sign(x1 - x0), sign(y1 - y0)
       local err = dx - dy
-      for _ = 0, 32 do
+      for _ = 0, 16 do
         dot(x0, y0, sr, sg, sb)
-        dot(x0 + tx, y0 + ty, sr, sg, sb)
+        if thick then dot(x0 + wide_x, y0 + wide_y, sr, sg, sb) end
         if x0 == x1 and y0 == y1 then break end
         local e2 = 2 * err
         if e2 > -dy then err, x0 = err - dy, x0 + stepx end
         if e2 < dx then err, y0 = err + dx, y0 + stepy end
       end
     end
-    local function fist(px, py)                         -- 2x2, like the game's fists
-      dot(px, py, sr, sg, sb); dot(px + 1, py, sr, sg, sb)
-      dot(px, py + 1, sr, sg, sb); dot(px + 1, py + 1, sr, sg, sb)
+
+    -- An arm with a fixed upper-arm and forearm length. Built in this order:
+    -- hand, shoulder, elbow, then the pixels between them. A hand target out of
+    -- reach is pulled in to full extension, so an arm never stretches.
+    -- elbow_down picks which way the elbow bends.
+    local UPPER, FOREARM = 2, 2.5
+    local function arm(shoulder_x, shoulder_y, hand_x, hand_y, elbow_down, thick)
+      local dx, dy = hand_x - shoulder_x, hand_y - shoulder_y
+      local dist = math.sqrt(dx * dx + dy * dy)
+      local reach = UPPER + FOREARM
+      if dist > reach then
+        hand_x, hand_y = round(shoulder_x + dx * reach / dist), round(shoulder_y + dy * reach / dist)
+        dx, dy = hand_x - shoulder_x, hand_y - shoulder_y
+        dist = math.sqrt(dx * dx + dy * dy)
+      end
+      local elbow_x, elbow_y = shoulder_x, shoulder_y
+      if dist > 0.01 then
+        local along = (UPPER * UPPER - FOREARM * FOREARM + dist * dist) / (2 * dist)
+        local off = math.sqrt(math.max(0, UPPER * UPPER - along * along))
+        local mx, my = shoulder_x + dx * along / dist, shoulder_y + dy * along / dist
+        local nx, ny = -dy / dist * off, dx / dist * off
+        local ax, ay, bx2, by2 = mx + nx, my + ny, mx - nx, my - ny
+        local use_a = ay > by2 or (ay == by2 and ax < bx2)        -- lower one, then the one further back
+        if not elbow_down then use_a = not use_a end
+        if use_a then elbow_x, elbow_y = round(ax), round(ay) else elbow_x, elbow_y = round(bx2), round(by2) end
+      end
+      fist(hand_x, hand_y)                               -- 1. hand
+      dot(shoulder_x, shoulder_y, sr, sg, sb)            -- 2. shoulder
+      dot(elbow_x, elbow_y, sr, sg, sb)                  -- 3. elbow
+      segment(shoulder_x, shoulder_y, elbow_x, elbow_y, thick)   -- 4. fill between them
+      segment(elbow_x, elbow_y, hand_x, hand_y, false)
+      return hand_x, hand_y
     end
+
     -- A point on the gun, given relative to the grip in gun space -> cell pixel.
     local function on_gun(lx, ly)
       local a = math.rad(q.angle)
@@ -147,9 +185,9 @@ return function(weapon, fx)
 
     -- Far arm first: sprites are drawn over plain pixels, so it ends up behind
     -- the body and gun with only the hand showing under the handguard.
-    local fx2, fy2 = on_gun(5, 1)
-    limb(q.sx + 1, q.sy + 1, fx2, fy2, 0, 1)
-    fist(fx2, fy2)
+    -- Thin, because it is on the far side.
+    local fx2, fy2 = on_gun(5, 0)
+    arm(q.sx + 1, q.sy + 1, fx2, fy2, true, false)
 
     -- Near arm, on top of everything: normally shoulder -> grip. During a
     -- reload it acts the whole thing out: down to the hip for a magazine, up
@@ -183,8 +221,7 @@ return function(weapon, fx)
     -- The shoulder sits one row below the top of the shirt and two pixels in
     -- from the chest, so shirt shows between the head and the arm.
     mod.ui.flush()
-    limb(q.sx - 2, q.sy + 1, hx, hy, 1, 0)
-    fist(hx, hy)
+    hx, hy = arm(q.sx - 2, q.sy + 1, hx, hy, true, true)
     if carrying then
       local mx, my = world(hx, hy)
       cell(2, mx, my - 1.5, q.face, q.angle)
