@@ -4,6 +4,7 @@ Each folder here is one Yule mod, laid out exactly as it sits in the game's `mod
 
 | Mod | What it is |
 | --- | --- |
+| `ak47/` | One contested AK-47 for local matches: full auto, hip fire, 8 rounds, one bullet kills. Design and status: `docs/ak47-design.md`. |
 | `yule_starter/` | Skeleton: a toggleable overlay with in-game settings, a saved counter and a rebindable key. Cosmetic-only, so it stays active in online matches. Copy it to start a new mod. |
 
 ## Install

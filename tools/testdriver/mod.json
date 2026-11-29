@@ -1,9 +1,0 @@
-{
-  "id": "ak_testdriver",
-  "name": "AK Test Driver",
-  "version": "0.1.0",
-  "author": "bambonks32-cpu",
-  "description": "Development only: starts a local match on a chosen custom map and plays scripted inputs.",
-  "api_version": 1,
-  "entry": "main.lua"
-}

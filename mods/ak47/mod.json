@@ -1,0 +1,10 @@
+{
+  "id": "ak47",
+  "name": "AK-47",
+  "version": "0.1.0",
+  "author": "bambonks32-cpu",
+  "description": "One contested AK-47 drops into every local match. Full auto, 8 rounds, one bullet kills.",
+  "api_version": 1,
+  "entry": "main.lua",
+  "config": "config.cfg"
+}

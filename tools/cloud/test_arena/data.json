@@ -1,0 +1,12 @@
+{
+  "format": "eggnogg-map/v1",
+  "id": "ak_test_arena",
+  "name": "AK Test Arena",
+  "author": "bambonks32-cpu",
+  "description": "Development only: a flat bare-fisted arena for scripted mod tests.",
+  "sort_order": 0,
+  "rules": { "mode": "karate", "round_end_rooms": "inner_only", "score_target": null, "armed_respawn_limit": 4 },
+  "layout": { "kind": "mirrored_source_rooms", "room_format": "vanilla_33x12", "order": ["center", "outer"] },
+  "defaults": { "room": { "ambient": "dust" } },
+  "rooms": { "center": { "ambient": "dust" }, "outer": { "ambient": "flies" } }
+}

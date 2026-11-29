@@ -1,0 +1,155 @@
+-- AK-47: one contested AK-47 for local matches.
+--
+-- This mod changes gameplay (it kills players and reads/overrides input), so
+-- Yule suspends it automatically during online matches. It needs LuaJIT's FFI
+-- for the things Yule's API cannot do; see lib/native.lua.
+
+local bit = require("bit")
+
+local ok_native, native = pcall(mod.dofile, "lib/native.lua")
+if not ok_native then
+  mod.error("AK-47 disabled: native access failed: " .. tostring(native))
+  return
+end
+
+local fx = mod.dofile("lib/fx.lua")
+local sound = mod.dofile("lib/sound.lua")
+local function is_solid(x, y) return mod.game.is_solid(x, y) end
+local weapon = mod.dofile("lib/weapon.lua")(native, fx, sound, is_solid)
+local draw = mod.dofile("lib/draw.lua")(weapon, fx)
+
+local sheet, sheet_err = mod.assets.load_spritesheet("ak", "assets/ak47.png", { cell_w = 16, cell_h = 16 })
+-- At load time this usually returns nil with "waiting for graphics atlas rebuild":
+-- the sheet is registered and becomes drawable once the game rebuilds its atlas.
+if not sheet and not tostring(sheet_err):find("waiting", 1, true) then
+  mod.warn("could not load assets/ak47.png: " .. tostring(sheet_err))
+end
+
+local CONFIG_KEYS = {
+  enabled = true, magazine = 8, fire_ticks = 15, reload_ticks = 60, bullet_speed = 7.0,
+  drop_min_seconds = 5, drop_max_seconds = 15, drop_anywhere = false,
+  screen_shake = 1.0, recoil = 0.5, sound_volume = 0.8,
+}
+
+local function read_config()
+  local cfg = {}
+  for key, default in pairs(CONFIG_KEYS) do cfg[key] = config.get(key, default) end
+  return cfg
+end
+
+-- Optional development script (not shipped): starts a match by itself, feeds
+-- scripted inputs and logs the weapon state. See tools/cloud/test_mod.sh.
+local dev = nil
+do
+  local file = io.open(mod.get_path("dev_scenario.lua"), "r")
+  if file then
+    file:close()
+    local ok, result = pcall(mod.dofile, "dev_scenario.lua")
+    if ok and type(result) == "table" then
+      dev = result
+      mod.log("development scenario loaded")
+    else
+      mod.warn("dev_scenario.lua ignored: " .. tostring(result))
+    end
+  end
+end
+
+local CMD = { attack = 0x01, jump = 0x02, right = 0x04, left = 0x08, up = 0x10, down = 0x20 }
+local in_match, match_tick, frames = false, 0, 0
+local last_cmd = { [0] = 0, [1] = 0 }
+local players = {}
+
+local function scenario_cmd(index, t)
+  local mask = 0
+  for _, row in ipairs(dev.inputs or {}) do
+    if row[3] == index and t >= row[1] and t <= row[2] then
+      for _, name in ipairs(row[4]) do mask = bit.bor(mask, CMD[name] or 0) end
+    end
+  end
+  return mask
+end
+
+local function start_match_state()
+  local cfg = read_config()
+  sound.volume = cfg.sound_volume
+  fx.shake_scale = cfg.screen_shake
+  weapon.reset(cfg)
+  match_tick, last_cmd = 0, { [0] = 0, [1] = 0 }
+end
+
+mod.on_tick(function()
+  local playing = mod.ui.state_name() == "game" and config.get("enabled", true)
+  if not playing then
+    in_match = false
+    return
+  end
+  if not in_match then
+    in_match = true
+    start_match_state()
+  end
+  match_tick = match_tick + 1
+  sound.tick()
+
+  players[0], players[1] = native.player(0), native.player(1)
+  if not players[0] or not players[1] then return end
+
+  local cmds, pressed = {}, {}
+  for index = 0, 1 do
+    local cmd
+    if dev then cmd = scenario_cmd(index, match_tick) else cmd = mod.game.poll_cmds_raw(index, 1) or 0 end
+    cmds[index] = cmd
+    pressed[index] = bit.band(cmd, bit.bnot(last_cmd[index]))
+    last_cmd[index] = cmd
+  end
+
+  local cam, size = mod.game.camera(), mod.game.map_size()
+  local view = {
+    cam_x = cam.x, cam_y = cam.y, cam_w = cam.w, cam_h = cam.h,
+    map_w = size and size.w or 528, room_w = 528,
+  }
+
+  if dev and dev.drop and match_tick == dev.drop.tick then
+    weapon.force_drop(players[0].x + (dev.drop.offset or 0))
+  end
+
+  local forced = weapon.tick(players, cmds, pressed, view)
+  for index = 0, 1 do
+    local mask = forced[index]
+    if mask == nil and dev then mask = cmds[index] end
+    if mask ~= nil then mod.game.set_input(index, mask, 1, true) end
+  end
+
+  if dev and match_tick % (dev.log_every or 30) == 0 then
+    local s = weapon.state
+    mod.log(("t=%d mode=%s holder=%s ammo=%d reload=%d bullets=%d gun=(%.0f,%.0f) p0=(%.0f,%.0f s%d %s) p1=(%.0f,%.0f s%d %s)"):format(
+      match_tick, s.mode, tostring(s.holder), s.ammo, s.reload, #s.bullets, s.x, s.y,
+      players[0].x, players[0].y, players[0].state, players[0].has_sword and "sword" or "bare",
+      players[1].x, players[1].y, players[1].state, players[1].has_sword and "sword" or "bare"))
+  end
+end)
+
+mod.on_frame(function()
+  frames = frames + 1
+  if dev and frames == (dev.start_frame or 150) then
+    local selector = dev.map or 0
+    mod.game.set_map_selector(selector)
+    mod.log(("dev: start_match(%d) -> %s"):format(selector, tostring(mod.game.start_match(selector))))
+  end
+  if not in_match or mod.ui.state_name() ~= "game" then return end
+  players[0], players[1] = native.player(0), native.player(1)
+  if players[0] and players[1] then draw.frame(players) end
+  if dev then                                          -- tick stamp for reading screenshots
+    mod.ui.begin_overlay()
+    mod.ui.rect(4, 4, 150, 26, 0, 0, 0, 1)
+    mod.ui.text_at(("t=%d %s"):format(match_tick, weapon.state and weapon.state.mode or ""), 8, 8, 1, 1, 1, 1, 1)
+    mod.ui.end_overlay()
+  end
+end)
+
+mod.on_unload(function()
+  for index = 0, 1 do mod.game.input_clear(index) end
+end)
+
+mod.on_load(function()
+  mod.log(("AK-47 v%s loaded (%s)"):format(mod.version, dev and "development scenario" or "normal"))
+end)

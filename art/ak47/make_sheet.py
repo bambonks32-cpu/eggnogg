@@ -1,92 +1,61 @@
 #!/usr/bin/env python3
-"""Generate the placeholder AK-47 sprite sheet (16x16 cells, 8 columns).
+"""Generate the AK-47 mod's sprite sheet (16x16 cells, 8 columns).
 
-    python3 art/ak47/make_sheet.py            # writes maps/ak47_arena/ak47.png
+    python3 art/ak47/make_sheet.py        # writes mods/ak47/assets/ak47.png
 
-Placeholder art: every cell is drawn from the ASCII grids below so it is easy
-to tweak or replace. Keep the cell order; entities.json refers to cells by index.
+Style follows the game's own weapon sprites (data/misc.png): tiny shapes, a white
+to grey ramp for metal and a red / orange / yellow ramp for accents, no outlines.
+Only weapon pieces live here. Effects (sparks, smoke, rings, the indicator arrow)
+are drawn from the game's built-in white primitives and tinted in code.
+
+Each cell is an ASCII grid so the art is easy to edit or replace. Keep the cell
+order: lib/draw.lua refers to cells by index.
 """
 import sys
 from pathlib import Path
 from PIL import Image
 
-CELL, COLS, ROWS = 16, 8, 4
+CELL, COLS, ROWS = 16, 8, 1
 PALETTE = {
     ".": (0, 0, 0, 0),
-    "M": (58, 60, 66, 255),      # gun metal, dark
-    "m": (112, 116, 124, 255),   # gun metal, light
-    "W": (150, 86, 38, 255),     # wood
-    "w": (196, 124, 60, 255),    # wood highlight
-    "Y": (255, 232, 96, 255),    # tracer / flash yellow
-    "O": (255, 150, 40, 255),    # orange
-    "H": (255, 255, 255, 255),   # white
-    "R": (232, 48, 48, 255),     # warning red
-    "B": (214, 170, 60, 255),    # brass
-    "K": (24, 24, 28, 255),      # outline black
-    "G": (92, 62, 30, 255),      # crate dark wood
+    "W": (255, 255, 255, 255),   # bright metal
+    "w": (184, 184, 196, 255),   # metal mid
+    "g": (112, 112, 128, 255),   # metal dark
+    "Y": (255, 214, 64, 255),    # wood highlight / hot core
+    "O": (255, 136, 0, 255),     # wood
+    "R": (216, 60, 12, 255),     # wood shadow
 }
 
-def cell(*rows):
-    return [r for r in rows]
+BLANK = "................"
+
+def grid(rows_by_y):
+    return [rows_by_y.get(y, BLANK) for y in range(CELL)]
+
+AK = {
+    5:  "....g........g..",
+    6:  "OOOWWWWWYYOwwwwg",
+    7:  "ROOwwwwwOOR.....",
+    8:  "RR..O.gg........",
+    9:  "....R..gg.......",
+    10: "........g.......",
+}
+AK_NO_MAG = dict(AK)
+AK_NO_MAG.update({8: "RR..O...........", 9: "....R...........", 10: BLANK})
 
 CELLS = {
-    # 0: ammo crate (a solid decorative tile, fills the whole cell)
-    0: cell("KKKKKKKKKKKKKKKK", "KWWWWWWWWWWWWWWK", "KWGGGGGGGGGGGGWK", "KWGwwwwwwwwwwGWK",
-            "KWGwGGGGGGGGwGWK", "KWGwGwwwwwwGwGWK", "KWGwGwGGGGwGwGWK", "KWGwGwGYYGwGwGWK",
-            "KWGwGwGYYGwGwGWK", "KWGwGwGGGGwGwGWK", "KWGwGwwwwwwGwGWK", "KWGwGGGGGGGGwGWK",
-            "KWGwwwwwwwwwwGWK", "KWGGGGGGGGGGGGWK", "KWWWWWWWWWWWWWWK", "KKKKKKKKKKKKKKKK"),
-    # 1: AK-47 facing right, centred on the grip
-    1: cell("................", "................", "................", "................",
-            "................", ".........m......", "WW.mMMMMwwwMMMm.", "WWWMMMMMwww.....",
-            ".W..W.MM........", "....W..MM.......", "........M.......", "................",
-            "................", "................", "................", "................"),
-    # 2: bullet tracer travelling right
-    2: cell("................", "................", "................", "................",
-            "................", "................", "................", "....OYYYYH......",
-            "................", "................", "................", "................",
-            "................", "................", "................", "................"),
-    # 3: muzzle flash
-    3: cell("................", "................", "................", "................",
-            "......O.O.......", ".......Y........", ".....OYHYO......", "....YYHHHYY.....",
-            ".....OYHYO......", ".......Y........", "......O.O.......", "................",
-            "................", "................", "................", "................"),
-    # 4: spent casing
-    4: cell("................", "................", "................", "................",
-            "................", "................", "................", ".......BB.......",
-            ".......BB.......", "................", "................", "................",
-            "................", "................", "................", "................"),
-    # 5: incoming-drop warning marker
-    5: cell("................", ".......RR.......", "......RYYR......", "......RYYR......",
-            ".....RYKKYR.....", ".....RYKKYR.....", "....RYYKKYYR....", "....RYYKKYYR....",
-            "...RYYYKKYYYR...", "...RYYYYYYYYR...", "..RYYYYKKYYYYR..", "..RYYYYKKYYYYR..",
-            ".RYYYYYYYYYYYYR.", ".RRRRRRRRRRRRRR.", "................", "................"),
-    # 6: arrow pointing right (toward the unheld AK)
-    6: cell("................", "................", "................", "................",
-            "........K.......", "........KK......", "...KKKKKKYK.....", "...KYYYYYYYK....",
-            "...KKKKKKYK.....", "........KK......", "........K.......", "................",
-            "................", "................", "................", "................"),
-    # 7: reloading icon
-    7: cell("................", "................", "................", "................",
-            "................", "..KKKKKKKKKKKK..", "..KR.R.R.R.R.K..", "..K.R.R.R.R.RK..",
-            "..KKKKKKKKKKKK..", "................", "................", "................",
-            "................", "................", "................", "................"),
+    0: grid(AK),                                   # AK-47, facing right
+    1: grid(AK_NO_MAG),                            # magazine out (reloading)
+    2: grid({7: "......gg........", 8: ".......gg.......", 9: "........g......."}),  # magazine
+    3: grid({8: "....ROYYWWWW...."}),                # tracer, travelling right
+    4: grid({5: ".........Y......", 6: "......Y.YY......", 7: ".....OYWWWYY....",   # muzzle flash, big
+             8: "....OYWWWWWWYY..", 9: ".....OYWWWYY....", 10: "......Y.YY......",
+             11: ".........Y......"}),
+    5: grid({7: "......YWY.......", 8: ".....OYWWWY.....", 9: "......YWY......."}),  # muzzle flash, small
+    6: grid({8: ".......YO......."}),                # spent casing
 }
 
-def ammo_cell(rounds):
-    """Cells 8..16: a bar with 0..8 lit pips."""
-    rows = ["................"] * 16
-    pips = "".join(("Y" if i < rounds else "M") + ("." if i < 7 else "") for i in range(8))
-    line = "." + pips  # 15 px wide, one pixel left margin
-    rows = list(rows)
-    for y in (6, 7, 8):
-        rows[y] = line
-    return rows
-
-for n in range(9):
-    CELLS[8 + n] = ammo_cell(n)
-
 def main():
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "maps/ak47_arena/ak47.png"
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "mods/ak47/assets/ak47.png"
     sheet = Image.new("RGBA", (CELL * COLS, CELL * ROWS), (0, 0, 0, 0))
     for index, rows in CELLS.items():
         assert len(rows) == CELL and all(len(r) == CELL for r in rows), f"cell {index} is not 16x16"
@@ -94,6 +63,7 @@ def main():
         for y, row in enumerate(rows):
             for x, ch in enumerate(row):
                 sheet.putpixel((ox + x, oy + y), PALETTE[ch])
+    out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out)
     print(f"wrote {out} ({sheet.width}x{sheet.height}, {len(CELLS)} cells)")
 

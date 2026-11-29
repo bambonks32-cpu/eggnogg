@@ -14,10 +14,10 @@ This repository is standalone. It does not share code or history with any other 
 | `docs/capabilities.md` | What Yule can and cannot change, the routes for going deeper, source and contribution status. |
 | `mods/` | Our Lua mods, one folder each, laid out as they install. Start with `mods/README.md`. |
 | `maps/` | Our map packages (`data.json`, `data.map`, optional `map.lua`, `entities.json`). |
-| `maps/ak47_arena/` | The AK-47 map kit: a bare-fisted arena with one contested AK-47. |
-| `art/ak47/` | Generator for the placeholder AK-47 sprite sheet. |
+| `mods/ak47/` | The AK-47 mod: one contested AK-47 in local matches. |
+| `art/ak47/` | Generators for the AK-47's placeholder sprite sheet and sound effects. |
 | `tools/` | `modtool.py` (validate and package a mod), `mock_yule.lua` (offline smoke test). |
-| `tools/cloud/` | Run the real game on Linux without a screen: `setup_wine.sh`, `fetch_game.sh`, `run_game.sh`. |
+| `tools/cloud/` | Run the real game on Linux without a screen: `setup_wine.sh`, `fetch_game.sh`, `run_game.sh`, `test_mod.sh` (scripted matches). |
 | `docs/ak47-design.md` | Design of the AK-47 mod. |
 | `framework/` | Work on Yule itself: proposals, patches, notes for upstream. |
 | `research/` | Reverse-engineering notes about the game. |
