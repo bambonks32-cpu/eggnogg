@@ -59,7 +59,8 @@ do
   end
 end
 
-local CMD = { attack = 0x01, jump = 0x02, right = 0x04, left = 0x08, up = 0x10, down = 0x20, reload = 0x100 }
+-- down = 0x10 and up = 0x20, as measured with real key presses (see lib/weapon.lua).
+local CMD = { attack = 0x01, jump = 0x02, right = 0x04, left = 0x08, down = 0x10, up = 0x20, reload = 0x100 }
 
 -- Reload is its own key per player (rebindable in Options -> Mods -> AK-47).
 local RELOAD_KEYS = { [0] = "reload_p1", [1] = "reload_p2" }
@@ -125,7 +126,7 @@ mod.on_tick(function()
   local cmds, pressed = {}, {}
   for index = 0, 1 do
     local cmd
-    if dev then
+    if dev and not dev.real_input then
       cmd = scenario_cmd(index, match_tick)
     else
       -- Mode 2 = controls currently held. (Mode 1 only reports the instant of a
@@ -159,10 +160,13 @@ mod.on_tick(function()
   end
   for index = 0, 1 do
     local mask = forced[index]
-    if mask == nil and dev then mask = cmds[index] end
+    if mask == nil and dev and not dev.real_input then mask = cmds[index] end
     if mask ~= nil then mod.game.set_input(index, bit.band(mask, 0xFF), 1, true) end
   end
 
+  if dev and dev.real_input and (cmds[0] ~= 0 or cmds[1] ~= 0) and match_tick % 5 == 0 then
+    mod.log(("keys t=%d p0=%03x p1=%03x"):format(match_tick, cmds[0], cmds[1]))
+  end
   if dev and match_tick % (dev.log_every or 30) == 0 then
     local s = weapon.state
     mod.log(("t=%d mode=%s holder=%s ammo=%d reload=%d bullets=%d gun=(%.0f,%.0f) p0=(%.0f,%.0f s%d %s) p1=(%.0f,%.0f s%d %s)"):format(

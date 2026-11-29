@@ -74,9 +74,10 @@ def make(out):
         note = (330, 495, 660)[min(2, int(t / 0.055))]
         return 0.55 * square(t, note) * math.exp(-(t % 0.055) * 12)
     save(out / "pickup.wav", render(0.2, pickup))
-    # Incoming warning: two-tone beep.
-    save(out / "warn.wav", render(0.18, lambda t, i:
-         0.5 * square(t, 880 if t < 0.09 else 660) * (1.0 if (t % 0.09) < 0.07 else 0.0)))
+    # Incoming notice: one soft, low, rounded blip (a sine with a gentle attack and
+    # decay). The old two-tone square beep was harsh and far too loud.
+    save(out / "warn.wav", render(0.12, lambda t, i:
+         0.22 * math.sin(2 * math.pi * 520 * t) * min(1.0, t / 0.012) * math.exp(-t * 26)))
     # Landing and thrown-gun impact: low thud.
     save(out / "thud.wav", render(0.16, lambda t, i:
          1.2 * math.sin(2 * math.pi * (120 - 300 * t) * t) * math.exp(-t * 26) +

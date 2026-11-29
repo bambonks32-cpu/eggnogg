@@ -901,6 +901,12 @@ Found while reading; check each against a live install before relying on it.
 13. **Website vs repo.** The website says the content registry and sensors cannot create
     entities and that rooms are fixed 33×12. The repo and the shipped 2.1.1 DLL both contain
     the managed-object system and variable room sizes described in section 16.
+14. **Up and down command bits are swapped in practice.** Measured with real key presses in
+    Yule 2.1.1: down arrives as `0x10` and up as `0x20`, the opposite of the documented
+    `CMD_UP = 0x10`, `CMD_DOWN = 0x20`. Attack `0x01`, jump `0x02`, right `0x04`, left `0x08`
+    match the docs.
+15. **`poll_cmds_raw` modes.** Mode 1 (the default) reports only the instant a control is
+    pressed; mode 2 reports what is currently held. Use mode 2 to read a player's input.
 
 ## 16. Newer than the website: what the source repo adds
 

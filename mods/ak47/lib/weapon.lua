@@ -4,7 +4,9 @@
 
 return function(native, fx, sound, is_solid)
   local bit = native.bit
-  local CMD_ATTACK, CMD_JUMP, CMD_UP, CMD_DOWN = 0x01, 0x02, 0x10, 0x20
+  -- Measured with real key presses: down is 0x10 and up is 0x20. Yule's documented
+  -- CMD_UP / CMD_DOWN constants are the other way round, so they are not used here.
+  local CMD_ATTACK, CMD_JUMP, CMD_DOWN, CMD_UP = 0x01, 0x02, 0x10, 0x20
   local CMD_RELOAD = 0x100               -- not a game command: the mod's own reload key
   local GRAVITY = 0.15
 
@@ -161,7 +163,7 @@ return function(native, fx, sound, is_solid)
 
   local function tick_warning(view)
     local s = W.state
-    if s.timer % 40 == 0 then sound.play("warn", 0.18) end
+    if s.timer == 120 or s.timer == 60 then sound.play("warn", 0.35) end   -- two soft blips, no more
     s.timer = s.timer - 1
     s.ty = view.cam_y - view.cam_h / 2 + 10
     if s.timer > 0 then return end
