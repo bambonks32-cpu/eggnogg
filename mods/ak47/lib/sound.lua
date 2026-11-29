@@ -9,6 +9,12 @@ function sound.play(name, volume)
   if sound.volume <= 0 then return end
   if sound.last[name] == sound.clock then return end
   sound.last[name] = sound.clock
+  if name == "shot" then
+    -- The game's own synth as a second layer, so a shot is never silent even if
+    -- the sample cannot play on this machine.
+    mod.audio.play_sfx("noise", { freq = 900, duration = 70, volume = 0.9 * sound.volume })
+    mod.audio.play_sfx("thump", { freq = 110, volume = sound.volume })
+  end
   local ok, err = mod.audio.play_sfx("assets/" .. name .. ".wav", { volume = (volume or 1) * sound.volume })
   if not ok and not sound.failed then
     sound.failed = true                    -- report once, then stay quiet

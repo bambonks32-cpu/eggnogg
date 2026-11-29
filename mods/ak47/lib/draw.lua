@@ -266,35 +266,39 @@ return function(weapon, fx)
   local function go_arrow(x, y, dir, k, r, g, b)       -- horizontal, centred on x, y
     local left = x - dir * 15 * k
     local shaft_w, shaft_h = 17 * k, 9 * k
-    mod.ui.rect(math.min(left, left + dir * shaft_w), y - shaft_h / 2, shaft_w, shaft_h, r, g, b, 1)
+    mod.ui.rect(math.min(left, left + dir * shaft_w), y - 4 * k, shaft_w, shaft_h, r, g, b, 1)
     mod.ui.draw_sprite({ sheet = "misc", index = MISC_ARROW }, x + dir * 7 * k, y, {
       scale_x = k * dir, scale_y = k, tint = { r, g, b, 1 },
     })
-    arrow_text(left + dir * 8 * k, y, 6.5 * k)
+    arrow_text(left + dir * 8.5 * k, y + k * 0.5, 7 * k)
   end
 
   local function down_arrow(x, y, k, r, g, b)          -- vertical, tip at x, y
-    local shaft_w, shaft_h = 15 * k, 9 * k
-    mod.ui.rect(x - shaft_w / 2, y - 14 * k - shaft_h, shaft_w, shaft_h + 2, r, g, b, 1)
+    local shaft_w, shaft_h = 14 * k, 9 * k
+    mod.ui.rect(x - shaft_w / 2, y - 14 * k - shaft_h, shaft_w, shaft_h, r, g, b, 1)
     mod.ui.draw_sprite({ sheet = "misc", index = MISC_ARROW }, x, y - 8 * k, {
       scale = k, angle = 90, tint = { r, g, b, 1 },
     })
-    arrow_text(x, y - 14 * k - shaft_h / 2, 6.5 * k)
+    arrow_text(x - k * 0.5, y - 14 * k - shaft_h / 2, 7 * k)
   end
 
+  -- Drawn at the game's own pixel size (one art pixel = one game pixel) and
+  -- stepped in whole game pixels, so it matches the background's resolution.
   local function draw_indicator(s)
     local wx, wy = s.x, s.y
     if s.mode == "warning" then wx, wy = s.tx, s.ty or cam.y end
-    local sx, sy = w2s(wx, wy)
+    local sx, sy = w2s(math.floor(wx), math.floor(wy))
     local r, g, b = 1, 0.55, 0
     if s.mode == "warning" and frame % 12 < 6 then r, g, b = 1, 1, 1 end
-    local bob = math.sin(frame * 0.2) * 4
+    local k = scale
+    local bob = round(math.sin(frame * 0.15) * 1.4) * k
+    local function grid(v) return round(v / k) * k end
     if sx < 0 or sx > sw then                          -- off screen: edge arrow at the gun's height
       local dir = sx > sw / 2 and 1 or -1
-      local y = math.max(50, math.min(sh - 50, sy))
-      go_arrow(round(dir > 0 and (sw - 62 + bob) or (62 - bob)), round(y), dir, 2.8, r, g, b)
+      local y = math.max(12 * k, math.min(sh - 12 * k, sy))
+      go_arrow(grid(dir > 0 and (sw - 20 * k + bob) or (20 * k - bob)), grid(y), dir, k, r, g, b)
     else                                               -- on screen: hover above it
-      down_arrow(round(sx), round(math.max(70, sy - 22 + bob)), 2, r, g, b)
+      down_arrow(grid(sx), grid(math.max(30 * k, sy - 6 * k + bob)), k, r, g, b)
     end
   end
 

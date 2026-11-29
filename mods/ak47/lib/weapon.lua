@@ -4,7 +4,8 @@
 
 return function(native, fx, sound, is_solid)
   local bit = native.bit
-  local CMD_ATTACK, CMD_UP, CMD_DOWN = 0x01, 0x10, 0x20
+  local CMD_ATTACK, CMD_JUMP, CMD_UP, CMD_DOWN = 0x01, 0x02, 0x10, 0x20
+  local CMD_RELOAD = 0x100               -- not a game command: the mod's own reload key
   local GRAVITY = 0.15
 
   -- Gun parts relative to the gun sprite's centre (x forward, y down, game pixels).
@@ -160,7 +161,7 @@ return function(native, fx, sound, is_solid)
 
   local function tick_warning(view)
     local s = W.state
-    if s.timer % 30 == 0 then sound.play("warn", 0.7) end
+    if s.timer % 40 == 0 then sound.play("warn", 0.18) end
     s.timer = s.timer - 1
     s.ty = view.cam_y - view.cam_h / 2 + 10
     if s.timer > 0 then return end
@@ -184,7 +185,14 @@ return function(native, fx, sound, is_solid)
     sound.play("thud", 1)
   end
 
-  local function tick_loose(players)
+  -- Picked up the way rapiers are: duck on it (down + jump) or slide over it
+  -- (down held while moving). Walking over it does nothing.
+  local function wants_pickup(p, cmd, press)
+    if bit.band(cmd, CMD_DOWN) == 0 then return false end
+    return bit.band(press, CMD_JUMP) ~= 0 or bit.band(cmd, CMD_JUMP) ~= 0 or math.abs(p.vx) > 1
+  end
+
+  local function tick_loose(players, cmds, pressed)
     local s = W.state
     if s.nograb > 0 then s.nograb = s.nograb - 1 end
     s.age = s.age + 1
@@ -232,7 +240,7 @@ return function(native, fx, sound, is_solid)
           knock_back(p, s.vx >= 0 and 1 or -1)
           s.thrower, s.nograb = nil, 30
           s.vx, s.vy, s.spin = -s.vx * 0.3, -2, -s.spin
-        elseif s.nograb <= 0 and not p.has_sword then
+        elseif s.nograb <= 0 and not p.has_sword and wants_pickup(p, cmds[index] or 0, pressed[index] or 0) then
           s.mode, s.holder, s.thrower = "held", index, nil
           s.face = p.facing ~= 0 and p.facing or 1
           s.pop, s.kick, s.cool, s.angle, s.spin = 1, 0, 10, 0, 0
@@ -268,13 +276,16 @@ return function(native, fx, sound, is_solid)
     })
     fx.burst(mx, my, 5, 2.4, 5, 1, 0.84, 0.25, { gravity = 0.02, drag = 0.9 })
     fx.smoke(mx + dx * 2, my + dy * 2, 1)
-    native.shake(1.3 * fx.shake_scale, 0.8)
+    fx.ring(mx + dx * 3, my + dy * 3, 1, 0.9, 0.5, 0.7)
+    fx.burst(mx, my, 6, 3.2, 4, 1, 1, 1, { gravity = 0, drag = 0.85 })
+    native.shake(2.4 * fx.shake_scale, 0.82)
     if cfg.recoil > 0 then native.add_velocity(p.ptr, -s.face * cfg.recoil, 0) end
     sound.play("shot", 1)
   end
 
   -- Pulling the trigger on an empty magazine: the gun rattles, clicks and coughs
-  -- smoke. That is the only "out of ammo" signal; there is no counter.
+  -- smoke. That is the only "out of ammo" signal; there is no counter, and the
+  -- reload is the player's job (the reload key).
   local function dry_fire(p)
     local s = W.state
     local cx, cy, angle = W.held_centre(p)
@@ -285,7 +296,6 @@ return function(native, fx, sound, is_solid)
     fx.smoke(cx + ex, cy + ey, 1)
     fx.burst(cx + ex, cy + ey, 3, 1.2, 6, 0.8, 0.8, 0.8, { gravity = 0.03 })
     sound.play("dry", 1)
-    if s.reload_in <= 0 then s.reload_in = 16 end      -- the reload follows the click
   end
 
   local function start_reload(p)
@@ -328,9 +338,22 @@ return function(native, fx, sound, is_solid)
     local cmd = cmds[s.holder] or 0
     s.aim = 0
     if bit.band(cmd, CMD_UP) ~= 0 then s.aim = -1 elseif bit.band(cmd, CMD_DOWN) ~= 0 then s.aim = 1 end
-    out[s.holder] = bit.band(cmd, bit.bnot(CMD_ATTACK))   -- no punching while armed
+    local press = pressed[s.holder] or 0
+    -- Everything except attack goes to the game untouched, so movement, jumps
+    -- and wall jumps work exactly as they do with a rapier.
+    out[s.holder] = bit.band(cmd, 0xFF - CMD_ATTACK)
     local cx, cy = W.held_centre(p)
     s.x, s.y = cx, cy
+
+    -- Down + jump while standing still: put the gun down.
+    if bit.band(cmd, CMD_DOWN) ~= 0 and bit.band(press, CMD_JUMP) ~= 0
+       and math.abs(p.vx) < 0.3 and math.abs(p.vy) < 0.3 then
+      out[s.holder] = bit.band(out[s.holder], 0xFF - CMD_JUMP)   -- and do not hop
+      s.nograb = 45
+      release(math.floor(p.x + 0.5) + s.face * 6, p.y - 6, s.face * 0.6, -1.2, 0)
+      sound.play("mag_out", 0.6)
+      return
+    end
 
     if s.reload > 0 then
       local before = 1 - s.reload / cfg.reload_ticks
@@ -357,11 +380,10 @@ return function(native, fx, sound, is_solid)
     end
 
     local trigger = bit.band(cmd, CMD_ATTACK) ~= 0
-    if s.ammo <= 0 then
-      if s.reload_in > 0 then
-        s.reload_in = s.reload_in - 1
-        if s.reload_in == 0 then start_reload(p) end
-      elseif trigger and s.cool <= 0 then
+    if bit.band(press, CMD_RELOAD) ~= 0 and s.ammo < cfg.magazine then
+      start_reload(p)                                   -- reloading is a deliberate action
+    elseif s.ammo <= 0 then
+      if trigger and s.cool <= 0 then
         dry_fire(p)
       elseif match_smoke_tick(s) then                   -- an empty barrel keeps smoking
         local mx, my = rotate(MUZZLE_X, MUZZLE_Y, s.face, s.aim * 45)
@@ -374,7 +396,9 @@ return function(native, fx, sound, is_solid)
 
   local function bullet_impact(b, nx, ny)
     local back = b.vx >= 0 and math.pi or 0
-    fx.burst(nx, ny, 7, 2.4, 6, 1, 0.9, 0.5, { from = back - 1.2, to = back + 1.2, gravity = 0.08 })
+    fx.burst(nx, ny, 12, 3.2, 8, 1, 0.9, 0.5, { from = back - 1.2, to = back + 1.2, gravity = 0.08, bounce = 0.3 })
+    fx.ring(nx, ny, 1, 1, 1, 0.6)
+    native.shake(0.8 * fx.shake_scale, 0.8)
     fx.sparkle(nx, ny, 1, 1, 1)
     fx.smoke(nx, ny, 1)
     sound.play("impact", 0.5)
@@ -404,9 +428,14 @@ return function(native, fx, sound, is_solid)
                and math.abs(p.x - b.x) < 5 and b.y > p.y - 15 and b.y < p.y + 1 then
               fx.burst(b.x, b.y, 14, 3, 14, 1, 0.1, 0.1, { gravity = 0.14, bounce = 0.2 })
               fx.ring(b.x, b.y, 1, 1, 1, 1.2)
-              native.shake(3.5 * fx.shake_scale, 0.86)
+              fx.burst(b.x, b.y, 16, 4.2, 18, 1, 0.1, 0.1,
+                { from = (b.vx >= 0 and 0 or math.pi) - 0.7, to = (b.vx >= 0 and 0 or math.pi) + 0.7, gravity = 0.14, bounce = 0.2 })
+              fx.sparkle(b.x, b.y, 1, 1, 1)
+              native.shake(6 * fx.shake_scale, 0.88)
               native.kill(p)
+              native.add_velocity(p.ptr, b.vx * 0.45, -1.4)     -- the body is thrown by the hit
               p.dead = true
+              s.hitstop = 4                                      -- freeze a few ticks on a kill
               alive = false
             end
           end
@@ -442,7 +471,7 @@ return function(native, fx, sound, is_solid)
     local out = {}
     if s.mode == "hidden" then tick_hidden(view)
     elseif s.mode == "warning" then tick_warning(view)
-    elseif s.mode == "loose" then tick_loose(players)
+    elseif s.mode == "loose" then tick_loose(players, cmds, pressed)
     elseif s.mode == "held" then tick_held(players, cmds, pressed, out)
     end
     tick_bullets(players)

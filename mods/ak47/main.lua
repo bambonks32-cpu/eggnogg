@@ -59,7 +59,19 @@ do
   end
 end
 
-local CMD = { attack = 0x01, jump = 0x02, right = 0x04, left = 0x08, up = 0x10, down = 0x20 }
+local CMD = { attack = 0x01, jump = 0x02, right = 0x04, left = 0x08, up = 0x10, down = 0x20, reload = 0x100 }
+
+-- Reload is its own key per player (rebindable in Options -> Mods -> AK-47).
+local RELOAD_KEYS = { [0] = "reload_p1", [1] = "reload_p2" }
+local function bind_first(key, label, candidates)
+  for _, name in ipairs(candidates) do
+    if mod.input.bind(key, name, label) then return end
+  end
+  mod.input.bind(key, nil, label)
+  mod.warn("no default key for " .. label .. "; set one in Options -> Mods")
+end
+bind_first("reload_p1", "Player 1 reload", { "r" })
+bind_first("reload_p2", "Player 2 reload", { "/", "slash", "l" })
 local in_match, match_tick, frames = false, 0, 0
 local last_cmd = { [0] = 0, [1] = 0 }
 local players = {}
@@ -113,7 +125,14 @@ mod.on_tick(function()
   local cmds, pressed = {}, {}
   for index = 0, 1 do
     local cmd
-    if dev then cmd = scenario_cmd(index, match_tick) else cmd = mod.game.poll_cmds_raw(index, 1) or 0 end
+    if dev then
+      cmd = scenario_cmd(index, match_tick)
+    else
+      -- Mode 2 = controls currently held. (Mode 1 only reports the instant of a
+      -- press, which made a real keyboard unable to move, aim or hold the trigger.)
+      cmd = mod.game.poll_cmds_raw(index, 2) or 0
+      if mod.input.down(RELOAD_KEYS[index]) then cmd = bit.bor(cmd, CMD.reload) end
+    end
     cmds[index] = cmd
     pressed[index] = bit.band(cmd, bit.bnot(last_cmd[index]))
     last_cmd[index] = cmd
@@ -130,13 +149,18 @@ mod.on_tick(function()
   end
 
   local forced = weapon.tick(players, cmds, pressed, view)
+  local s = weapon.state
+  if s.hitstop and s.hitstop > 0 then                  -- brief freeze-frame on a kill
+    s.hitstop = s.hitstop - 1
+    mod.game.block_next_tick(true)
+  end
   for index = 0, 1 do
     set_body_hidden(index, weapon.replaces_body(index, players[index]))
   end
   for index = 0, 1 do
     local mask = forced[index]
     if mask == nil and dev then mask = cmds[index] end
-    if mask ~= nil then mod.game.set_input(index, mask, 1, true) end
+    if mask ~= nil then mod.game.set_input(index, bit.band(mask, 0xFF), 1, true) end
   end
 
   if dev and match_tick % (dev.log_every or 30) == 0 then
