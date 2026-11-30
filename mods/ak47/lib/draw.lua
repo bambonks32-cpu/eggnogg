@@ -66,13 +66,64 @@ return function(fx)
       local p = fx.list[i]
       local t = p.life / p.max
       if p.kind == "pixel" then
-        pixel(p.x, p.y, p.size, p.r, p.g, p.b, t < 0.3 and t / 0.3 or 1)
+        local size = p.shrink and math.max(1, math.floor(p.size * t + 0.5)) or p.size
+        pixel(p.x, p.y, size, p.r, p.g, p.b, (t < 0.3 and not p.shrink) and t / 0.3 or 1)
       elseif p.kind == "sprite" then
         misc(p.misc, p.x, p.y, p.s0 + (p.s1 - p.s0) * (1 - t), p.r, p.g, p.b, math.min(1, t * 1.6), p.angle)
       else
         cell(p.cell, p.x, p.y, 1, p.angle or 0)
       end
     end
+  end
+
+  -- Which cell shows the weapon as it is right now.
+  local function body_cell(s, open)
+    local spec = weapon.spec
+    if spec.cell_empty and s.ammo <= 0 then return spec.cell_empty end
+    if spec.cell_unpinned and not s.pinned then return spec.cell_unpinned end
+    if open then return spec.cell_open end
+    return spec.cell
+  end
+
+  local function draw_weapon(s, x, y, face, degrees, open)
+    local spec = weapon.spec
+    local size = (spec.grenade and s.blink > 0) and 1.3 or 1
+    cell(body_cell(s, open), x, y, face, degrees, size)
+    if spec.cell_ext then                               -- the barrel half, one cell further along
+      local ox, oy = weapon.rotate(16, 0, face, degrees)
+      cell(spec.cell_ext, x + ox, y + oy, face, degrees)
+    end
+  end
+
+  -- A one-pixel line on the world's pixel grid.
+  local function line(x0, y0, x1, y1, r, g, b, a)
+    local dx, dy = x1 - x0, y1 - y0
+    local steps = math.max(math.abs(dx), math.abs(dy))
+    if steps < 1 then return end
+    if math.abs(dy) < 0.5 then                          -- flat: one long rectangle
+      local sx0, sy = w2s(math.floor(math.min(x0, x1)), math.floor(y0))
+      mod.ui.rect(sx0, sy, math.floor(math.abs(dx)) * scale, scale, r, g, b, a)
+      return
+    end
+    if math.abs(dx) < 0.5 then
+      local sx, sy0 = w2s(math.floor(x0), math.floor(math.min(y0, y1)))
+      mod.ui.rect(sx, sy0, scale, math.floor(math.abs(dy)) * scale, r, g, b, a)
+      return
+    end
+    steps = math.floor(steps)
+    for i = 0, steps do
+      pixel(x0 + dx * i / steps, y0 + dy * i / steps, 1, r, g, b, a)
+    end
+  end
+
+  -- Laser sight: an always-on thin red beam from the muzzle to the first thing
+  -- in the way, with a bright dot where it lands.
+  local function draw_laser(s)
+    local l = s.laser
+    if not l or s.mode ~= "held" or s.reload > 0 then return end
+    line(l[1], l[2], l[3], l[4], 1, 0.08, 0.08, 0.75)
+    local pulse = frame % 6 < 3
+    pixel(l[3] - 1, l[4] - 1, 2, 1, pulse and 0.6 or 0.15, pulse and 0.5 or 0.1, 1)
   end
 
   local function draw_bullets(s)
@@ -188,6 +239,11 @@ return function(fx)
     local mag_out = progress ~= nil and progress < 0.55
     local step, step_t = weapon.shell_step()
     local hinge = weapon.hinge_angle and weapon.hinge_angle() or 0
+    if weapon.spec.grenade and not q.replace then
+      -- Mid punch or kick the game draws the body; the grenade stays in the fist.
+      draw_weapon(s, q.cx, q.cy, q.face, 0, false)
+      return
+    end
     if weapon.spec.cell_barrels and hinge > 0 then
       -- Broken open: the stock half stays in the hands and the barrel half is
       -- drawn rotated about the hinge.
@@ -196,27 +252,28 @@ return function(fx)
       local hx0, hy0 = weapon.rotate(spec.hinge_x, spec.hinge_y, q.face, q.angle)
       local bx0, by0 = weapon.rotate(-spec.hinge_x, -spec.hinge_y, q.face, q.angle + hinge)
       cell(spec.cell_barrels, q.cx + hx0 + bx0, q.cy + hy0 + by0, q.face, q.angle + hinge)
-    elseif weapon.spec.cell_barrels then
-      cell(weapon.spec.cell, q.cx, q.cy, q.face, q.angle)
     else
-      cell(mag_out and weapon.spec.cell_open or weapon.spec.cell, q.cx, q.cy, q.face, q.angle)
+      draw_weapon(s, q.cx, q.cy, q.face, q.angle, mag_out and not weapon.spec.cell_barrels)
     end
 
     if s.flash > 0 and s.flash_x then
       local aim = s.flash_angle or 0
       local ox, oy = weapon.rotate(4, 0, q.face, aim)
-      cell(s.flash >= 2 and 4 or 5, s.flash_x + ox, s.flash_y + oy, q.face, aim)
+      local big = weapon.spec.flash_size
+      ox, oy = ox * big, oy * big
+      cell(s.flash >= 2 and 4 or 5, s.flash_x + ox, s.flash_y + oy, q.face, aim, big)
     end
 
     -- Far arm first: sprites are drawn over plain pixels, so it ends up behind
     -- the body and gun, with its hand under the fore-end. Same build as the near arm.
     -- While the shotgun is open that hand moves to the grip instead and keeps
     -- hold of the gun (drawn later, in front) so the other hand is free to load.
-    local holding = step ~= nil
-    if not holding then
-      local fore = math.rad(q.angle)
-      local fx2 = q.gx + round(4 * math.cos(fore) - 1 * math.sin(fore))
-      local fy2 = q.gy + round(4 * math.sin(fore) + 1 * math.cos(fore))
+    local one_hand = weapon.spec.one_hand
+    local holding = step ~= nil or (one_hand and progress ~= nil)
+    if one_hand and not holding then                     -- the free arm just hangs
+      arm(q.sx + 1, q.sy + 1, q.sx, q.sy + 4, true, true)
+    elseif not holding then
+      local fx2, fy2 = on_gun(weapon.spec.fore_x, weapon.spec.fore_y)
       arm(q.sx + 1, q.sy + 1, fx2, fy2, true, true)
     end
 
@@ -228,8 +285,8 @@ return function(fx)
     if step then
       -- Shotgun: for every shell the hand goes to the hip, brings a shell up to
       -- the open breech, and pushes it home; then the gun is snapped shut.
-      local hip_x, hip_y = q.sx - 3, q.gy - 1
-      local breech_x, breech_y = on_gun(1, -1)             -- the open breech, at the hinge
+      local hip_x, hip_y = q.sx - 3, q.hip - 1
+      local breech_x, breech_y = on_gun(weapon.spec.load_x, weapon.spec.load_y)   -- where the round goes in
       local function between(ax, ay, bx2, by2, t)
         t = math.max(0, math.min(1, t))
         return round(ax + (bx2 - ax) * t), round(ay + (by2 - ay) * t)
@@ -251,9 +308,9 @@ return function(fx)
         hx, hy = between(breech_x, breech_y, q.gx, q.gy, step_t)
       end
     elseif progress then
-      local hip_x, hip_y = q.sx - 3, q.gy - 1
-      local well_x, well_y = on_gun(3, 2)
-      local bolt_x, bolt_y = on_gun(4, -3)
+      local hip_x, hip_y = q.sx - 3, q.hip - 1
+      local well_x, well_y = on_gun(weapon.spec.well_x, weapon.spec.well_y)
+      local bolt_x, bolt_y = on_gun(weapon.spec.bolt_x, weapon.spec.bolt_y)
       local function between(ax, ay, bx2, by2, t)
         t = math.max(0, math.min(1, t))
         return round(ax + (bx2 - ax) * t), round(ay + (by2 - ay) * t)
@@ -294,7 +351,17 @@ return function(fx)
   local LETTER_K = { "#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#" }
   local LETTER_S = { ".####", "#....", "#....", ".###.", "....#", "....#", "####." }
   local LETTER_G = { ".####", "#....", "#....", "#.###", "#...#", "#...#", ".###." }
-  local LETTERS = { A = LETTER_A, K = LETTER_K, S = LETTER_S, G = LETTER_G }
+  local LETTERS = {
+    A = LETTER_A, K = LETTER_K, S = LETTER_S, G = LETTER_G,
+    R = { "####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#" },
+    P = { "####.", "#...#", "#...#", "####.", "#....", "#....", "#...." },
+    M = { "#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#" },
+    N = { "#...#", "##..#", "#.#.#", "#.#.#", "#..##", "#...#", "#...#" },
+    D = { "####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####." },
+    E = { "#####", "#....", "#....", "####.", "#....", "#....", "#####" },
+    ["1"] = { "..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###." },
+    ["7"] = { "#####", "....#", "...#.", "..#..", "..#..", ".#...", ".#..." },
+  }
 
   local function letter(rows, x, y, unit)
     for row = 1, 7 do
@@ -307,30 +374,36 @@ return function(fx)
     end
   end
 
+  local function text_units() return #weapon.spec.label * 6 - 1 end
+
   local function arrow_text(x, y, height)                -- centred on x, y
     local unit = height / 7
     local label = weapon.spec.label
-    letter(LETTERS[label:sub(1, 1)], x - 5.5 * unit, y - 3.5 * unit, unit)
-    letter(LETTERS[label:sub(2, 2)], x + 0.5 * unit, y - 3.5 * unit, unit)
+    local left = x - text_units() * unit / 2
+    for i = 1, #label do
+      local rows = LETTERS[label:sub(i, i)]
+      if rows then letter(rows, left + (i - 1) * 6 * unit, y - 3.5 * unit, unit) end
+    end
   end
 
-  local function go_arrow(x, y, dir, k, r, g, b)       -- horizontal, centred on x, y
-    local left = x - dir * 15 * k
-    local shaft_w, shaft_h = 17 * k, 9 * k
+  local function go_arrow(x, y, dir, k, r, g, b)       -- horizontal; the arrow head stays at x + 7k
+    local shaft_w, shaft_h = (text_units() + 6) * k, 9 * k
+    local left = x + dir * (2 * k - shaft_w)
     mod.ui.rect(math.min(left, left + dir * shaft_w), y - 4 * k, shaft_w, shaft_h, r, g, b, 1)
     mod.ui.draw_sprite({ sheet = "misc", index = MISC_ARROW }, x + dir * 7 * k, y, {
       scale_x = k * dir, scale_y = k, tint = { r, g, b, 1 },
     })
-    arrow_text(left + dir * 8.5 * k, y + k * 0.5, 7 * k)
+    arrow_text(left + dir * shaft_w / 2, y + k * 0.5, 7 * k)
   end
 
   local function down_arrow(x, y, k, r, g, b)          -- vertical, tip at x, y
-    local shaft_w, shaft_h = 14 * k, 9 * k
+    local shaft_w, shaft_h = (text_units() + 3) * k, 9 * k
+    if text_units() % 2 == 1 then shaft_w = shaft_w + k end        -- keep the text on whole pixels
     mod.ui.rect(x - shaft_w / 2, y - 14 * k - shaft_h, shaft_w, shaft_h, r, g, b, 1)
     mod.ui.draw_sprite({ sheet = "misc", index = MISC_ARROW }, x, y - 8 * k, {
       scale = k, angle = 90, tint = { r, g, b, 1 },
     })
-    arrow_text(x - k * 0.5, y - 14 * k - shaft_h / 2, 7 * k)
+    arrow_text(x, y - 14 * k - shaft_h / 2, 7 * k)
   end
 
   -- Drawn at the game's own pixel size (one art pixel = one game pixel) and
@@ -360,6 +433,8 @@ return function(fx)
       if b.pellet then
         pixel(b.x - b.vx * 0.3, b.y - b.vy * 0.3, 1, 1, 0.55, 0)
         pixel(b.x, b.y, 1, 1, 1, 0.7)
+      elseif b.rocket then
+        cell(22, b.x, b.y, b.face, b.angle)
       else
         cell(3, b.x, b.y, b.face, b.angle)
       end
@@ -373,7 +448,7 @@ return function(fx)
       weapon = weapons[i]
       local s = weapon.state
       if s.mode == "loose" then
-        cell(weapon.spec.cell, s.x, s.y, s.face, s.angle)
+        draw_weapon(s, s.x, s.y, s.face, s.angle, false)
       end
       draw_shots(s)
     end
@@ -389,7 +464,9 @@ return function(fx)
     for i = 1, #weapons do
       weapon = weapons[i]
       local s = weapon.state
-      if s.mode == "loose" or s.mode == "warning" then draw_indicator(s) end
+      draw_laser(s)
+      -- No arrow over a live grenade: nobody should be told to go and get that.
+      if (s.mode == "loose" and not s.fuse) or s.mode == "warning" then draw_indicator(s) end
     end
     mod.ui.end_overlay()
   end

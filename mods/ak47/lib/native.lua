@@ -69,9 +69,9 @@ end
 
 -- The game's own screen shake (what mines use): strength in pixels, multiplied
 -- by decay every frame.
-function native.shake(amount, decay)
+function native.shake(amount, decay, cap)
   local shake = f32(ADDR_CAMERA_SHAKE)
-  shake[0] = math.min(shake[0] + amount, 8)
+  shake[0] = math.min(shake[0] + amount, cap or 8)
   f32(ADDR_CAMERA_SHAKE_DECAY)[0] = decay or 0.85
 end
 
@@ -98,6 +98,50 @@ function native.each_loose_thing(fn)
       end
     end
   end
+end
+
+-- The map is one array of four-byte cells: [type, frame, flip, state]. The game
+-- draws and collides straight from it every frame, so clearing a cell removes
+-- the tile for the rest of the match (the map is rebuilt when a match starts).
+local ADDR_TILEMAP_PTR, ADDR_MAP_W, ADDR_MAP_H = 0x54A1E4, 0x54A1E8, 0x54A1EC
+local ADDR_TILE_W, ADDR_TILE_H = 0x54A1F0, 0x54A1F4
+local ADDR_TILE_INFO, TILE_INFO_STRIDE, TILE_INFO_COUNT = 0x55AB40, 0x2C, 33
+
+local function i32(addr) return ffi.cast(I32, addr)[0] end
+
+-- Map size in cells and the size of a cell in pixels.
+function native.map_cells()
+  return i32(ADDR_MAP_W), i32(ADDR_MAP_H), i32(ADDR_TILE_W), i32(ADDR_TILE_H)
+end
+
+-- The four bytes of a cell, or nil outside the map.
+function native.tile(col, row)
+  local w, h = i32(ADDR_MAP_W), i32(ADDR_MAP_H)
+  local base = tonumber(ffi.cast(U32, ADDR_TILEMAP_PTR)[0])
+  if base == 0 or col < 0 or row < 0 or col >= w or row >= h then return nil end
+  return u8(base + (col + row * w) * 4)
+end
+
+function native.tile_is_solid(id)
+  if id <= 0 or id >= TILE_INFO_COUNT then return false end
+  return u8(ADDR_TILE_INFO + id * TILE_INFO_STRIDE)[6] ~= 0
+end
+
+-- Removes a solid tile. Returns its type, frame and colour, or nil if there was
+-- nothing solid there. Mines are left alone (set them off instead).
+function native.destroy_tile(col, row)
+  local cell = native.tile(col, row)
+  if cell == nil then return nil end
+  local id, frame = cell[0], cell[1]
+  if id == TILE_MINE or not native.tile_is_solid(id) then return nil end
+  -- The tile type's colour in the current room (three floats in its definition).
+  local tint = f32(ADDR_TILE_INFO + id * TILE_INFO_STRIDE + 0x0C)
+  local r, g, b = tint[0], tint[1], tint[2]
+  if not (r >= 0 and r <= 1 and g >= 0 and g <= 1 and b >= 0 and b <= 1) or r + g + b < 0.15 then
+    r, g, b = 0.6, 0.6, 0.6
+  end
+  cell[0], cell[1], cell[2], cell[3] = 0, 0, 0, 0
+  return id, frame, r, g, b
 end
 
 function native.add_velocity(ptr, dvx, dvy)

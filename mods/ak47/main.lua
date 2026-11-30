@@ -1,4 +1,5 @@
--- Guns for local matches: a contested AK-47 and a double-barrel shotgun.
+-- Weapons for local matches: AK-47, double-barrel shotgun, G-17, anti-materiel
+-- rifle, RPG-7 and a grenade. They fall in one at a time and are fought over.
 --
 -- This mod changes gameplay (it kills players and reads/overrides input), so
 -- Yule suspends it automatically during online matches. It needs LuaJIT's FFI
@@ -28,7 +29,8 @@ for id, path in pairs({ ak = "assets/ak47.png", akbody = "assets/body.png" }) do
 end
 
 local CONFIG_KEYS = {
-  enabled = true, ak47 = true, shotgun = true,
+  enabled = true, ak47 = true, shotgun = true, g17 = true, sniper = true, rpg = true, grenade = true,
+  max_weapons = 3,
   magazine = 8, fire_ticks = 15, reload_ticks = 60, bullet_speed = 7.0,
   drop_min_seconds = 5, drop_max_seconds = 15, drop_anywhere = false,
   screen_shake = 1.0, sound_volume = 0.8,
@@ -104,31 +106,53 @@ local function scenario_cmd(index, t)
   return mask
 end
 
+-- Config switch -> weapon kind, in drop-table order.
+local KINDS = {
+  { "ak47", "ak" }, { "shotgun", "shotgun" }, { "g17", "g17" },
+  { "sniper", "sniper" }, { "rpg", "rpg" }, { "grenade", "grenade" },
+}
+local drop_timer, drop_cfg = 0, nil
+
+local function next_drop_delay()
+  local low = drop_cfg.drop_min_seconds * 60
+  return math.random(low, math.max(low, drop_cfg.drop_max_seconds * 60))
+end
+
 local function start_match_state()
   local cfg = read_config()
   sound.volume = cfg.sound_volume
   fx.shake_scale = cfg.screen_shake
   fx.clear()
+  weapons_lib.reset_world()
   weapons = {}
-  local shared = {
-    bullet_speed = cfg.bullet_speed, drop_anywhere = cfg.drop_anywhere,
-    drop_min_seconds = cfg.drop_min_seconds, drop_max_seconds = cfg.drop_max_seconds,
-  }
-  local function with(extra)
-    local settings = {}
-    for k, v in pairs(shared) do settings[k] = v end
-    for k, v in pairs(extra) do settings[k] = v end
-    return settings
+  for _, entry in ipairs(KINDS) do
+    if cfg[entry[1]] then
+      local settings = { bullet_speed = cfg.bullet_speed, drop_anywhere = cfg.drop_anywhere }
+      if entry[2] == "ak" then                -- the AK's numbers are the ones exposed in the options
+        settings.magazine, settings.fire_ticks, settings.reload_ticks = cfg.magazine, cfg.fire_ticks, cfg.reload_ticks
+      end
+      weapons[#weapons + 1] = weapons_lib.new(entry[2], settings, is_armed)
+    end
   end
-  if cfg.ak47 then
-    weapons[#weapons + 1] = weapons_lib.new("ak",
-      with({ magazine = cfg.magazine, fire_ticks = cfg.fire_ticks, reload_ticks = cfg.reload_ticks }), is_armed)
-  end
-  if cfg.shotgun then
-    weapons[#weapons + 1] = weapons_lib.new("shotgun",
-      with({ magazine = 2, fire_ticks = 14, reload_ticks = math.floor(cfg.reload_ticks * 1.4) }), is_armed)
-  end
+  drop_cfg = cfg
+  drop_timer = next_drop_delay()
   match_tick, last_cmd = 0, { [0] = 0, [1] = 0 }
+end
+
+-- One drop timer for all weapons: each time it runs out, a random weapon that
+-- is not in play falls in, unless enough are out already.
+local function tick_drops(view)
+  if dev and dev.drop then return end                    -- scripted tests place their own
+  drop_timer = drop_timer - 1
+  if drop_timer > 0 then return end
+  drop_timer = next_drop_delay()
+  local waiting, out = {}, 0
+  for i = 1, #weapons do
+    if weapons[i].state.mode == "hidden" then waiting[#waiting + 1] = weapons[i] else out = out + 1 end
+  end
+  if #waiting > 0 and out < drop_cfg.max_weapons then
+    waiting[math.random(#waiting)].drop(view)
+  end
 end
 
 mod.on_tick(function()
@@ -172,13 +196,21 @@ mod.on_tick(function()
   }
 
   if dev and dev.drop and match_tick == dev.drop.tick then
+    local n = 0
     for i = 1, #weapons do
-      if not dev.drop.kind or dev.drop.kind == weapons[i].kind then
-        weapons[i].force_drop(players[0].x + (dev.drop.offset or 0))
+      if not dev.drop.kind or dev.drop.kind == weapons[i].kind or dev.drop.kind == "all" then
+        weapons[i].force_drop(players[0].x + (dev.drop.offset or 0) + n * (dev.drop.spacing or 0))
+        n = n + 1
       end
     end
   end
 
+  tick_drops(view)
+  if dev and dev.craters then                           -- scripted holes, for testing map damage
+    for _, c in ipairs(dev.craters) do
+      if c.tick == match_tick then weapons_lib.crater(players[0].x + (c.offset or 0), c.y or players[0].y, c.radius or 36) end
+    end
+  end
   local forced, hitstop = {}, false
   for i = 1, #weapons do
     weapons[i].tick(players, cmds, pressed, view, forced)
@@ -188,6 +220,7 @@ mod.on_tick(function()
       hitstop = true
     end
   end
+  weapons_lib.tick_world()
   fx.update(is_solid)
   if hitstop then mod.game.block_next_tick(true) end    -- brief freeze-frame on a kill
 
@@ -206,11 +239,11 @@ mod.on_tick(function()
     local parts = {}
     for i = 1, #weapons do
       local s = weapons[i].state
-      parts[#parts + 1] = ("%s:%s h=%s ammo=%d rl=%d shots=%d aim=%.0f at(%.0f,%.0f)"):format(
-        weapons[i].kind, s.mode, tostring(s.holder), s.ammo, s.reload, #s.bullets, s.aim, s.x, s.y)
+      if s.mode ~= "hidden" then parts[#parts + 1] = ("%s:%s h=%s ammo=%d rl=%d shots=%d aim=%.0f at(%.0f,%.0f)"):format(
+        weapons[i].kind, s.mode, tostring(s.holder), s.ammo, s.reload, #s.bullets, s.aim, s.x, s.y) end
     end
-    mod.log(("t=%d %s | p0=(%.0f,%.0f v%.1f,%.1f s%d) p1=(%.0f,%.0f s%d)"):format(match_tick, table.concat(parts, " ; "),
-      players[0].x, players[0].y, players[0].vx, players[0].vy, players[0].state,
+    mod.log(("t=%d %s | p0=(%.0f,%.0f v%.1f,%.1f s%d f%d) p1=(%.0f,%.0f s%d)"):format(match_tick, table.concat(parts, " ; "),
+      players[0].x, players[0].y, players[0].vx, players[0].vy, players[0].state, players[0].sprite,
       players[1].x, players[1].y, players[1].state))
   end
 end)

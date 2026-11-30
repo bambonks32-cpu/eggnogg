@@ -10,7 +10,7 @@ local MISC_SQUARE, MISC_SPARKLE, MISC_RING, MISC_PUFF, MISC_GLINT = 11, 10, 12, 
 local function rnd(a, b) return a + math.random() * (b - a) end
 
 local function add(p)
-  if #fx.list < 400 then fx.list[#fx.list + 1] = p end
+  if #fx.list < 1200 then fx.list[#fx.list + 1] = p end
   return p
 end
 
@@ -20,7 +20,7 @@ function fx.pixel(x, y, vx, vy, life, r, g, b, opts)
   return add({
     kind = "pixel", x = x, y = y, vx = vx, vy = vy, life = life, max = life,
     r = r, g = g, b = b, size = opts.size or 1, gravity = opts.gravity or 0.12,
-    bounce = opts.bounce or 0, drag = opts.drag or 1, on_bounce = opts.on_bounce,
+    bounce = opts.bounce or 0, drag = opts.drag or 1, on_bounce = opts.on_bounce, shrink = opts.shrink,
   })
 end
 

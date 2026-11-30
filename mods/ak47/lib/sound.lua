@@ -3,17 +3,24 @@
 
 local sound = { volume = 0.8, last = {}, clock = 0, failed = false }
 
+-- name -> noise frequency, noise length (ms), noise volume, thump frequency
+sound.layers = {
+  shot = { 900, 70, 0.9, 110 }, blast = { 700, 110, 1, 80 }, pistol = { 1400, 40, 0.7, 170 },
+  sniper = { 600, 160, 1, 60 }, rocket = { 400, 220, 0.7, 90 }, boom = { 260, 380, 1, 45 },
+}
+
 function sound.tick() sound.clock = sound.clock + 1 end
 
 function sound.play(name, volume)
   if sound.volume <= 0 then return end
   if sound.last[name] == sound.clock then return end
   sound.last[name] = sound.clock
-  if name == "shot" or name == "blast" then
-    -- The game's own synth as a second layer, so a shot is never silent even if
-    -- the sample cannot play on this machine.
-    mod.audio.play_sfx("noise", { freq = 900, duration = 70, volume = 0.9 * sound.volume })
-    mod.audio.play_sfx("thump", { freq = 110, volume = sound.volume })
+  -- The game's own synth as a second layer under every shot, so a gun is never
+  -- silent even if its sample cannot play on this machine.
+  local layer = sound.layers[name]
+  if layer then
+    mod.audio.play_sfx("noise", { freq = layer[1], duration = layer[2], volume = layer[3] * sound.volume })
+    mod.audio.play_sfx("thump", { freq = layer[4], volume = sound.volume })
   end
   local ok, err = mod.audio.play_sfx("assets/" .. name .. ".wav", { volume = (volume or 1) * sound.volume })
   if not ok and not sound.failed then

@@ -3,7 +3,7 @@
   "name": "AK-47",
   "version": "0.1.0",
   "author": "bambonks32-cpu",
-  "description": "Guns for local matches: a full-auto AK-47 and a double-barrel shotgun drop in and can be fought over.",
+  "description": "Weapons for local matches: AK-47, double-barrel shotgun, G-17, anti-materiel rifle, RPG-7 and a grenade drop in and can be fought over.",
   "api_version": 1,
   "entry": "main.lua",
   "config": "config.cfg"

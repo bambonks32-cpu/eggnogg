@@ -94,6 +94,51 @@ def make(out):
     save(out / "impact.wav", render(0.05, lambda t, i:
          0.9 * held_noise(i, 3) * math.exp(-t * 120)))
 
+    # Pistol: a short, dry snap. Higher and thinner than the AK.
+    save(out / "pistol.wav", render(0.13, lambda t, i:
+         1.5 * held_noise(i, 1) * math.exp(-t * 70) +
+         0.9 * held_noise(i, 5) * math.exp(-t * 30) +
+         0.9 * math.sin(2 * math.pi * (260 - 900 * t) * t) * math.exp(-t * 34)), 1.4)
+    # Anti-materiel rifle: a huge crack, then a long rolling tail.
+    def sniper(t, i):
+        crack = 2.2 * held_noise(i, 1) * math.exp(-t * 55)
+        body = 1.8 * held_noise(i, 7) * math.exp(-t * 9)
+        boom = 1.9 * math.sin(2 * math.pi * (90 - 70 * t) * t) * math.exp(-t * 6)
+        tail = 0.7 * held_noise(i, 22) * math.exp(-t * 3.5)
+        return crack + body + boom + tail
+    save(out / "sniper.wav", render(0.7, sniper), 1.7)
+    # Rocket leaving the tube: a thump and a rising, tearing whoosh.
+    def rocket(t, i):
+        thump = 1.5 * math.sin(2 * math.pi * (140 - 160 * t) * t) * math.exp(-t * 16)
+        hiss = 1.1 * held_noise(i, max(1, int(10 - 14 * t))) * min(1.0, t / 0.03) * math.exp(-t * 3.2)
+        return thump + hiss
+    save(out / "rocket.wav", render(0.6, rocket), 1.3)
+    # Explosion: a hard crack, a very low falling boom and a long crumbling tail.
+    def boom(t, i):
+        crack = 2.4 * held_noise(i, 2) * math.exp(-t * 30)
+        low = 2.2 * math.sin(2 * math.pi * (75 - 38 * t) * t) * math.exp(-t * 4.2)
+        mid = 1.6 * held_noise(i, 16) * math.exp(-t * 5.5)
+        rumble = 1.0 * held_noise(i, 40) * math.exp(-t * 2.4)
+        return crack + low + mid + rumble
+    save(out / "boom.wav", render(1.1, boom), 1.8)
+    # Rubble: a string of small rocky knocks after the blast.
+    def rubble(t, i):
+        total = 0.0
+        for k in range(9):
+            u = t - 0.05 - k * 0.055 - (k * k % 5) * 0.006
+            if u > 0:
+                total += (0.9 - k * 0.07) * held_noise(i, 6 + (k * 3) % 9) * math.exp(-u * 60)
+        return total
+    save(out / "rubble.wav", render(0.7, rubble), 1.2)
+    # Grenade pin: a thin metallic ping and a little spring.
+    save(out / "pin.wav", render(0.16, lambda t, i:
+         0.55 * math.sin(2 * math.pi * 2900 * t) * math.exp(-t * 34) +
+         0.35 * math.sin(2 * math.pi * 4350 * t) * math.exp(-t * 50) +
+         0.5 * held_noise(i, 2) * math.exp(-t * 180)))
+    # Fuse: one small dry tick, repeated faster and faster by the mod.
+    save(out / "fuse.wav", render(0.04, lambda t, i:
+         0.5 * square(t, 1760) * math.exp(-t * 110)))
+
 if __name__ == "__main__":
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "mods/ak47/assets"
     target.mkdir(parents=True, exist_ok=True)
