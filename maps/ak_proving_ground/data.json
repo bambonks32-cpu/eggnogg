@@ -1,0 +1,18 @@
+{
+  "format": "eggnogg-map/v1",
+  "id": "ak_proving_ground",
+  "name": "AK Proving Ground",
+  "author": "bambonks32-cpu",
+  "description": "Wide rooms for trying the ak47 mod: a flat range, steps, a wall, a hollow with mines, a runway.",
+  "sort_order": 0,
+  "rules": { "mode": "karate", "round_end_rooms": "inner_only", "score_target": null, "armed_respawn_limit": 4 },
+  "layout": { "kind": "mirrored_source_rooms", "room_format": "vanilla_33x12", "order": ["center", "steps", "wall", "dip", "runway"] },
+  "defaults": { "room": { "ambient": "dust" } },
+  "rooms": {
+    "center": { "ambient": "dust" },
+    "steps": { "ambient": "clouds" },
+    "wall": { "ambient": "flies" },
+    "dip": { "ambient": "drips" },
+    "runway": { "ambient": "dust" }
+  }
+}

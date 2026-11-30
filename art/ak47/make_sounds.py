@@ -316,44 +316,113 @@ def make(out):
     save(out / "tank_destroyed.wav", render(2.2, tank_destroyed), 1.0, 2.8)
 
     # ---------------------------------------------------------------- sportbike
-    # An electric machine: a clean rising whine instead of an engine, a whoosh
-    # for the flip, springs and tyres.
-    def whine(t, f, wobble=0.0):
-        vib = 1 + wobble * math.sin(2 * math.pi * 9 * t)
-        return (0.6 * math.sin(2 * math.pi * f * vib * t) + 0.3 * math.sin(2 * math.pi * 2 * f * vib * t) +
-                0.15 * square(t, 3 * f * vib))
-    save(out / "bike_idle.wav", render(0.4, lambda t, i:
-         loop_window(t, 0.4) * (0.7 * whine(t, 150, 0.01) + 0.15 * held_noise(i, 6))), 0.7)
-    save(out / "bike_run.wav", render(0.28, lambda t, i:
-         loop_window(t, 0.28) * (0.7 * whine(t, 420, 0.004) + 0.35 * held_noise(i, 2))), 0.8)
+    # An electric machine, kept soft: a low hum, a smooth turbine that rises
+    # with speed, a whoosh for the flip, springs and tyres.
+    #
+    # The motor is not one looping sample (a mod cannot stop a single looping
+    # voice): it is a stream of overlapping grains. Each grain is ENGINE_TICKS
+    # * 2 long under a sine window and lib/bike.lua starts one every
+    # ENGINE_TICKS, so two always overlap and their windows add up to a steady
+    # level (sin^2 + cos^2 = 1): no pumping, and a change of speed just fades
+    # into the next grain. Three takes of each, slightly detuned, so the stream
+    # never repeats one grain.
+    ENGINE_TICKS = 12
+    grain = 2 * ENGINE_TICKS / 60
+    def lowpass_noise(seed, cutoff):
+        r = random.Random(seed)
+        a = math.exp(-2 * math.pi * cutoff / RATE)
+        out, y = [], 0.0
+        for _ in range(int(RATE * grain) + 1):
+            y = a * y + (1 - a) * r.uniform(-1, 1)
+            out.append(y)
+        peak = max(abs(v) for v in out) or 1
+        return [v / peak for v in out]
+    def window(t):
+        return math.sin(math.pi * min(1.0, max(0.0, t / grain)))
+    def resonance(seed, f, q, length):
+        """White noise through a two-pole resonator at f: a hum that is really
+        a narrow band of noise. Two takes never cancel each other the way two
+        copies of a tone a few milliseconds apart do."""
+        r = random.Random(seed)
+        w = 2 * math.pi * f / RATE
+        rad = math.exp(-w / (2 * q))
+        a1, a2 = 2 * rad * math.cos(w), -rad * rad
+        y1 = y2 = 0.0
+        out = []
+        for _ in range(int(RATE * 0.3)):                      # settle first
+            y = r.uniform(-1, 1) + a1 * y1 + a2 * y2
+            y2, y1 = y1, y
+        for _ in range(length):
+            y = r.uniform(-1, 1) + a1 * y1 + a2 * y2
+            y2, y1 = y1, y
+            out.append(y)
+        rms = math.sqrt(sum(v * v for v in out) / len(out)) or 1
+        return [v / rms for v in out]
+    def steady(x):
+        """Even out the slow swells a narrow band of noise has, so every grain
+        is equally loud from end to end (else the stream pumps at the grain
+        rate)."""
+        a = math.exp(-2 * math.pi * 6 / RATE)
+        env, p = [], sum(v * v for v in x[:400]) / 400
+        for v in x:
+            p = a * p + (1 - a) * v * v
+            env.append(p)
+        back, p = [], env[-1]
+        for e in reversed(env):                      # forwards and backwards: no lag
+            p = a * p + (1 - a) * e
+            back.append(p)
+        back.reverse()
+        return [v / math.sqrt(max(e, 1e-6)) for v, e in zip(x, back)]
+    def motor(f, whine, air, take):
+        n = int(RATE * grain) + 1
+        seed = 1000 * take + int(f)
+        # Each band about 12-30 Hz wide: wide enough that two overlapping grains
+        # never lock into cancelling each other, narrow enough to hum.
+        parts = [(resonance(seed + 1, f, f / 16, n), 0.30), (resonance(seed + 2, 2 * f, 2 * f / 14, n), 0.16),
+                 (resonance(seed + 3, 3 * f, 3 * f / 16, n), 0.07), (resonance(seed + 4, 6 * f, 6 * f / 30, n), whine)]
+        hiss = lowpass_noise(seed + 5, 300 + f * 2)
+        mix = steady([sum(sig[i] * g for sig, g in parts) + air * hiss[i] for i in range(n)])
+        level = 0.36
+        def fn(t, i):
+            return window(t) * level * mix[i]
+        return fn
+    for take in range(3):
+        save(out / f"bike_idle{take + 1}.wav", render(grain, motor(64, 0.03, 0.22, take)), 0.55)
+        save(out / f"bike_low{take + 1}.wav", render(grain, motor(84, 0.06, 0.28, take)), 0.6)
+        save(out / f"bike_mid{take + 1}.wav", render(grain, motor(118, 0.07, 0.36, take)), 0.6)
+        save(out / f"bike_high{take + 1}.wav", render(grain, motor(156, 0.08, 0.45, take)), 0.6)
     def bike_rev(t, i):
-        f = 160 + 700 * min(1.0, t / 0.55) ** 1.4
-        return min(1.0, t / 0.02) * math.exp(-max(0, t - 0.5) * 6) * (0.8 * whine(t, f) + 0.25 * held_noise(i, 3))
-    save(out / "bike_rev.wav", render(0.75, bike_rev), 0.9, 1.3)
+        f = 70 + 120 * min(1.0, t / 0.4) ** 1.2
+        env = min(1.0, t / 0.03) * math.exp(-max(0, t - 0.3) * 7)
+        return env * (0.6 * math.sin(2 * math.pi * f * t) + 0.2 * math.sin(2 * math.pi * 2 * f * t) +
+                      0.05 * math.sin(2 * math.pi * 6 * f * t) + 0.12 * held_noise(i, 8))
+    save(out / "bike_rev.wav", render(0.6, bike_rev), 0.6)
     def bike_jump(t, i):
-        boing = 0.7 * math.sin(2 * math.pi * (180 + 300 * t) * t) * math.exp(-t * 12)
-        whoosh = 0.6 * held_noise(i, max(1, int(6 - 20 * t))) * math.sin(math.pi * min(1.0, t / 0.25))
+        boing = 0.6 * math.sin(2 * math.pi * (140 + 220 * t) * t) * math.exp(-t * 12)
+        whoosh = 0.35 * held_noise(i, max(2, int(8 - 20 * t))) * math.sin(math.pi * min(1.0, t / 0.25))
         return boing + whoosh
-    save(out / "bike_jump.wav", render(0.25, bike_jump), 1.0)
+    save(out / "bike_jump.wav", render(0.25, bike_jump), 0.8)
+    whoosh_noise = lowpass_noise(300, 900)
     def bike_flip(t, i):
-        sweep = math.sin(math.pi * min(1.0, t / 0.5))
-        return sweep * (0.8 * held_noise(i, max(1, int(10 - 16 * t))) + 0.4 * whine(t, 300 + 600 * t))
-    save(out / "bike_flip.wav", render(0.5, bike_flip), 0.9, 1.3)
+        sweep = math.sin(math.pi * min(1.0, t / 0.5)) ** 1.5
+        return sweep * (0.9 * whoosh_noise[i % len(whoosh_noise)] + 0.08 * math.sin(2 * math.pi * (120 + 160 * t) * t))
+    save(out / "bike_flip.wav", render(0.5, bike_flip), 0.8)
     def bike_land(t, i):
-        thump = 1.6 * math.sin(2 * math.pi * (90 - 60 * t) * t) * math.exp(-t * 14)
-        spring = 0.4 * math.sin(2 * math.pi * 260 * t) * math.exp(-t * 10) * math.sin(2 * math.pi * 14 * t)
-        return thump + spring + 0.6 * held_noise(i, 4) * math.exp(-t * 40)
-    save(out / "bike_land.wav", render(0.35, bike_land), 1.0, 1.6)
+        thump = 1.4 * math.sin(2 * math.pi * (80 - 50 * t) * t) * math.exp(-t * 14)
+        spring = 0.3 * math.sin(2 * math.pi * 220 * t) * math.exp(-t * 10) * math.sin(2 * math.pi * 14 * t)
+        return thump + spring + 0.4 * held_noise(i, 4) * math.exp(-t * 40)
+    save(out / "bike_land.wav", render(0.3, bike_land), 0.9, 1.4)
+    scrub = lowpass_noise(400, 1400)
     def bike_skid(t, i):
-        tone = math.sin(2 * math.pi * (2100 + 300 * math.sin(2 * math.pi * 11 * t)) * t)
-        return math.sin(math.pi * min(1.0, t / 0.4)) * (0.45 * tone + 0.5 * held_noise(i, 1))
-    save(out / "bike_skid.wav", render(0.4, bike_skid), 0.8)
+        env = min(1.0, t / 0.02) * (1 - t / 0.22)
+        return env * (0.8 * scrub[i % len(scrub)] + 0.15 * math.sin(2 * math.pi * 640 * t))
+    save(out / "bike_skid.wav", render(0.22, bike_skid), 0.55)
     def bike_crash(t, i):
-        crash = 2.0 * held_noise(i, 2) * math.exp(-t * 9)
-        clang = 0.8 * (math.sin(2 * math.pi * 820 * t) + 0.7 * math.sin(2 * math.pi * 1310 * t)) * math.exp(-t * 7)
+        crash = 1.6 * held_noise(i, 3) * math.exp(-t * 9)
+        clang = 0.5 * (math.sin(2 * math.pi * 620 * t) + 0.6 * math.sin(2 * math.pi * 990 * t)) * math.exp(-t * 8)
         thump = 1.5 * math.sin(2 * math.pi * (80 - 40 * t) * t) * math.exp(-t * 10)
         return crash + clang + thump
-    save(out / "bike_crash.wav", render(0.8, bike_crash), 1.0, 2.0)
+    save(out / "bike_crash.wav", render(0.8, bike_crash), 0.9, 1.8)
 
 if __name__ == "__main__":
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "mods/ak47/assets"

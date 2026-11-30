@@ -181,34 +181,44 @@ def wheels(frame):
     return g
 
 
-# The game's own ducking frame (sprite 11), rows 7-15, pixel for pixel:
-# a skin, c clothing, b dark.
-DUCK = [
-    "........a.a.a...",
-    ".......aaaaa....",
-    "......caaaaaa...",
-    ".....ccaabaab...",
-    "....cccaabaab...",
-    "....caacaaaaa...",
-    ".....aaaaa......",
-    "...aacaaaa......",
-    "..aaaac.aaa.....",
+# The rider, seated: the game's own head (sprite 9, its top six rows, pixel
+# for pixel: hair, face, eyes, chin), its torso and shorts leaning forward over
+# the seat, the near thigh along the seat, the knee, the shin back down to the
+# foot peg, and the arm out to the grip. Same parts, sizes and line widths as
+# the game's player: a skin, c clothing, b dark; A is the arm on the grip, kept
+# in a cell of its own so lib/draw.lua can swap it for an arm holding the G-17.
+RIDER = [
+    "....a.a.a.....",      # y 7   hair            (game sprite 9, row 0)
+    ".....aaaaa....",      # y 8   head            (rows 1-4)
+    ".....aaaaaa...",      # y 9
+    ".....aabaab...",      # y 10  eyes
+    ".....aabaab...",      # y 11
+    "....ccaaaaa...",      # y 12  collar and chin (row 5)
+    "...ccccAA.....",      # y 13  back bent forward; the upper arm
+    "..cccccAAAA...",      # y 14  forearm, level
+    "..cccc...AAA..",      # y 15  the hand round the grip
+    "..bbbb........",      # y 16  belt
+    "..ccccaaaa....",      # y 17  shorts on the seat; the thigh along it, to the knee
+    "........aa....",      # y 18  shin, straight down like the game's legs
+    "........aa....",      # y 19
+    "........aaa...",      # y 20  foot on the peg
 ]
-DUCK_X, DUCK_Y = 12, 14                          # where the frame's column 0 / row 7 land
+RIDER_X, RIDER_Y = 15, 7          # where RIDER's column 0 / row 0 land in the cell
+GRIP = (26, 15)                   # where the hand closes on the grip (lib/bike.lua)
 
 
-def rider_layer(key):
+def rider_layer(keys):
     g = Grid()
-    for dy, row in enumerate(DUCK):
+    for dy, row in enumerate(RIDER):
         for dx, ch in enumerate(row):
-            if ch == key:
-                g.set(DUCK_X + dx, DUCK_Y + dy, "M")
+            if ch in keys:
+                g.set(RIDER_X + dx, RIDER_Y + dy, "M")
     return g
 
 
 CELLS = {
     0: wheels(0), 1: wheels(1), 2: wheels(2), 3: body(),
-    4: rider_layer("a"), 5: rider_layer("c"), 6: rider_layer("b"),
+    4: rider_layer("a"), 5: rider_layer("c"), 6: rider_layer("b"), 7: rider_layer("A"),
 }
 
 

@@ -3,7 +3,8 @@
 #   tools/cloud/test_mod.sh <mod_dir> <scenario.lua> <seconds> [frames_per_second]
 # The scenario is installed as the mod's dev_scenario.lua (see mods/ak47/main.lua).
 # Screenshots go to .game/shots/run_NN.png; the mod's log lines are printed.
-# A bare-fisted test arena is installed as the first custom map (selector 5).
+# A bare-fisted test arena is installed as the first custom map (selector 5);
+# MAP=<map_dir> installs another one there instead (e.g. maps/ak_proving_ground).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="${EGGNOGG_GAME_DIR:-$ROOT/.game}"
@@ -13,7 +14,8 @@ id="$(basename "$mod_dir")"
 rm -rf "$G/mods/$id" "$G/mods"/ak_* "$G/maps"/* "$OUT/shots"/run_*.png
 cp -r "$mod_dir" "$G/mods/$id"
 cp "$scenario" "$G/mods/$id/dev_scenario.lua"
-cp -r "$ROOT/tools/cloud/test_arena" "$G/maps/ak_test_arena"
+map_dir="${MAP:-$ROOT/tools/cloud/test_arena}"
+cp -r "$map_dir" "$G/maps/$(basename "$map_dir")"
 : > "$G/mods/modframework.log"
 "$ROOT/tools/cloud/run_game.sh" 3 "$OUT/shots/run_00.png" >/dev/null
 count=$(( seconds * fps ))

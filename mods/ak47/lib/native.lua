@@ -184,6 +184,11 @@ function native.set_grounded(ptr)
   bytes[OFS_PREV_COLLISION] = bit.bor(bytes[OFS_PREV_COLLISION], COLLIDE_GROUNDED)
 end
 
+-- The body frame the game draws for a player (a cell of its sprites.png).
+function native.set_sprite(ptr, frame)
+  ffi.cast(I32, ptr + 0x04)[0] = frame
+end
+
 function native.add_velocity(ptr, dvx, dvy)
   local vx, vy = f32(ptr + OFS_VX), f32(ptr + OFS_VY)
   vx[0] = vx[0] + dvx

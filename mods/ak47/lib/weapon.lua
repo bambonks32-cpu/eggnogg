@@ -319,6 +319,46 @@ return function(native, fx, sound, is_solid)
   -- kind: "ak" or "shotgun". settings: magazine, fire_ticks, reload_ticks,
   -- bullet_speed, drop_min_seconds, drop_max_seconds, drop_anywhere.
   -- is_armed(index): does that player already hold another gun?
+  -- Where something dropped in near world x comes down: a floor with open space
+  -- `height` pixels high over it, `half` pixels either side, inside the map (so
+  -- never up on the map's roof). Of the floors under x, the one nearest the
+  -- players (view.focus_y); if x has none, the nearest x in the same room that
+  -- has one. Returns x, the floor's y and the top of the open space over it.
+  local function floor_under(x, half, height, focus_y, map_h)
+    local cols = half > 0 and { x - half, x, x + half } or { x }
+    local best_y, best_top, best_d, top
+    for y = 0, map_h - 1, 2 do
+      local free = true
+      for i = 1, #cols do
+        if is_solid(cols[i], y) then free = false break end
+      end
+      if free then
+        top = top or y
+      elseif top then
+        if y - top >= height then
+          local d = math.abs(y - focus_y)
+          if not best_d or d < best_d then best_y, best_top, best_d = y, top, d end
+        end
+        top = nil
+      end
+    end
+    return best_y, best_top
+  end
+
+  local function find_landing(x, half, height, view)
+    local room_w = view.room_w or 528
+    local left = math.floor(x / room_w) * room_w
+    for k = 0, 12 do
+      for sign = 1, -1, -2 do
+        local cx = x + sign * k * 40
+        if (k > 0 or sign == 1) and cx >= left + half + 6 and cx <= left + room_w - half - 6 then
+          local y, top = floor_under(cx, half, height, view.focus_y or 144, view.map_h or 192)
+          if y then return cx, y, top end
+        end
+      end
+    end
+  end
+
   local function new(kind, settings, is_armed)
     local spec = KINDS[kind]
     for _, key in ipairs({ "magazine", "fire_ticks", "reload_ticks", "fuse_ticks" }) do
@@ -567,14 +607,17 @@ return function(native, fx, sound, is_solid)
       local s = W.state
       if s.timer == 120 or s.timer == 60 then sound.play("warn", 0.35) end   -- two soft blips, no more
       s.timer = s.timer - 1
-      s.ty = view.cam_y - view.cam_h / 2 + 10
+      local view_top = view.cam_y - view.cam_h / 2
+      if s.timer > 0 and s.ty then return end
+      -- Fall in over a real floor (found again on the last tick: the map may
+      -- have been blown apart meanwhile), from the top of the view or from
+      -- under the ceiling, whichever is lower.
+      local x, floor, top = find_landing(s.tx, 0, 12, view)
+      if not x then x, floor, top = s.tx, view.cam_y, view_top end
+      s.tx, s.ty = x, math.min(floor - 6, math.max(top + 6, view_top + 10))
       if s.timer > 0 then return end
-      local y = s.ty
-      for _ = 1, 12 do
-        if not is_solid(s.tx, y) and not is_solid(s.tx, y + 6) then break end
-        y = y + 8
-      end
-      release(s.tx, y, 0, 0.5, 13)
+      release(s.tx, s.ty, 0, 0.5, 13)
+      s.ty = nil
     end
 
     local function knock_back(victim, dir)
@@ -1219,5 +1262,6 @@ return function(native, fx, sound, is_solid)
     new = new, rotate = rotate, tick_world = tick_world, reset_world = reset_world, crater = crater,
     update_locks = update_locks, explode_at = explode_at, crew = crew, obstacles = obstacles, vehicles = vehicles,
     request_freeze = request_freeze, take_freeze = take_freeze, solid_any = solid_any,
+    find_landing = find_landing,
   }
 end

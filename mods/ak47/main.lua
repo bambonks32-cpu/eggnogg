@@ -229,7 +229,8 @@ mod.on_tick(function()
   local cam, size = mod.game.camera(), mod.game.map_size()
   local view = {
     cam_x = cam.x, cam_y = cam.y, cam_w = cam.w, cam_h = cam.h,
-    map_w = size and size.w or 528, room_w = 528,
+    map_w = size and size.w or 528, map_h = size and size.h or 192, room_w = 528,
+    focus_y = (players[0].y + players[1].y) / 2,          -- drops land on the floor nearest the players
   }
 
   if dev and dev.drop and match_tick == dev.drop.tick then
@@ -300,18 +301,29 @@ mod.on_tick(function()
     if mask ~= nil then mod.game.set_input(index, bit.band(mask, 0xFF), 1, true) end
   end
 
+  if dev and match_tick == 1 then
+    mod.log(("dev: camera (%.0f,%.0f %dx%d) map %dx%d"):format(view.cam_x, view.cam_y, view.cam_w, view.cam_h, view.map_w, view.map_h))
+  end
   if dev and match_tick % (dev.log_every or 30) == 0 then
     local parts = {}
     for i = 1, #weapons do
       local s = weapons[i].state
       if s.mode ~= "hidden" then parts[#parts + 1] = ("%s:%s h=%s ammo=%d rl=%d shots=%d aim=%.0f at(%.0f,%.0f)%s"):format(
         weapons[i].kind, s.mode, tostring(s.holder), s.ammo, s.reload, #s.bullets, s.aim, s.x, s.y,
-        (s.tilt and (" tilt=%.1f hp=%d"):format(s.tilt, s.hp) or "") ..
+        (s.tilt and (" tilt=%.1f hp=%d top=%d%d"):format(s.tilt, s.hp, s.on_top[0] and 1 or 0, s.on_top[1] and 1 or 0) or "") ..
         (s.sf and (" ang=%.0f vx=%.1f gr=%s j=%d sf=%.1f sr=%.1f"):format(s.angle, s.vx, tostring(s.grounded), s.jumps, s.sf, s.sr) or "")) end
     end
-    mod.log(("t=%d %s | p0=(%.0f,%.0f v%.1f,%.1f s%d f%d c%x) p1=(%.0f,%.0f s%d)"):format(match_tick, table.concat(parts, " ; "),
+    mod.log(("t=%d %s | p0=(%.0f,%.0f v%.1f,%.1f s%d f%d c%x) p1=(%.0f,%.0f v%.1f,%.1f s%d f%d)"):format(match_tick, table.concat(parts, " ; "),
       players[0].x, players[0].y, players[0].vx, players[0].vy, players[0].state, players[0].sprite, cmds[0],
-      players[1].x, players[1].y, players[1].state))
+      players[1].x, players[1].y, players[1].vx, players[1].vy, players[1].state, players[1].sprite))
+  end
+end)
+
+-- After the game's own update: vehicles put back players standing on them.
+mod.on_tick_post(function()
+  if not in_match or freeze > 0 then return end
+  for i = 1, #weapons do
+    if weapons[i].post_tick then weapons[i].post_tick() end
   end
 end)
 

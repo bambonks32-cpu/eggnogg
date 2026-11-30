@@ -664,24 +664,24 @@ return function(fx)
     if p and not p.dead then
       local sr, sg, sb = colour(s.rider, false)
       local cr, cg, cb = colour(s.rider, true)
+      -- The seated rider (art/ak47/make_bike.py): clothing, skin, dark, and
+      -- the arm out to the grip, which stays there even with the G-17 out
+      -- (then it is the far arm, and the near one holds the pistol).
       bcell(5, bx, by, face, body_angle, { cr, cg, cb, 1 })
       bcell(4, bx, by, face, body_angle, { sr, sg, sb, 1 })
       bcell(6, bx, by, face, body_angle, { 0.125, 0.125, 0.125, 1 })
+      bcell(7, bx, by, face, body_angle, { sr, sg, sb, 1 })
       mod.ui.flush()
-      -- Arms, from the shoulder to the bars, or one out in front with the G-17.
       local function at(lx, ly)
         local wx, wy = weapon.rotate(lx, ly, face, body_angle)
         return bx + wx, by + wy
       end
       local function arm(x0, y0, x1, y1)
-        local mx, my = (x0 + x1) / 2, (y0 + y1) / 2 + 1
-        streak(x0, y0, mx, my, 1, sr, sg, sb, 1)
-        streak(mx, my, x1, y1, 1, sr, sg, sb, 1)
-        pixel(x1 - 0.5, y1 - 0.5, 2, sr, sg, sb, 1)
+        local mx, my = (x0 + x1) / 2, (y0 + y1) / 2 + 0.5
+        streak(x0, y0, mx, my, 2, sr, sg, sb, 1)
+        streak(mx, my, x1, y1, 2, sr, sg, sb, 1)
       end
-      local shx, shy = at(-4.5, 1.5)
-      local barx, bary = at(0.5, -1.5)
-      arm(shx, shy, barx, bary)                     -- one hand stays on the bars
+      local shx, shy = at(-2, -2.5)                 -- the near shoulder
       if s.gun and s.gun.state.ride then
         local gs = s.gun.state
         local saved = weapon
@@ -695,9 +695,7 @@ return function(fx)
         weapon = saved
         mod.ui.flush()
         local hx, hy = weapon.rotate(-3.5, 0.5, face, gs.ride.angle)
-        arm(shx - face, shy, gs.ride.cx + hx, gs.ride.cy + hy)
-      else
-        arm(shx - face, shy, barx - face, bary + 1)
+        arm(shx - 0.5, shy - 0.5, gs.ride.cx + hx - 0.5, gs.ride.cy + hy - 0.5)
       end
     elseif s.rider == nil then
       draw_indicator({ mode = "loose", x = s.x, y = s.y - 24 })

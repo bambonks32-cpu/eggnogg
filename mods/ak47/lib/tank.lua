@@ -90,7 +90,7 @@ return function(native, fx, sound, is_solid, lib)
       local room_w = view.room_w
       local rooms = math.max(1, math.floor(view.map_w / room_w + 0.5))
       local room = math.floor(view.cam_x / room_w)
-      if settings.drop_anywhere then room = math.random(0, rooms - 1) else room = room + math.random(-1, 1) end
+      if settings.drop_anywhere then room = math.random(0, rooms - 1) end   -- else the room being played
       room = math.max(0, math.min(rooms - 1, room))
       return room * room_w + math.random(80, room_w - 80)
     end
@@ -498,46 +498,102 @@ return function(native, fx, sound, is_solid, lib)
     end
 
     -- ------------------------------------------------------------ players around it
-    local function interact()
+    -- Players around the tank. Coming down onto its top (feet crossing the
+    -- surface from above, not rising), a player stands on it and keeps standing
+    -- while their feet stay on it; they ride along with it, walk over it as it
+    -- leans, and jump off it like off the floor (no snapping while they rise).
+    -- Feet below the top are pushed back out of the side they came in from: off
+    -- the turret's sides onto the deck, off the tank's ends onto the ground. A
+    -- low end of a leaning deck can be stepped up onto.
+    local STEP_UP = 7
+    local JUMP = 2.6                                 -- the game's own jump (measured on the floor)
+    local standing = { [0] = false, [1] = false }    -- false, "deck" or "roof"
+    local last = { [0] = nil, [1] = nil }            -- where each player was last tick, along the tank
+    local stride = { [0] = 0, [1] = 0 }              -- run-cycle counters for players walking on it
+    local walk = { [0] = 0, [1] = 0 }                -- their speed, run the way the game runs on a floor
+
+    local function interact(cmds, pressed)
       if s.climbing then
         s.climbing.ticks = s.climbing.ticks - 1
         if s.climbing.ticks <= 0 then s.climbing = nil end
       end
+      local moved = s.x - (s.carry_x or s.x)          -- how far the tank went this tick
+      s.carry_x = s.x
       for index = 0, 1 do
         local p = players[index]
         local climbing = s.climbing and s.climbing.index == index
-        if p and not p.dead and not lib.crew[index] and not climbing then
-          local rel = p.x - s.x
-          local side = rel >= 0 and 1 or -1
-          local cx = math.max(s.x - HALF_W, math.min(s.x + HALF_W - 1, p.x))
-          local base = base_at(cx)
-          if math.abs(rel) < HALF_W + 4 and p.y > base - TURRET_TOP - 1 and p.y - 15 < base then
-            local surf = top_at(cx)
-            local hatch_x, hatch_y = to_world(HATCH_X, -TURRET_TOP)
-            if s.driver == nil and s.mode == "active" and p.vy > 0.4 and math.abs(p.x - hatch_x) < 6
-               and p.y >= hatch_y - 4 and p.y <= hatch_y + 6 and not is_armed(index) then
-              enter(index, p)                          -- dropped into the hatch
-            elseif surf and p.y <= surf + 4 and (p.vy >= -0.5 or p.y <= surf) then
-              -- On top: stand on it and ride along.
-              native.set_position(p.ptr, p.x + (s.grounded and s.vx or 0), surf)
-              if p.vy > 0 then native.set_velocity(p.ptr, p.vx, s.grounded and 0 or s.vy) end
-              native.set_grounded(p.ptr)
-              s.on_top[index] = true
-            elseif p.y <= base - DECK + 3 then
-              -- On the deck, walking into the turret.
-              local trel = local_x(p.x)
-              local edge = (trel > (TURRET_X0 + TURRET_X1) / 2) and TURRET_X1 + 5 or TURRET_X0 - 5
-              native.set_position(p.ptr, s.x + s.face * edge, p.y)
-              native.set_velocity(p.ptr, 0, p.vy)
-            elseif not s.grounded and s.vy > 1 and p.y > base - 12 then
-              kill_player(p, "crush")                  -- landed on
-            elseif s.grounded and math.abs(s.vx) > 0.35 and (s.vx > 0) == (side > 0) and p.y > base - 10 then
-              kill_player(p, "crush")                  -- driven over
-            else
-              native.set_position(p.ptr, s.x + side * (HALF_W + 5), p.y)
-              if (p.vx > 0) ~= (side > 0) then native.set_velocity(p.ptr, s.vx, p.vy) end
-            end
+        if not p or p.dead or lib.crew[index] or climbing then
+          standing[index], last[index] = false, nil
+        else
+          local was, prev = standing[index], last[index]
+          standing[index] = false
+          if was then                                 -- ride along
+            p.x = p.x + moved
+            native.set_position(p.ptr, p.x, p.y)
           end
+          local lx = local_x(p.x)
+          local rising = p.vy < -0.5
+          local base = base_at(math.max(s.x - HALF_W, math.min(s.x + HALF_W - 1, p.x)))
+          local near = math.abs(p.x - s.x) < HALF_W + 4 and p.y > base - TURRET_TOP - 2 and p.y - 15 < base
+          local hatch_x, hatch_y = to_world(HATCH_X, -TURRET_TOP)
+          local in_hull = lx >= -HALF_W and lx <= HALF_W - 1
+          local in_turret = s.mode ~= "wreck" and lx >= TURRET_X0 and lx <= TURRET_X1
+          local deck = base_at(p.x) - DECK
+          local roof = base_at(p.x) - TURRET_TOP
+          local surf = in_turret and roof or (in_hull and deck or nil)
+          local before_y = prev and prev.y or p.y
+
+          local function stand(y)
+            native.set_position(p.ptr, p.x, y)
+            native.set_velocity(p.ptr, p.vx, 0)
+            native.set_grounded(p.ptr)
+            p.y = y
+            standing[index] = (in_turret and y < deck - 4) and "roof" or "deck"
+            s.on_top[index] = true
+            if not was then walk[index] = p.vx end
+          end
+          local cmd, press = cmds[index] or 0, pressed[index] or 0
+
+          if not near then
+            -- nothing to do
+          elseif was and bit.band(press, CMD_JUMP) ~= 0 and bit.band(cmd, CMD_DOWN) == 0 then
+            -- The game never sees ground under a player up here, so it would not
+            -- let them jump: jump for it, as high as it would from the floor.
+            native.set_velocity(p.ptr, p.vx, -JUMP)
+            p.vy = -JUMP
+          elseif s.driver == nil and s.mode == "active" and p.vy > 0.4 and math.abs(p.x - hatch_x) < 6
+             and p.y >= hatch_y - 4 and p.y <= hatch_y + 6 and not is_armed(index) then
+            enter(index, p)                           -- dropped into the hatch
+          elseif surf and not rising and was and math.abs(p.y - surf) <= 8 then
+            stand(surf)                               -- still on it
+          elseif surf and not rising and before_y <= surf + 3 and p.y >= surf - 1 then
+            stand(surf)                               -- came down onto it
+          elseif surf and (p.y < surf - 1 or (rising and p.y <= surf + 4)) then
+            -- in the air over it, or just jumped off it
+          elseif in_turret and p.y <= deck + 4 then
+            -- At deck height, walking into the turret: back out of the side they came from.
+            local mid = (TURRET_X0 + TURRET_X1) / 2
+            local from = prev and prev.lx or lx
+            local edge = (from > TURRET_X1 or (from >= TURRET_X0 and from > mid)) and TURRET_X1 + 4.5 or TURRET_X0 - 3.5
+            p.x, p.vx, walk[index] = s.x + s.face * edge, 0, 0
+            native.set_position(p.ptr, p.x, p.y)
+            native.set_velocity(p.ptr, 0, p.vy)
+            if was or p.y >= base_at(p.x) - DECK - 2 then stand(base_at(p.x) - DECK) end
+          elseif surf and not rising and p.y - surf <= STEP_UP and p.y >= surf then
+            stand(surf)                               -- stepping up onto a low end of the deck
+          elseif not s.grounded and s.vy > 1 and p.y > base - 12 then
+            kill_player(p, "crush")                   -- landed on
+          elseif s.grounded and math.abs(s.vx) > 0.35 and (s.vx > 0) == (p.x > s.x) and p.y > base - 10 then
+            kill_player(p, "crush")                   -- driven over
+          else
+            -- Against its side: back out of the end they came from.
+            local from = prev and prev.lx or lx
+            local side = (from >= 0) and 1 or -1
+            p.x = s.x + s.face * side * (HALF_W + 5)
+            native.set_position(p.ptr, p.x, p.y)
+            if (p.vx > 0) ~= (p.x > s.x) then native.set_velocity(p.ptr, s.vx, p.vy) end
+          end
+          last[index] = { lx = local_x(p.x), y = p.y }
         end
       end
       -- Thrown rapiers bounce off the armour with a ping.
@@ -548,6 +604,54 @@ return function(native, fx, sound, is_solid, lib)
           sound.play("ricochet", 0.7)
         end
       end)
+    end
+
+    -- After the game's own update. The game thinks a player standing up here is
+    -- in the air: gravity has pulled them down a little and it shows a falling
+    -- frame. Put them back on the surface and show what they would look like
+    -- on a floor: the idle frames standing still, the run cycle walking.
+    -- Running on the floor (measured): +0.075 a tick up to 2.5, slowing by 15%
+    -- a tick when let go. In the air the game only reaches 1.7, so without this
+    -- a player would wade across the tank.
+    local IDLE, RUN, DUCK = { 24, 25 }, { 9, 10, 8 }, 11
+    local RUN_ACCEL, RUN_MAX, RUN_DRAG = 0.075, 2.5, 0.85
+    function T.post_tick()
+      if not present() then return end
+      for index = 0, 1 do
+        local level = standing[index]
+        local p = level and native.player(index)
+        if p and not p.dead and not lib.crew[index] then
+          local lx = local_x(p.x)
+          local in_turret = s.mode ~= "wreck" and lx >= TURRET_X0 and lx <= TURRET_X1
+          local y = base_at(p.x) - (level == "roof" and TURRET_TOP or DECK)
+          local fits = lx >= -HALF_W and lx <= HALF_W - 1 and (level == "roof") == in_turret
+          if fits and p.vy >= 0 and math.abs(p.y - y) < 4 then
+            local cmd = s.cmds and s.cmds[index] or 0
+            local ducking = bit.band(cmd, CMD_DOWN) ~= 0
+            local dir = (bit.band(cmd, CMD_RIGHT) ~= 0 and 1 or 0) - (bit.band(cmd, CMD_LEFT) ~= 0 and 1 or 0)
+            local v = walk[index]
+            if dir ~= 0 and not ducking then
+              if v * dir < 0 then v = v * RUN_DRAG end
+              v = math.max(-RUN_MAX, math.min(RUN_MAX, v + dir * RUN_ACCEL))
+            else
+              v = v * RUN_DRAG
+              if math.abs(v) < 0.05 then v = 0 end
+            end
+            walk[index] = v
+            native.set_position(p.ptr, p.x, y)
+            native.set_velocity(p.ptr, v, 0)
+            if ducking then
+              native.set_sprite(p.ptr, DUCK)
+            elseif math.abs(v) > 0.2 then
+              stride[index] = stride[index] + math.abs(v)
+              native.set_sprite(p.ptr, RUN[math.floor(stride[index] / 10) % #RUN + 1])
+            else
+              stride[index] = 0
+              native.set_sprite(p.ptr, IDLE[math.floor(s.age / 18) % 2 + 1])
+            end
+          end
+        end
+      end
     end
 
     -- ------------------------------------------------------------ the driver
@@ -609,19 +713,21 @@ return function(native, fx, sound, is_solid, lib)
     local function tick_warning(view)
       if s.timer == 120 or s.timer == 90 or s.timer == 60 then sound.play("warn", 0.35) end
       s.timer = s.timer - 1
-      s.ty = view.cam_y - view.cam_h / 2 + 10
-      if s.timer > 0 then return end
-      -- Come in at the first open space below the top of the view.
-      local y = s.ty
-      for _ = 1, 40 do
-        local free = true
-        for _, dx in ipairs({ -32, 0, 32 }) do
-          if is_solid(s.tx + dx, y) or is_solid(s.tx + dx, y - TURRET_TOP) then free = false end
-        end
-        if free then break end
-        y = y + 4
+      if s.timer > 0 and s.ty then return end
+      -- Come down onto a real floor with room for the whole tank, inside the map
+      -- (never up on the map's roof), the one nearest the players. Found again
+      -- on the last tick, in case the map was blown apart meanwhile. It falls
+      -- in from the top of the view, or from under the ceiling if that is lower.
+      local view_top = view.cam_y - view.cam_h / 2
+      local x, floor, top = lib.find_landing(s.tx, HALF_W - 2, TURRET_TOP + 4, view)
+      if not x then x, floor, top = s.tx, view.cam_y, view_top end
+      s.tx, s.ty = x, math.min(floor - 1, math.max(top + TURRET_TOP + 2, view_top))
+      if s.timer > 0 then
+        s.ty = math.max(s.ty - TURRET_TOP - 4, view_top + 10)     -- the arrow hovers over the roof
+        return
       end
-      s.mode, s.x, s.y, s.vy, s.grounded, s.face, s.tilt = "active", s.tx, y, 2, false, math.random() < 0.5 and -1 or 1, 0
+      s.mode, s.x, s.y, s.vy, s.grounded, s.face, s.tilt = "active", s.tx, s.ty, 2, false, math.random() < 0.5 and -1 or 1, 0
+      s.ty = nil
     end
 
     local function tick_active(cmds, pressed, out)
@@ -637,7 +743,7 @@ return function(native, fx, sound, is_solid, lib)
       end
 
       physics()
-      interact()
+      interact(cmds, pressed)
 
       -- Suspension: the hull rides on springs over the tracks. Its lean lags the
       -- tracks' lean, and bumps and landings bounce it. (Drawn in lib/draw.lua,
@@ -752,13 +858,14 @@ return function(native, fx, sound, is_solid, lib)
 
     -- Called by main.lua once per tick, like a weapon.
     function T.tick(ps, cmds, pressed, view, out)
+      s.cmds = cmds
       players = ps
       s.tick = s.tick + 1
       if s.mode == "warning" then tick_warning(view)
       elseif s.mode == "active" then tick_active(cmds, pressed, out)
       elseif s.mode == "wreck" then
         physics()
-        interact()
+        interact(cmds, pressed)
         tick_wreck()
       end
       tick_shells()

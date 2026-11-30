@@ -18,6 +18,12 @@ return function(native, fx, sound, is_solid, lib)
   local REAR_X, FRONT_X = -14.5, 16.5       -- wheel axles, from the centre
   local AXLE_Y = 8.5                        -- axles below the centre
   local NOSE, TAIL, HEIGHT = 19, -23, 20    -- reach in front, behind, and height
+  -- The motor's sound: which grains play from which speed, and how loud.
+  local ENGINE_TICKS = 12                 -- must match art/ak47/make_sounds.py
+  local ENGINE = {
+    { name = "idle", from = 0, volume = 0.22 }, { name = "low", from = 0.6, volume = 0.24 },
+    { name = "mid", from = 1.8, volume = 0.26 }, { name = "high", from = 3.2, volume = 0.28 },
+  }
   local TAIL_LIGHT = { -22.5, 3.5 }         -- in sprite coordinates from the centre
 
   local GRAVITY, MAX_FALL = 0.18, 7
@@ -55,7 +61,7 @@ return function(native, fx, sound, is_solid, lib)
       local room_w = view.room_w
       local rooms = math.max(1, math.floor(view.map_w / room_w + 0.5))
       local room = math.floor(view.cam_x / room_w)
-      if settings.drop_anywhere then room = math.random(0, rooms - 1) else room = room + math.random(-1, 1) end
+      if settings.drop_anywhere then room = math.random(0, rooms - 1) end   -- else the room being played
       room = math.max(0, math.min(rooms - 1, room))
       return room * room_w + math.random(50, room_w - 50)
     end
@@ -106,9 +112,9 @@ return function(native, fx, sound, is_solid, lib)
       s.gun = find_g17 and find_g17(index) or nil
       if s.gun then s.gun.start_riding() end
       s.sr, s.sf = 2, 1.5                        -- the bike sinks under the rider
-      s.hum, s.aim = 10, 0
+      s.hum, s.aim = 6, 0
       fx.dust(s.x, s.y, 6)
-      sound.play("bike_rev", 0.9)
+      sound.play("bike_rev", 0.6)
     end
 
     -- Thrown off: a botched landing or a crash.
@@ -180,7 +186,7 @@ return function(native, fx, sound, is_solid, lib)
         fx.burst(s.x, s.y, 10, 3, 8, 1, 0.9, 0.5, { gravity = 0.15, from = math.pi, to = 2 * math.pi })
         lib.request_freeze(2)
       end
-      sound.play("bike_land", math.min(1, 0.4 + impact / 6))
+      sound.play("bike_land", math.min(0.8, 0.3 + impact / 8))
     end
 
     local function physics(cmd, press)
@@ -194,7 +200,7 @@ return function(native, fx, sound, is_solid, lib)
           if math.abs(s.vx) < 0.6 then
             s.face = dir                           -- swing round
             s.sfv = s.sfv + 1
-            sound.play("bike_skid", 0.4)
+            sound.play("bike_skid", 0.3)
           else
             s.vx = s.vx - (s.vx > 0 and 1 or -1) * BRAKE
             s.sfv = s.sfv + 0.4                    -- braking dives the front
@@ -203,14 +209,14 @@ return function(native, fx, sound, is_solid, lib)
               fx.burst(rx, s.y, 2, 2, 6, 1, 0.85, 0.4, { gravity = 0.1 })
               fx.dust(rx, s.y, 1)
             end
-            if s.age % 10 == 0 then sound.play("bike_skid", 0.6) end
+            if s.age % 12 == 0 then sound.play("bike_skid", 0.4) end
           end
         elseif dir ~= 0 then
           local before = math.abs(s.vx)
           s.vx = math.max(-MAX_SPEED, math.min(MAX_SPEED, s.vx + dir * ACCEL))
           accel = math.abs(s.vx) - before
           s.srv = s.srv + accel * 2.5              -- accelerating squats the rear
-          if before < 0.8 and math.abs(s.vx) >= 0.8 then sound.play("bike_rev", 0.7) end
+          if before < 0.8 and math.abs(s.vx) >= 0.8 then sound.play("bike_rev", 0.45) end
           if s.age % 3 == 0 then fx.dust(select(1, wheels_x()), s.y, 1) end
         else
           s.vx = s.vx * 0.985
@@ -227,13 +233,13 @@ return function(native, fx, sound, is_solid, lib)
           s.srv, s.sfv = s.srv - 1.5, s.sfv - 2
           fx.dust(s.x - 14, s.y, 8)
           fx.dust(s.x + 14, s.y, 5)
-          sound.play("bike_jump", 0.9)
+          sound.play("bike_jump", 0.6)
         elseif s.jumps < 2 then
           s.vy, s.jumps, s.flip = -DOUBLE_JUMP, 2, FLIP_TICKS
           for _ = 1, 3 do fx.ring(s.x, s.y - 4, 0.47, 0.94, 1, 1.4) end
           fx.burst(s.x, s.y - 4, 14, 3, 10, 0.47, 0.94, 1, { gravity = 0.05 })
-          sound.play("bike_flip", 1)
-          sound.play("bike_jump", 0.7)
+          sound.play("bike_flip", 0.7)
+          sound.play("bike_jump", 0.5)
         end
       end
 
@@ -376,11 +382,22 @@ return function(native, fx, sound, is_solid, lib)
       table.insert(s.trail, 1, { lx, ly })
       if #s.trail > TRAIL then s.trail[#s.trail] = nil end
 
-      -- The motor: a hum at rest, a rising whine at speed.
+      -- The motor: a soft hum at rest that rises to a turbine with speed. It is
+      -- a stream of overlapping grains, one every ENGINE_TICKS, each twice that
+      -- long and faded in and out so that two together hold a steady level
+      -- (art/ak47/make_sounds.py); a change of speed fades into the next one.
       if p then
         s.hum = s.hum - 1
         if s.hum <= 0 then
-          if math.abs(s.vx) > 1 then sound.play("bike_run", 0.5); s.hum = 16 else sound.play("bike_idle", 0.4); s.hum = 24 end
+          s.hum = ENGINE_TICKS
+          local speed = math.abs(s.vx)
+          if not s.grounded and bit.band(cmds[s.rider] or 0, CMD_RIGHT + CMD_LEFT) ~= 0 then speed = MAX_SPEED end
+          local tier = ENGINE[1]
+          for i = #ENGINE, 1, -1 do
+            if speed >= ENGINE[i].from then tier = ENGINE[i] break end
+          end
+          s.take = (s.take or 0) % 3 + 1
+          sound.play("bike_" .. tier.name .. s.take, tier.volume)
         end
       end
 
@@ -393,14 +410,18 @@ return function(native, fx, sound, is_solid, lib)
     local function tick_warning(view)
       if s.timer == 120 or s.timer == 60 then sound.play("warn", 0.35) end
       s.timer = s.timer - 1
-      s.ty = view.cam_y - view.cam_h / 2 + 10
-      if s.timer > 0 then return end
-      local y = s.ty
-      for _ = 1, 40 do
-        if not solid(s.tx, y) and not solid(s.tx, y - HEIGHT) and not solid(s.tx + 18, y) and not solid(s.tx - 22, y) then break end
-        y = y + 4
+      if s.timer > 0 and s.ty then return end
+      -- Same as the tank: onto a real floor inside the map, near the players.
+      local view_top = view.cam_y - view.cam_h / 2
+      local x, floor, top = lib.find_landing(s.tx, 22, HEIGHT + 4, view)
+      if not x then x, floor, top = s.tx, view.cam_y, view_top end
+      s.tx, s.ty = x, math.min(floor - 1, math.max(top + HEIGHT + 2, view_top))
+      if s.timer > 0 then
+        s.ty = math.max(s.ty - HEIGHT - 4, view_top + 10)
+        return
       end
-      s.mode, s.x, s.y, s.vy, s.grounded, s.face = "active", s.tx, y, 1, false, math.random() < 0.5 and -1 or 1
+      s.mode, s.x, s.y, s.vy, s.grounded, s.face = "active", s.tx, s.ty, 1, false, math.random() < 0.5 and -1 or 1
+      s.ty = nil
     end
 
     function B.tick(ps, cmds, pressed, view, out)
