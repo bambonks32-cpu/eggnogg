@@ -154,7 +154,6 @@ local function start_match_state()
       local bike = bike_lib.new({ drop_anywhere = cfg.drop_anywhere }, is_armed, find_g17)
       weapons[#weapons + 1] = bike
       obstacles[#obstacles + 1] = bike             -- (only so blasts can toss it)
-      weapons_lib.vehicles[#weapons_lib.vehicles + 1] = bike
     elseif cfg[entry[1]] then
       local settings = { bullet_speed = cfg.bullet_speed, drop_anywhere = cfg.drop_anywhere }
       if entry[2] == "ak" then                -- the AK's numbers are the ones exposed in the options
@@ -258,7 +257,11 @@ mod.on_tick(function()
       if tp.tick == match_tick then
         for i = 1, #weapons do
           local s = weapons[i].state
-          if weapons[i].kind == "tank" and s.mode == "active" and players[tp.player] then
+          if weapons[i].kind == "bike" and tp.seat and s.mode == "active" and players[tp.player] then
+            local x, y = weapons[i].to_world(-3, -10)          -- just above the seat
+            native.set_position(players[tp.player].ptr, x, y)
+            native.set_velocity(players[tp.player].ptr, 0, 0.5)
+          elseif weapons[i].kind == "tank" and not tp.seat and s.mode == "active" and players[tp.player] then
             local x, y = weapons[i].to_world(tp.deck and (tp.dx or 0) * s.face or -4, tp.deck and -28 or -42)
             native.set_position(players[tp.player].ptr, x, y)
             native.set_velocity(players[tp.player].ptr, 0, 0.5)

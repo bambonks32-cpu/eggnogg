@@ -1,6 +1,6 @@
--- The sportbike: very fast, low and red. It drops in like the weapons. Down +
--- jump next to it gets on (empty-handed, or holding the G-17); down + jump gets
--- off. Left / right ride, jump jumps, jump again in the air is a double jump
+-- The sportbike: very fast, low and red. It drops in like the weapons. Jump
+-- into its seat to get on (empty-handed, or holding the G-17), like dropping
+-- into the tank's hatch; down + jump gets off. Left / right ride, jump jumps, jump again in the air is a double jump
 -- with a full backflip. Land the flip badly and the rider is thrown off. At
 -- speed it runs people down. The rider is exposed: shots and blasts hit them.
 -- With the G-17 in hand: up / down aim, attack fires, the reload key reloads.
@@ -133,13 +133,6 @@ return function(native, fx, sound, is_solid, lib)
       lib.request_freeze(6)
       s.vx = s.vx * 0.75
       s.sf = s.sf + 2
-    end
-
-    -- Would down + jump right now put this player on the bike?
-    function B.can_mount(index, q)
-      return s.mode == "active" and s.rider == nil and s.nomount <= 0 and s.grounded and s.tumble <= 0
-         and q ~= nil and not q.dead and not q.has_sword
-         and math.abs(q.x - s.x) < 16 and math.abs(q.y - s.y) < 8
     end
 
     -- Blasts toss the bike.
@@ -350,17 +343,15 @@ return function(native, fx, sound, is_solid, lib)
         end
       end
 
-      -- Getting on: down + jump next to it (the jump pressed now, not held over).
-      if s.rider == nil and s.nomount <= 0 and s.grounded and s.tumble <= 0 then
+      -- Getting on: drop into the seat from above, like into the tank's hatch.
+      if s.rider == nil and s.nomount <= 0 and s.tumble <= 0 then
+        local seat_x, seat_y = to_world(-3, 2)
         for index = 0, 1 do
           local q = players[index]
-          if q and not q.dead and math.abs(q.x - s.x) < 16 and math.abs(q.y - s.y) < 8
-             and bit.band(cmds[index] or 0, CMD_DOWN) ~= 0 and bit.band(pressed[index] or 0, CMD_JUMP) ~= 0
-             and not q.has_sword then
+          if q and not q.dead and q.vy > 0.4 and not q.has_sword
+             and math.abs(q.x - seat_x) < 7 and q.y >= seat_y - 4 and q.y <= seat_y + 6 then
             local g = find_g17 and find_g17(index)
-            local armed = is_armed(index)
-            if not armed or (g and g.holds(index)) then
-              out[index] = bit.band(out[index] or cmds[index] or 0, 0xFF - CMD_JUMP)   -- no duck
+            if not is_armed(index) or (g and g.holds(index)) then
               get_on(index, q)
               break
             end
