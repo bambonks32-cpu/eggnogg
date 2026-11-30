@@ -170,6 +170,20 @@ function native.return_sword(player, face)
   return native.spawn_sword(player, player.x - (face or 1) * 10, player.y - 1, 0, 0) ~= nil
 end
 
+function native.set_position(ptr, x, y)
+  f32(ptr + OFS_X)[0] = x
+  f32(ptr + OFS_Y)[0] = y
+end
+
+-- Tell the game the player is standing on something (this tick and last), so
+-- they can walk and jump on top of the tank, which is not a map tile.
+local OFS_PREV_COLLISION, OFS_COLLISION, COLLIDE_GROUNDED = 0xAC, 0xAD, 0x01
+function native.set_grounded(ptr)
+  local bytes = u8(ptr)
+  bytes[OFS_COLLISION] = bit.bor(bytes[OFS_COLLISION], COLLIDE_GROUNDED)
+  bytes[OFS_PREV_COLLISION] = bit.bor(bytes[OFS_PREV_COLLISION], COLLIDE_GROUNDED)
+end
+
 function native.add_velocity(ptr, dvx, dvy)
   local vx, vy = f32(ptr + OFS_VX), f32(ptr + OFS_VY)
   vx[0] = vx[0] + dvx

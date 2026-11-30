@@ -442,6 +442,9 @@ return function(fx)
     N = { "#...#", "##..#", "#.#.#", "#.#.#", "#..##", "#...#", "#...#" },
     D = { "####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####." },
     E = { "#####", "#....", "#....", "####.", "#....", "#....", "#####" },
+    T = { "#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.." },
+    B = { "####.", "#...#", "#...#", "####.", "#...#", "#...#", "####." },
+    I = { ".###.", "..#..", "..#..", "..#..", "..#..", "..#..", ".###." },
     ["1"] = { "..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###." },
     ["7"] = { "#####", "....#", "...#.", "..#..", "..#..", ".#...", ".#..." },
   }
@@ -524,22 +527,210 @@ return function(fx)
     end
   end
 
+  -- ---------------------------------------------------------------- the tank
+  -- One cell of assets/tank.png (80x48), drawn at the game's own pixel size. Most
+  -- parts share the tank's origin, the bottom centre where the tracks meet the
+  -- ground; pass that point. Centred parts (barrel, flash, flying turret) pass
+  -- their centre.
+  local function tcell(index, x, y, face, degrees, tint, centred)
+    if not centred then y = y - 24 end
+    if (degrees or 0) % 90 == 0 then x, y = math.floor(x + 0.5), math.floor(y + 0.5) end
+    local sx, sy = w2s(x, y)
+    mod.ui.draw_sprite({ sheet = "tank", index = index }, sx, sy, {
+      scale = scale, flip = face < 0, angle = (degrees or 0) * (face < 0 and -1 or 1), tint = tint,
+    })
+  end
+
+  local function draw_tank(T)
+    local s = T.state
+    if s.mode == "active" or s.mode == "wreck" then
+      local face, tilt = s.face, s.tilt or 0
+      local x0, y0 = math.floor(s.x + 0.5), math.floor(s.y + 0.5)
+      -- Shakes and jolts are whole pixels.
+      local jx = 0
+      if s.jolt > 0 then jx = -face * (s.jolt % 2 == 0 and 1 or 0) end
+      if s.hit > 0 then jx = jx + (s.hit % 2 == 0 and 1 or -1) end
+      x0 = x0 + jx
+      -- The tracks lean with the ground; the hull rides on springs above them
+      -- with its own (lagging) lean. It is lowered just enough that the tracks
+      -- only ever push up into it (compressed at one end, flush at the other),
+      -- plus the bounce from bumps and landings.
+      local hull_tilt = s.hull_tilt or tilt
+      local spread = 36 * math.abs(math.tan(math.rad(tilt)) - math.tan(math.rad(hull_tilt)))
+      local function part(index, up, tint, lean)
+        local wx, wy = weapon.rotate(0, -24 + up, face, lean)
+        tcell(index, x0 + wx, y0 + wy, face, lean, tint, true)
+      end
+      if s.mode == "wreck" then
+        part(8, 0, nil, tilt)
+        part(9, 0, nil, tilt)
+      else
+        -- Engine vibration: a pixel of bob, faster and rougher when driving.
+        local bob = 0
+        if s.engine > 0 then
+          if math.abs(s.vx) > 0.25 then bob = math.floor(s.track / 3) % 2 else bob = (frame % 8 < 4) and 0 or 1 end
+        end
+        if not s.grounded then bob = 0 end
+        local hull_dy = math.floor(spread + (s.bounce or 0) + 0.5) + s.squash + bob
+        local tint = nil
+        if s.hp <= 4 then tint = { 0.82, 0.8, 0.78, 1 } end
+        part(math.floor(s.track) % 3, 0, tint, tilt)                                -- tracks
+        part(3, hull_dy, tint, hull_tilt)                                            -- hull
+        -- barrel: turns about the mantlet, slides back on recoil
+        local pvx, pvy = weapon.rotate(16, -28 + hull_dy, face, hull_tilt)
+        local px, py = x0 + pvx, y0 + pvy
+        local rx, ry = weapon.rotate(-s.recoil, 0, face, s.aim + hull_tilt)
+        tcell(6, px + rx, py + ry, face, s.aim + hull_tilt, tint, true)
+        part(s.driver == nil and 5 or 4, hull_dy, tint, hull_tilt)                   -- turret, hatch open when empty
+        if s.flash and s.flash > 0 then                 -- its own flash, at the same pixel size as the tank
+          local dx, dy = weapon.rotate(1, 0, face, s.aim + hull_tilt)
+          local reach = s.flash >= 3 and 54 or 46
+          tcell(s.flash >= 3 and 10 or 11, px + dx * reach, py + dy * reach, face, s.aim + hull_tilt, nil, true)
+        end
+        tilt = hull_tilt
+        -- whip antenna, swaying with every start, stop and bump
+        mod.ui.flush()
+        for k = 0, 14 do
+          local bend = math.floor(s.sway * (k / 13) ^ 2 + 0.5)
+          local ax, ay = weapon.rotate(-14 + bend, -34 + hull_dy - k, face, tilt)
+          if k < 14 then pixel(x0 + ax, y0 + ay, 1, 0.44, 0.44, 0.5, 1) else pixel(x0 + ax, y0 + ay, 1, 1, 0.25, 0.1, 1) end
+        end
+      end
+    end
+    local d = s.debris
+    if d then tcell(7, d.x, d.y, s.face, d.angle, nil, true) end
+    for i = 1, #s.bullets do                          -- shells: a hot slug with a glowing tail
+      local b = s.bullets[i]
+      pixel(b.x - b.vx * 0.4, b.y - b.vy * 0.4, 1, 1, 0.5, 0.1, 1)
+      pixel(b.x - 1, b.y - 1, 2, 1, 1, 0.75, 1)
+    end
+    -- The arrow: while it is on its way and while nobody is driving it.
+    if s.mode == "warning" then
+      draw_indicator(s)
+    elseif s.mode == "active" and s.driver == nil then
+      draw_indicator({ mode = "loose", x = s.x, y = s.y - 36 })
+    end
+  end
+
+  -- ---------------------------------------------------------------- the bike
+  local function bcell(index, x, y, face, degrees, tint)
+    if (degrees or 0) % 360 == 0 then x, y = math.floor(x + 0.5), math.floor(y + 0.5) end
+    local sx, sy = w2s(x, y)
+    mod.ui.draw_sprite({ sheet = "bike", index = index }, sx, sy, {
+      scale = scale, flip = face < 0, angle = (degrees or 0) * (face < 0 and -1 or 1), tint = tint,
+    })
+  end
+
+  -- A run of single pixels between two world points.
+  local function streak(x0, y0, x1, y1, size, r, g, b, a)
+    local steps = math.max(1, math.floor(math.max(math.abs(x1 - x0), math.abs(y1 - y0)) + 0.5))
+    for i = 0, steps - 1 do
+      local t = i / steps
+      pixel(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, size, r, g, b, a)
+    end
+  end
+
+  local function draw_bike(Bk, players)
+    local s = Bk.state
+    if s.mode == "warning" then draw_indicator(s) return end
+    if s.mode ~= "active" then return end
+    local face = s.face
+    -- The tail light's streak, oldest first: dark red fading out behind, a hot
+    -- two-pixel core close to the bike.
+    local n = #s.trail
+    for i = n - 1, 1, -1 do
+      local a, b = s.trail[i], s.trail[i + 1]
+      local t = i / n
+      local fade = (1 - t)
+      if i <= 8 then
+        streak(a[1] - 0.5, a[2] - 0.5, b[1] - 0.5, b[2] - 0.5, 2, 1, 0.12 + 0.25 * fade, 0.1 + 0.2 * fade, 0.9)
+      else
+        streak(a[1], a[2], b[1], b[2], 1, 0.55 + 0.45 * fade, 0.04, 0.06, 0.25 + 0.6 * fade)
+      end
+    end
+    -- The bike turns about its centre; the body rides on its springs above the
+    -- wheels (pitching forward when the fork dives, back when the shock squats).
+    local cx, cy = s.x, s.y - 15
+    local angle = s.angle
+    local spin = math.floor(s.spin) % 3
+    bcell(spin, cx, cy, face, angle)
+    local sink = (s.sf + s.sr) / 2
+    local pitch = math.deg(math.atan2(s.sf - s.sr, 31))
+    local ox, oy = weapon.rotate(0, sink, face, angle)
+    local bx, by = cx + ox, cy + oy
+    local body_angle = angle + pitch
+    bcell(3, bx, by, face, body_angle)
+    local p = s.rider ~= nil and players[s.rider] or nil
+    if p and not p.dead then
+      local sr, sg, sb = colour(s.rider, false)
+      local cr, cg, cb = colour(s.rider, true)
+      bcell(5, bx, by, face, body_angle, { cr, cg, cb, 1 })
+      bcell(4, bx, by, face, body_angle, { sr, sg, sb, 1 })
+      bcell(6, bx, by, face, body_angle, { 0.125, 0.125, 0.125, 1 })
+      mod.ui.flush()
+      -- Arms, from the shoulder to the bars, or one out in front with the G-17.
+      local function at(lx, ly)
+        local wx, wy = weapon.rotate(lx, ly, face, body_angle)
+        return bx + wx, by + wy
+      end
+      local function arm(x0, y0, x1, y1)
+        local mx, my = (x0 + x1) / 2, (y0 + y1) / 2 + 1
+        streak(x0, y0, mx, my, 1, sr, sg, sb, 1)
+        streak(mx, my, x1, y1, 1, sr, sg, sb, 1)
+        pixel(x1 - 0.5, y1 - 0.5, 2, sr, sg, sb, 1)
+      end
+      local shx, shy = at(-4.5, 1.5)
+      local barx, bary = at(0.5, -1.5)
+      arm(shx, shy, barx, bary)                     -- one hand stays on the bars
+      if s.gun and s.gun.state.ride then
+        local gs = s.gun.state
+        local saved = weapon
+        weapon = s.gun
+        local pr = weapon.reload_progress()
+        draw_weapon(gs, gs.ride.cx, gs.ride.cy, face, gs.ride.angle, pr ~= nil and pr >= 0.18 and pr < 0.70)
+        if gs.flash > 0 and gs.flash_x then
+          local fx2, fy2 = weapon.rotate(4 * weapon.spec.flash_size, 0, face, gs.flash_angle or 0)
+          cell(gs.flash >= 2 and 4 or 5, gs.flash_x + fx2, gs.flash_y + fy2, face, gs.flash_angle or 0, weapon.spec.flash_size)
+        end
+        weapon = saved
+        mod.ui.flush()
+        local hx, hy = weapon.rotate(-3.5, 0.5, face, gs.ride.angle)
+        arm(shx - face, shy, gs.ride.cx + hx, gs.ride.cy + hy)
+      else
+        arm(shx - face, shy, barx - face, bary + 1)
+      end
+    elseif s.rider == nil then
+      draw_indicator({ mode = "loose", x = s.x, y = s.y - 24 })
+    end
+  end
+
   function D.frame(players, weapons)
     if not D.begin() then return end
     mod.ui.begin_overlay()
+    for i = 1, #weapons do                              -- vehicles first: everything else goes over them
+      weapon = weapons[i]
+      if weapon.kind == "tank" then draw_tank(weapon) end
+    end
+    for i = 1, #weapons do
+      weapon = weapons[i]
+      if weapon.kind == "bike" then draw_bike(weapon, players) end
+    end
     for i = 1, #weapons do
       weapon = weapons[i]
       local s = weapon.state
-      if s.mode == "loose" then
-        draw_weapon(s, s.x, s.y, s.face, s.angle, false)
+      if weapon.kind ~= "tank" and weapon.kind ~= "bike" then
+        if s.mode == "loose" then
+          draw_weapon(s, s.x, s.y, s.face, s.angle, false)
+        end
+        draw_shots(s)
       end
-      draw_shots(s)
     end
     draw_particles()
     for i = 1, #weapons do                              -- holders last: their arms flush the batch
       weapon = weapons[i]
       local s = weapon.state
-      if s.mode == "held" then
+      if weapon.kind == "tank" or weapon.kind == "bike" then
+      elseif s.mode == "held" then
         local p = players[s.holder]
         if p and not p.dead then draw_held(s, p) end
       elseif s.follow > 0 and weapon.replaces_body(s.follow_index, players[s.follow_index]) then
@@ -549,9 +740,11 @@ return function(fx)
     for i = 1, #weapons do
       weapon = weapons[i]
       local s = weapon.state
-      draw_laser(s)
-      -- No arrow over a live grenade: nobody should be told to go and get that.
-      if (s.mode == "loose" and not s.fuse) or s.mode == "warning" then draw_indicator(s) end
+      if weapon.kind ~= "tank" and weapon.kind ~= "bike" then
+        draw_laser(s)
+        -- No arrow over a live grenade: nobody should be told to go and get that.
+        if (s.mode == "loose" and not s.fuse) or s.mode == "warning" then draw_indicator(s) end
+      end
     end
     if fx.flash_level > 0.02 then                       -- big hits whiten the whole screen for a moment
       mod.ui.rect(0, 0, sw, sh, 1, 1, 1, fx.flash_level)

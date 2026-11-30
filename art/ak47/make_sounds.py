@@ -211,6 +211,150 @@ def make(out):
     save(out / "fuse.wav", render(0.04, lambda t, i:
          0.5 * square(t, 1760) * math.exp(-t * 110)))
 
+    # ---------------------------------------------------------------- tank
+    # In the spirit of World of Tanks: a deep diesel that rumbles at idle and
+    # revs when moving, a cannon that shakes the room, the loader ramming the
+    # next shell, and the famous ricochet "ping".
+    def diesel(t, i, rate, base, grit):
+        # combustion pulses (a few per cycle) over a low fundamental
+        phase = (t * rate) % 1.0
+        pulse = math.exp(-phase * 9)
+        return (0.9 * math.sin(2 * math.pi * base * t) * (0.6 + 0.4 * pulse) +
+                0.7 * pulse * held_noise(i, 12) + grit * held_noise(i, 3) * pulse)
+    def loop_window(t, length):
+        return math.sin(math.pi * min(1.0, t / length)) ** 0.6
+    save(out / "tank_idle.wav", render(0.5, lambda t, i:
+         loop_window(t, 0.5) * diesel(t, i, 16, 38, 0.2)), 0.8, 1.6)
+    def tank_move(t, i):
+        clatter = 0.0
+        phase = (t * 26) % 1.0
+        if phase < 0.12:
+            clatter = 0.8 * held_noise(i, 2) * (1 - phase / 0.12)
+        return loop_window(t, 0.4) * (diesel(t, i, 24, 52, 0.3) + clatter)
+    save(out / "tank_move.wav", render(0.4, tank_move), 0.8, 1.7)
+    def tank_start(t, i):
+        whine = 0.4 * math.sin(2 * math.pi * (200 + 300 * min(t, 0.4)) * t) * (1 - min(1, t / 0.5)) if t < 0.5 else 0.0
+        catch = diesel(t, i, 6 + 18 * min(1.0, max(0.0, t - 0.35) / 0.5), 34, 0.3) if t > 0.35 else 0.0
+        fade = 1.0 if t < 1.0 else max(0.0, 1 - (t - 1.0) / 0.3)
+        return (whine + catch) * fade
+    save(out / "tank_start.wav", render(1.3, tank_start), 0.9, 1.6)
+    def tank_fire(t, i):
+        crack = 3.0 * held_noise(i, 1) * math.exp(-t * 45)
+        blast = 2.4 * held_noise(i, 6) * math.exp(-t * 7)
+        sub = 3.0 * math.sin(2 * math.pi * (52 - 22 * t) * t) * math.exp(-t * 2.2)
+        u = t - 0.16                               # the gun recoiling into its cradle
+        clank = (1.4 * held_noise(i, 2) * math.exp(-u * 40) + 0.9 * square(u, 210) * math.exp(-u * 30)) if u > 0 else 0.0
+        echo = 0.0
+        for k, (delay, level) in enumerate(((0.22, 0.45), (0.48, 0.25), (0.8, 0.12))):
+            v = t - delay
+            if v > 0:
+                echo += level * (1.8 * held_noise(i, 10 + 5 * k) * math.exp(-v * 5) +
+                                 1.4 * math.sin(2 * math.pi * 48 * v) * math.exp(-v * 4))
+        return crack + blast + sub + clank + echo
+    save(out / "tank_fire.wav", render(2.0, tank_fire), 1.0, 2.8)
+    def tank_reload(t, i):                         # shell slid in and rammed home
+        slide = 0.7 * held_noise(i, 3) * (0.3 + 3 * t) if t < 0.18 else 0.0
+        u = t - 0.18
+        ram = (1.8 * held_noise(i, 3) * math.exp(-u * 35) + 1.4 * math.sin(2 * math.pi * 140 * u) * math.exp(-u * 18) +
+               0.6 * square(u, 330) * math.exp(-u * 30)) if u > 0 else 0.0
+        return slide + ram
+    save(out / "tank_reload.wav", render(0.55, tank_reload), 1.0, 1.8)
+    def tank_ready(t, i):                          # breech block slams shut
+        a = 1.6 * held_noise(i, 2) * math.exp(-t * 70) + 1.0 * square(t, 520) * math.exp(-t * 60)
+        u = t - 0.05
+        b = (1.2 * square(u, 780) * math.exp(-u * 50) + 0.6 * held_noise(i, 1) * math.exp(-u * 90)) if u > 0 else 0.0
+        return a + b
+    save(out / "tank_ready.wav", render(0.25, tank_ready), 1.0, 1.6)
+    def ricochet(t, i):                            # a sharp "ping", then a falling whine
+        ping = 1.0 * held_noise(i, 1) * math.exp(-t * 200) + 0.9 * math.sin(2 * math.pi * 4200 * t) * math.exp(-t * 30)
+        f = 3400 - 1900 * min(1.0, t / 0.45)
+        vib = 1 + 0.03 * math.sin(2 * math.pi * 22 * t)
+        whine = 0.6 * math.sin(2 * math.pi * f * vib * t) * math.exp(-t * 4.5) * min(1.0, t / 0.02)
+        return ping + whine
+    save(out / "ricochet.wav", render(0.55, ricochet), 0.9)
+    def tank_hit(t, i):                            # armour hit: crunch, boom and ringing steel
+        crunch = 2.2 * held_noise(i, 2) * math.exp(-t * 25)
+        thud = 2.0 * math.sin(2 * math.pi * (80 - 40 * t) * t) * math.exp(-t * 7)
+        ring = 0.7 * (math.sin(2 * math.pi * 690 * t) + 0.6 * math.sin(2 * math.pi * 1130 * t)) * math.exp(-t * 6)
+        return crunch + thud + ring
+    save(out / "tank_hit.wav", render(0.8, tank_hit), 1.0, 2.0)
+    def tank_jump(t, i):                           # hydraulics: hiss and a heavy clunk
+        hiss = 0.8 * held_noise(i, 1) * math.exp(-t * 9) * min(1.0, t / 0.02)
+        clunk = 1.4 * math.sin(2 * math.pi * 110 * t) * math.exp(-t * 20) + 0.8 * held_noise(i, 4) * math.exp(-t * 40)
+        return hiss + clunk
+    save(out / "tank_jump.wav", render(0.35, tank_jump), 1.0, 1.5)
+    def tank_land(t, i):                           # forty tonnes coming down, tracks rattling
+        slam = 3.0 * math.sin(2 * math.pi * (60 - 30 * t) * t) * math.exp(-t * 6) + 2.0 * held_noise(i, 5) * math.exp(-t * 20)
+        rattle = 0.0
+        for k in range(6):
+            u = t - 0.06 - k * 0.045
+            if u > 0:
+                rattle += (0.8 - k * 0.1) * held_noise(i, 2) * math.exp(-u * 70)
+        return slam + rattle
+    save(out / "tank_land.wav", render(0.7, tank_land), 1.0, 2.4)
+    save(out / "tank_turret.wav", render(0.3, lambda t, i:           # barrel elevation servo
+         loop_window(t, 0.3) * (0.35 * square(t, 180) + 0.25 * math.sin(2 * math.pi * 540 * t) + 0.15 * held_noise(i, 2))), 0.8)
+    def tank_crush(t, i):                          # run over: a crunch and a wet thump
+        crunch = 1.8 * held_noise(i, 3) * math.exp(-t * 18)
+        thump = 1.5 * math.sin(2 * math.pi * 70 * t) * math.exp(-t * 14)
+        crack = 0.0
+        for k in range(4):
+            u = t - 0.03 * k
+            if u > 0:
+                crack += 0.8 * held_noise(i, 1) * math.exp(-u * 120)
+        return crunch + thump + crack
+    save(out / "tank_crush.wav", render(0.45, tank_crush), 1.0, 1.8)
+    def tank_destroyed(t, i):                      # the blast, then the ammunition cooking off
+        blast = 3.2 * held_noise(i, 2) * math.exp(-t * 14) + 3.0 * math.sin(2 * math.pi * (55 - 25 * t) * t) * math.exp(-t * 1.8)
+        roar = 1.6 * held_noise(i, 20) * math.exp(-t * 1.5)
+        pops = 0.0
+        for k in range(10):
+            u = t - 0.35 - k * 0.11 - (k * 7 % 5) * 0.02
+            if u > 0:
+                pops += (0.9 - k * 0.06) * held_noise(i, 2 + k % 3) * math.exp(-u * 60)
+        return blast + roar + pops
+    save(out / "tank_destroyed.wav", render(2.2, tank_destroyed), 1.0, 2.8)
+
+    # ---------------------------------------------------------------- sportbike
+    # An electric machine: a clean rising whine instead of an engine, a whoosh
+    # for the flip, springs and tyres.
+    def whine(t, f, wobble=0.0):
+        vib = 1 + wobble * math.sin(2 * math.pi * 9 * t)
+        return (0.6 * math.sin(2 * math.pi * f * vib * t) + 0.3 * math.sin(2 * math.pi * 2 * f * vib * t) +
+                0.15 * square(t, 3 * f * vib))
+    save(out / "bike_idle.wav", render(0.4, lambda t, i:
+         loop_window(t, 0.4) * (0.7 * whine(t, 150, 0.01) + 0.15 * held_noise(i, 6))), 0.7)
+    save(out / "bike_run.wav", render(0.28, lambda t, i:
+         loop_window(t, 0.28) * (0.7 * whine(t, 420, 0.004) + 0.35 * held_noise(i, 2))), 0.8)
+    def bike_rev(t, i):
+        f = 160 + 700 * min(1.0, t / 0.55) ** 1.4
+        return min(1.0, t / 0.02) * math.exp(-max(0, t - 0.5) * 6) * (0.8 * whine(t, f) + 0.25 * held_noise(i, 3))
+    save(out / "bike_rev.wav", render(0.75, bike_rev), 0.9, 1.3)
+    def bike_jump(t, i):
+        boing = 0.7 * math.sin(2 * math.pi * (180 + 300 * t) * t) * math.exp(-t * 12)
+        whoosh = 0.6 * held_noise(i, max(1, int(6 - 20 * t))) * math.sin(math.pi * min(1.0, t / 0.25))
+        return boing + whoosh
+    save(out / "bike_jump.wav", render(0.25, bike_jump), 1.0)
+    def bike_flip(t, i):
+        sweep = math.sin(math.pi * min(1.0, t / 0.5))
+        return sweep * (0.8 * held_noise(i, max(1, int(10 - 16 * t))) + 0.4 * whine(t, 300 + 600 * t))
+    save(out / "bike_flip.wav", render(0.5, bike_flip), 0.9, 1.3)
+    def bike_land(t, i):
+        thump = 1.6 * math.sin(2 * math.pi * (90 - 60 * t) * t) * math.exp(-t * 14)
+        spring = 0.4 * math.sin(2 * math.pi * 260 * t) * math.exp(-t * 10) * math.sin(2 * math.pi * 14 * t)
+        return thump + spring + 0.6 * held_noise(i, 4) * math.exp(-t * 40)
+    save(out / "bike_land.wav", render(0.35, bike_land), 1.0, 1.6)
+    def bike_skid(t, i):
+        tone = math.sin(2 * math.pi * (2100 + 300 * math.sin(2 * math.pi * 11 * t)) * t)
+        return math.sin(math.pi * min(1.0, t / 0.4)) * (0.45 * tone + 0.5 * held_noise(i, 1))
+    save(out / "bike_skid.wav", render(0.4, bike_skid), 0.8)
+    def bike_crash(t, i):
+        crash = 2.0 * held_noise(i, 2) * math.exp(-t * 9)
+        clang = 0.8 * (math.sin(2 * math.pi * 820 * t) + 0.7 * math.sin(2 * math.pi * 1310 * t)) * math.exp(-t * 7)
+        thump = 1.5 * math.sin(2 * math.pi * (80 - 40 * t) * t) * math.exp(-t * 10)
+        return crash + clang + thump
+    save(out / "bike_crash.wav", render(0.8, bike_crash), 1.0, 2.0)
+
 if __name__ == "__main__":
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "mods/ak47/assets"
     target.mkdir(parents=True, exist_ok=True)

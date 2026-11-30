@@ -134,6 +134,27 @@ return function(native, fx, sound, is_solid)
     return t * t * (3 - 2 * t)
   end
 
+  -- Shared with vehicles (lib/tank.lua): players riding inside one (no bullet or
+  -- blast reaches them), solid things that are not map tiles, and freeze-frame
+  -- requests that main.lua collects every tick.
+  local crew = { [0] = false, [1] = false }
+  local obstacles = {}
+  local vehicles = {}                     -- things a player can climb onto with down + jump
+  local freeze_request = 0
+  local function request_freeze(ticks) freeze_request = math.max(freeze_request, ticks) end
+  local function take_freeze()
+    local ticks = freeze_request
+    freeze_request = 0
+    return ticks
+  end
+  local function obstacle_at(x, y)
+    for i = 1, #obstacles do
+      if obstacles[i].solid_at(x, y) then return obstacles[i] end
+    end
+    return nil
+  end
+  local function solid_any(x, y) return is_solid(x, y) or obstacle_at(x, y) ~= nil end
+
   -- After putting a weapon down (down + jump) a player cannot pick anything up
   -- until they let go of down or jump, so a weapon is never swapped for another
   -- one lying underneath it in the same move.
@@ -226,6 +247,66 @@ return function(native, fx, sound, is_solid)
   end
 
   local function reset_world() world.pending, world.smokers = {}, {} end
+
+  -- Everything near a blast dies or gets thrown; mines go off; the screen jumps.
+  -- hole: radius in pixels of map to destroy (rockets), or nil.
+  local function explode_at(x, y, hole, players)
+    local freeze = 0
+    local big = hole and 1.35 or 1
+    -- A blocky white flash, then the fireball: fat squares that shrink as they fly.
+    fx.pixel(x - 9 * big, y - 9 * big, 0, 0, 3, 1, 1, 1, { size = math.floor(18 * big), gravity = 0 })
+    fx.pixel(x - 13 * big, y - 5 * big, 0, 0, 2, 1, 1, 1, { size = math.floor(26 * big), gravity = 0 })
+    fx.pixel(x - 5 * big, y - 13 * big, 0, 0, 2, 1, 1, 1, { size = math.floor(10 * big), gravity = 0 })
+    fx.pixel(x - 5 * big, y + 3 * big, 0, 0, 2, 1, 1, 1, { size = math.floor(10 * big), gravity = 0 })
+    for _ = 1, math.floor(16 * big) do
+      local a, v = rnd(0, math.pi * 2), rnd(0.6, 3.4) * big
+      local hot = math.random() < 0.5
+      fx.pixel(x + math.cos(a) * 4, y + math.sin(a) * 4, math.cos(a) * v, math.sin(a) * v - 0.4,
+        math.random(10, 22), 1, hot and 0.84 or 0.5, hot and 0.25 or 0,
+        { size = math.random(4, 7), gravity = -0.02, drag = 0.88, shrink = true })
+    end
+    fx.ring(x, y, 1, 1, 1, 3.6 * big)
+    fx.ring(x, y, 1, 0.55, 0, 2.5 * big)
+    fx.burst(x, y, math.floor(40 * big), 6.5, 26, 1, 0.75, 0.2, { gravity = 0.1, bounce = 0.3 })   -- embers
+    fx.burst(x, y, 20, 4, 30, 1, 1, 1, { gravity = 0.06, drag = 0.95 })
+    fx.smoke(x, y, math.floor(10 * big))
+    native.shake(12 * big * fx.shake_scale, 0.92, 16)
+    sound.play("boom", 1)
+    freeze = hole and 10 or 7                             -- freeze-frame: the whole game flinches
+    fx.flash(hole and 0.55 or 0.4)
+    if hole then crater(x, y, hole) end
+    for index = 0, 1 do
+      local p = players and players[index]
+      if p and not p.dead and not crew[index] then
+        local dx, dy = p.x - x, (p.y - 7) - y
+        local dist = math.sqrt(dx * dx + dy * dy)
+        local away = dx >= 0 and 1 or -1
+        if dist < BLAST_RADIUS * big then
+          native.kill(p)
+          native.add_velocity(p.ptr, away * 3.5, -3.2)
+          p.dead = true
+          freeze = 12
+        elseif dist < BLAST_RADIUS * 2.2 then              -- outside the kill zone: thrown, not killed
+          native.set_velocity(p.ptr, away * 3, -2.4)
+        end
+      end
+    end
+    for ox = -32, 32, 8 do
+      for oy = -32, 32, 8 do
+        if native.mine_at(x + ox, y + oy) then native.trigger_mine(x + ox, y + oy) end
+      end
+    end
+    native.each_loose_thing(function(_, ptr, tx, ty)
+      if math.abs(tx - x) < 56 and math.abs(ty - y) < 56 then
+        native.add_velocity(ptr, (tx >= x and 1 or -1) * 2.8, -2.8)
+      end
+    end)
+    for i = 1, #obstacles do
+      if obstacles[i].blast then obstacles[i].blast(x, y, hole) end
+    end
+    return freeze
+  end
+
 
   -- Gun-space offset -> world offset for a gun facing `face`, rotated `degrees`
   -- (negative = muzzle up).
@@ -406,6 +487,8 @@ return function(native, fx, sound, is_solid)
     end
 
     function W.held_centre(p)
+      local s = W.state
+      if s.mode == "riding" and s.ride then return s.ride.cx, s.ride.cy, s.ride.angle end
       local pose = W.pose(p)
       return pose.cx, pose.cy, pose.angle
     end
@@ -418,7 +501,10 @@ return function(native, fx, sound, is_solid)
       return s.follow > 0 and s.follow_index == index
     end
 
-    function W.holds(index) return W.state.mode == "held" and W.state.holder == index end
+    function W.holds(index)
+      local s = W.state
+      return (s.mode == "held" or s.mode == "riding") and s.holder == index
+    end
 
     local function release(x, y, vx, vy, spin)
       local s = W.state
@@ -455,59 +541,8 @@ return function(native, fx, sound, is_solid)
       s.chambered, s.spent = true, false
     end
 
-    -- Everything near a blast dies or gets thrown; mines go off; the screen jumps.
-    -- hole: radius in pixels of map to destroy (rockets), or nil.
     local function explode(x, y, hole)
-      local s = W.state
-      local big = hole and 1.35 or 1
-      -- A blocky white flash, then the fireball: fat squares that shrink as they fly.
-      fx.pixel(x - 9 * big, y - 9 * big, 0, 0, 3, 1, 1, 1, { size = math.floor(18 * big), gravity = 0 })
-      fx.pixel(x - 13 * big, y - 5 * big, 0, 0, 2, 1, 1, 1, { size = math.floor(26 * big), gravity = 0 })
-      fx.pixel(x - 5 * big, y - 13 * big, 0, 0, 2, 1, 1, 1, { size = math.floor(10 * big), gravity = 0 })
-      fx.pixel(x - 5 * big, y + 3 * big, 0, 0, 2, 1, 1, 1, { size = math.floor(10 * big), gravity = 0 })
-      for _ = 1, math.floor(16 * big) do
-        local a, v = rnd(0, math.pi * 2), rnd(0.6, 3.4) * big
-        local hot = math.random() < 0.5
-        fx.pixel(x + math.cos(a) * 4, y + math.sin(a) * 4, math.cos(a) * v, math.sin(a) * v - 0.4,
-          math.random(10, 22), 1, hot and 0.84 or 0.5, hot and 0.25 or 0,
-          { size = math.random(4, 7), gravity = -0.02, drag = 0.88, shrink = true })
-      end
-      fx.ring(x, y, 1, 1, 1, 3.6 * big)
-      fx.ring(x, y, 1, 0.55, 0, 2.5 * big)
-      fx.burst(x, y, math.floor(40 * big), 6.5, 26, 1, 0.75, 0.2, { gravity = 0.1, bounce = 0.3 })   -- embers
-      fx.burst(x, y, 20, 4, 30, 1, 1, 1, { gravity = 0.06, drag = 0.95 })
-      fx.smoke(x, y, math.floor(10 * big))
-      native.shake(12 * big * fx.shake_scale, 0.92, 16)
-      sound.play("boom", 1)
-      s.hitstop = math.max(s.hitstop, hole and 10 or 7)     -- freeze-frame: the whole game flinches
-      fx.flash(hole and 0.55 or 0.4)
-      if hole then crater(x, y, hole) end
-      for index = 0, 1 do
-        local p = W.players and W.players[index]
-        if p and not p.dead then
-          local dx, dy = p.x - x, (p.y - 7) - y
-          local dist = math.sqrt(dx * dx + dy * dy)
-          local away = dx >= 0 and 1 or -1
-          if dist < BLAST_RADIUS * big then
-            native.kill(p)
-            native.add_velocity(p.ptr, away * 3.5, -3.2)
-            p.dead = true
-            s.hitstop = math.max(s.hitstop, 12)
-          elseif dist < BLAST_RADIUS * 2.2 then              -- outside the kill zone: thrown, not killed
-            native.set_velocity(p.ptr, away * 3, -2.4)
-          end
-        end
-      end
-      for ox = -32, 32, 8 do
-        for oy = -32, 32, 8 do
-          if native.mine_at(x + ox, y + oy) then native.trigger_mine(x + ox, y + oy) end
-        end
-      end
-      native.each_loose_thing(function(_, ptr, tx, ty)
-        if math.abs(tx - x) < 56 and math.abs(ty - y) < 56 then
-          native.add_velocity(ptr, (tx >= x and 1 or -1) * 2.8, -2.8)
-        end
-      end)
+      W.state.hitstop = math.max(W.state.hitstop, explode_at(x, y, hole, W.players))
     end
 
     -- A grenade's fuse runs wherever it is: in a hand, in the air, on the floor.
@@ -566,13 +601,13 @@ return function(native, fx, sound, is_solid)
       if not s.resting then
         s.vy = math.min(s.vy + GRAVITY, 5)
         local nx = s.x + s.vx
-        if s.vx ~= 0 and is_solid(nx + (s.vx > 0 and 7 or -7), s.y) then
+        if s.vx ~= 0 and solid_any(nx + (s.vx > 0 and 7 or -7), s.y) then
           s.vx, nx = -s.vx * 0.4, s.x
           fx.dust(s.x, s.y, 3)
         end
         local ny = s.y + s.vy
-        if s.vy > 0 and is_solid(nx, ny + 3) then
-          while is_solid(nx, ny + 2.5) and ny > s.y - 8 do ny = ny - 0.5 end
+        if s.vy > 0 and solid_any(nx, ny + 3) then
+          while solid_any(nx, ny + 2.5) and ny > s.y - 8 do ny = ny - 0.5 end
           if s.vy > 1.1 then                 -- bounce (a grenade is dead and grippy: low bounce, high friction)
             sound.play("thud", math.min(1, s.vy / 4))
             fx.dust(nx, ny + 3, 4 + math.floor(s.vy * 2))
@@ -582,12 +617,12 @@ return function(native, fx, sound, is_solid)
             s.vy, s.vx, s.spin, s.angle, s.resting, s.thrower = 0, 0, 0, 0, true, nil
             nx, ny = math.floor(nx + 0.5), math.floor(ny + 0.5)     -- rest on the pixel grid
           end
-        elseif s.vy < 0 and is_solid(nx, ny - 3) then
+        elseif s.vy < 0 and solid_any(nx, ny - 3) then
           s.vy = 0
         end
         s.x, s.y = nx, ny
         s.angle = s.angle + s.spin
-      elseif not is_solid(s.x, s.y + 4) then
+      elseif not solid_any(s.x, s.y + 4) then
         s.resting = false                    -- the floor went away
       end
 
@@ -852,7 +887,11 @@ return function(native, fx, sound, is_solid)
 
       -- Down + jump while standing still: put the gun down. Nothing can be picked
       -- up again until down or jump is let go.
-      if bit.band(cmd, CMD_DOWN) ~= 0 and bit.band(press, CMD_JUMP) ~= 0
+      local mounting = false                 -- (unless that gesture is getting on a bike)
+      for i = 1, #vehicles do
+        if vehicles[i].can_mount and vehicles[i].can_mount(s.holder, p) then mounting = true end
+      end
+      if not mounting and bit.band(cmd, CMD_DOWN) ~= 0 and bit.band(press, CMD_JUMP) ~= 0
          and math.abs(p.vx) < 0.3 and math.abs(p.vy) < 0.3 then
         out[s.holder] = bit.band(out[s.holder], 0xFF - CMD_JUMP)   -- and do not hop
         s.nograb, locks[s.holder] = 45, true
@@ -868,7 +907,7 @@ return function(native, fx, sound, is_solid)
         local ex, ey = lx, ly
         for _ = 1, 170 do
           local nx, ny = ex + dx * 2, ey + dy * 2
-          if is_solid(nx, ny) then break end
+          if solid_any(nx, ny) then break end
           local other = players[1 - s.holder]
           if other and not other.dead and math.abs(other.x - nx) < 5 and ny > other.y - 15 and ny < other.y + 1 then
             ex, ey = nx, ny
@@ -1003,6 +1042,51 @@ return function(native, fx, sound, is_solid)
       end
     end
 
+    -- ---------------------------------------------------------------- riding
+    -- While its holder rides the bike, the bike says where the hand is and the
+    -- pistol does the rest here: one shot per pull, dry fire, and its reload.
+    function W.start_riding()
+      local s = W.state
+      s.mode, s.reload, s.jitter, s.kick = "riding", 0, 0, 0
+    end
+
+    function W.stop_riding()
+      local s = W.state
+      s.mode, s.ride = "held", nil
+    end
+
+    function W.drop_from_ride(x, y, vx, vy)
+      local s = W.state
+      s.ride = nil
+      release(x, y, vx, vy, 15)
+      s.nograb = 30
+    end
+
+    -- hand_x, hand_y: the gun's centre; aim: degrees for a gun facing `face`.
+    function W.ride_tick(p, cmd, press, hand_x, hand_y, aim, face)
+      local s = W.state
+      s.face, s.aim = face, aim
+      s.ride = { cx = hand_x, cy = hand_y, angle = aim - s.kick * 9 }
+      s.x, s.y = hand_x, hand_y
+      s.kick = s.kick * 0.72
+      if s.kick < 0.06 then s.kick = 0 end
+      if s.flash > 0 then s.flash = s.flash - 1 end
+      if s.cool > 0 then s.cool = s.cool - 1 end
+      if s.jitter > 0 then s.jitter = s.jitter - 1 end
+      if s.reload > 0 then
+        local before = 1 - s.reload / s.reload_total
+        s.reload = s.reload - 1
+        reload_events(p, before, 1 - s.reload / s.reload_total)
+        if s.reload <= 0 then s.ammo, s.cool = settings.magazine, 4 end
+        return
+      end
+      if bit.band(press, CMD_RELOAD) ~= 0 and s.ammo < settings.magazine then
+        start_reload(p)
+      elseif bit.band(press, CMD_ATTACK) ~= 0 and s.cool <= 0 then
+        if s.ammo > 0 then fire(p) else dry_fire(p) end
+      end
+    end
+
     local function bullet_impact(b, nx, ny)
       local back = math.atan2(-b.vy, -b.vx)
       fx.burst(nx, ny, b.pellet and 4 or 12, 3.2, 8, 1, 0.9, 0.5, { from = back - 1.2, to = back + 1.2, gravity = 0.08, bounce = 0.3 })
@@ -1036,7 +1120,16 @@ return function(native, fx, sound, is_solid)
         for _ = 1, steps do                  -- sub-steps so fast rounds do not tunnel
           if not alive then break end
           local nx, ny = b.x + b.vx / steps, b.y + b.vy / steps
-          if native.mine_at(nx, ny) then
+          local wall = obstacle_at(nx, ny)
+          if wall then                       -- the tank: ricochet, damage or blow up on it
+            local result = wall.bullet_hit(b, nx, ny)
+            if result == "explode" then
+              explode(b.x, b.y, spec.crater)
+              alive = false
+            elseif result ~= "ricochet" then
+              alive = false
+            end
+          elseif native.mine_at(nx, ny) then
             native.trigger_mine(nx, ny)
             if b.rocket then explode(b.x, b.y, spec.crater) end
             alive = false
@@ -1047,6 +1140,7 @@ return function(native, fx, sound, is_solid)
             b.x, b.y = nx, ny
             for index = 0, 1 do
               local p = players[index]
+              if crew[index] then p = nil end           -- riding inside a vehicle
               if alive and b.rocket and p and not p.dead and index ~= b.owner
                  and math.abs(p.x - b.x) < 5 and b.y > p.y - 15 and b.y < p.y + 1 then
                 explode(b.x, b.y, spec.crater)
@@ -1123,6 +1217,7 @@ return function(native, fx, sound, is_solid)
 
   return {
     new = new, rotate = rotate, tick_world = tick_world, reset_world = reset_world, crater = crater,
-    update_locks = update_locks,
+    update_locks = update_locks, explode_at = explode_at, crew = crew, obstacles = obstacles, vehicles = vehicles,
+    request_freeze = request_freeze, take_freeze = take_freeze, solid_any = solid_any,
   }
 end

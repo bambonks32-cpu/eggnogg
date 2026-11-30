@@ -17,19 +17,26 @@ local fx = mod.dofile("lib/fx.lua")
 local sound = mod.dofile("lib/sound.lua")
 local function is_solid(x, y) return mod.game.is_solid(x, y) end
 local weapons_lib = mod.dofile("lib/weapon.lua")(native, fx, sound, is_solid)
+local tank_lib = mod.dofile("lib/tank.lua")(native, fx, sound, is_solid, weapons_lib)
+local bike_lib = mod.dofile("lib/bike.lua")(native, fx, sound, is_solid, weapons_lib)
 local draw = mod.dofile("lib/draw.lua")(fx)
 
 -- At load time these usually return nil with "waiting for graphics atlas rebuild":
 -- the sheet is registered and becomes drawable once the game rebuilds its atlas.
-for id, path in pairs({ ak = "assets/ak47.png", akbody = "assets/body.png" }) do
-  local sheet, err = mod.assets.load_spritesheet(id, path, { cell_w = 16, cell_h = 16 })
+local SHEETS = {
+  ak = { "assets/ak47.png", 16, 16 }, akbody = { "assets/body.png", 16, 16 }, tank = { "assets/tank.png", 80, 48 },
+  bike = { "assets/bike.png", 48, 32 },
+}
+for id, sheet_info in pairs(SHEETS) do
+  local path = sheet_info[1]
+  local sheet, err = mod.assets.load_spritesheet(id, path, { cell_w = sheet_info[2], cell_h = sheet_info[3] })
   if not sheet and not tostring(err):find("waiting", 1, true) then
     mod.warn("could not load " .. path .. ": " .. tostring(err))
   end
 end
 
 local CONFIG_KEYS = {
-  enabled = true, ak47 = true, shotgun = true, g17 = true, sniper = true, rpg = true, grenade = true,
+  enabled = true, ak47 = true, shotgun = true, g17 = true, sniper = true, rpg = true, grenade = true, tank = true, bike = true,
   max_weapons = 3, grenade_fuse_seconds = 5,
   magazine = 8, fire_ticks = 15, reload_ticks = 60, bullet_speed = 7.0,
   drop_min_seconds = 5, drop_max_seconds = 15, drop_anywhere = false,
@@ -110,7 +117,7 @@ end
 -- Config switch -> weapon kind, in drop-table order.
 local KINDS = {
   { "ak47", "ak" }, { "shotgun", "shotgun" }, { "g17", "g17" },
-  { "sniper", "sniper" }, { "rpg", "rpg" }, { "grenade", "grenade" },
+  { "sniper", "sniper" }, { "rpg", "rpg" }, { "grenade", "grenade" }, { "tank", "tank" }, { "bike", "bike" },
 }
 local drop_timer, drop_cfg = 0, nil
 
@@ -126,8 +133,29 @@ local function start_match_state()
   fx.clear()
   weapons_lib.reset_world()
   weapons = {}
+  local obstacles = weapons_lib.obstacles
+  for i = #obstacles, 1, -1 do obstacles[i] = nil end
+  for i = #weapons_lib.vehicles, 1, -1 do weapons_lib.vehicles[i] = nil end
+  weapons_lib.crew[0], weapons_lib.crew[1] = false, false
+  weapons_lib.take_freeze()
   for _, entry in ipairs(KINDS) do
-    if cfg[entry[1]] then
+    if cfg[entry[1]] and entry[2] == "tank" then
+      local tank = tank_lib.new({ drop_anywhere = cfg.drop_anywhere }, is_armed)
+      weapons[#weapons + 1] = tank
+      obstacles[#obstacles + 1] = tank             -- bullets, blasts and thrown weapons hit it
+    elseif cfg[entry[1]] and entry[2] == "bike" then
+      -- The G-17 its rider is holding, if any: it can be fired while riding.
+      local function find_g17(index)
+        for i = 1, #weapons do
+          if weapons[i].kind == "g17" and weapons[i].holds(index) then return weapons[i] end
+        end
+        return nil
+      end
+      local bike = bike_lib.new({ drop_anywhere = cfg.drop_anywhere }, is_armed, find_g17)
+      weapons[#weapons + 1] = bike
+      obstacles[#obstacles + 1] = bike             -- (only so blasts can toss it)
+      weapons_lib.vehicles[#weapons_lib.vehicles + 1] = bike
+    elseif cfg[entry[1]] then
       local settings = { bullet_speed = cfg.bullet_speed, drop_anywhere = cfg.drop_anywhere }
       if entry[2] == "ak" then                -- the AK's numbers are the ones exposed in the options
         settings.magazine, settings.fire_ticks, settings.reload_ticks = cfg.magazine, cfg.fire_ticks, cfg.reload_ticks
@@ -208,7 +236,12 @@ mod.on_tick(function()
   if dev and dev.drop and match_tick == dev.drop.tick then
     local n = 0
     for i = 1, #weapons do
-      if not dev.drop.kind or dev.drop.kind == weapons[i].kind or dev.drop.kind == "all" then
+      local wanted = dev.drop.kind
+      local match = not wanted or wanted == weapons[i].kind or wanted == "all"
+      if type(wanted) == "table" then
+        for _, k in ipairs(wanted) do if k == weapons[i].kind then match = true end end
+      end
+      if match then
         weapons[i].force_drop(players[0].x + (dev.drop.offset or 0) + n * (dev.drop.spacing or 0))
         n = n + 1
       end
@@ -219,6 +252,20 @@ mod.on_tick(function()
   weapons_lib.update_locks(cmds)
   if dev and dev.sword and dev.sword.tick == match_tick then   -- a rapier on the floor, for pickup tests
     native.spawn_sword(players[0], players[0].x + (dev.sword.offset or 0), players[0].y - 1, 0, 0)
+  end
+  if dev and dev.teleport then                           -- put a player just above the tank's hatch, or on its deck
+    for _, tp in ipairs(dev.teleport) do
+      if tp.tick == match_tick then
+        for i = 1, #weapons do
+          local s = weapons[i].state
+          if weapons[i].kind == "tank" and s.mode == "active" and players[tp.player] then
+            local x, y = weapons[i].to_world(tp.deck and (tp.dx or 0) * s.face or -4, tp.deck and -28 or -42)
+            native.set_position(players[tp.player].ptr, x, y)
+            native.set_velocity(players[tp.player].ptr, 0, 0.5)
+          end
+        end
+      end
+    end
   end
   if dev and dev.craters then                           -- scripted holes, for testing map damage
     for _, c in ipairs(dev.craters) do
@@ -234,8 +281,9 @@ mod.on_tick(function()
       s.hitstop = 0
     end
   end
+  freeze = math.max(freeze, weapons_lib.take_freeze())
   weapons_lib.tick_world()
-  fx.update(is_solid)
+  fx.update(weapons_lib.solid_any)
   if freeze > 0 then mod.game.block_next_tick(true) end   -- the freeze starts with the next tick
 
   for index = 0, 1 do
@@ -253,8 +301,10 @@ mod.on_tick(function()
     local parts = {}
     for i = 1, #weapons do
       local s = weapons[i].state
-      if s.mode ~= "hidden" then parts[#parts + 1] = ("%s:%s h=%s ammo=%d rl=%d shots=%d aim=%.0f at(%.0f,%.0f)"):format(
-        weapons[i].kind, s.mode, tostring(s.holder), s.ammo, s.reload, #s.bullets, s.aim, s.x, s.y) end
+      if s.mode ~= "hidden" then parts[#parts + 1] = ("%s:%s h=%s ammo=%d rl=%d shots=%d aim=%.0f at(%.0f,%.0f)%s"):format(
+        weapons[i].kind, s.mode, tostring(s.holder), s.ammo, s.reload, #s.bullets, s.aim, s.x, s.y,
+        (s.tilt and (" tilt=%.1f hp=%d"):format(s.tilt, s.hp) or "") ..
+        (s.sf and (" ang=%.0f vx=%.1f gr=%s j=%d sf=%.1f sr=%.1f"):format(s.angle, s.vx, tostring(s.grounded), s.jumps, s.sf, s.sr) or "")) end
     end
     mod.log(("t=%d %s | p0=(%.0f,%.0f v%.1f,%.1f s%d f%d c%x) p1=(%.0f,%.0f s%d)"):format(match_tick, table.concat(parts, " ; "),
       players[0].x, players[0].y, players[0].vx, players[0].vy, players[0].state, players[0].sprite, cmds[0],
