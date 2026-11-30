@@ -114,7 +114,6 @@ return function(native, fx, sound, is_solid, lib)
       s.sr, s.sf = 2, 1.5                        -- the bike sinks under the rider
       s.hum, s.aim = 6, 0
       fx.dust(s.x, s.y, 6)
-      sound.play("bike_rev", 0.6)
     end
 
     -- Thrown off: a botched landing or a crash.
@@ -216,7 +215,6 @@ return function(native, fx, sound, is_solid, lib)
           s.vx = math.max(-MAX_SPEED, math.min(MAX_SPEED, s.vx + dir * ACCEL))
           accel = math.abs(s.vx) - before
           s.srv = s.srv + accel * 2.5              -- accelerating squats the rear
-          if before < 0.8 and math.abs(s.vx) >= 0.8 then sound.play("bike_rev", 0.45) end
           if s.age % 3 == 0 then fx.dust(select(1, wheels_x()), s.y, 1) end
         else
           s.vx = s.vx * 0.985

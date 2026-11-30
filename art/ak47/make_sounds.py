@@ -391,12 +391,6 @@ def make(out):
         save(out / f"bike_low{take + 1}.wav", render(grain, motor(84, 0.06, 0.28, take)), 0.6)
         save(out / f"bike_mid{take + 1}.wav", render(grain, motor(118, 0.07, 0.36, take)), 0.6)
         save(out / f"bike_high{take + 1}.wav", render(grain, motor(156, 0.08, 0.45, take)), 0.6)
-    def bike_rev(t, i):
-        f = 70 + 120 * min(1.0, t / 0.4) ** 1.2
-        env = min(1.0, t / 0.03) * math.exp(-max(0, t - 0.3) * 7)
-        return env * (0.6 * math.sin(2 * math.pi * f * t) + 0.2 * math.sin(2 * math.pi * 2 * f * t) +
-                      0.05 * math.sin(2 * math.pi * 6 * f * t) + 0.12 * held_noise(i, 8))
-    save(out / "bike_rev.wav", render(0.6, bike_rev), 0.6)
     def bike_jump(t, i):
         boing = 0.6 * math.sin(2 * math.pi * (140 + 220 * t) * t) * math.exp(-t * 12)
         whoosh = 0.35 * held_noise(i, max(2, int(8 - 20 * t))) * math.sin(math.pi * min(1.0, t / 0.25))
