@@ -23,10 +23,10 @@ stop the native punch) was dropped; it is in the git history before this file's 
 | How many | One AK per match. It stays all match and changes hands. |
 | Arrival | Random time, in the current room or a neighbour (anywhere, with `drop_anywhere`). A warning first, then it falls in. |
 | Indicator | Built like the game's GO arrow, labelled "AK". On the screen edge nearest the gun, at the gun's own height. Hovers over the gun when it is on screen. |
-| Pickup | Like a rapier: duck on it (down + jump) or slide over it (down held while moving), empty-handed. Walking over it does nothing. |
+| Pickup | Exactly like a rapier: down + jump on it (duck, or slide when running), empty-handed and not already holding a gun. Running over it, even with down held, does nothing. Sound: the game's sword ring pitched down plus a rack. No sparkles. |
 | Hold | At the hip, both hands on the gun: hip fire. While a player holds the gun the mod hides the game's body and draws its own arm-less body frames, then draws the arms pixel by pixel from the shoulders to the gun. The grip is pinned to a whole-pixel hand position on every body frame, so the gun sits on the body's pixel grid and moves with the run cycle. |
-| Fire | Full auto while attack is held, 4 shots per second. The holder cannot punch; every other input goes to the game untouched, so movement and wall jumps work as with a rapier. |
-| Aim | Up / down: diagonal up, forward, diagonal down. |
+| Fire | AK: full auto while attack is held, 4 shots per second. The holder cannot punch; every other input goes to the game untouched. Recoil pushes the shooter away from where the barrel points, so firing straight down lifts them: a full magazine is a short flight. |
+| Aim | Up: diagonal up. Down: straight down. The gun swings toward the target angle (about 11 degrees per tick), like a rapier changing height, and can fire at any point of the swing; the bullet leaves the barrel at the gun's current angle. |
 | Bullets | Fast visible tracers. One bullet kills. Swords do not block them. |
 | Ammo | 8 rounds. **No ammo counter.** Pulling the trigger when empty dry-fires: the gun rattles, clicks and smokes. |
 | Reload | Manual, on its own key per player (default R for player 1, / for player 2; rebindable). About 1 second, acted out by the character: the body hunches over the gun, the near arm goes to the hip, carries a magazine up into the gun, racks the bolt and returns to the grip. |
@@ -34,6 +34,7 @@ stop the native punch) was dropped; it is in the git history before this file's 
 | Pixel grid | The armed player is drawn at whole game-pixel positions, and the body, gun and arms all go through one rounded world-to-screen transform, so they share a single grid that matches the floor tiles. Particles, tracers, casings and a resting gun snap to the same grid; recoil and the pickup pop settle to exactly zero. Measured in screenshots: every edge of the body, gun and arms falls on the same 4-screen-pixel phase. |
 | Throw | Attack during a reload throws the gun. A thrown gun stuns and knocks back; it never kills. |
 | Losing it | Put down with down + jump while standing still; dropped on death; fumbled if touched while reloading; dropped on picking up a sword; thrown. Still to do: knocked out by a punch, kick or sword strike. |
+| Shotgun | Double barrel, 2 shells, one per trigger pull. 8 pellets in a 16-degree spread that reach about a third of a room. Heavy recoil (one blast straight down is a big jump). Break-open reload of both shells, 1.4x the AK's reload time. Drops on its own timer; a player holds one gun at a time, and putting one down on top of the other swaps them. |
 | Bullets also hit | Mines (detonate), loose swords (knocked away), corpses (shoved). |
 
 Tunables are in `mods/ak47/config.cfg` and appear in Options → Mods → AK-47.

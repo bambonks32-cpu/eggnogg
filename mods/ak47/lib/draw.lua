@@ -1,7 +1,8 @@
 -- Everything the AK-47 mod puts on screen. Drawn every frame on top of the game,
 -- in world space, at the game's own pixel scale.
 
-return function(weapon, fx)
+return function(fx)
+  local weapon                           -- the gun currently being drawn (set per gun in D.frame)
   local D = {}
   local cam, sw, sh, scale = nil, 960, 640, 4
   local frame = 0
@@ -185,10 +186,10 @@ return function(weapon, fx)
     end
 
     local mag_out = progress ~= nil and progress < 0.55
-    cell(mag_out and 1 or 0, q.cx, q.cy, q.face, q.angle, 1 + s.pop * 0.5)
+    cell(mag_out and weapon.spec.cell_open or weapon.spec.cell, q.cx, q.cy, q.face, q.angle)
 
     if s.flash > 0 and s.flash_x then
-      local aim = s.aim * 45
+      local aim = s.flash_angle or 0
       local ox, oy = weapon.rotate(4, 0, q.face, aim)
       cell(s.flash >= 2 and 4 or 5, s.flash_x + ox, s.flash_y + oy, q.face, aim)
     end
@@ -234,7 +235,7 @@ return function(weapon, fx)
     hx, hy = arm(q.sx - 2, q.sy + 1, hx, hy, true, true)
     if carrying then
       local mx, my = world(hx, hy)
-      cell(2, mx, my - 1.5, q.face, q.angle)
+      cell(weapon.spec.cell_item, mx, my - 1.5, q.face, q.angle)
     end
   end
 
@@ -245,6 +246,9 @@ return function(weapon, fx)
   -- "AK" in chunky 5x7 letters, drawn as blocks so the size is exact.
   local LETTER_A = { ".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#" }
   local LETTER_K = { "#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#" }
+  local LETTER_S = { ".####", "#....", "#....", ".###.", "....#", "....#", "####." }
+  local LETTER_G = { ".####", "#....", "#....", "#.###", "#...#", "#...#", ".###." }
+  local LETTERS = { A = LETTER_A, K = LETTER_K, S = LETTER_S, G = LETTER_G }
 
   local function letter(rows, x, y, unit)
     for row = 1, 7 do
@@ -259,8 +263,9 @@ return function(weapon, fx)
 
   local function arrow_text(x, y, height)                -- centred on x, y
     local unit = height / 7
-    letter(LETTER_A, x - 5.5 * unit, y - 3.5 * unit, unit)
-    letter(LETTER_K, x + 0.5 * unit, y - 3.5 * unit, unit)
+    local label = weapon.spec.label
+    letter(LETTERS[label:sub(1, 1)], x - 5.5 * unit, y - 3.5 * unit, unit)
+    letter(LETTERS[label:sub(2, 2)], x + 0.5 * unit, y - 3.5 * unit, unit)
   end
 
   local function go_arrow(x, y, dir, k, r, g, b)       -- horizontal, centred on x, y
@@ -302,21 +307,44 @@ return function(weapon, fx)
     end
   end
 
-  function D.frame(players)
-    local s = weapon.state
-    if not s or not D.begin() then return end
-    mod.ui.begin_overlay()
-    if s.mode == "loose" then
-      cell(0, s.x, s.y, s.face, s.angle)
-    elseif s.mode == "held" then
-      local p = players[s.holder]
-      if p and not p.dead then
-        draw_held(s, p)
+  -- Pellets are single hot pixels with a one-pixel tail; bullets are tracers.
+  local function draw_shots(s)
+    for i = 1, #s.bullets do
+      local b = s.bullets[i]
+      if b.pellet then
+        pixel(b.x - b.vx * 0.3, b.y - b.vy * 0.3, 1, 1, 0.55, 0)
+        pixel(b.x, b.y, 1, 1, 1, 0.7)
+      else
+        cell(3, b.x, b.y, b.face, b.angle)
       end
     end
-    draw_bullets(s)
+  end
+
+  function D.frame(players, weapons)
+    if not D.begin() then return end
+    mod.ui.begin_overlay()
+    for i = 1, #weapons do
+      weapon = weapons[i]
+      local s = weapon.state
+      if s.mode == "loose" then
+        cell(weapon.spec.cell, s.x, s.y, s.face, s.angle)
+      end
+      draw_shots(s)
+    end
     draw_particles()
-    if s.mode == "loose" or s.mode == "warning" then draw_indicator(s) end
+    for i = 1, #weapons do                              -- holders last: their arms flush the batch
+      weapon = weapons[i]
+      local s = weapon.state
+      if s.mode == "held" then
+        local p = players[s.holder]
+        if p and not p.dead then draw_held(s, p) end
+      end
+    end
+    for i = 1, #weapons do
+      weapon = weapons[i]
+      local s = weapon.state
+      if s.mode == "loose" or s.mode == "warning" then draw_indicator(s) end
+    end
     mod.ui.end_overlay()
   end
 

@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from PIL import Image
 
-CELL, COLS, ROWS = 16, 8, 1
+CELL, COLS, ROWS = 16, 8, 2
 PALETTE = {
     ".": (0, 0, 0, 0),
     "W": (255, 255, 255, 255),   # bright metal
@@ -53,6 +53,16 @@ CELLS = {
     5: grid({7: "......YWY.......", 8: ".....OYWWWY.....", 9: "......YWY......."}),  # muzzle flash, small
     6: grid({8: ".......YO......."}),                # spent casing
 }
+
+CELLS.update({
+    # 8: double-barrel shotgun, facing right (grip in the same place as the AK's)
+    8: grid({6: "..OOwWWWWWWWWWWW", 7: "OOOOwwwwwwwwwwwg", 8: "ROO.O..YYO......", 9: "R...R..........."}),
+    # 9: broken open for reloading: the barrels hinge down
+    9: grid({6: "..OO............", 7: "OOOOww..........", 8: "ROO.O.wWWW......", 9: "R...R..YYwWWWW..",
+             10: "...........wwww."}),
+    # 10: shotgun shell
+    10: grid({8: ".......RRY......"}),
+})
 
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "mods/ak47/assets/ak47.png"

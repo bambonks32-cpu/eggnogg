@@ -42,6 +42,11 @@ def make(out):
          1.6 * held_noise(i, 2) * math.exp(-t * 38) +
          1.1 * held_noise(i, 9) * math.exp(-t * 16) +
          1.3 * math.sin(2 * math.pi * (150 - 380 * t) * t) * math.exp(-t * 20)), 1.5)
+    # Shotgun blast: longer, lower and fuller than the AK.
+    save(out / "blast.wav", render(0.34, lambda t, i:
+         1.8 * held_noise(i, 3) * math.exp(-t * 22) +
+         1.4 * held_noise(i, 14) * math.exp(-t * 9) +
+         1.6 * math.sin(2 * math.pi * (110 - 190 * t) * t) * math.exp(-t * 11)), 1.6)
     # Magazine out: one dull clack.
     save(out / "mag_out.wav", render(0.07, lambda t, i:
          held_noise(i, 5) * math.exp(-t * 70) + 0.6 * square(t, 420) * math.exp(-t * 90)))
