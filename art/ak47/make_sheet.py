@@ -57,9 +57,11 @@ CELLS = {
 CELLS.update({
     # 8: double-barrel shotgun, facing right (grip in the same place as the AK's)
     8: grid({6: "..OOwWWWWWWWWWWW", 7: "OOOOwwwwwwwwwwwg", 8: "ROO.O..YYO......", 9: "R...R..........."}),
-    # 9: broken open for reloading: the barrels hinge down
-    9: grid({6: "..OO............", 7: "OOOOww..........", 8: "ROO.O.wWWW......", 9: "R...R..YYwWWWW..",
-             10: "...........wwww."}),
+    # 9: the stock half on its own (the part that stays in the hands when it is open)
+    9: grid({6: "..OO............", 7: "OOOO............", 8: "ROO.O...........", 9: "R...R..........."}),
+    # 11: the barrel half on its own, in the same place as in cell 8. It is drawn
+    # rotated about the hinge (between columns 3 and 4, under the barrels).
+    11: grid({6: "....wWWWWWWWWWWW", 7: "....wwwwwwwwwwwg", 8: ".......YYO......"}),
     # 10: shotgun shell
     10: grid({8: ".......RRY......"}),
 })

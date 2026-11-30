@@ -187,10 +187,20 @@ return function(fx)
 
     local mag_out = progress ~= nil and progress < 0.55
     local step, step_t = weapon.shell_step()
-    if step then                                       -- shotgun: open from just after the break until it snaps shut
-      mag_out = not (step == "open" and step_t < 0.4) and not (step == "close" and step_t > 0.6)
+    local hinge = weapon.hinge_angle and weapon.hinge_angle() or 0
+    if weapon.spec.cell_barrels and hinge > 0 then
+      -- Broken open: the stock half stays in the hands and the barrel half is
+      -- drawn rotated about the hinge.
+      local spec = weapon.spec
+      cell(spec.cell_open, q.cx, q.cy, q.face, q.angle)
+      local hx0, hy0 = weapon.rotate(spec.hinge_x, spec.hinge_y, q.face, q.angle)
+      local bx0, by0 = weapon.rotate(-spec.hinge_x, -spec.hinge_y, q.face, q.angle + hinge)
+      cell(spec.cell_barrels, q.cx + hx0 + bx0, q.cy + hy0 + by0, q.face, q.angle + hinge)
+    elseif weapon.spec.cell_barrels then
+      cell(weapon.spec.cell, q.cx, q.cy, q.face, q.angle)
+    else
+      cell(mag_out and weapon.spec.cell_open or weapon.spec.cell, q.cx, q.cy, q.face, q.angle)
     end
-    cell(mag_out and weapon.spec.cell_open or weapon.spec.cell, q.cx, q.cy, q.face, q.angle)
 
     if s.flash > 0 and s.flash_x then
       local aim = s.flash_angle or 0
@@ -213,7 +223,7 @@ return function(fx)
       -- Shotgun: for every shell the hand goes to the hip, brings a shell up to
       -- the open breech, and pushes it home; then the gun is snapped shut.
       local hip_x, hip_y = q.sx - 3, q.gy - 1
-      local breech_x, breech_y = on_gun(2, -1)
+      local breech_x, breech_y = on_gun(1, -1)             -- the open breech, at the hinge
       local function between(ax, ay, bx2, by2, t)
         t = math.max(0, math.min(1, t))
         return round(ax + (bx2 - ax) * t), round(ay + (by2 - ay) * t)

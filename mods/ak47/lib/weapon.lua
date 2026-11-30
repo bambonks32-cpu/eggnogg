@@ -49,7 +49,8 @@ return function(native, fx, sound, is_solid)
     shotgun = {
       label = "SG", auto = false, pellets = 8, spread = 16, life = 18,
       recoil = 2.6, lift = 4.6, kick = 1.6, shake = 5, shot = "blast",
-      cell = 8, cell_open = 9, cell_item = 10, casing_on_fire = false, reload_tilt = -14,
+      cell = 8, cell_open = 9, cell_item = 10, casing_on_fire = false, reload_tilt = 0,
+      cell_barrels = 11, hinge_x = -4, hinge_y = 0,   -- hinge, relative to the sprite centre
       -- Shells go in one at a time: open, then this many ticks per shell, then close.
       shell_ticks = 45, open_ticks = 15, close_ticks = 15,
     },
@@ -99,6 +100,22 @@ return function(native, fx, sound, is_solid)
       local s = W.state
       if s.reload <= 0 then return nil end
       return 1 - s.reload / s.reload_total
+    end
+
+    -- How far the barrels are folded down, in degrees (0 = shut, 90 = fully open).
+    -- They swing down as the gun is broken open, stay down while shells go in,
+    -- and are slammed shut in the last few ticks.
+    function W.hinge_angle()
+      local s = W.state
+      if s.reload <= 0 or not spec.cell_barrels then return 0 end
+      local elapsed = s.reload_total - s.reload
+      if elapsed < spec.open_ticks then
+        local t = elapsed / spec.open_ticks
+        return 90 * (1 - (1 - t) * (1 - t))                  -- fast at first, easing in
+      end
+      if s.reload <= 6 then return 0 end                      -- shut
+      if s.reload <= 10 then return 90 * (s.reload - 6) / 4 end   -- the slam: 90 degrees in 4 ticks
+      return 90
     end
 
     -- Shell-by-shell reload (shotgun): which step is playing and how far along.
@@ -421,9 +438,12 @@ return function(native, fx, sound, is_solid)
             s.kick, s.dip = 0.4, 5
             sound.play("mag_in", 0.9)
           end
-          if s.reload == spec.close_ticks - 6 then          -- snap it shut
-            s.kick, s.dip = 1, 5
+          if s.reload == 6 then                             -- slammed shut, with force
+            s.kick, s.dip = 1.6, 6
+            native.shake(1.6 * fx.shake_scale, 0.8)
+            fx.dust(s.x, s.y, 4)
             sound.play("bolt", 1)
+            sound.play("thud", 0.6)
           end
           if s.reload <= 0 then s.cool = 4 end
           return
