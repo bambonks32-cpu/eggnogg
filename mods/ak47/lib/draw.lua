@@ -209,10 +209,16 @@ return function(fx)
     end
 
     -- Far arm first: sprites are drawn over plain pixels, so it ends up behind
-    -- the body and gun with only the hand showing under the handguard.
-    -- Thin, because it is on the far side.
-    local fx2, fy2 = on_gun(5, 0)
-    arm(q.sx + 1, q.sy + 1, fx2, fy2, true, false)
+    -- the body and gun, with its hand under the fore-end. Same build as the near arm.
+    -- While the shotgun is open that hand moves to the grip instead and keeps
+    -- hold of the gun (drawn later, in front) so the other hand is free to load.
+    local holding = step ~= nil
+    if not holding then
+      local fore = math.rad(q.angle)
+      local fx2 = q.gx + round(4 * math.cos(fore) - 1 * math.sin(fore))
+      local fy2 = q.gy + round(4 * math.sin(fore) + 1 * math.cos(fore))
+      arm(q.sx + 1, q.sy + 1, fx2, fy2, true, true)
+    end
 
     -- Near arm, on top of everything: normally shoulder -> grip. During a
     -- reload it acts the whole thing out: down to the hip for a magazine, up
@@ -271,6 +277,7 @@ return function(fx)
     -- The shoulder sits one row below the top of the shirt and two pixels in
     -- from the chest, so shirt shows between the head and the arm.
     mod.ui.flush()
+    if holding then arm(q.sx + 1, q.sy + 1, q.gx, q.gy, true, true) end   -- the hand that holds the gun
     hx, hy = arm(q.sx - 2, q.sy + 1, hx, hy, true, true)
     if carrying then
       local mx, my = world(hx, hy)
