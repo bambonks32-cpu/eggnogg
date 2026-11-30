@@ -3,7 +3,12 @@
 -- The look copies the game: single square pixels with gravity, plus the game's
 -- own white primitives (ring, sparkle, smoke puff) tinted and scaled.
 
-local fx = { list = {}, shake_scale = 1 }
+local fx = { list = {}, shake_scale = 1, flash_level = 0 }
+
+-- A white flash over the whole screen (0..1), fading over a few frames.
+function fx.flash(amount)
+  fx.flash_level = math.max(fx.flash_level, amount)
+end
 
 local MISC_SQUARE, MISC_SPARKLE, MISC_RING, MISC_PUFF, MISC_GLINT = 11, 10, 12, 25, 36
 
@@ -113,6 +118,6 @@ function fx.update(is_solid)
   for i = keep + 1, #list do list[i] = nil end
 end
 
-function fx.clear() fx.list = {} end
+function fx.clear() fx.list, fx.flash_level = {}, 0 end
 
 return fx

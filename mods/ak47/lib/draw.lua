@@ -79,7 +79,6 @@ return function(fx)
   -- Which cell shows the weapon as it is right now.
   local function body_cell(s, open)
     local spec = weapon.spec
-    if spec.cell_empty and s.ammo <= 0 then return spec.cell_empty end
     if spec.cell_unpinned and not s.pinned then return spec.cell_unpinned end
     if open then return spec.cell_open end
     return spec.cell
@@ -87,11 +86,20 @@ return function(fx)
 
   local function draw_weapon(s, x, y, face, degrees, open)
     local spec = weapon.spec
-    local size = (spec.grenade and s.blink > 0) and 1.3 or 1
-    cell(body_cell(s, open), x, y, face, degrees, size)
+    if spec.rocket and s.ammo > 0 then                  -- loaded: the rocket sticks out of the muzzle
+      local ox, oy = weapon.rotate(spec.rocket_x, spec.rocket_y, face, degrees)
+      cell(spec.cell_item, x + ox, y + oy, face, degrees)
+    end
+    cell(body_cell(s, open), x, y, face, degrees)      -- (drawn over the rocket's tail)
     if spec.cell_ext then                               -- the barrel half, one cell further along
       local ox, oy = weapon.rotate(16, 0, face, degrees)
       cell(spec.cell_ext, x + ox, y + oy, face, degrees)
+    end
+    if spec.grenade and s.fuse then                     -- live: a light on the fuse head, flaring on each tick
+      local ox, oy = weapon.rotate(-0.5, -1.5, face, degrees)
+      local hot = s.blink > 0
+      mod.ui.flush()
+      pixel(x + ox, y + oy, 1, 1, hot and 1 or 0.55, hot and 0.45 or 0.05, 1)
     end
   end
 
@@ -126,13 +134,6 @@ return function(fx)
     pixel(l[3] - 1, l[4] - 1, 2, 1, pulse and 0.6 or 0.15, pulse and 0.5 or 0.1, 1)
   end
 
-  local function draw_bullets(s)
-    for i = 1, #s.bullets do
-      local b = s.bullets[i]
-      cell(3, b.x, b.y, b.face, b.angle)
-    end
-  end
-
   local function colour(index, clothing)
     local c = mod.game.player_colour(index, clothing and 1 or 0)   -- 0 = skin, 1 = clothing
     if type(c) == "table" then return c[1] or 1, c[2] or 1, c[3] or 1 end
@@ -141,28 +142,43 @@ return function(fx)
 
   local function sign(v) return v > 0 and 1 or (v < 0 and -1 or 0) end
 
-  -- The armed player. While the game's own body is hidden (see main.lua) the mod
-  -- draws the body from assets/body.png, then the gun, then both arms as single
-  -- skin-coloured pixels running from the shoulders to the hands. Everything is
-  -- placed in whole pixels of the body cell, so nothing sits between pixels; only
-  -- the gun itself rotates (aim, recoil, dry-fire rattle), like the game's rapiers.
-  local function draw_held(s, p)
-    local q = weapon.pose(p)
-    local progress = weapon.reload_progress()
-    local sr, sg, sb = colour(p.index, false)
+  local function between(ax, ay, bx, by, t)
+    t = math.max(0, math.min(1, t))
+    return round(ax + (bx - ax) * t), round(ay + (by - ay) * t)
+  end
 
-    -- A pixel of the body cell (facing-right coordinates) -> world position.
-    local function world(px, py)
+  -- The mod's own body for a player: three tinted masks from assets/body.png.
+  local function draw_body(p, q)
+    local bx, by = q.left + 8, q.top + 8
+    local sx, sy = w2s(bx, by)
+    local sr, sg, sb = colour(p.index, false)
+    local cr, cg, cb = colour(p.index, true)
+    local opts = { scale = scale, flip = q.face < 0 }
+    opts.tint = { cr, cg, cb, 1 }
+    mod.ui.draw_sprite({ sheet = "akbody", index = 16 + q.column }, sx, sy, opts)
+    opts.tint = { sr, sg, sb, 1 }
+    mod.ui.draw_sprite({ sheet = "akbody", index = q.column }, sx, sy, opts)
+    opts.tint = { 0.125, 0.125, 0.125, 1 }
+    mod.ui.draw_sprite({ sheet = "akbody", index = 32 + q.column }, sx, sy, opts)
+  end
+
+  -- Arm drawing for one posed player. Everything is in whole pixels of the 16x16
+  -- body cell (facing-right coordinates, mirrored for facing left).
+  local function painter(p, q)
+    local P = {}
+    local sr, sg, sb = colour(p.index, false)
+    local spec = weapon.spec
+
+    function P.world(px, py)
       local x = q.face > 0 and (q.left + px + 0.5) or (q.left + 16 - px - 0.5)
       return x, q.top + py + 0.5
     end
-    local function dot(px, py, r, g, b)
-      local x, y = world(px, py)
-      pixel(x, y, 1, r, g, b)
+    local function dot(px, py)
+      local x, y = P.world(px, py)
+      pixel(x, y, 1, sr, sg, sb)
     end
     local function fist(px, py)                          -- 2x2, like the game's fists
-      dot(px, py, sr, sg, sb); dot(px + 1, py, sr, sg, sb)
-      dot(px, py + 1, sr, sg, sb); dot(px + 1, py + 1, sr, sg, sb)
+      dot(px, py); dot(px + 1, py); dot(px, py + 1); dot(px + 1, py + 1)
     end
 
     -- One arm segment between two joints, one pixel step at a time. A thick
@@ -174,9 +190,9 @@ return function(fx)
       if thick then if dy >= dx then wide_x = 1 else wide_y = 1 end end
       local stepx, stepy = sign(x1 - x0), sign(y1 - y0)
       local err = dx - dy
-      for _ = 0, 16 do
-        dot(x0, y0, sr, sg, sb)
-        if thick then dot(x0 + wide_x, y0 + wide_y, sr, sg, sb) end
+      for _ = 0, 24 do
+        dot(x0, y0)
+        if thick then dot(x0 + wide_x, y0 + wide_y) end
         if x0 == x1 and y0 == y1 then break end
         local e2 = 2 * err
         if e2 > -dy then err, x0 = err - dy, x0 + stepx end
@@ -188,11 +204,11 @@ return function(fx)
     -- hand, shoulder, elbow, then the pixels between them. A hand target out of
     -- reach is pulled in to full extension, so an arm never stretches.
     -- elbow_down picks which way the elbow bends.
-    local UPPER, FOREARM = 2, 2.5
-    local function arm(shoulder_x, shoulder_y, hand_x, hand_y, elbow_down, thick)
+    function P.arm(shoulder_x, shoulder_y, hand_x, hand_y, elbow_down, upper, forearm)
+      upper, forearm = upper or spec.arm_upper or 2, forearm or spec.arm_fore or 2.5
       local dx, dy = hand_x - shoulder_x, hand_y - shoulder_y
       local dist = math.sqrt(dx * dx + dy * dy)
-      local reach = UPPER + FOREARM
+      local reach = upper + forearm
       if dist > reach then
         hand_x, hand_y = round(shoulder_x + dx * reach / dist), round(shoulder_y + dy * reach / dist)
         dx, dy = hand_x - shoulder_x, hand_y - shoulder_y
@@ -200,8 +216,8 @@ return function(fx)
       end
       local elbow_x, elbow_y = shoulder_x, shoulder_y
       if dist > 0.01 then
-        local along = (UPPER * UPPER - FOREARM * FOREARM + dist * dist) / (2 * dist)
-        local off = math.sqrt(math.max(0, UPPER * UPPER - along * along))
+        local along = (upper * upper - forearm * forearm + dist * dist) / (2 * dist)
+        local off = math.sqrt(math.max(0, upper * upper - along * along))
         local mx, my = shoulder_x + dx * along / dist, shoulder_y + dy * along / dist
         local nx, ny = -dy / dist * off, dx / dist * off
         local ax, ay, bx2, by2 = mx + nx, my + ny, mx - nx, my - ny
@@ -210,136 +226,203 @@ return function(fx)
         if use_a then elbow_x, elbow_y = round(ax), round(ay) else elbow_x, elbow_y = round(bx2), round(by2) end
       end
       fist(hand_x, hand_y)                               -- 1. hand
-      dot(shoulder_x, shoulder_y, sr, sg, sb)            -- 2. shoulder
-      dot(elbow_x, elbow_y, sr, sg, sb)                  -- 3. elbow
-      segment(shoulder_x, shoulder_y, elbow_x, elbow_y, thick)   -- 4. fill between them
+      dot(shoulder_x, shoulder_y)                        -- 2. shoulder
+      dot(elbow_x, elbow_y)                              -- 3. elbow
+      segment(shoulder_x, shoulder_y, elbow_x, elbow_y, true)   -- 4. fill between them
       segment(elbow_x, elbow_y, hand_x, hand_y, false)
       return hand_x, hand_y
     end
 
     -- A point on the gun, given relative to the grip in gun space -> cell pixel.
-    local function on_gun(lx, ly)
+    function P.on_gun(lx, ly)
       local a = math.rad(q.angle)
       return q.gx + round(lx * math.cos(a) - ly * math.sin(a)), q.gy + round(lx * math.sin(a) + ly * math.cos(a))
     end
+    return P
+  end
 
-    if q.replace and q.column then
-      local bx, by = q.left + 8, q.top + 8
-      local sx, sy = w2s(bx, by)
-      local cr, cg, cb = colour(p.index, true)
-      local opts = { scale = scale, flip = q.face < 0 }
-      opts.tint = { cr, cg, cb, 1 }
-      mod.ui.draw_sprite({ sheet = "akbody", index = 8 + q.column }, sx, sy, opts)
-      opts.tint = { sr, sg, sb, 1 }
-      mod.ui.draw_sprite({ sheet = "akbody", index = q.column }, sx, sy, opts)
-      opts.tint = { 0.125, 0.125, 0.125, 1 }
-      mod.ui.draw_sprite({ sheet = "akbody", index = 16 + q.column }, sx, sy, opts)
-    end
+  -- The armed player. While the game's own body is hidden (see main.lua) the mod
+  -- draws the body from assets/body.png, then the weapon, then both arms as
+  -- skin-coloured pixels running from the shoulders to the hands. Everything is
+  -- placed in whole pixels of the body cell, so nothing sits between pixels; only
+  -- the weapon itself rotates (aim, recoil, rattle), like the game's rapiers.
+  local function draw_held(s, p)
+    local spec = weapon.spec
+    local q = weapon.pose(p)
+    local P = painter(p, q)
+    local progress = weapon.reload_progress()
+    local style = spec.reload_style
+    if q.replace and q.column then draw_body(p, q) end
 
-    local mag_out = progress ~= nil and progress < 0.55
-    local step, step_t = weapon.shell_step()
-    local hinge = weapon.hinge_angle and weapon.hinge_angle() or 0
-    if weapon.spec.grenade and not q.replace then
-      -- Mid punch or kick the game draws the body; the grenade stays in the fist.
+    local far_x, far_y = q.sx + 1, q.sy + 1             -- the far shoulder (support hand)
+    local near_x, near_y = q.sx - 2, q.sy + 1           -- the near shoulder (trigger hand)
+
+    if spec.grenade then
+      if q.replace then P.arm(far_x, far_y, q.sx, q.sy + 4, true) end     -- the free arm hangs
       draw_weapon(s, q.cx, q.cy, q.face, 0, false)
+      mod.ui.flush()
+      if q.replace then P.arm(near_x, near_y, q.gx, q.gy, s.windup <= 0, 2.5, 3) end
       return
     end
-    if weapon.spec.cell_barrels and hinge > 0 then
+
+    -- The weapon.
+    local mag_out = progress ~= nil and (
+      (style == "mag" and progress < 0.55) or
+      (style == "heavy" and progress >= 0.14 and progress < 0.56) or
+      (style == "pistol" and progress >= 0.18 and progress < 0.70))
+    local hinge = weapon.hinge_angle()
+    if spec.cell_barrels and hinge > 0 then
       -- Broken open: the stock half stays in the hands and the barrel half is
       -- drawn rotated about the hinge.
-      local spec = weapon.spec
       cell(spec.cell_open, q.cx, q.cy, q.face, q.angle)
       local hx0, hy0 = weapon.rotate(spec.hinge_x, spec.hinge_y, q.face, q.angle)
       local bx0, by0 = weapon.rotate(-spec.hinge_x, -spec.hinge_y, q.face, q.angle + hinge)
       cell(spec.cell_barrels, q.cx + hx0 + bx0, q.cy + hy0 + by0, q.face, q.angle + hinge)
     else
-      draw_weapon(s, q.cx, q.cy, q.face, q.angle, mag_out and not weapon.spec.cell_barrels)
+      draw_weapon(s, q.cx, q.cy, q.face, q.angle, mag_out)
     end
-
     if s.flash > 0 and s.flash_x then
       local aim = s.flash_angle or 0
-      local ox, oy = weapon.rotate(4, 0, q.face, aim)
-      local big = weapon.spec.flash_size
-      ox, oy = ox * big, oy * big
+      local big = spec.flash_size
+      local ox, oy = weapon.rotate(4 * big, 0, q.face, aim)
       cell(s.flash >= 2 and 4 or 5, s.flash_x + ox, s.flash_y + oy, q.face, aim, big)
     end
 
-    -- Far arm first: sprites are drawn over plain pixels, so it ends up behind
-    -- the body and gun, with its hand under the fore-end. Same build as the near arm.
-    -- While the shotgun is open that hand moves to the grip instead and keeps
-    -- hold of the gun (drawn later, in front) so the other hand is free to load.
-    local one_hand = weapon.spec.one_hand
-    local holding = step ~= nil or (one_hand and progress ~= nil)
-    if one_hand and not holding then                     -- the free arm just hangs
-      arm(q.sx + 1, q.sy + 1, q.sx, q.sy + 4, true, true)
-    elseif not holding then
-      local fx2, fy2 = on_gun(weapon.spec.fore_x, weapon.spec.fore_y)
-      arm(q.sx + 1, q.sy + 1, fx2, fy2, true, true)
+    -- Where each hand goes. By default the support hand holds the fore-end (or,
+    -- for a handgun, cups the grip) and the trigger hand holds the grip.
+    local far_hx, far_hy
+    if spec.extended then far_hx, far_hy = q.gx, q.gy + 1 else far_hx, far_hy = P.on_gun(spec.fore_x, spec.fore_y) end
+    local far_from_x, far_from_y, far_up, far_fo = far_x, far_y, nil, nil
+    local far_front = false                              -- drawn in front of the weapon
+    local hx, hy = q.gx, q.gy
+    local carry                                          -- { cell, x, y, angle }: something in the trigger hand
+
+    local function carry_item(item, angle, dy)
+      carry = { item = item, angle = angle or q.angle, dy = dy or -1.5 }
     end
 
-    -- Near arm, on top of everything: normally shoulder -> grip. During a
-    -- reload it acts the whole thing out: down to the hip for a magazine, up
-    -- into the magazine well, across to the bolt, rack, back to the grip.
-    local hx, hy = q.gx, q.gy
-    local carrying = false
+    local step, step_t = weapon.shell_step()
+    local bolt = weapon.bolt_progress()
     if step then
-      -- Shotgun: for every shell the hand goes to the hip, brings a shell up to
-      -- the open breech, and pushes it home; then the gun is snapped shut.
+      -- Shotgun: one hand keeps the gun; for every shell the other goes to the
+      -- hip, brings a shell to the open breech and pushes it home.
+      far_hx, far_hy, far_front = q.gx, q.gy, true
       local hip_x, hip_y = q.sx - 3, q.hip - 1
-      local breech_x, breech_y = on_gun(weapon.spec.load_x, weapon.spec.load_y)   -- where the round goes in
-      local function between(ax, ay, bx2, by2, t)
-        t = math.max(0, math.min(1, t))
-        return round(ax + (bx2 - ax) * t), round(ay + (by2 - ay) * t)
-      end
+      local breech_x, breech_y = P.on_gun(spec.load_x, spec.load_y)
       if step == "shell" then
-        if step_t < 0.3 then
-          hx, hy = between(breech_x, breech_y, hip_x, hip_y, step_t / 0.3)
-        elseif step_t < 0.7 then
-          hx, hy = between(hip_x, hip_y, breech_x, breech_y, (step_t - 0.3) / 0.4)
-          carrying = true
-        elseif step_t < 0.8 then
-          hx, hy = breech_x + 1, breech_y                -- push it in
-        else
-          hx, hy = breech_x, breech_y
-        end
-      elseif step == "open" then
-        hx, hy = between(q.gx, q.gy, breech_x, breech_y, step_t)
-      else
-        hx, hy = between(breech_x, breech_y, q.gx, q.gy, step_t)
-      end
-    elseif progress then
+        if step_t < 0.3 then hx, hy = between(breech_x, breech_y, hip_x, hip_y, step_t / 0.3)
+        elseif step_t < 0.7 then hx, hy = between(hip_x, hip_y, breech_x, breech_y, (step_t - 0.3) / 0.4); carry_item(spec.cell_item)
+        elseif step_t < 0.8 then hx, hy = breech_x + 1, breech_y
+        else hx, hy = breech_x, breech_y end
+      elseif step == "open" then hx, hy = between(q.gx, q.gy, breech_x, breech_y, step_t)
+      else hx, hy = between(breech_x, breech_y, q.gx, q.gy, step_t) end
+    elseif progress and style == "mag" then
       local hip_x, hip_y = q.sx - 3, q.hip - 1
-      local well_x, well_y = on_gun(weapon.spec.well_x, weapon.spec.well_y)
-      local bolt_x, bolt_y = on_gun(weapon.spec.bolt_x, weapon.spec.bolt_y)
-      local function between(ax, ay, bx2, by2, t)
-        t = math.max(0, math.min(1, t))
-        return round(ax + (bx2 - ax) * t), round(ay + (by2 - ay) * t)
+      local well_x, well_y = P.on_gun(spec.well_x, spec.well_y)
+      local bolt_x, bolt_y = P.on_gun(spec.bolt_x, spec.bolt_y)
+      local t = progress
+      if t < 0.10 then                                   -- gun tips up first
+      elseif t < 0.30 then hx, hy = between(q.gx, q.gy, hip_x, hip_y, (t - 0.10) / 0.20)
+      elseif t < 0.52 then hx, hy = between(hip_x, hip_y, well_x, well_y, (t - 0.30) / 0.22); carry_item(spec.cell_item)
+      elseif t < 0.58 then hx, hy = well_x, well_y - 1    -- slap it in
+      elseif t < 0.78 then hx, hy = between(well_x, well_y - 1, bolt_x, bolt_y, (t - 0.58) / 0.20)
+      elseif t < 0.88 then hx, hy = bolt_x - 2, bolt_y    -- rack the bolt back
+      else hx, hy = between(bolt_x, bolt_y, q.gx, q.gy, (t - 0.88) / 0.12) end
+    elseif progress and style == "heavy" then
+      -- Anti-materiel rifle: slow and heavy. Thumb the release, the magazine
+      -- drops; fetch a new one from the hip and shove it up; then work the bolt.
+      local hip_x, hip_y = q.sx - 3, q.hip - 1
+      local well_x, well_y = P.on_gun(spec.well_x, spec.well_y)
+      local bolt_x, bolt_y = P.on_gun(spec.bolt_x, spec.bolt_y)
+      local t = progress
+      if t < 0.08 then
+      elseif t < 0.14 then hx, hy = between(q.gx, q.gy, well_x, well_y, (t - 0.08) / 0.06)
+      elseif t < 0.30 then hx, hy = between(well_x, well_y, hip_x, hip_y, (t - 0.14) / 0.16)
+      elseif t < 0.50 then hx, hy = between(hip_x, hip_y, well_x, well_y + 1, (t - 0.30) / 0.20); carry_item(spec.cell_item, nil, -2)
+      elseif t < 0.56 then hx, hy = between(well_x, well_y + 1, well_x, well_y - 1, (t - 0.50) / 0.06); carry_item(spec.cell_item, nil, -2)
+      elseif t < 0.74 then hx, hy = between(well_x, well_y - 1, bolt_x, bolt_y, (t - 0.56) / 0.18)
+      elseif t < 0.80 then hx, hy = bolt_x, bolt_y - 1     -- lift the bolt
+      elseif t < 0.84 then hx, hy = between(bolt_x, bolt_y - 1, bolt_x - 3, bolt_y - 1, (t - 0.80) / 0.04)
+      elseif t < 0.88 then hx, hy = bolt_x - 3, bolt_y - 1
+      elseif t < 0.91 then hx, hy = between(bolt_x - 3, bolt_y - 1, bolt_x, bolt_y - 1, (t - 0.88) / 0.03)
+      elseif t < 0.94 then hx, hy = bolt_x, bolt_y
+      else hx, hy = between(bolt_x, bolt_y, q.gx, q.gy, (t - 0.94) / 0.06) end
+    elseif progress and style == "pistol" then
+      -- G-17: one hand keeps the pistol and thumbs the magazine out; the other
+      -- fetches a new one, pushes it up into the grip and drops the slide.
+      far_hx, far_hy, far_front = q.gx, q.gy, true
+      local hip_x, hip_y = q.sx - 3, q.hip - 1
+      local well_x, well_y = P.on_gun(spec.well_x, spec.well_y)
+      local slide_x, slide_y = P.on_gun(spec.bolt_x, spec.bolt_y)
+      local rest_x, rest_y = q.gx, q.gy + 1
+      local t = progress
+      if t < 0.20 then hx, hy = rest_x, rest_y
+      elseif t < 0.40 then hx, hy = between(rest_x, rest_y, hip_x, hip_y, (t - 0.20) / 0.20)
+      elseif t < 0.62 then hx, hy = between(hip_x, hip_y, well_x, well_y + 2, (t - 0.40) / 0.22); carry_item(spec.cell_item, nil, -2)
+      elseif t < 0.70 then hx, hy = between(well_x, well_y + 2, well_x, well_y, (t - 0.62) / 0.08); carry_item(spec.cell_item, nil, -2)
+      elseif t < 0.78 then hx, hy = between(well_x, well_y, slide_x, slide_y, (t - 0.70) / 0.08)
+      elseif t < 0.84 then hx, hy = between(slide_x, slide_y, slide_x - 2, slide_y, (t - 0.78) / 0.04)
+      else hx, hy = between(slide_x - 2, slide_y, rest_x, rest_y, (t - 0.84) / 0.10) end
+    elseif progress and style == "stand" and progress >= 0.15 and progress < 0.70 then
+      -- RPG stood on the floor: one hand steadies the tube, the other reaches
+      -- up and pushes a new rocket into the muzzle.
+      local mz_x, mz_y = P.on_gun(spec.muzzle_x - spec.grip_x, spec.muzzle_y - spec.grip_y)
+      local tube_x, tube_y = P.on_gun(-2.5, -1.5)
+      local fore_x, fore_y = P.on_gun(spec.fore_x, spec.fore_y)
+      hx, hy = tube_x, tube_y                            -- the trigger hand steadies the tube
+      far_from_x, far_from_y, far_up, far_fo, far_front = q.sx + 1, q.sy, spec.reach_upper, spec.reach_fore, true
+      local hip_x, hip_y = q.sx - 2, q.hip
+      local above_x, above_y = mz_x, mz_y - 4
+      local t = progress
+      if t < 0.30 then far_hx, far_hy = between(fore_x, fore_y, hip_x, hip_y, (t - 0.15) / 0.15)
+      elseif t < 0.52 then far_hx, far_hy = between(hip_x, hip_y, above_x, above_y, (t - 0.30) / 0.22)
+      elseif t < 0.56 then far_hx, far_hy = above_x, above_y
+      elseif t < 0.62 then far_hx, far_hy = between(above_x, above_y, mz_x, mz_y, (t - 0.56) / 0.06)
+      else far_hx, far_hy = between(mz_x, mz_y, fore_x, fore_y, (t - 0.62) / 0.08) end
+      if t >= 0.30 and t < 0.62 then
+        local rx, ry = P.world(far_hx, far_hy)
+        carry = { item = spec.cell_item, x = rx + q.face * 0.5, y = ry - 2, angle = -90 }
       end
-      if progress < 0.10 then                            -- gun tips up first
-      elseif progress < 0.30 then
-        hx, hy = between(q.gx, q.gy, hip_x, hip_y, (progress - 0.10) / 0.20)
-      elseif progress < 0.52 then                        -- bring the magazine up
-        hx, hy = between(hip_x, hip_y, well_x, well_y, (progress - 0.30) / 0.22)
-        carrying = true
-      elseif progress < 0.58 then                        -- slap it in
-        hx, hy = well_x, well_y - 1
-      elseif progress < 0.78 then
-        hx, hy = between(well_x, well_y - 1, bolt_x, bolt_y, (progress - 0.58) / 0.20)
-      elseif progress < 0.88 then                        -- rack the bolt back
-        hx, hy = bolt_x - 2, bolt_y
-      else
-        hx, hy = between(bolt_x, bolt_y, q.gx, q.gy, (progress - 0.88) / 0.12)
-      end
+    elseif bolt then
+      -- Working the bolt: up, back (out flies the case), forward, down, and back
+      -- to the grip.
+      local bolt_x, bolt_y = P.on_gun(spec.bolt_x, spec.bolt_y)
+      local t = bolt
+      if t < 0.20 then hx, hy = between(q.gx, q.gy, bolt_x, bolt_y, t / 0.20)
+      elseif t < 0.30 then hx, hy = bolt_x, bolt_y - 1
+      elseif t < 0.45 then hx, hy = between(bolt_x, bolt_y - 1, bolt_x - 3, bolt_y - 1, (t - 0.30) / 0.15)
+      elseif t < 0.55 then hx, hy = bolt_x - 3, bolt_y - 1
+      elseif t < 0.65 then hx, hy = between(bolt_x - 3, bolt_y - 1, bolt_x, bolt_y - 1, (t - 0.55) / 0.10)
+      elseif t < 0.75 then hx, hy = bolt_x, bolt_y
+      else hx, hy = between(bolt_x, bolt_y, q.gx, q.gy, (t - 0.75) / 0.25) end
     end
-    -- The shoulder sits one row below the top of the shirt and two pixels in
-    -- from the chest, so shirt shows between the head and the arm.
+
+    -- Far arm first: sprites are drawn over plain pixels, so unless it is doing
+    -- something in front it ends up behind the body and weapon.
+    if not far_front then P.arm(far_from_x, far_from_y, far_hx, far_hy, true, far_up, far_fo) end
     mod.ui.flush()
-    if holding then arm(q.sx + 1, q.sy + 1, q.gx, q.gy, true, true) end   -- the hand that holds the gun
-    hx, hy = arm(q.sx - 2, q.sy + 1, hx, hy, true, true)
-    if carrying then
-      local mx, my = world(hx, hy)
-      cell(weapon.spec.cell_item, mx, my - 1.5, q.face, q.angle)
+    if far_front then P.arm(far_from_x, far_from_y, far_hx, far_hy, true, far_up, far_fo) end
+    hx, hy = P.arm(near_x, near_y, hx, hy, true)
+    if carry then
+      local x, y = carry.x, carry.y
+      if not x then
+        x, y = P.world(hx, hy)
+        y = y + carry.dy
+      end
+      cell(carry.item, x, y, q.face, carry.angle)
     end
+  end
+
+  -- A grenade thrower's follow-through: the throwing arm out in front.
+  local function draw_follow(s, p)
+    local q = weapon.follow_pose(p)
+    if not q.column then return end
+    local P = painter(p, q)
+    draw_body(p, q)
+    P.arm(q.sx + 1, q.sy + 1, q.sx, q.sy + 4, true)
+    mod.ui.flush()
+    local reach = q.t > 0.5 and 5 or 3
+    P.arm(q.sx - 2, q.sy + 1, q.sx + reach, q.sy + 2, true, 2.5, 3)
   end
 
   -- "AK" indicator built the way the game builds its GO arrow: the white arrow
@@ -459,6 +542,8 @@ return function(fx)
       if s.mode == "held" then
         local p = players[s.holder]
         if p and not p.dead then draw_held(s, p) end
+      elseif s.follow > 0 and weapon.replaces_body(s.follow_index, players[s.follow_index]) then
+        draw_follow(s, players[s.follow_index])
       end
     end
     for i = 1, #weapons do
@@ -467,6 +552,12 @@ return function(fx)
       draw_laser(s)
       -- No arrow over a live grenade: nobody should be told to go and get that.
       if (s.mode == "loose" and not s.fuse) or s.mode == "warning" then draw_indicator(s) end
+    end
+    if fx.flash_level > 0.02 then                       -- big hits whiten the whole screen for a moment
+      mod.ui.rect(0, 0, sw, sh, 1, 1, 1, fx.flash_level)
+      fx.flash_level = fx.flash_level * 0.62
+    else
+      fx.flash_level = 0
     end
     mod.ui.end_overlay()
   end

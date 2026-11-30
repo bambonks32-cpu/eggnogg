@@ -30,7 +30,7 @@ end
 
 local CONFIG_KEYS = {
   enabled = true, ak47 = true, shotgun = true, g17 = true, sniper = true, rpg = true, grenade = true,
-  max_weapons = 3,
+  max_weapons = 3, grenade_fuse_seconds = 5,
   magazine = 8, fire_ticks = 15, reload_ticks = 60, bullet_speed = 7.0,
   drop_min_seconds = 5, drop_max_seconds = 15, drop_anywhere = false,
   screen_shake = 1.0, sound_volume = 0.8,
@@ -75,6 +75,7 @@ bind_first("reload_p1", "Player 1 reload", { "r" })
 bind_first("reload_p2", "Player 2 reload", { "/", "slash", "l" })
 
 local in_match, match_tick, frames = false, 0, 0
+local freeze = 0                             -- freeze-frame ticks left (big hits)
 local last_cmd = { [0] = 0, [1] = 0 }
 local players = {}
 local weapons = {}
@@ -130,13 +131,15 @@ local function start_match_state()
       local settings = { bullet_speed = cfg.bullet_speed, drop_anywhere = cfg.drop_anywhere }
       if entry[2] == "ak" then                -- the AK's numbers are the ones exposed in the options
         settings.magazine, settings.fire_ticks, settings.reload_ticks = cfg.magazine, cfg.fire_ticks, cfg.reload_ticks
+      elseif entry[2] == "grenade" then
+        settings.fuse_ticks = cfg.grenade_fuse_seconds * 60
       end
       weapons[#weapons + 1] = weapons_lib.new(entry[2], settings, is_armed)
     end
   end
   drop_cfg = cfg
   drop_timer = next_drop_delay()
-  match_tick, last_cmd = 0, { [0] = 0, [1] = 0 }
+  match_tick, last_cmd, freeze = 0, { [0] = 0, [1] = 0 }, 0
 end
 
 -- One drop timer for all weapons: each time it runs out, a random weapon that
@@ -167,8 +170,15 @@ mod.on_tick(function()
     in_match = true
     start_match_state()
   end
-  match_tick = match_tick + 1
   sound.tick()
+  -- Freeze-frame: the game is held still for a few ticks after a big hit, and
+  -- so is everything the mod moves (particles, bullets, weapons).
+  if freeze > 0 then
+    freeze = freeze - 1
+    mod.game.block_next_tick(true)
+    return
+  end
+  match_tick = match_tick + 1
 
   players[0], players[1] = native.player(0), native.player(1)
   if not players[0] or not players[1] then return end
@@ -206,23 +216,27 @@ mod.on_tick(function()
   end
 
   tick_drops(view)
+  weapons_lib.update_locks(cmds)
+  if dev and dev.sword and dev.sword.tick == match_tick then   -- a rapier on the floor, for pickup tests
+    native.spawn_sword(players[0], players[0].x + (dev.sword.offset or 0), players[0].y - 1, 0, 0)
+  end
   if dev and dev.craters then                           -- scripted holes, for testing map damage
     for _, c in ipairs(dev.craters) do
       if c.tick == match_tick then weapons_lib.crater(players[0].x + (c.offset or 0), c.y or players[0].y, c.radius or 36) end
     end
   end
-  local forced, hitstop = {}, false
+  local forced = {}
   for i = 1, #weapons do
     weapons[i].tick(players, cmds, pressed, view, forced)
     local s = weapons[i].state
     if s.hitstop > 0 then
-      s.hitstop = s.hitstop - 1
-      hitstop = true
+      freeze = math.max(freeze, s.hitstop)
+      s.hitstop = 0
     end
   end
   weapons_lib.tick_world()
   fx.update(is_solid)
-  if hitstop then mod.game.block_next_tick(true) end    -- brief freeze-frame on a kill
+  if freeze > 0 then mod.game.block_next_tick(true) end   -- the freeze starts with the next tick
 
   for index = 0, 1 do
     local replace = false
@@ -242,8 +256,8 @@ mod.on_tick(function()
       if s.mode ~= "hidden" then parts[#parts + 1] = ("%s:%s h=%s ammo=%d rl=%d shots=%d aim=%.0f at(%.0f,%.0f)"):format(
         weapons[i].kind, s.mode, tostring(s.holder), s.ammo, s.reload, #s.bullets, s.aim, s.x, s.y) end
     end
-    mod.log(("t=%d %s | p0=(%.0f,%.0f v%.1f,%.1f s%d f%d) p1=(%.0f,%.0f s%d)"):format(match_tick, table.concat(parts, " ; "),
-      players[0].x, players[0].y, players[0].vx, players[0].vy, players[0].state, players[0].sprite,
+    mod.log(("t=%d %s | p0=(%.0f,%.0f v%.1f,%.1f s%d f%d c%x) p1=(%.0f,%.0f s%d)"):format(match_tick, table.concat(parts, " ; "),
+      players[0].x, players[0].y, players[0].vx, players[0].vy, players[0].state, players[0].sprite, cmds[0],
       players[1].x, players[1].y, players[1].state))
   end
 end)

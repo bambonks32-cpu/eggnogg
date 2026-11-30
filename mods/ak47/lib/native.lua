@@ -144,6 +144,32 @@ function native.destroy_tile(col, row)
   return id, frame, r, g, b
 end
 
+-- The game's own sword spawner (what it uses when a player drops a rapier).
+local sword_new = ffi.cast("uint8_t* (__cdecl *)(void)", 0x421C30)
+
+-- A loose rapier at (x, y) moving at (vx, vy), owned by `owner` the way the
+-- game's own drop marks it (so it does not hurt them). Returns its address or nil.
+function native.spawn_sword(owner, x, y, vx, vy)
+  local sword = sword_new()
+  if sword == nil then return nil end
+  local addr = tonumber(ffi.cast("uintptr_t", sword))
+  f32(addr + OFS_X)[0], f32(addr + OFS_Y)[0] = x, y
+  f32(addr + OFS_VX)[0], f32(addr + OFS_VY)[0] = vx or 0, vy or 0
+  u8(addr)[0x89] = 0x0F
+  local bytes = u8(owner.ptr)
+  u8(addr)[0x0C] = bytes[0x0C]
+  u8(addr)[0x0B] = bytes[0x0B]
+  return addr
+end
+
+-- Undo a rapier pickup: the player is unarmed again and the rapier is back on
+-- the floor, a little behind them and at rest (a moving rapier can kill), so
+-- the duck does not grab it straight back. Mirrors the game's own drop routine.
+function native.return_sword(player, face)
+  u8(player.ptr)[OFS_HAS_SWORD] = 1            -- "unarmed"
+  return native.spawn_sword(player, player.x - (face or 1) * 10, player.y - 1, 0, 0) ~= nil
+end
+
 function native.add_velocity(ptr, dvx, dvy)
   local vx, vy = f32(ptr + OFS_VX), f32(ptr + OFS_VY)
   vx[0] = vx[0] + dvx

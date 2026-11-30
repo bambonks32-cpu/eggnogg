@@ -5,8 +5,8 @@ local sound = { volume = 0.8, last = {}, clock = 0, failed = false }
 
 -- name -> noise frequency, noise length (ms), noise volume, thump frequency
 sound.layers = {
-  shot = { 900, 70, 0.9, 110 }, blast = { 700, 110, 1, 80 }, pistol = { 1400, 40, 0.7, 170 },
-  sniper = { 600, 160, 1, 60 }, rocket = { 400, 220, 0.7, 90 }, boom = { 260, 380, 1, 45 },
+  shot = { 900, 70, 0.9, 110 }, blast = { 700, 110, 1, 80 }, pistol = { 2300, 30, 0.6, 260 },
+  sniper = { 320, 300, 1, 38 }, rocket = { 260, 380, 1, 45 }, boom = { 180, 600, 1, 32 },
 }
 
 function sound.tick() sound.clock = sound.clock + 1 end

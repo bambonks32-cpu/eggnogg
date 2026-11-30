@@ -10,8 +10,8 @@ arms; the mod draws the arms itself, pixel by pixel, from the shoulder to the gu
 
 Like the game's own sheet, each frame has three parts tinted per player:
   a = skin, c = clothing, b = dark (eyes, belt).
-The sheet stores them as three rows of white masks: row 0 skin, row 1 clothing,
-row 2 dark. Columns follow FRAMES below; lib/weapon.lua maps the game's sprite
+The sheet stores them as three rows of white masks, 16 cells wide: row 0 skin,
+row 1 clothing, row 2 dark (so a frame's cells are column, 16 + column, 32 + column). Columns follow FRAMES below; lib/weapon.lua maps the game's sprite
 numbers to these columns.
 """
 import sys
@@ -57,6 +57,32 @@ FRAMES = {
         ".......ccc......", ".......ccc......", ".......bbb......", ".......ccc......",
         "......aaaa......", "......aaaa......", ".......aa.......", ".......aaa......",
     ],
+    # Melee frames, so a held grenade can stay in the fist while punching and
+    # kicking. The game draws its fist arms separately; these are its bodies.
+    "punch": [  # game sprite 32
+        "................", "......a.a.a.....", ".......aaaaa....", ".......aaaaaa...",
+        ".......aaaaab...", ".......aaaaab...", ".......ccccaa...", "......ccccc.....",
+        "......ccccc.....", "......cccc......", "......bbb.......", "......cccc......",
+        ".....cccccc.....", "...aaaa..aaa....", "..aaaa....aa....", "..a.......aaa...",
+    ],
+    "recover": [  # game sprite 21
+        "................", "....a.a.a.......", ".....aaaaa......", ".....aaaaaa.....",
+        ".....aaaaab.....", ".....aaaaab.....", ".....ccccaa.....", "....ccccc.......",
+        "....ccccc.......", "....cccc........", ".....bbb........", ".....ccccc......",
+        ".....cccccc.....", "....aaa..aa.....", "...aaa..aa......", "...aa....aa.....",
+    ],
+    "kick": [  # game sprite 36
+        "................", "................", ".a.a.a..........", "aaaaa...........",
+        "aaaaaa..........", "aaaaab..........", "aaaaab..........", "aaaaaa..........",
+        ".cccccc.........", ".cccaaacb.......", "..cccaaacc......", ".....cccc.......",
+        ".....aaa........", ".....aa.........", "....aa..........", "...aaa..........",
+    ],
+    "windup": [  # throwing pose: leaning back, front foot planted forward
+        "................", "....a.a.a.......", ".....aaaaa......", ".....aaaaaa.....",
+        ".....aabaab.....", ".....aabaab.....", "....caaaaaa.....", ".....ccccc......",
+        ".....ccccc......", ".....ccccc......", "......bbb.......", "......ccccc.....",
+        ".....cccccc.....", "....aaa...aa....", "...aaa.....aa...", "...aa......aaa..",
+    ],
     "reload": [  # standing reload: head dropped and pushed forward, looking at the gun
         "................", "................", "......a.a.a.....", ".......aaaaa....",
         ".......aaaaaa...", ".......aabaab...", ".....ccaabaab...", ".....ccaaaaaa...",
@@ -64,12 +90,13 @@ FRAMES = {
         "......cccccc....", ".....aaa..aa....", "....aaa..aa.....", "....aa....aa....",
     ],
 }
-ORDER = ["idle_a", "idle_b", "skid", "run_a", "run_b", "run_c", "reload"]
+ORDER = ["idle_a", "idle_b", "skid", "run_a", "run_b", "run_c", "reload", "punch", "recover", "kick", "windup"]
+COLS = 16
 LAYERS = "acb"
 
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "mods/ak47/assets/body.png"
-    sheet = Image.new("RGBA", (CELL * 8, CELL * len(LAYERS)), (0, 0, 0, 0))
+    sheet = Image.new("RGBA", (CELL * COLS, CELL * len(LAYERS)), (0, 0, 0, 0))
     for column, name in enumerate(ORDER):
         rows = FRAMES[name]
         assert len(rows) == CELL and all(len(r) == CELL for r in rows), f"{name} is not 16x16"

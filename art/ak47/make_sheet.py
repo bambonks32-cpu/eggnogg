@@ -26,6 +26,7 @@ PALETTE = {
     "R": (216, 60, 12, 255),     # wood shadow
     "G": (124, 164, 72, 255),    # olive (rocket warhead, grenade)
     "d": (72, 104, 52, 255),     # olive shadow
+    "L": (176, 214, 112, 255),   # olive highlight
 }
 
 BLANK = "................"
@@ -54,6 +55,7 @@ CELLS = {
              11: ".........Y......"}),
     5: grid({7: "......YWY.......", 8: ".....OYWWWY.....", 9: "......YWY......."}),  # muzzle flash, small
     6: grid({8: ".......YO......."}),                # spent casing
+    7: grid({8: "......OYYY......"}),                # big spent case (anti-materiel rifle)
 }
 
 CELLS.update({
@@ -69,47 +71,77 @@ CELLS.update({
 })
 
 # --- G-17 pistol -----------------------------------------------------------
+G17 = {5: ".........O......", 6: "...WWWWWWW......", 7: "...wwwwwww......",
+       8: "...ggg.g........", 9: "...gg...........", 10: "...gg..........."}
+G17_NO_MAG = dict(G17)
+G17_NO_MAG.update({10: BLANK})
 CELLS.update({
-    12: grid({5: ".........O......", 6: "...WWWWWWW......", 7: "...wwwwwww......",
-              8: "...ggg.g........", 9: "...gg...........", 10: "...gg..........."}),
+    12: grid(G17),
     13: grid({7: ".......g........", 8: ".......gg.......", 9: "........g......."}),   # pistol magazine
+    14: grid(G17_NO_MAG),                                                                  # magazine out
 })
 
 # --- Anti-materiel rifle: two cells long (16 = rear half, 17 = barrel half) --
+# The bolt knob sits on top of the receiver (column 3, row 5); the support hand
+# holds the handguard under the barrel (columns 10-15, row 8).
 AMR = {
     4:  ".....RWWWWWg....",
-    5:  "......g...g.....",
+    5:  "...Wg.g...g.....",
     6:  "gggwWWWWWWWWWWWW",
     7:  "gggwwwwwwwwwwwww",
-    8:  "gg..g.ggg..ggggg",
+    8:  "gg..g.ggg.gggggg",
     9:  "g...g.ggg.......",
     10: "......ggg.......",
 }
 AMR_NO_MAG = dict(AMR)
-AMR_NO_MAG.update({8: "gg..g......ggggg", 9: "g...g...........", 10: BLANK})
+AMR_NO_MAG.update({8: "gg..g.....gggggg", 9: "g...g...........", 10: BLANK})
 CELLS.update({
     16: grid(AMR),
     17: grid({5: "...........g.g..", 6: "WWWWWWWWWWWWWWW.", 7: ".gggg......g.g.."}),
     18: grid(AMR_NO_MAG),
+    19: grid({6: ".......ggg......", 7: ".......gwg......", 8: ".......ggg......", 9: ".......ggg......"}),  # AMR magazine
 })
 
-# --- RPG-7 (shoulder-held: trigger grip at column 7, rear grip at column 4) --
+# --- RPG-7 -------------------------------------------------------------------
+# 20: the launcher tube, facing right, a full 16 pixels: rear blast cone
+# (columns 0-2), wooden heat guard, optical sight, rear grip (column 6) and
+# trigger grip (column 9), muzzle at column 15. The rocket is its own sprite (22),
+# drawn sticking out of the muzzle when loaded: about 22 pixels in all.
 CELLS.update({
-    20: grid({4: "..........g.....", 5: "g.........g.GG..", 6: "gwWWOOOOWWWGGGGY",      # loaded
-              7: "gwwwRRRRwwwddddY", 8: "g...g..g....dd..", 9: "....g..g........"}),
-    21: grid({4: "..........g.....", 5: "g.........g.....", 6: "gwWWOOOOWWWg....",      # fired
-              7: "gwwwRRRRwwwg....", 8: "g...g..g........", 9: "....g..g........"}),
-    22: grid({6: "....g...GG......", 7: "...OwwwGGGGY....", 8: "...OwwwddddY....",      # rocket
-              9: "....g...dd......"}),
+    20: grid({4:  ".........gg.....",
+              5:  "gg.......Wg.....",
+              6:  "gggWWWOOOOOWWWWg",
+              7:  "gggwwwOOOOOwwwwg",
+              8:  "gggwggRRRRRggggg",
+              9:  "gg....g..g......",
+              10: "......g..gg....."}),
+    # 22: the rocket: yellow fins, grey stem and a big green warhead. Its axis is
+    # the boundary between rows 7 and 8; the warhead base is column 8.
+    22: grid({5:  ".........GG.....",
+              6:  "...Y....dLGG....",
+              7:  "...YggggdLLGGY..",
+              8:  "...YggggdGGGdY..",
+              9:  "...Y....dGdd....",
+              10: ".........dd....."}),
 })
 
 # --- Grenade -----------------------------------------------------------------
+# A bright metal "pineapple" with a yellow lever and an orange ring pin, so it
+# reads against the dark rooms like the game's other weapons.
+GRENADE = {
+    6:  "........gYY.....",
+    7:  ".......wWwY.....",
+    8:  "......wWWWwY....",
+    9:  "......wgwgw.....",
+    10: "......wWWWw.....",
+    11: ".......wgw......",
+}
+PINNED = dict(GRENADE)
+PINNED.update({4: "......OO........", 5: ".....O..O.......", 6: "......OOgYY....."})
 CELLS.update({
-    24: grid({5: ".......gwYY.....", 6: "......GGGG......", 7: "......GWGG......",      # pinned
-              8: "......GGGd......", 9: "......dddd......"}),
-    25: grid({4: ".........w......", 5: ".......gw.......", 6: "......GGGG......",      # pin pulled
-              7: "......GWGG......", 8: "......GGGd......", 9: "......dddd......"}),
-    26: grid({7: "......YY........", 8: "......YYgg......"}),                            # the pin
+    24: grid(PINNED),                                                       # pinned
+    25: grid(GRENADE),                                                      # pin pulled
+    26: grid({7: "......OO........", 8: ".....O..Ogg.....", 9: "......OO........"}),   # the pin
 })
 
 def main():
