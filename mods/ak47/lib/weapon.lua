@@ -44,12 +44,14 @@ return function(native, fx, sound, is_solid)
     ak = {
       label = "AK", auto = true, pellets = 1, spread = 0, life = 150,
       recoil = 0.5, lift = 1.8, kick = 1, shake = 2.4, shot = "shot",
-      cell = 0, cell_open = 1, cell_item = 2, casing_on_fire = true,
+      cell = 0, cell_open = 1, cell_item = 2, casing_on_fire = true, reload_tilt = -35,
     },
     shotgun = {
       label = "SG", auto = false, pellets = 8, spread = 16, life = 18,
       recoil = 2.6, lift = 4.6, kick = 1.6, shake = 5, shot = "blast",
-      cell = 8, cell_open = 9, cell_item = 10, casing_on_fire = false,
+      cell = 8, cell_open = 9, cell_item = 10, casing_on_fire = false, reload_tilt = -14,
+      -- Shells go in one at a time: open, then this many ticks per shell, then close.
+      shell_ticks = 45, open_ticks = 15, close_ticks = 15,
     },
   }
 
@@ -76,7 +78,7 @@ return function(native, fx, sound, is_solid)
       x = 0, y = 0, vx = 0, vy = 0, angle = 0, spin = 0, resting = false,
       holder = nil, thrower = nil, nograb = 0, face = 1, aim = 0,
       ammo = settings.magazine, cool = 0, reload = 0,
-      kick = 0, flash = 0, age = 0, jitter = 0, hitstop = 0,
+      kick = 0, flash = 0, age = 0, jitter = 0, hitstop = 0, dip = 0, reload_total = 1,
       bullets = {}, stun = { [0] = 0, [1] = 0 }, stun_dir = { [0] = 1, [1] = 1 },
     }
 
@@ -86,10 +88,9 @@ return function(native, fx, sound, is_solid)
       local angle = s.aim - s.kick * 9
       if s.jitter > 0 then angle = angle + (s.jitter % 2 == 0 and 7 or -7) end   -- dry-fire rattle
       if s.reload > 0 then
-        local progress = 1 - s.reload / settings.reload_ticks
-        local tilt = math.min(1, progress / 0.15)
-        if progress > 0.85 then tilt = (1 - progress) / 0.15 end
-        angle = angle * (1 - tilt) - 35 * tilt
+        local elapsed = s.reload_total - s.reload
+        local tilt = math.min(1, elapsed / 9, s.reload / 9)        -- ease in and out over 9 ticks
+        angle = angle * (1 - tilt) + spec.reload_tilt * tilt
       end
       return angle
     end
@@ -97,7 +98,18 @@ return function(native, fx, sound, is_solid)
     function W.reload_progress()
       local s = W.state
       if s.reload <= 0 then return nil end
-      return 1 - s.reload / settings.reload_ticks
+      return 1 - s.reload / s.reload_total
+    end
+
+    -- Shell-by-shell reload (shotgun): which step is playing and how far along.
+    -- Returns "open" | "shell" | "close", 0..1 within the step.
+    function W.shell_step()
+      local s = W.state
+      if s.reload <= 0 or not spec.shell_ticks then return nil end
+      local elapsed = s.reload_total - s.reload
+      if elapsed < spec.open_ticks then return "open", elapsed / spec.open_ticks end
+      if s.reload <= spec.close_ticks then return "close", 1 - s.reload / spec.close_ticks end
+      return "shell", ((elapsed - spec.open_ticks) % spec.shell_ticks) / spec.shell_ticks
     end
 
     -- Everything needed to place and draw a held gun for player p.
@@ -116,8 +128,8 @@ return function(native, fx, sound, is_solid)
       local kick = math.floor(s.kick * 2 + 0.5)                -- recoil in whole pixels
       local jolt = s.jitter > 0 and (s.jitter % 2 == 0 and -1 or 0) or 0
       local gx, gy = anchor.gx - kick, anchor.gy + jolt
-      -- The whole body dips a pixel on the magazine slap and the bolt rack.
-      local dip = (reloading and ((reloading > 0.52 and reloading < 0.60) or (reloading > 0.80 and reloading < 0.88))) and 1 or 0
+      -- The whole body dips a pixel on each slap, shell and rack.
+      local dip = s.dip > 0 and 1 or 0
       -- Whole game pixels: the armed player is drawn on the world's pixel grid.
       local left = math.floor(p.x + 0.5) - 8
       local top = math.floor(p.y + BODY_TOP + 0.5) + dip
@@ -319,7 +331,12 @@ return function(native, fx, sound, is_solid)
 
     local function start_reload(p)
       local s = W.state
-      s.reload = settings.reload_ticks
+      if spec.shell_ticks then                             -- open + one step per missing shell + close
+        s.reload_total = spec.open_ticks + spec.shell_ticks * (settings.magazine - s.ammo) + spec.close_ticks
+      else
+        s.reload_total = settings.reload_ticks
+      end
+      s.reload = s.reload_total
       local cx, cy = W.held_centre(p)
       if spec.casing_on_fire then                          -- the AK drops its magazine
         fx.debris(spec.cell_item, cx, cy + 2, -s.face * 0.3 + p.vx * 0.5, 0.4, 90, { bounce = 0.35, spin = 9 * s.face,
@@ -342,6 +359,7 @@ return function(native, fx, sound, is_solid)
       if s.flash > 0 then s.flash = s.flash - 1 end
       if s.cool > 0 then s.cool = s.cool - 1 end
       if s.jitter > 0 then s.jitter = s.jitter - 1 end
+      if s.dip > 0 then s.dip = s.dip - 1 end
 
       if not p or p.dead then                -- holder died: the gun pops out of their hands
         release(s.x, s.y - 2, rnd(-0.8, 0.8), -2.6, 17)
@@ -378,7 +396,7 @@ return function(native, fx, sound, is_solid)
       end
 
       if s.reload > 0 then
-        local before = 1 - s.reload / settings.reload_ticks
+        local before = 1 - s.reload / s.reload_total
         if bit.band(press, CMD_ATTACK) ~= 0 then            -- attack mid-reload: throw it
           s.thrower, s.nograb = s.holder, 18
           release(cx + s.face * 4, cy - 2, s.face * 4.2 + p.vx, -2.1, 22 * s.face)
@@ -393,9 +411,26 @@ return function(native, fx, sound, is_solid)
           return
         end
         s.reload = s.reload - 1
-        local after = 1 - s.reload / settings.reload_ticks
-        if before < 0.55 and after >= 0.55 then sound.play("mag_in", 0.9); s.kick = 0.5 end
-        if before < 0.85 and after >= 0.85 then sound.play("bolt", 0.9); s.kick = 1 end
+        if spec.shell_ticks then
+          -- Each shell is pushed home three quarters of the way through its step,
+          -- and counts from that moment: an interrupted reload keeps what went in.
+          local elapsed = s.reload_total - s.reload
+          local into = elapsed - spec.open_ticks
+          if into > 0 and s.reload > spec.close_ticks and into % spec.shell_ticks == math.floor(spec.shell_ticks * 0.75) then
+            s.ammo = math.min(settings.magazine, s.ammo + 1)
+            s.kick, s.dip = 0.4, 5
+            sound.play("mag_in", 0.9)
+          end
+          if s.reload == spec.close_ticks - 6 then          -- snap it shut
+            s.kick, s.dip = 1, 5
+            sound.play("bolt", 1)
+          end
+          if s.reload <= 0 then s.cool = 4 end
+          return
+        end
+        local after = 1 - s.reload / s.reload_total
+        if before < 0.55 and after >= 0.55 then sound.play("mag_in", 0.9); s.kick, s.dip = 0.5, 5 end
+        if before < 0.85 and after >= 0.85 then sound.play("bolt", 0.9); s.kick, s.dip = 1, 5 end
         if s.reload <= 0 then s.ammo, s.cool = settings.magazine, 4 end
         return
       end

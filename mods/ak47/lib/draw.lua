@@ -186,6 +186,10 @@ return function(fx)
     end
 
     local mag_out = progress ~= nil and progress < 0.55
+    local step, step_t = weapon.shell_step()
+    if step then                                       -- shotgun: open from just after the break until it snaps shut
+      mag_out = not (step == "open" and step_t < 0.4) and not (step == "close" and step_t > 0.6)
+    end
     cell(mag_out and weapon.spec.cell_open or weapon.spec.cell, q.cx, q.cy, q.face, q.angle)
 
     if s.flash > 0 and s.flash_x then
@@ -205,7 +209,32 @@ return function(fx)
     -- into the magazine well, across to the bolt, rack, back to the grip.
     local hx, hy = q.gx, q.gy
     local carrying = false
-    if progress then
+    if step then
+      -- Shotgun: for every shell the hand goes to the hip, brings a shell up to
+      -- the open breech, and pushes it home; then the gun is snapped shut.
+      local hip_x, hip_y = q.sx - 3, q.gy - 1
+      local breech_x, breech_y = on_gun(2, -1)
+      local function between(ax, ay, bx2, by2, t)
+        t = math.max(0, math.min(1, t))
+        return round(ax + (bx2 - ax) * t), round(ay + (by2 - ay) * t)
+      end
+      if step == "shell" then
+        if step_t < 0.3 then
+          hx, hy = between(breech_x, breech_y, hip_x, hip_y, step_t / 0.3)
+        elseif step_t < 0.7 then
+          hx, hy = between(hip_x, hip_y, breech_x, breech_y, (step_t - 0.3) / 0.4)
+          carrying = true
+        elseif step_t < 0.8 then
+          hx, hy = breech_x + 1, breech_y                -- push it in
+        else
+          hx, hy = breech_x, breech_y
+        end
+      elseif step == "open" then
+        hx, hy = between(q.gx, q.gy, breech_x, breech_y, step_t)
+      else
+        hx, hy = between(breech_x, breech_y, q.gx, q.gy, step_t)
+      end
+    elseif progress then
       local hip_x, hip_y = q.sx - 3, q.gy - 1
       local well_x, well_y = on_gun(3, 2)
       local bolt_x, bolt_y = on_gun(4, -3)
