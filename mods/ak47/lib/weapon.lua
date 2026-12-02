@@ -649,7 +649,7 @@ return function(native, fx, sound, is_solid, portals)
       if s.nograb > 0 then s.nograb = s.nograb - 1 end
       s.age = s.age + 1
 
-      if portals.carry_item(s, 3, 3) then
+      if portals.carry_item(s, 7, 3) then   -- 7: loose items meet walls that far out
         s.resting = false
       end
       if not s.resting then

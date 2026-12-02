@@ -150,11 +150,36 @@ return function(native, fx, sound, is_solid)
     local along = math.max(-(HALF - side), math.min(HALF - side, ox * q.tx + oy * q.ty))
     local nxp, nyp = q.x + q.nx * reach + q.tx * along, q.y + q.ny * reach + q.ty * along
     local wx, wy = turn(vx, vy, k)
+    -- Too slow to clear the exit: speed up, keeping the angle when it has one
+    -- worth keeping, else push straight out.
     local out = wx * q.nx + wy * q.ny
     if out < min_out then
-      wx, wy = wx + q.nx * (min_out - out), wy + q.ny * (min_out - out)
+      local speed = math.sqrt(wx * wx + wy * wy)
+      if out > 0.2 and speed * min_out / out <= 2.5 * math.max(speed, min_out) then
+        wx, wy = wx * min_out / out, wy * min_out / out
+      else
+        wx, wy = wx + q.nx * (min_out - out), wy + q.ny * (min_out - out)
+      end
     end
     return nxp, nyp, wx, wy
+  end
+
+  -- Development: report what went through, and the angle (degrees) between
+  -- its velocity and each portal's normal: going in (measured against the
+  -- entry portal's inward normal) and coming out (against the exit's outward
+  -- normal). Equal angles mean it kept its relative angle.
+  local function report(what, i, vx, vy, wx, wy)
+    if not M.log then return end
+    local p, q = M.portals[i], M.portals[3 - i]
+    local function rel(ax, ay, nx, ny, tx, ty)
+      return math.deg(math.atan2(ax * tx + ay * ty, ax * nx + ay * ny))
+    end
+    local k = turns(-p.nx, -p.ny, q.nx, q.ny)
+    local qtx, qty = turn(p.tx, p.ty, k)                 -- the entry tangent, carried over
+    M.log(("portal pass: %s in(%.2f,%.2f) n(%d,%d) -> out(%.2f,%.2f) n(%d,%d)  angle in %.1f out %.1f  speed in %.2f out %.2f"):format(
+      what, vx, vy, p.nx, p.ny, wx, wy, q.nx, q.ny,
+      rel(vx, vy, -p.nx, -p.ny, p.tx, p.ty), rel(wx, wy, q.nx, q.ny, qtx, qty),
+      math.sqrt(vx * vx + vy * vy), math.sqrt(wx * wx + wy * wy)))
   end
 
   local function flash(i, x, y)
@@ -191,6 +216,7 @@ return function(native, fx, sound, is_solid)
           local u = (cx - p.x) * p.tx + (cy - p.y) * p.ty
           if math.abs(u) <= HALF then
             local nx, ny, wx, wy = through(i, cx, cy, 0, 0, vx, vy, 0.5)
+            report("shot", i, vx, vy, wx, wy)
             flash(i, nx, ny)
             sound.play("portal_enter", 0.4)
             return nx, ny, wx, wy
@@ -205,9 +231,14 @@ return function(native, fx, sound, is_solid)
   -- velocity in the table `o` (x, y, vx, vy). Moves it through if it goes in.
   function M.carry_item(o, ex, ey)
     if (recent[o] or -100) > clock - COOLDOWN then return false end
+    -- Checked where it will be after this tick's move, since loose items test
+    -- walls one step ahead (else they bounce off the wall around the portal).
+    local cx, cy = o.x + o.vx, o.y + o.vy
     for i = 1, 2 do
-      if paired(i) and entering(i, o.x, o.y, ex, ey, o.vx, o.vy, M.portals[i].ny < 0) then
-        o.x, o.y, o.vx, o.vy = through(i, o.x, o.y, ex, ey, o.vx, o.vy, 1.2)
+      if paired(i) and entering(i, cx, cy, ex, ey, o.vx, o.vy, M.portals[i].ny < 0) then
+        local vx, vy = o.vx, o.vy
+        o.x, o.y, o.vx, o.vy = through(i, cx, cy, ex, ey, o.vx, o.vy, 1.2)
+        report("item", i, vx, vy, o.vx, o.vy)
         recent[o] = clock
         flash(i, o.x, o.y)
         sound.play("portal_enter", 0.5)
@@ -247,6 +278,7 @@ return function(native, fx, sound, is_solid)
               local q = M.portals[3 - i]
               local min_out = q.ny < 0 and 2.6 or (q.ny > 0 and 0.4 or 1.6)
               local nx, ny, vx, vy = through(i, cx, cy, ex, ey, pl.vx, pl.vy, min_out)
+              report("player" .. index, i, pl.vx, pl.vy, vx, vy)
               native.set_position(pl.ptr, nx, ny + 7.5)
               native.set_velocity(pl.ptr, vx, vy)
               pl.x, pl.y, pl.vx, pl.vy = nx, ny + 7.5, vx, vy
@@ -269,6 +301,7 @@ return function(native, fx, sound, is_solid)
       for i = 1, 2 do
         if paired(i) and entering(i, x, y, 4, 2, vx, vy, false) then
           local nx, ny, wx, wy = through(i, x, y, 4, 2, vx, vy, 1.2)
+          report("sword", i, vx, vy, wx, wy)
           native.set_position(ptr, nx, ny)
           native.set_velocity(ptr, wx, wy)
           recent[key] = clock

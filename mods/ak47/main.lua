@@ -324,6 +324,7 @@ mod.on_tick(function()
   end
 
   if dev and dev.mute_mod then sound.volume = 0 end
+  if dev then portals.log = function(text) mod.log(("t=%d %s"):format(match_tick, text)) end end
   if dev and dev.probe then                              -- known sounds at known times, for audio captures
     for _, pr in ipairs(dev.probe) do
       if pr[1] == match_tick then
