@@ -423,6 +423,24 @@ Legacy raw-pointer button helpers (**L**, build-specific; re-apply after state r
 | `bytebeat_info(expression [, options])` | Validate without playing. |
 | `stop_sfx()`, `clear_generated()`, `status()` | Stop owned voices, free generated cache, diagnostics. |
 
+Measured in the game (Yule 2.1.1 and 2.1.2, recording the game's output through PulseAudio
+in the cloud test install, 2026-12-02), and read in the 2.0.3 source (`lua_manager.c`):
+
+- **Volume is ignored for file sounds.** `play_sfx(path, {volume = v})` plays at the same
+  level for v = 1, 0.5, 0.25, 0.1 and 0; `set_sfx_volume(v)` changes nothing either. Bake the
+  level into the file. (The source sets `Mix_Volume` after `Mix_PlayChannelTimed`; 2.1.x also
+  logs "mixer output upgraded from 22050 Hz to 48000 Hz" when the music starts.)
+- **Built-in ids ignore volume** (source): `noise`, `thump`, `ching` and the rest play at full
+  level whatever `volume` says (0 only skips them).
+- **8 channels per mod** (`AUDIO_CHANNELS_PER_MOD`). A ninth sound halts one of the 8 by
+  rotation, not the oldest or quietest, mid-sound (a click). No priorities, no query.
+- **No voice handle**: no way to stop, fade or change one sound; `stop_sfx()` stops them all,
+  so a `loops = -1` sound cannot be ended on its own. `ticks` is SDL_mixer's hard time limit.
+- **No headroom or limiter**: channels are summed and hard-clipped. The game's output came
+  out about 1.4 times the file's level; the game's own start sound clips by itself.
+- Mixer buffer 1024 samples in the source (about 46 ms at 22,050 Hz): sounds start up to one
+  buffer late, unevenly.
+
 ### 6.10 `mod.game` (telemetry and control)
 
 **Player arguments are zero-based (0 or 1).** Read calls are telemetry. Writes mark the mod

@@ -62,6 +62,25 @@ Two facts measured in the game that the code depends on: a player's position is 
 (the sprite reaches about 15 pixels up), and the game draws the world 5.5 pixels lower than
 the raw camera position suggests.
 
+## Sound
+
+Yule plays a mod's sound files at the files' own level (the volume options are ignored; see
+`docs/yule-api.md` 6.9) and hard-clips the mix, and it gives a mod 8 channels. So:
+
+- `art/ak47/make_sounds.py` writes each sound five times, at loudness steps 1, 0.6, 0.36,
+  0.22 and 0.13, all under a shared headroom (0.32 of full scale), into `assets/sfx/`, and
+  writes their lengths to `lib/sound_lengths.lua`.
+- `lib/sound.lua` plays the step nearest the volume the code asks for (times the
+  `sound_volume` setting), keeps count of what is still playing, and skips minor sounds
+  (clicks, casings, rubble) when six or more are playing, so they never cut into a shot.
+- No built-in game sounds are layered on top any more (they always play at full level).
+
+Measured by recording the game's output in the cloud test install (same scripted fight,
+5.5 seconds of AK fire): the previous build clipped 9,516 samples; this one 602, at about the
+loudness of the game's own sounds; the game alone 12. A bike ride that clipped up to 1,200
+samples a second now does not clip. Whatever is left happens when our sounds land on top of
+the game's own loud ones.
+
 ## Test map: AK Proving Ground
 
 `maps/ak_proving_ground/` is a map for trying every weapon and vehicle (karate rules, so the

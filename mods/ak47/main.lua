@@ -306,7 +306,7 @@ mod.on_tick(function()
     for _, pr in ipairs(dev.probe) do
       if pr[1] == match_tick then
         if pr.master then mod.log("set_sfx_volume -> " .. tostring(mod.audio.set_sfx_volume(pr.master))) end
-        local ok, err = mod.audio.play_sfx("assets/" .. pr[2] .. ".wav", { volume = pr[3] })
+        local ok, err = mod.audio.play_sfx("assets/sfx/" .. pr[2] .. "_" .. (pr.step or 1) .. ".wav", { volume = pr[3] })
         mod.log(("probe t=%d %s vol=%.2f -> %s %s"):format(match_tick, pr[2], pr[3], tostring(ok), tostring(err)))
       end
     end
