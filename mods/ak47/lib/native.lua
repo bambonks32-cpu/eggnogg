@@ -100,6 +100,11 @@ function native.each_loose_thing(fn)
   end
 end
 
+-- A thing's velocity (swords and corpses: same struct as a player).
+function native.thing_velocity(ptr)
+  return f32(ptr + OFS_VX)[0], f32(ptr + OFS_VY)[0]
+end
+
 -- The map is one array of four-byte cells: [type, frame, flip, state]. The game
 -- draws and collides straight from it every frame, so clearing a cell removes
 -- the tile for the rest of the match (the map is rebuilt when a match starts).

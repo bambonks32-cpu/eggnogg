@@ -16,10 +16,12 @@ end
 local fx = mod.dofile("lib/fx.lua")
 local sound = mod.dofile("lib/sound.lua")
 local function is_solid(x, y) return mod.game.is_solid(x, y) end
-local weapons_lib = mod.dofile("lib/weapon.lua")(native, fx, sound, is_solid)
+local portals = mod.dofile("lib/portal.lua")(native, fx, sound, is_solid)
+local weapons_lib = mod.dofile("lib/weapon.lua")(native, fx, sound, is_solid, portals)
 local tank_lib = mod.dofile("lib/tank.lua")(native, fx, sound, is_solid, weapons_lib)
 local bike_lib = mod.dofile("lib/bike.lua")(native, fx, sound, is_solid, weapons_lib)
 local draw = mod.dofile("lib/draw.lua")(fx)
+draw.portals = portals
 
 -- At load time these usually return nil with "waiting for graphics atlas rebuild":
 -- the sheet is registered and becomes drawable once the game rebuilds its atlas.
@@ -37,6 +39,7 @@ end
 
 local CONFIG_KEYS = {
   enabled = true, ak47 = true, shotgun = true, g17 = true, sniper = true, rpg = true, grenade = true, tank = true, bike = true,
+  portal = true, portal_color_a = "#3fe0ff", portal_color_b = "#ff4fd2",
   max_weapons = 3, grenade_fuse_seconds = 5,
   magazine = 8, fire_ticks = 15, reload_ticks = 60, bullet_speed = 7.0,
   drop_min_seconds = 5, drop_max_seconds = 15, drop_anywhere = false,
@@ -117,7 +120,7 @@ end
 -- Config switch -> weapon kind, in drop-table order.
 local KINDS = {
   { "ak47", "ak" }, { "shotgun", "shotgun" }, { "g17", "g17" },
-  { "sniper", "sniper" }, { "rpg", "rpg" }, { "grenade", "grenade" }, { "tank", "tank" }, { "bike", "bike" },
+  { "sniper", "sniper" }, { "rpg", "rpg" }, { "grenade", "grenade" }, { "portal", "portal" }, { "tank", "tank" }, { "bike", "bike" },
 }
 local drop_timer, drop_cfg = 0, nil
 
@@ -132,6 +135,9 @@ local function start_match_state()
   fx.shake_scale = cfg.screen_shake
   fx.clear()
   weapons_lib.reset_world()
+  portals.reset()
+  portals.colors[1] = portals.parse_color(cfg.portal_color_a) or { 0.25, 0.88, 1.0 }
+  portals.colors[2] = portals.parse_color(cfg.portal_color_b) or { 1.0, 0.31, 0.82 }
   weapons = {}
   local obstacles = weapons_lib.obstacles
   for i = #obstacles, 1, -1 do obstacles[i] = nil end
@@ -271,6 +277,13 @@ mod.on_tick(function()
       end
     end
   end
+  if dev and dev.portals then                           -- portals opened by script: {tick, colour, hit x, hit y, from x, from y}
+    for _, pp in ipairs(dev.portals) do
+      if pp[1] == match_tick then
+        mod.log(("dev: portal %d at (%d,%d) -> %s"):format(pp[2], pp[3], pp[4], tostring(portals.place(pp[2], pp[3], pp[4], pp[5], pp[6]))))
+      end
+    end
+  end
   if dev and dev.craters then                           -- scripted holes, for testing map damage
     for _, c in ipairs(dev.craters) do
       if c.tick == match_tick then weapons_lib.crater(players[0].x + (c.offset or 0), c.y or players[0].y, c.radius or 36) end
@@ -285,6 +298,15 @@ mod.on_tick(function()
       s.hitstop = 0
     end
   end
+  -- Portals: players and loose swords that walk, fall or fly into one come out of
+  -- the other (bullets and dropped weapons are carried in lib/weapon.lua).
+  portals.tick(players, cmds, function(index)
+    if weapons_lib.crew[index] then return true end
+    for i = 1, #weapons do
+      if weapons[i].kind == "bike" and weapons[i].state.rider == index then return true end
+    end
+    return false
+  end)
   freeze = math.max(freeze, weapons_lib.take_freeze())
   weapons_lib.tick_world()
   fx.update(weapons_lib.solid_any)
@@ -333,6 +355,14 @@ mod.on_tick(function()
         weapons[i].kind, s.mode, tostring(s.holder), s.ammo, s.reload, #s.bullets, s.aim, s.x, s.y,
         (s.tilt and (" tilt=%.1f hp=%d top=%d%d"):format(s.tilt, s.hp, s.on_top[0] and 1 or 0, s.on_top[1] and 1 or 0) or "") ..
         (s.sf and (" ang=%.0f vx=%.1f gr=%s j=%d sf=%.1f sr=%.1f"):format(s.angle, s.vx, tostring(s.grounded), s.jumps, s.sf, s.sr) or "")) end
+    end
+    for i = 1, #weapons do
+      local b = weapons[i].state.bullets and weapons[i].state.bullets[1]
+      if b then parts[#parts + 1] = ("bullet(%.0f,%.0f v%.1f,%.1f)"):format(b.x, b.y, b.vx, b.vy) end
+    end
+    for k = 1, 2 do
+      local pp = portals.portals[k]
+      if pp then parts[#parts + 1] = ("portal%d(%.0f,%.0f n%d,%d)"):format(k, pp.x, pp.y, pp.nx, pp.ny) end
     end
     mod.log(("t=%d %s | p0=(%.0f,%.0f v%.1f,%.1f s%d f%d c%x) p1=(%.0f,%.0f v%.1f,%.1f s%d f%d)"):format(match_tick, table.concat(parts, " ; "),
       players[0].x, players[0].y, players[0].vx, players[0].vy, players[0].state, players[0].sprite, cmds[0],

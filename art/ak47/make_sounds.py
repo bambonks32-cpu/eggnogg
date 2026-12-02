@@ -339,6 +339,31 @@ def make(out):
         return blast + roar + pops
     save(out / "tank_destroyed.wav", render(2.2, tank_destroyed), 1.0, 2.8)
 
+    # ---------------------------------------------------------------- portal gun
+    # Sci-fi and soft: a phasing zap for the shot, a rising shimmer when a portal
+    # opens, a quick warp for going through, a crackle when a shot fizzles.
+    def portal_shoot(t, i):
+        f = 900 * math.exp(-t * 9) + 260
+        phase = 2 * math.pi * f * t + 3 * math.sin(2 * math.pi * 37 * t)
+        return math.exp(-t * 11) * (0.6 * math.sin(phase) + 0.25 * math.sin(2.01 * phase)) + 0.2 * held_noise(i, 3) * math.exp(-t * 40)
+    save(out / "portal_shoot.wav", render(0.3, portal_shoot), 0.9)
+    def portal_open(t, i):
+        f = 300 + 500 * min(1.0, t / 0.35)
+        env = min(1.0, t / 0.05) * math.exp(-max(0, t - 0.25) * 6)
+        shimmer = 0.5 + 0.5 * math.sin(2 * math.pi * 23 * t)
+        return env * (0.45 * math.sin(2 * math.pi * f * t) * shimmer + 0.3 * math.sin(2 * math.pi * 1.5 * f * t) +
+                      0.2 * held_noise(i, 2) * (1 - shimmer))
+    save(out / "portal_open.wav", render(0.6, portal_open), 0.8)
+    def portal_enter(t, i):
+        f = 180 + 900 * (t / 0.28) ** 2
+        env = math.sin(math.pi * min(1.0, t / 0.28))
+        return env * (0.55 * math.sin(2 * math.pi * f * t) + 0.3 * held_noise(i, max(1, int(6 - 18 * t))))
+    save(out / "portal_enter.wav", render(0.28, portal_enter), 0.8)
+    def portal_fizzle(t, i):
+        crackle = held_noise(i, 2) * (1 if (i // 300) % 3 else 0.2)
+        return math.exp(-t * 9) * (0.6 * crackle + 0.3 * math.sin(2 * math.pi * (700 - 900 * t) * t))
+    save(out / "portal_fizzle.wav", render(0.35, portal_fizzle), 0.8)
+
     # ---------------------------------------------------------------- sportbike
     # An electric machine, kept soft: a low hum, a smooth turbine that rises
     # with speed, a whoosh for the flip, springs and tyres.

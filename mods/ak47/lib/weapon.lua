@@ -2,7 +2,7 @@
 -- Each gun in a match is its own instance (weapons.new). Runs once per gameplay
 -- tick; lib/draw.lua reads the visual state (pose, kick, reload progress).
 
-return function(native, fx, sound, is_solid)
+return function(native, fx, sound, is_solid, portals)
   local bit = native.bit
   -- Measured with real key presses: down is 0x10 and up is 0x20. Yule's documented
   -- CMD_UP / CMD_DOWN constants are the other way round, so they are not used here.
@@ -113,6 +113,14 @@ return function(native, fx, sound, is_solid)
     -- rapier: tap for an ordinary melee attack (grenade still in the fist); hold
     -- and the thrower winds up and stays in the pose; let go and it flies, pinned
     -- or not. Heavier than a gun: more friction, less bounce.
+    -- Portal gun: each pull shoots a bolt, alternating portal 1 and portal 2
+    -- (lib/portal.lua opens them where the bolts land). No ammo and no reload,
+    -- just a short wait between shots; it never hurts anyone by itself.
+    portal = {
+      label = "PRTL", portal = true, aim_up = -90, magazine = 1, fire_ticks = 18, recoil = 0.3, lift = 0.6,
+      kick = 0.9, shake = 1.2, muzzle_x = 8, muzzle_y = -1, bolt_speed = 6.5,
+      cell = 27, cell_open = 27, cell_item = 28,
+    },
     grenade = {
       label = "NADE", grenade = true, magazine = 1, grip_x = 0, grip_y = 2.5,
       cell = 24, cell_unpinned = 25, cell_item = 26, bounce = 0.22, friction = 0.45,
@@ -641,6 +649,9 @@ return function(native, fx, sound, is_solid)
       if s.nograb > 0 then s.nograb = s.nograb - 1 end
       s.age = s.age + 1
 
+      if portals.carry_item(s, 3, 3) then
+        s.resting = false
+      end
       if not s.resting then
         s.vy = math.min(s.vy + GRAVITY, 5)
         local nx = s.x + s.vx
@@ -896,7 +907,7 @@ return function(native, fx, sound, is_solid)
       local down = bit.band(cmd, CMD_DOWN) ~= 0
       local grounded = is_solid(p.x, p.y + 2)
       local duck = spec.duck_on_down and down and grounded    -- on the ground with a big gun
-      if bit.band(cmd, CMD_UP) ~= 0 then target = AIM_UP elseif down and not duck then target = AIM_DOWN end
+      if bit.band(cmd, CMD_UP) ~= 0 then target = spec.aim_up or AIM_UP elseif down and not duck then target = AIM_DOWN end
       if s.aim < target then s.aim = math.min(target, s.aim + AIM_SPEED)
       elseif s.aim > target then s.aim = math.max(target, s.aim - AIM_SPEED) end
 
@@ -997,6 +1008,29 @@ return function(native, fx, sound, is_solid)
             s.melee = 2                                    -- let go early: an ordinary attack
           end
           s.hold, s.windup = 0, 0
+        end
+        return
+      end
+
+      if spec.portal then
+        if bit.band(press, CMD_ATTACK) ~= 0 and s.cool <= 0 then
+          local mx, my = rotate(MUZZLE_X, MUZZLE_Y, s.face, s.aim)
+          mx, my = cx + mx, cy + my
+          local dx, dy = rotate(1, 0, s.face, s.aim)
+          local color = s.next_color or 1
+          s.next_color = 3 - color
+          s.bullets[#s.bullets + 1] = {          -- from the gun's middle: the muzzle may be in the floor
+            x = cx, y = cy, vx = dx * spec.bolt_speed, vy = dy * spec.bolt_speed, age = 0, owner = s.holder,
+            life = 120, angle = s.aim, face = s.face, portal = true, color = color,
+          }
+          s.cool, s.kick, s.flash = spec.fire_ticks, spec.kick, 3
+          s.flash_x, s.flash_y, s.flash_angle = mx, my, s.aim
+          local col = portals.colors[color]
+          fx.burst(mx, my, 10, 2.2, 10, col[1], col[2], col[3], { gravity = 0, drag = 0.85 })
+          fx.ring(mx, my, col[1], col[2], col[3], 0.9)
+          native.add_velocity(p.ptr, -dx * spec.recoil, -dy * spec.recoil)
+          native.shake(spec.shake * fx.shake_scale, 0.8)
+          sound.play("portal_shoot", 0.9)
         end
         return
       end
@@ -1159,12 +1193,31 @@ return function(native, fx, sound, is_solid)
           if b.age % 16 == 1 then sound.play("rocket_fly", 0.9) end
           if not alive then explode(b.x, b.y, spec.crater) end
         end
+        if b.portal then                     -- a portal bolt: a glowing trail, opens a portal where it lands
+          b.age = b.age + 1
+          local col = portals.colors[b.color]
+          fx.pixel(b.x, b.y, rnd(-0.3, 0.3), rnd(-0.3, 0.3), math.random(6, 12), col[1], col[2], col[3],
+            { gravity = 0, size = math.random(1, 2), shrink = true })
+          if not alive then portals.fizzle(b.x, b.y, b.color) end
+        end
         local steps = math.max(2, math.ceil(math.sqrt(b.vx * b.vx + b.vy * b.vy) / 3.5))
         for _ = 1, steps do                  -- sub-steps so fast rounds do not tunnel
           if not alive then break end
           local nx, ny = b.x + b.vx / steps, b.y + b.vy / steps
           local wall = obstacle_at(nx, ny)
-          if wall then                       -- the tank: ricochet, damage or blow up on it
+          local px, py, pvx, pvy
+          if not b.portal then px, py, pvx, pvy = portals.carry_point(b.x, b.y, nx, ny, b.vx, b.vy) end
+          if px then                         -- through a portal: out of the other one
+            b.x, b.y, b.vx, b.vy = px, py, pvx, pvy
+            b.angle = math.deg(math.atan2(pvy, pvx))
+            if pvx < 0 then b.angle, b.face = 180 - b.angle, -1 else b.face = 1 end
+            b.owner = nil                    -- it can hit whoever fired it now
+          elseif b.portal and (wall or native.mine_at(nx, ny) or is_solid(nx, ny)) then
+            if wall or not portals.place(b.color, nx, ny, b.x, b.y) then portals.fizzle(b.x, b.y, b.color) end
+            alive = false
+          elseif b.portal then
+            b.x, b.y = nx, ny                -- (passes through players: it hurts no one)
+          elseif wall then                       -- the tank: ricochet, damage or blow up on it
             local result = wall.bullet_hit(b, nx, ny)
             if result == "explode" then
               explode(b.x, b.y, spec.crater)

@@ -27,6 +27,9 @@ PALETTE = {
     "G": (124, 164, 72, 255),    # olive (rocket warhead, grenade)
     "d": (72, 104, 52, 255),     # olive shadow
     "L": (176, 214, 112, 255),   # olive highlight
+    "C": (120, 240, 255, 255),   # glowing core (portal gun)
+    "c": (40, 150, 200, 255),    # core, dimmer
+    "K": (44, 44, 54, 255),      # black grip
 }
 
 BLANK = "................"
@@ -142,6 +145,24 @@ CELLS.update({
     24: grid(PINNED),                                                       # pinned
     25: grid(GRENADE),                                                      # pin pulled
     26: grid({7: "......OO........", 8: ".....O..Ogg.....", 9: "......OO........"}),   # the pin
+})
+
+# Portal gun: a PLACEHOLDER, meant to be repainted. A chunky white body with a
+# black grip, a glowing core in the middle and three prongs round the muzzle.
+# Facing right; the grip sits where the other guns' grips do (lib/weapon.lua).
+PORTAL_GUN = {
+    4:  ".....wWWWW......",
+    5:  "....wWWWWWWw..g.",
+    6:  "...wWWcCCcWWwgK.",
+    7:  "..wWWWCCCCWWwKCC",
+    8:  "..gwwwcCCcwwwgK.",
+    9:  "...ggKKgwwgg..g.",
+    10: "....KK..........",
+    11: "....KK..........",
+}
+CELLS.update({
+    27: grid(PORTAL_GUN),                                                   # held
+    28: grid(PORTAL_GUN),                                                   # on the floor
 })
 
 def main():

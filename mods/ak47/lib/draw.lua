@@ -445,6 +445,7 @@ return function(fx)
     T = { "#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.." },
     B = { "####.", "#...#", "#...#", "####.", "#...#", "#...#", "####." },
     I = { ".###.", "..#..", "..#..", "..#..", "..#..", "..#..", ".###." },
+    L = { "#....", "#....", "#....", "#....", "#....", "#....", "#####" },
     ["1"] = { "..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###." },
     ["7"] = { "#####", "....#", "...#.", "..#..", "..#..", ".#...", ".#..." },
   }
@@ -516,7 +517,12 @@ return function(fx)
   local function draw_shots(s)
     for i = 1, #s.bullets do
       local b = s.bullets[i]
-      if b.pellet then
+      if b.portal then                                -- a portal bolt: a hot core in its colour
+        local col = D.portals.colors[b.color]
+        pixel(b.x - b.vx * 0.25 - 1, b.y - b.vy * 0.25 - 1, 2, col[1], col[2], col[3], 0.6)
+        pixel(b.x - 1, b.y - 1, 2, col[1], col[2], col[3], 1)
+        pixel(b.x, b.y, 1, 1, 1, 1, 1)
+      elseif b.pellet then
         pixel(b.x - b.vx * 0.3, b.y - b.vy * 0.3, 1, 1, 0.55, 0)
         pixel(b.x, b.y, 1, 1, 1, 0.7)
       elseif b.rocket then
@@ -702,9 +708,54 @@ return function(fx)
     end
   end
 
+  -- Portals: a flat, bright line lying on the surface with a glowing aura
+  -- rising off it, its height wavering column by column and fading with
+  -- distance. While it waits for its partner the aura is low and dim. Opening,
+  -- the line grows from the middle out.
+  local function ease(t)
+    t = math.max(0, math.min(1, t))
+    return t * t * (3 - 2 * t)
+  end
+
+  local function draw_portals()
+    local P = D.portals
+    if not P then return end
+    for i = 1, 2 do
+      local p = P.portals[i]
+      if p then
+        local col = P.colors[p.color]
+        local half = 16 * ease(p.open / 10)
+        local linked = P.paired(i)
+        local tall, strength = linked and 12 or 5, linked and 0.9 or 0.5
+        for u = -16, 15 do
+          local uu = u + 0.5
+          local edge = 1 - math.abs(uu) / math.max(half, 0.5)      -- 1 in the middle, 0 at the ends
+          if edge > 0 then
+            local taper = math.min(1, edge * 4)
+            local height = taper * (tall + 3 * math.sin(frame * 0.15 + u * 0.55) + 1.5 * math.sin(frame * 0.27 - u * 0.31))
+            local x0, y0 = p.x + p.tx * uu, p.y + p.ty * uu
+            -- the aura, faint at its tip, brighter toward the surface
+            for w = math.floor(height), 2, -1 do
+              local fade = (1 - w / (height + 1)) ^ 1.6
+              local a = strength * fade * taper
+              if a > 0.03 then
+                pixel(x0 + p.nx * (w + 0.5), y0 + p.ny * (w + 0.5), 1, col[1], col[2], col[3], a)
+              end
+            end
+            -- the line itself: a white-hot core on the surface, its colour just above
+            local flick = 0.85 + 0.15 * math.sin(frame * 0.5 + u)
+            pixel(x0 + p.nx * 1.5, y0 + p.ny * 1.5, 1, math.min(1, col[1] + 0.3), math.min(1, col[2] + 0.3), math.min(1, col[3] + 0.3), taper * flick)
+            pixel(x0 + p.nx * 0.5, y0 + p.ny * 0.5, 1, 1, 1, 1, taper * (linked and 1 or 0.7))
+          end
+        end
+      end
+    end
+  end
+
   function D.frame(players, weapons)
     if not D.begin() then return end
     mod.ui.begin_overlay()
+    draw_portals()
     for i = 1, #weapons do                              -- vehicles first: everything else goes over them
       weapon = weapons[i]
       if weapon.kind == "tank" then draw_tank(weapon) end
