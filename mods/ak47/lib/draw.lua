@@ -708,7 +708,7 @@ return function(fx)
     end
   end
 
-  -- Portals: a flat, bright line lying on the surface with a glowing aura
+  -- Portals: a flat line of colour sunk into the surface with a glowing aura
   -- rising off it, its height wavering column by column and fading with
   -- distance. While it waits for its partner the aura is low and dim. Opening,
   -- the line grows from the middle out.
@@ -735,17 +735,19 @@ return function(fx)
             local height = taper * (tall + 3 * math.sin(frame * 0.15 + u * 0.55) + 1.5 * math.sin(frame * 0.27 - u * 0.31))
             local x0, y0 = p.x + p.tx * uu, p.y + p.ty * uu
             -- the aura, faint at its tip, brighter toward the surface
-            for w = math.floor(height), 2, -1 do
+            for w = math.floor(height), 0, -1 do
               local fade = (1 - w / (height + 1)) ^ 1.6
               local a = strength * fade * taper
               if a > 0.03 then
                 pixel(x0 + p.nx * (w + 0.5), y0 + p.ny * (w + 0.5), 1, col[1], col[2], col[3], a)
               end
             end
-            -- the line itself: a white-hot core on the surface, its colour just above
+            -- the line itself, sunk into the surface: two rows of its colour, the
+            -- top one lighter
             local flick = 0.85 + 0.15 * math.sin(frame * 0.5 + u)
-            pixel(x0 + p.nx * 1.5, y0 + p.ny * 1.5, 1, math.min(1, col[1] + 0.3), math.min(1, col[2] + 0.3), math.min(1, col[3] + 0.3), taper * flick)
-            pixel(x0 + p.nx * 0.5, y0 + p.ny * 0.5, 1, 1, 1, 1, taper * (linked and 1 or 0.7))
+            pixel(x0 - p.nx * 0.5, y0 - p.ny * 0.5, 1, math.min(1, col[1] * 1.15 + 0.12),
+              math.min(1, col[2] * 1.15 + 0.12), math.min(1, col[3] * 1.15 + 0.12), taper * flick)
+            pixel(x0 - p.nx * 1.5, y0 - p.ny * 1.5, 1, col[1] * 0.8, col[2] * 0.8, col[3] * 0.8, taper * (linked and 0.9 or 0.6))
           end
         end
       end
