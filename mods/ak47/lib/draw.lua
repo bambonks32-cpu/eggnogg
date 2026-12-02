@@ -708,14 +708,16 @@ return function(fx)
     end
   end
 
-  -- Portals: a flat line of colour sunk into the surface with a glowing aura
-  -- rising off it, its height wavering column by column and fading with
-  -- distance. While it waits for its partner the aura is low and dim. Opening,
-  -- the line grows from the middle out.
+  -- Portals, kept as plain as the game's own effects: a flat line of the
+  -- portal's colour sunk into the surface, and a glow above it in three flat
+  -- steps whose height wavers a pixel or two column by column. While it waits
+  -- for its partner the glow is one low step. Opening, it grows from the middle.
   local function ease(t)
     t = math.max(0, math.min(1, t))
     return t * t * (3 - 2 * t)
   end
+
+  local GLOW = { 0.55, 0.3, 0.14 }           -- the three steps, nearest the surface first
 
   local function draw_portals()
     local P = D.portals
@@ -724,31 +726,26 @@ return function(fx)
       local p = P.portals[i]
       if p then
         local col = P.colors[p.color]
-        local half = 16 * ease(p.open / 10)
+        local half = math.floor(16 * ease(p.open / 10) + 0.5)
         local linked = P.paired(i)
-        local tall, strength = linked and 12 or 5, linked and 0.9 or 0.5
-        for u = -16, 15 do
-          local uu = u + 0.5
-          local edge = 1 - math.abs(uu) / math.max(half, 0.5)      -- 1 in the middle, 0 at the ends
-          if edge > 0 then
-            local taper = math.min(1, edge * 4)
-            local height = taper * (tall + 3 * math.sin(frame * 0.15 + u * 0.55) + 1.5 * math.sin(frame * 0.27 - u * 0.31))
-            local x0, y0 = p.x + p.tx * uu, p.y + p.ty * uu
-            -- the aura, faint at its tip, brighter toward the surface
-            for w = math.floor(height), 0, -1 do
-              local fade = (1 - w / (height + 1)) ^ 1.6
-              local a = strength * fade * taper
-              if a > 0.03 then
-                pixel(x0 + p.nx * (w + 0.5), y0 + p.ny * (w + 0.5), 1, col[1], col[2], col[3], a)
-              end
+        for u = -half, half - 1 do
+          local x0, y0 = p.x + p.tx * (u + 0.5), p.y + p.ty * (u + 0.5)
+          local end_col = (u == -half or u == half - 1)
+          -- glow: step heights 3 pixels each, wavering by whole pixels
+          local wave = math.floor(1.5 + 1.5 * math.sin(frame * 0.1 + u * 0.7))
+          local steps = linked and #GLOW or 1
+          local w = 0
+          for k = 1, steps do
+            local h = 3 + ((k == steps) and wave or 0)
+            if end_col then h = math.max(1, h - 2) end
+            for _ = 1, h do
+              pixel(x0 + p.nx * (w + 0.5), y0 + p.ny * (w + 0.5), 1, col[1], col[2], col[3], GLOW[k])
+              w = w + 1
             end
-            -- the line itself, sunk into the surface: two rows of its colour, the
-            -- top one lighter
-            local flick = 0.85 + 0.15 * math.sin(frame * 0.5 + u)
-            pixel(x0 - p.nx * 0.5, y0 - p.ny * 0.5, 1, math.min(1, col[1] * 1.15 + 0.12),
-              math.min(1, col[2] * 1.15 + 0.12), math.min(1, col[3] * 1.15 + 0.12), taper * flick)
-            pixel(x0 - p.nx * 1.5, y0 - p.ny * 1.5, 1, col[1] * 0.8, col[2] * 0.8, col[3] * 0.8, taper * (linked and 0.9 or 0.6))
           end
+          -- the line, two pixels deep in the surface
+          pixel(x0 - p.nx * 0.5, y0 - p.ny * 0.5, 1, col[1], col[2], col[3], 1)
+          if not end_col then pixel(x0 - p.nx * 1.5, y0 - p.ny * 1.5, 1, col[1], col[2], col[3], 1) end
         end
       end
     end

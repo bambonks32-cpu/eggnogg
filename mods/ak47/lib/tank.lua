@@ -299,6 +299,8 @@ return function(native, fx, sound, is_solid, lib)
         for _ = 1, steps do
           if not alive then break end
           local nx, ny = b.x + b.vx / steps, b.y + b.vy / steps
+          local px, py, pvx, pvy = lib.portals.carry_point(b.x, b.y, nx, ny, b.vx, b.vy)
+          if px then nx, ny, b.vx, b.vy = px, py, pvx, pvy end     -- through a portal
           local hit = is_solid(nx, ny) or native.mine_at(nx, ny)
           if not hit then
             for index = 0, 1 do

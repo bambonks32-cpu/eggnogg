@@ -1316,5 +1316,6 @@ return function(native, fx, sound, is_solid, portals)
     update_locks = update_locks, explode_at = explode_at, crew = crew, obstacles = obstacles, vehicles = vehicles,
     request_freeze = request_freeze, take_freeze = take_freeze, solid_any = solid_any,
     find_landing = find_landing,
+    portals = portals,
   }
 end
