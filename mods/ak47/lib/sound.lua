@@ -23,6 +23,7 @@ function sound.play(name, volume)
     mod.audio.play_sfx("thump", { freq = layer[4], volume = sound.volume })
   end
   local ok, err = mod.audio.play_sfx("assets/" .. name .. ".wav", { volume = (volume or 1) * sound.volume })
+  if sound.trace then sound.trace(name, ok, err) end
   if not ok and not sound.failed then
     sound.failed = true                    -- report once, then stay quiet
     mod.warn("sound unavailable: " .. tostring(err))

@@ -301,6 +301,27 @@ mod.on_tick(function()
     if mask ~= nil then mod.game.set_input(index, bit.band(mask, 0xFF), 1, true) end
   end
 
+  if dev and dev.mute_mod then sound.volume = 0 end
+  if dev and dev.probe then                              -- known sounds at known times, for audio captures
+    for _, pr in ipairs(dev.probe) do
+      if pr[1] == match_tick then
+        if pr.master then mod.log("set_sfx_volume -> " .. tostring(mod.audio.set_sfx_volume(pr.master))) end
+        local ok, err = mod.audio.play_sfx("assets/" .. pr[2] .. ".wav", { volume = pr[3] })
+        mod.log(("probe t=%d %s vol=%.2f -> %s %s"):format(match_tick, pr[2], pr[3], tostring(ok), tostring(err)))
+      end
+    end
+  end
+  if dev and dev.sound_trace and not sound.trace then
+    sound.trace = function(name, ok, err)
+      mod.log(("sfx t=%d %s %s %s"):format(match_tick, name, tostring(ok), tostring(err)))
+    end
+    local st = mod.audio.status and mod.audio.status()
+    if type(st) == "table" then
+      local parts = {}
+      for k, v in pairs(st) do parts[#parts + 1] = k .. "=" .. tostring(v) end
+      mod.log("audio status: " .. table.concat(parts, " "))
+    end
+  end
   if dev and match_tick == 1 then
     mod.log(("dev: camera (%.0f,%.0f %dx%d) map %dx%d"):format(view.cam_x, view.cam_y, view.cam_w, view.cam_h, view.map_w, view.map_h))
   end
