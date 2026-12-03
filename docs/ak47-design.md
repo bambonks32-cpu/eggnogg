@@ -82,6 +82,34 @@ loudness of the game's own sounds; the game alone 12. A bike ride that clipped u
 samples a second now does not clip. Whatever is left happens when our sounds land on top of
 the game's own loud ones.
 
+## Basketball (AK Court)
+
+`maps/ak_court/` is a walled basketball court (three rooms, play in the middle one, karate
+rules, `score_target` 11). The mod recognises it (three rooms, a score target, walls at both
+ends of the middle room) and turns the match into one-on-one basketball: no weapons, no
+vehicles, no punches or kicks. The game's own score mode draws the score in the players'
+colours (shaking it on every point) and ends the match at 11. Code: `lib/basketball.lua`
+(rules, ball physics), `lib/draw_court.lua` (drawing), sprite `assets/ball.png`
+(`art/ak47/make_ball.py`), sounds `bb_*` in `art/ak47/make_sounds.py`.
+
+| Part | How it plays |
+| --- | --- |
+| Tip-off | "TIP OFF!" and the ball is thrown up between the players; a controls card shows at the top for nine seconds. |
+| Hoops | One at each end: pole with padding in the colour of the player who shoots there, backboard seen edge on with a target square in that colour, a rim that wobbles when hit and bends on dunks, a net of five strings on springs that the ball pushes and that whips on a swish. Each player shoots at the hoop at the far end from where they start; an arrow in their colour floats over it while they have the ball. |
+| Ball | 7 pixels, spins with its speed, squashes on bounces, casts a shadow that shrinks with height, leaves a trail when fast. Bounces off the floor, walls, the rim (two points) and the backboard (bank shots); the net slows it. |
+| Grabbing | Touch a loose ball. |
+| Dribbling | Hold the reload key (R / slash by default; the hint shows the bound key). The ball bounces between hand and floor, faster when running, with a thump each time. Without dribbling a player may take two steps (two pips over the head, red on the second); a third is TRAVEL. Jumping and landing with the ball is TRAVEL. Stopping the dribble and starting again is DOUBLE DRIBBLE. A violation: whistle, banner with the reason, the ball goes to the other player. |
+| Shooting | Hold attack: the ball goes up over the head and a meter beside the player fills and falls back; let go in the green band for a perfect arc (PERFECT, it swishes). Early or late shots fall short or long and can rim out or bank in. From beyond the line on the floor a basket is worth 3, else 2. |
+| Dunk | Jump at your hoop with the ball and press attack near the rim: the player reaches up, slams it through, hangs on the bent rim for half a second; freeze frame, flash, shake, rim and backboard rattle, big confetti. |
+| Defence | Without the ball attack swipes (an arm shoots out): it knocks away a low dribble, or a ball held with your back to the defender (STEAL); facing the defender protects it (PROTECTED). Jumping into a shot on its way up swats it (BLOCKED, freeze frame). A loose ball can be tipped. |
+| Fouls | A swipe that hits a player winding up or just after releasing a shot is a FOUL: 2 free throws (3 on a three-point attempt), or if the shot went in anyway, AND ONE (1). |
+| Free throws | Whistle, the shooter is put on the free-throw line and the defender behind; both are held still; FREE THROW 1/3 over the shooter; one point each; after the last one play goes on from the rebound. |
+| Scoring | Banner (BUCKET, SWISH, THREE, DUNK, FREE THROW) in the scorer's colour, +2 / +3 rising from the rim, confetti, crowd cheer; the other player gets the ball back with a puff. Three in a row: ON FIRE, the ball smokes and burns until the other player scores. GAME at 11 with a buzzer. |
+| Camera | The game's own camera, moved after each update to frame the ball and the hoop in play (it never zooms: the game does not draw players outside its own view). |
+| Small things | Sneakers squeak when a player skids to turn; painted keys and line ticks on the floor; the rim glows on a make. |
+
+Install: copy `maps/ak_court/` into the game's `maps/` folder and pick **AK Court**.
+
 ## Test map: AK Proving Ground
 
 `maps/ak_proving_ground/` is a map for trying every weapon and vehicle (karate rules, so the
@@ -99,6 +127,22 @@ into nine, each a full 33-tile screen with a flat floor and a ceiling:
 Install: copy the folder into the game's `maps/` folder, so its manifest is at
 `<game>/maps/ak_proving_ground/data.json`, and pick **AK Proving Ground** from the map list.
 The cloud test runs it with `MAP=maps/ak_proving_ground tools/cloud/test_mod.sh ...`.
+
+## Status (2026-12-03, basketball)
+
+Checked in the real game with staged scenes (logs and screenshots; sounds unheard):
+
+| Feature | Result |
+| --- | --- |
+| Court recognised, tip-off, ball physics and coming to rest | Works |
+| Grab, dribble, wind up, perfect release, swish from beyond the line: 3 points on the game's own score | Works |
+| Camera framing the ball and the hoop | Works |
+| Travel (three steps without dribbling) | Works |
+| Dunk | Works |
+| Steal of a low dribble | Works |
+| Foul in the windup: 3 free throws at the line, made ones count 1 | Works |
+| Block | Works (the blocked ball now flies off the hand instead of being caught at once) |
+| Double dribble, AND ONE, ON FIRE, squeaks, the end of the game at 11 | Written, not seen in a test yet |
 
 ## Status (2026-12-02, portal gun and sound)
 

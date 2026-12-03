@@ -1,0 +1,59 @@
+{
+  "format": "eggnogg-map/v1",
+  "id": "ak_court",
+  "name": "AK Court",
+  "author": "bambonks32-cpu",
+  "description": "Basketball for the ak47 mod: first to 11. Hold attack to shoot, hold the reload key to dribble, attack to steal, jump and attack at the rim to dunk.",
+  "sort_order": 0,
+  "rules": {
+    "mode": "karate",
+    "round_end_rooms": "inner_only",
+    "score_target": 11,
+    "armed_respawn_limit": 4
+  },
+  "layout": {
+    "kind": "mirrored_source_rooms",
+    "room_format": "vanilla_33x12",
+    "order": [
+      "court",
+      "outside"
+    ]
+  },
+  "defaults": {
+    "room": {
+      "ambient": "dust",
+      "appearance": {
+        "primary": {
+          "fg1": [
+            0.62,
+            0.38,
+            0.18
+          ],
+          "fg2": [
+            0.86,
+            0.58,
+            0.3
+          ],
+          "bg1": [
+            0.07,
+            0.07,
+            0.12
+          ],
+          "bg2": [
+            0.16,
+            0.15,
+            0.24
+          ]
+        }
+      }
+    }
+  },
+  "rooms": {
+    "court": {
+      "ambient": "dust"
+    },
+    "outside": {
+      "ambient": "none"
+    }
+  }
+}

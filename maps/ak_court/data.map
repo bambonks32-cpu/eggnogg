@@ -1,0 +1,31 @@
+; eggnogg-map/v1  AK Court: a walled basketball court for the ak47 mod.
+; The mod recognises it (three rooms, a score target, walls at both ends of
+; the middle room) and puts the hoops, the ball and the rules on it.
+
+[court]
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+"@                               @"
+"@                               @"
+"@                               @"
+"@                               @"
+"@                               @"
+"@                               @"
+"@                               @"
+"@                               @"
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+
+[outside]
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+"                                 "
+"                                 "
+"                                 "
+"                                 "
+"                                 "
+"                                 "
+"                                 "
+"                                 "
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"
+"@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@"

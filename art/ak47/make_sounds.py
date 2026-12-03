@@ -467,6 +467,86 @@ def make(out):
         return crash + clang + thump
     save(out / "bike_crash.wav", render(0.8, bike_crash), 0.9, 1.8)
 
+    # ---------------------------------------------------------------- basketball
+    # A gym: the ball's hollow thump on a wooden floor, the rim's metallic
+    # clang, the backboard's bang and rattle, the net's swish, a pea whistle,
+    # a crowd that cheers.
+    def hollow(t, f, decay):
+        return math.sin(2 * math.pi * f * t) * math.exp(-t * decay)
+    def bb_bounce(t, i):
+        return (1.1 * hollow(t, 105 - 30 * t, 26) + 0.5 * hollow(t, 210, 40) +
+                0.5 * held_noise(i, 2) * math.exp(-t * 180))
+    save(out / "bb_bounce.wav", render(0.18, bb_bounce), 1.0, 1.4)
+    def bb_dribble(t, i):
+        return (1.0 * hollow(t, 120 - 40 * t, 34) + 0.45 * hollow(t, 240, 50) +
+                0.6 * held_noise(i, 1) * math.exp(-t * 220))
+    save(out / "bb_dribble.wav", render(0.14, bb_dribble), 0.9, 1.3)
+    def bb_rim(t, i):
+        ring = sum(a * math.sin(2 * math.pi * f * t) * math.exp(-t * d)
+                   for f, a, d in ((1020, 0.5, 9), (1630, 0.35, 12), (2470, 0.25, 16), (3310, 0.12, 22)))
+        return ring * (1 + 0.15 * math.sin(2 * math.pi * 7 * t)) + 0.5 * held_noise(i, 1) * math.exp(-t * 120)
+    save(out / "bb_rim.wav", render(0.6, bb_rim), 0.8)
+    def bb_board(t, i):
+        thud = 1.0 * hollow(t, 140 - 60 * t, 18)
+        rattle = 0.35 * held_noise(i, 3) * math.exp(-t * 12) * (0.6 + 0.4 * math.sin(2 * math.pi * 31 * t))
+        return thud + rattle + 0.4 * hollow(t, 620, 22)
+    save(out / "bb_board.wav", render(0.4, bb_board), 0.9, 1.4)
+    net_noise = lowpass_noise(500, 2600)
+    def bb_swish(t, i):
+        env = math.sin(math.pi * min(1.0, t / 0.28)) ** 1.4
+        return env * (0.9 * net_noise[i % len(net_noise)] + 0.25 * held_noise(i, 1))
+    save(out / "bb_swish.wav", render(0.28, bb_swish), 0.9)
+    def bb_net(t, i):
+        env = math.sin(math.pi * min(1.0, t / 0.18)) ** 1.6
+        return env * 0.8 * net_noise[(i * 2) % len(net_noise)]
+    save(out / "bb_net.wav", render(0.18, bb_net), 0.8)
+    def bb_whistle(t, i):
+        trill = 0.5 + 0.5 * math.sin(2 * math.pi * 34 * t)
+        f = 2900 + 260 * trill
+        env = min(1.0, t / 0.02) * (1 if t < 0.42 else max(0.0, 1 - (t - 0.42) / 0.06))
+        return env * (0.55 * math.sin(2 * math.pi * f * t) + 0.15 * math.sin(4 * math.pi * f * t) + 0.12 * held_noise(i, 1))
+    save(out / "bb_whistle.wav", render(0.48, bb_whistle), 0.7)
+    crowd = lowpass_noise(600, 900)
+    def bb_cheer(t, i):
+        env = min(1.0, t / 0.15) * math.exp(-max(0.0, t - 0.5) * 2.2)
+        voices = sum(math.sin(2 * math.pi * f * t + p) for f, p in ((310, 0), (390, 1.3), (470, 2.1), (560, 0.7)))
+        swell = 0.6 + 0.4 * math.sin(2 * math.pi * 3.3 * t)
+        return env * (0.8 * crowd[i % len(crowd)] + 0.06 * voices * swell * crowd[(i * 3) % len(crowd)] * 4)
+    save(out / "bb_cheer.wav", render(1.6, bb_cheer), 0.8)
+    def bb_dunk(t, i):
+        slam = 1.5 * hollow(t, 90 - 50 * t, 12) + 0.8 * held_noise(i, 2) * math.exp(-t * 30)
+        clang = 0.5 * sum(math.sin(2 * math.pi * f * t) * math.exp(-t * 7) for f in (880, 1320, 1990))
+        return slam + clang
+    save(out / "bb_dunk.wav", render(0.8, bb_dunk), 0.9, 1.8)
+    def bb_steal(t, i):
+        return 1.2 * held_noise(i, 1) * math.exp(-t * 60) + 0.6 * hollow(t, 300, 40)
+    save(out / "bb_steal.wav", render(0.12, bb_steal), 0.9, 1.4)
+    def bb_catch(t, i):
+        return 0.8 * held_noise(i, 2) * math.exp(-t * 70) + 0.7 * hollow(t, 180, 45)
+    save(out / "bb_catch.wav", render(0.1, bb_catch), 0.8)
+    def bb_shoot(t, i):
+        env = math.sin(math.pi * min(1.0, t / 0.2))
+        return env * 0.6 * net_noise[(i * 3) % len(net_noise)] + 0.4 * hollow(t, 200, 40)
+    save(out / "bb_shoot.wav", render(0.2, bb_shoot), 0.8)
+    def bb_perfect(t, i):
+        return 0.5 * (hollow(t, 1320, 10) + hollow(t, 1760, 12) + 0.6 * hollow(t, 2640, 16)) * min(1.0, t / 0.005)
+    save(out / "bb_perfect.wav", render(0.45, bb_perfect), 0.8)
+    def bb_block(t, i):
+        return 1.4 * held_noise(i, 1) * math.exp(-t * 35) + 0.9 * hollow(t, 160, 20)
+    save(out / "bb_block.wav", render(0.25, bb_block), 0.9, 1.5)
+    def bb_buzzer(t, i):
+        env = min(1.0, t / 0.02) * (1 if t < 0.9 else max(0.0, 1 - (t - 0.9) / 0.1))
+        return env * 0.5 * (square(t, 185) + 0.6 * square(t, 277))
+    save(out / "bb_buzzer.wav", render(1.0, bb_buzzer), 0.6)
+    def bb_squeak(t, i):
+        f = 2300 + 900 * math.sin(math.pi * min(1.0, t / 0.09))
+        env = math.sin(math.pi * min(1.0, t / 0.09))
+        return env * (0.6 * math.sin(2 * math.pi * f * t) + 0.25 * math.sin(4 * math.pi * f * t))
+    save(out / "bb_squeak.wav", render(0.09, bb_squeak), 0.6)
+    def bb_tick(t, i):
+        return 0.7 * hollow(t, 1800, 90)
+    save(out / "bb_tick.wav", render(0.05, bb_tick), 0.6)
+
 if __name__ == "__main__":
     target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[2] / "mods/ak47/assets"
     target.mkdir(parents=True, exist_ok=True)

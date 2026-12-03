@@ -17,6 +17,10 @@ return function(fx)
     sw, sh = mod.ui.screen_size()
     if not cam or not cam.w or cam.w <= 0 then return false end
     scale = sw / cam.w
+    if D.view then                       -- a render camera override (the basketball court's)
+      cam = { x = D.view.x, y = D.view.y, w = cam.w, h = cam.h }
+      scale = scale * D.view.zoom
+    end
     frame = frame + 1
     return true
   end
@@ -751,10 +755,22 @@ return function(fx)
     end
   end
 
+  -- Basketball (lib/draw_court.lua), drawn with the same helpers.
+  local court = mod.dofile("lib/draw_court.lua")({
+    pixel = pixel, w2s = w2s, colour = colour,
+    screen = function() return sw, sh end, scale = function() return scale end, frame = function() return frame end,
+    sprite = function(sheet, index, x, y, degrees, sx, sy)
+      local px, py = w2s(x, y)
+      mod.ui.draw_sprite({ sheet = sheet, index = index }, px, py,
+        { scale_x = scale * (sx or 1), scale_y = scale * (sy or 1), angle = degrees or 0 })
+    end,
+  })
+
   function D.frame(players, weapons)
     if not D.begin() then return end
     mod.ui.begin_overlay()
     draw_portals()
+    if D.court_state and D.court_state.active then court.draw(D.court_state, players, D.court_K, D.court_target) end
     for i = 1, #weapons do                              -- vehicles first: everything else goes over them
       weapon = weapons[i]
       if weapon.kind == "tank" then draw_tank(weapon) end
@@ -794,6 +810,7 @@ return function(fx)
         if (s.mode == "loose" and not s.fuse) or s.mode == "warning" then draw_indicator(s) end
       end
     end
+    if D.court_state and D.court_state.active then mod.ui.flush(); court.draw_top(D.court_state) end
     if fx.flash_level > 0.02 then                       -- big hits whiten the whole screen for a moment
       mod.ui.rect(0, 0, sw, sh, 1, 1, 1, fx.flash_level)
       fx.flash_level = fx.flash_level * 0.62

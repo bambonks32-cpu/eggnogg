@@ -20,14 +20,16 @@ local portals = mod.dofile("lib/portal.lua")(native, fx, sound, is_solid)
 local weapons_lib = mod.dofile("lib/weapon.lua")(native, fx, sound, is_solid, portals)
 local tank_lib = mod.dofile("lib/tank.lua")(native, fx, sound, is_solid, weapons_lib)
 local bike_lib = mod.dofile("lib/bike.lua")(native, fx, sound, is_solid, weapons_lib)
+local basketball = mod.dofile("lib/basketball.lua")(native, fx, sound, is_solid, weapons_lib)
 local draw = mod.dofile("lib/draw.lua")(fx)
 draw.portals = portals
+draw.court_state, draw.court_K = basketball.state, basketball.constants
 
 -- At load time these usually return nil with "waiting for graphics atlas rebuild":
 -- the sheet is registered and becomes drawable once the game rebuilds its atlas.
 local SHEETS = {
   ak = { "assets/ak47.png", 16, 16 }, akbody = { "assets/body.png", 16, 16 }, tank = { "assets/tank.png", 80, 48 },
-  bike = { "assets/bike.png", 48, 32 },
+  bike = { "assets/bike.png", 48, 32 }, ball = { "assets/ball.png", 16, 16 },
 }
 for id, sheet_info in pairs(SHEETS) do
   local path = sheet_info[1]
@@ -136,6 +138,7 @@ local function start_match_state()
   fx.clear()
   weapons_lib.reset_world()
   portals.reset()
+  basketball.start_match()
   portals.colors[1] = portals.parse_color(cfg.portal_color_a) or { 0.25, 0.88, 1.0 }
   portals.colors[2] = portals.parse_color(cfg.portal_color_b) or { 1.0, 0.31, 0.82 }
   weapons = {}
@@ -254,7 +257,7 @@ mod.on_tick(function()
     end
   end
 
-  tick_drops(view)
+  if not basketball.state.active then tick_drops(view) end   -- no guns on the court
   weapons_lib.update_locks(cmds)
   if dev and dev.sword and dev.sword.tick == match_tick then   -- a rapier on the floor, for pickup tests
     native.spawn_sword(players[0], players[0].x + (dev.sword.offset or 0), players[0].y - 1, 0, 0)
@@ -290,7 +293,26 @@ mod.on_tick(function()
     end
   end
   local forced = {}
-  for i = 1, #weapons do
+  -- On the AK Court it is basketball instead: no weapons, no vehicles, no punches.
+  if dev and dev.court and basketball.court() then         -- staged scenes: {tick, place = {p0x, p1x} (from mid), give = player}
+    for _, scene in ipairs(dev.court) do
+      if scene[1] == match_tick then
+        local c = basketball.court()
+        if scene.place then
+          for i = 0, 1 do
+            if scene.place[i + 1] and players[i] then
+              native.teleport(players[i].ptr, c.mid + scene.place[i + 1], c.floor)
+              players[i].x, players[i].y = c.mid + scene.place[i + 1], c.floor
+              native.set_velocity(players[i].ptr, 0, 0)
+            end
+          end
+        end
+        if scene.give then basketball.dev_give(scene.give) end
+      end
+    end
+  end
+  local on_court = basketball.tick(players, cmds, pressed, view, forced)
+  for i = 1, on_court and 0 or #weapons do
     weapons[i].tick(players, cmds, pressed, view, forced)
     local s = weapons[i].state
     if s.hitstop > 0 then
@@ -361,6 +383,13 @@ mod.on_tick(function()
       local b = weapons[i].state.bullets and weapons[i].state.bullets[1]
       if b then parts[#parts + 1] = ("bullet(%.0f,%.0f v%.1f,%.1f)"):format(b.x, b.y, b.vx, b.vy) end
     end
+    local bs = basketball.state
+    if bs.active and bs.ball then
+      local s0, s1 = native.scores()
+      parts[#parts + 1] = ("court holder=%s ball(%.0f,%.0f v%.1f,%.1f) mode=%s meter=%.2f dist=%.0f ft=%s score=%d-%d"):format(
+        tostring(bs.holder), bs.ball.x, bs.ball.y, bs.ball.vx, bs.ball.vy, bs.hs and bs.hs.mode or "-",
+        bs.hs and bs.hs.meter or 0, bs.hs and bs.hs.dist or 0, bs.ft and (bs.ft.phase .. bs.ft.left) or "-", s0, s1)
+    end
     for k = 1, 2 do
       local pp = portals.portals[k]
       if pp then parts[#parts + 1] = ("portal%d(%.0f,%.0f n%d,%d)"):format(k, pp.x, pp.y, pp.nx, pp.ny) end
@@ -371,9 +400,17 @@ mod.on_tick(function()
   end
 end)
 
--- After the game's own update: vehicles put back players standing on them.
+-- After the game's own update: vehicles put back players standing on them, and
+-- on the court the camera frames the play.
 mod.on_tick_post(function()
   if not in_match or freeze > 0 then return end
+  if basketball.state.active then
+    local cam = mod.game.camera()
+    if cam and cam.w and cam.w > 0 then
+      local x, y = basketball.camera(cam)
+      if x then native.set_camera(x, y) end
+    end
+  end
   for i = 1, #weapons do
     if weapons[i].post_tick then weapons[i].post_tick() end
   end
@@ -388,6 +425,7 @@ mod.on_frame(function()
   end
   if not in_match or mod.ui.state_name() ~= "game" then return end
   players[0], players[1] = native.player(0), native.player(1)
+  draw.court_state, draw.court_target = basketball.state, native.score_target()
   if players[0] and players[1] then draw.frame(players, weapons) end
 end)
 

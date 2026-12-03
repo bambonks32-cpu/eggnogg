@@ -11,6 +11,7 @@ Only our own art goes here. Never commit the game's `data/*.png` atlases or edit
 
 | Map | What it is |
 | --- | --- |
+| `ak_court/` | One-on-one basketball for the ak47 mod, first to 11: dribble, shoot with a meter, dunk, steal, block, fouls and free throws. Rules: `docs/ak47-design.md`. |
 | `ak_proving_ground/` | Wide rooms for trying the ak47 mod's weapons and vehicles: a flat range, steps, a two-tile wall with a high ledge, a hollow with mines, a runway. Room by room: `docs/ak47-design.md`. |
 
 ## Install

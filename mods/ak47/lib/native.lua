@@ -105,6 +105,33 @@ function native.thing_velocity(ptr)
   return f32(ptr + OFS_VX)[0], f32(ptr + OFS_VY)[0]
 end
 
+-- The game's own score mode (a map's rules.score_target): the target, both
+-- players' scores, and the "shudder" that shakes a score when it changes. The
+-- game draws the scores and ends the match when one reaches the target.
+local ADDR_SCORE_TARGET, ADDR_SCORE_P0, ADDR_SCORE_P1 = 0x55A30C, 0x55A314, 0x55A318
+local ADDR_SHUDDER_P0, ADDR_SHUDDER_P1 = 0x542068, 0x54206C
+
+function native.score_target() return ffi.cast(I32, ADDR_SCORE_TARGET)[0] end
+
+function native.scores()
+  return ffi.cast(I32, ADDR_SCORE_P0)[0], ffi.cast(I32, ADDR_SCORE_P1)[0]
+end
+
+function native.add_score(index, points)
+  local addr = index == 0 and ADDR_SCORE_P0 or ADDR_SCORE_P1
+  local cell = ffi.cast(I32, addr)
+  cell[0] = cell[0] + points
+  ffi.cast(I32, index == 0 and ADDR_SHUDDER_P0 or ADDR_SHUDDER_P1)[0] = 120
+end
+
+-- The game's camera (it moves it every update; a write after the update holds
+-- for the frame drawn next).
+local ADDR_CAMERA_X, ADDR_CAMERA_Y = 0x55A360, 0x55A364
+function native.set_camera(x, y)
+  f32(ADDR_CAMERA_X)[0] = x
+  f32(ADDR_CAMERA_Y)[0] = y
+end
+
 -- The map is one array of four-byte cells: [type, frame, flip, state]. The game
 -- draws and collides straight from it every frame, so clearing a cell removes
 -- the tile for the rest of the match (the map is rebuilt when a match starts).
@@ -178,6 +205,15 @@ end
 function native.set_position(ptr, x, y)
   f32(ptr + OFS_X)[0] = x
   f32(ptr + OFS_Y)[0] = y
+end
+
+-- Move a player somewhere else entirely: the game also keeps the last position
+-- (0x2C, 0x30) and sweeps from it, which stops a long jump at the other player.
+function native.teleport(ptr, x, y)
+  f32(ptr + OFS_X)[0] = x
+  f32(ptr + OFS_Y)[0] = y
+  f32(ptr + 0x2C)[0] = x
+  f32(ptr + 0x30)[0] = y
 end
 
 -- Tell the game the player is standing on something (this tick and last), so
