@@ -758,6 +758,11 @@ return function(fx)
   -- Basketball (lib/draw_court.lua), drawn with the same helpers.
   local court = mod.dofile("lib/draw_court.lua")({
     pixel = pixel, w2s = w2s, colour = colour,
+    rect = function(x, y, w, hgt, r, g, b, a)      -- a whole block of world pixels in one call
+      if w <= 0 or hgt <= 0 then return end
+      local sx, sy = w2s(math.floor(x), math.floor(y))
+      mod.ui.rect(sx, sy, math.floor(w + 0.5) * scale, math.floor(hgt + 0.5) * scale, r, g, b, a or 1)
+    end,
     screen = function() return sw, sh end, scale = function() return scale end, frame = function() return frame end,
     sprite = function(sheet, index, x, y, degrees, sx, sy)
       local px, py = w2s(x, y)

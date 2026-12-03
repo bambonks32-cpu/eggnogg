@@ -94,17 +94,17 @@ colours (shaking it on every point) and ends the match at 11. Code: `lib/basketb
 
 | Part | How it plays |
 | --- | --- |
-| Tip-off | "TIP OFF!" and the ball is thrown up between the players; a controls card shows at the top for nine seconds. |
+| Tip-off | "TIP OFF!" and the ball is thrown up between the players; one line of controls shows at the top for five seconds. |
 | Hoops | One at each end: pole with padding in the colour of the player who shoots there, backboard seen edge on with a target square in that colour, a rim that wobbles when hit and bends on dunks, a net of five strings on springs that the ball pushes and that whips on a swish. Each player shoots at the hoop at the far end from where they start; an arrow in their colour floats over it while they have the ball. |
 | Ball | 7 pixels, spins with its speed, squashes on bounces, casts a shadow that shrinks with height, leaves a trail when fast. Bounces off the floor, walls, the rim (two points) and the backboard (bank shots); the net slows it. |
 | Grabbing | Touch a loose ball. |
-| Dribbling | Hold the reload key (R / slash by default; the hint shows the bound key). The ball bounces between hand and floor, faster when running, with a thump each time. Without dribbling a player may take two steps (two pips over the head, red on the second); a third is TRAVEL. Jumping and landing with the ball is TRAVEL. Stopping the dribble and starting again is DOUBLE DRIBBLE. A violation: whistle, banner with the reason, the ball goes to the other player. |
+| Dribbling | Tap the dribble key once per bounce: L for player 1 (its own binding, "Player 1 dribble"), the reload key for player 2 (slash by default). The ball goes down and back up, faster when running, with a thump; tap again within two thirds of a second of it coming back up to keep the dribble alive. Without dribbling a player may take two steps (two pips over the head, red on the second); a third is TRAVEL. Jumping and landing with the ball is TRAVEL. Letting the dribble die and starting again is DOUBLE DRIBBLE. A violation: whistle, banner with the reason, the ball goes to the other player. |
 | Shooting | Hold attack: the ball goes up over the head and a meter beside the player fills and falls back; let go in the green band for a perfect arc (PERFECT, it swishes). Early or late shots fall short or long and can rim out or bank in. From beyond the line on the floor a basket is worth 3, else 2. |
 | Dunk | Jump at your hoop with the ball and press attack near the rim: the player reaches up, slams it through, hangs on the bent rim for half a second; freeze frame, flash, shake, rim and backboard rattle, big confetti. |
 | Defence | Without the ball attack swipes (an arm shoots out): it knocks away a low dribble, or a ball held with your back to the defender (STEAL); facing the defender protects it (PROTECTED). Jumping into a shot on its way up swats it (BLOCKED, freeze frame). A loose ball can be tipped. |
 | Fouls | A swipe that hits a player winding up or just after releasing a shot is a FOUL: 2 free throws (3 on a three-point attempt), or if the shot went in anyway, AND ONE (1). |
-| Free throws | Whistle, the shooter is put on the free-throw line and the defender behind; both are held still; FREE THROW 1/3 over the shooter; one point each; after the last one play goes on from the rebound. |
-| Scoring | Banner (BUCKET, SWISH, THREE, DUNK, FREE THROW) in the scorer's colour, +2 / +3 rising from the rim, confetti, crowd cheer; the other player gets the ball back with a puff. Three in a row: ON FIRE, the ball smokes and burns until the other player scores. GAME at 11 with a buzzer. |
+| Free throws | Whistle, the shooter is put on the free-throw line and the defender behind; both are held still; one dot per free throw over the shooter, lit as they are taken; one point each; after the last one play goes on from the rebound. |
+| Scoring | Banner (BUCKET, SWISH, THREE, DUNK; none for free throws) in the scorer's colour, +2 / +3 rising from the rim, confetti, crowd cheer; the other player gets the ball back with a puff. Three in a row: ON FIRE, the ball smokes and burns until the other player scores. GAME at 11 with a buzzer. |
 | Camera | The game's own camera, moved after each update to frame the ball and the hoop in play (it never zooms: the game does not draw players outside its own view). |
 | Small things | Sneakers squeak when a player skids to turn; painted keys and line ticks on the floor; the rim glows on a make. |
 
@@ -127,6 +127,16 @@ into nine, each a full 33-tile screen with a flat floor and a ceiling:
 Install: copy the folder into the game's `maps/` folder, so its manifest is at
 `<game>/maps/ak_proving_ground/data.json`, and pick **AK Proving Ground** from the map list.
 The cloud test runs it with `MAP=maps/ak_proving_ground tools/cloud/test_mod.sh ...`.
+
+## Status (2026-12-03, basketball: speed, less text, tap to dribble)
+
+The first version drew every letter and most of the court one pixel at a time (thousands of
+draw calls a frame; the user saw about 3 frames a second). Now shapes are whole rectangles
+and words use the game's own font (two calls each); the controls card is one line; the
+PERFECT / REBOUND / PROTECTED / TURNOVER words and banner subtitles are gone (sounds, sparks
+and pips say it); free throws show dots. In the cloud test install, same scenario: about 50
+frames per 120 ticks while the old card was up, 105-118 now. Tap-to-dribble checked in the
+game (four taps, four bounces, then a shot).
 
 ## Status (2026-12-03, basketball)
 

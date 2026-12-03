@@ -72,7 +72,7 @@ do
 end
 
 -- down = 0x10 and up = 0x20, as measured with real key presses (see lib/weapon.lua).
-local CMD = { attack = 0x01, jump = 0x02, right = 0x04, left = 0x08, down = 0x10, up = 0x20, reload = 0x100 }
+local CMD = { attack = 0x01, jump = 0x02, right = 0x04, left = 0x08, down = 0x10, up = 0x20, reload = 0x100, dribble = 0x200 }
 
 -- Reload is its own key per player (rebindable in Options -> Mods).
 local RELOAD_KEYS = { [0] = "reload_p1", [1] = "reload_p2" }
@@ -84,7 +84,10 @@ local function bind_first(key, label, candidates)
   mod.warn("no default key for " .. label .. "; set one in Options -> Mods")
 end
 bind_first("reload_p1", "Player 1 reload", { "r" })
-bind_first("reload_p2", "Player 2 reload", { "/", "slash", "l" })
+bind_first("reload_p2", "Player 2 reload", { "/", "slash" })
+-- Basketball: player 1 dribbles with its own key (tap per bounce); player 2 with
+-- the reload key.
+bind_first("dribble_p1", "Player 1 dribble", { "l" })
 
 local in_match, match_tick, frames = false, 0, 0
 local freeze = 0                             -- freeze-frame ticks left (big hits)
@@ -229,6 +232,9 @@ mod.on_tick(function()
       -- press, which made a real keyboard unable to move, aim or hold the trigger.)
       cmd = mod.game.poll_cmds_raw(index, 2) or 0
       if mod.input.down(RELOAD_KEYS[index]) then cmd = bit.bor(cmd, CMD.reload) end
+      if (index == 0 and mod.input.down("dribble_p1")) or (index == 1 and mod.input.down(RELOAD_KEYS[1])) then
+        cmd = bit.bor(cmd, CMD.dribble)
+      end
     end
     cmds[index] = cmd
     pressed[index] = bit.band(cmd, bit.bnot(last_cmd[index]))
@@ -367,6 +373,7 @@ mod.on_tick(function()
       mod.log("audio status: " .. table.concat(parts, " "))
     end
   end
+  if dev and dev.log_frames and match_tick % 120 == 0 then mod.log(("dev: frames %d at tick %d"):format(frames, match_tick)) end
   if dev and match_tick == 1 then
     mod.log(("dev: camera (%.0f,%.0f %dx%d) map %dx%d"):format(view.cam_x, view.cam_y, view.cam_w, view.cam_h, view.map_w, view.map_h))
   end

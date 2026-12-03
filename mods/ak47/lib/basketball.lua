@@ -4,9 +4,10 @@
 --
 -- Controls, all on keys the players already use:
 --   * Touch a loose ball to grab it.
---   * Hold the reload key to dribble while you move. Without dribbling you get
---     two steps; a third is a TRAVEL. Jumping and landing with the ball is a
---     TRAVEL. Stop dribbling and you may not start again: DOUBLE DRIBBLE.
+--   * Tap the dribble key (L for player 1) for each bounce while you move.
+--     Without dribbling you get two steps; a third is a TRAVEL. Jumping and
+--     landing with the ball is a TRAVEL. Let the dribble die (no tap for a
+--     moment) and you may not start again: DOUBLE DRIBBLE.
 --   * Hold attack to wind up a shot: a meter fills and falls back; let go in
 --     the green band for a perfect arc (a swish). From beyond the line on the
 --     floor a basket is worth 3, else 2.
@@ -20,7 +21,9 @@
 return function(native, fx, sound, is_solid, lib)
   local bit = native.bit
   local CMD_ATTACK, CMD_JUMP, CMD_RIGHT, CMD_LEFT, CMD_DOWN, CMD_UP = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20
-  local CMD_RELOAD = 0x100
+  local CMD_DRIBBLE = 0x200        -- the dribble key (main.lua: L for player 1)
+  local BOUNCE_TICKS, BOUNCE_TICKS_RUN = 18, 13
+  local DRIBBLE_ALIVE = 40         -- ticks after a bounce to tap again before the dribble ends
   local ROOM_W = 528
 
   -- Court geometry, from the hoop's rim centre (side: +1 when the backboard
@@ -157,10 +160,10 @@ return function(native, fx, sound, is_solid, lib)
     end
     s.ball = { x = c.mid, y = c.floor - 30, vx = 0, vy = 0, spin = 0, squash = 0, trail = {}, rest = false, hidden = true }
     s.keys = {
-      [0] = (mod.input.get("reload_p1") or "R"):upper(),
+      [0] = (mod.input.get("dribble_p1") or "L"):upper(),
       [1] = (mod.input.get("reload_p2") or "/"):upper(),
     }
-    s.hint_ticks = 60 * 9
+    s.hint_ticks = 60 * 5
   end
 
   -- ------------------------------------------------------------ possession
@@ -201,7 +204,6 @@ return function(native, fx, sound, is_solid, lib)
     s.dead = true
     after(55, function()
       s.dead = false
-      banner("TURNOVER", nil, colour(1 - from))
       give(1 - from, "inbound")
     end)
   end
@@ -213,8 +215,9 @@ return function(native, fx, sound, is_solid, lib)
     native.add_score(who, points)
     h.glow = 40
     local words = how == "dunk" and "DUNK!" or (points == 3 and "THREE!" or (points == 1 and "FREE THROW" or "BUCKET!"))
-    if how == "swish" and points > 1 then words = points == 3 and "SWISH! THREE!" or "SWISH!" end
-    banner(words, nil, r, g, b, points > 1)
+    if how == "swish" and points > 1 then words = "SWISH!" end
+    if points == 1 then words = nil end
+    if words then banner(words, nil, r, g, b, points > 1) end
     popup("+" .. points, h.cx, h.y - 10, r, g, b)
     confetti(h.cx, h.y + 4, how == "dunk" and 70 or (points * 14 + 8), who)
     native.shake((how == "dunk" and 9 or 3 + points) * fx.shake_scale, 0.86)
@@ -253,7 +256,7 @@ return function(native, fx, sound, is_solid, lib)
   local function free_throws(shooter, count, title)
     s.ft = { shooter = shooter, left = count, total = count, phase = "setup", made_last = false }
     s.dead = true
-    banner(title or "FOUL!", count == 1 and "1 FREE THROW" or (count .. " FREE THROWS"), 1, 0.85, 0.3, true)
+    banner(title or "FOUL!", nil, 1, 0.85, 0.3, true)
     sound.play("bb_whistle", 0.9)
     after(60, function()
       local h = s.target[shooter]
@@ -303,7 +306,6 @@ return function(native, fx, sound, is_solid, lib)
     sound.play("bb_shoot", 0.7)
     if perfect then
       sound.play("bb_perfect", 0.6)
-      popup("PERFECT", p.x, p.y - 26, 0.5, 1, 0.5)
       fx.sparkle(from_x, from_y, 1, 1, 0.6)
     end
     if s.ft then
@@ -376,7 +378,7 @@ return function(native, fx, sound, is_solid, lib)
     local on_ground = grounded(p)
     local hx, hy = hand(p)
     local attack = bit.band(cmd, CMD_ATTACK) ~= 0
-    local dribble_key = bit.band(cmd, CMD_RELOAD) ~= 0
+    local tap = bit.band(press, CMD_DRIBBLE) ~= 0
     local in_ft = s.ft and s.ft.shooter == i
 
     -- Dunk: attack in the air at the rim.
@@ -397,28 +399,42 @@ return function(native, fx, sound, is_solid, lib)
       hs.mode, hs.t, hs.meter = "windup", 0, 0
     end
 
-    -- Dribbling.
-    if hs.mode == "hold" and dribble_key and bit.band(pressed[i] or 0, CMD_RELOAD) ~= 0 and not in_ft then
-      if hs.gathered then
-        violation(i, "DOUBLE DRIBBLE", "YOU STOPPED, THEN DRIBBLED AGAIN")
-        return
+    -- Dribbling: each tap is one bounce. The dribble stays alive for a moment
+    -- after the ball comes back up; tap again in time to keep it going.
+    if tap and not in_ft and hs.mode ~= "windup" then
+      if hs.mode == "hold" then
+        if hs.gathered then
+          violation(i, "DOUBLE DRIBBLE")
+          return
+        end
+        hs.mode, hs.dist = "dribble", 0
       end
-      hs.mode, hs.phase, hs.dist = "dribble", 0.25, 0
+      if hs.mode == "dribble" and not hs.bouncing then
+        hs.bouncing, hs.phase = true, 0
+      elseif hs.mode == "dribble" and hs.phase > 0.6 then
+        hs.queued = true                                   -- tapped a little early: bounce again on the way up
+      end
     end
     if hs.mode == "dribble" then
-      local period = math.abs(p.vx) > 1 and 15 or 22
-      local before = hs.phase
-      hs.phase = hs.phase + 1 / period
-      if before < 0.5 and hs.phase >= 0.5 then
-        sound.play("bb_dribble", math.abs(p.vx) > 1 and 0.7 or 0.55)
-        b.squash = 1
-        fx.dust(b.x, s.court.floor, 1)
+      if hs.bouncing then
+        local period = math.abs(p.vx) > 1 and BOUNCE_TICKS_RUN or BOUNCE_TICKS
+        local before = hs.phase
+        hs.phase = hs.phase + 1 / period
+        if before < 0.5 and hs.phase >= 0.5 then
+          sound.play("bb_dribble", math.abs(p.vx) > 1 and 0.7 or 0.55)
+          b.squash = 1
+          fx.dust(b.x, s.court.floor, 1)
+        end
+        if hs.phase >= 1 then
+          hs.bouncing, hs.alive = false, DRIBBLE_ALIVE
+          if hs.queued then hs.queued, hs.bouncing, hs.phase = false, true, 0 end
+        end
+      else
+        hs.alive = hs.alive - 1
+        if hs.alive <= 0 then hs.mode, hs.gathered, hs.dist = "hold", true, 0 end
       end
       if not on_ground then
-        hs.mode, hs.gathered, hs.dist, hs.air = "hold", true, 0, true     -- picked up to jump
-      elseif hs.phase >= 1 then
-        if dribble_key then hs.phase = hs.phase - 1
-        else hs.mode, hs.gathered, hs.dist = "hold", true, 0 end
+        hs.mode, hs.gathered, hs.dist, hs.air, hs.bouncing = "hold", true, 0, true, false   -- picked up to jump
       end
     end
 
@@ -426,12 +442,12 @@ return function(native, fx, sound, is_solid, lib)
     if hs.mode ~= "dribble" and not in_ft then
       if on_ground then
         if hs.air then
-          violation(i, "TRAVEL", "YOU LANDED WITH THE BALL")
+          violation(i, "TRAVEL")
           return
         end
         hs.dist = hs.dist + math.abs(p.x - hs.last_x)
         if hs.dist > STEPS_ALLOWED then
-          violation(i, "TRAVEL", "THREE STEPS WITHOUT DRIBBLING")
+          violation(i, "TRAVEL")
           return
         end
       elseif hs.was_grounded then
@@ -442,13 +458,13 @@ return function(native, fx, sound, is_solid, lib)
     hs.last_x = p.x
 
     -- Free-throw shooters stay at the line.
-    if in_ft then out[i] = bit.band(cmd, CMD_ATTACK + CMD_UP) end
+    if in_ft then out[i] = 0 end
 
     -- Where the ball is.
     b.rest = false
     if hs.mode == "windup" then
       b.x, b.y = p.x + face * 1, p.y - 20 - hs.meter * 2
-    elseif hs.mode == "dribble" then
+    elseif hs.mode == "dribble" and hs.bouncing then
       local d = 1 - math.abs(1 - 2 * hs.phase)
       local floor_y = s.court.floor - R
       b.x = p.x + face * 7 + p.vx * 1.5
@@ -626,7 +642,6 @@ return function(native, fx, sound, is_solid, lib)
           end
           if s.ft and s.ft.last_released then s.ft = nil end
           give(i)
-          popup(math.abs(dy) > 6 and "REBOUND" or "", p.x, p.y - 24, 1, 1, 1)
           return
         end
       end
@@ -661,11 +676,11 @@ return function(native, fx, sound, is_solid, lib)
             free_throws(1 - i, points)
           elseif b.shot and b.shot.shooter == 1 - i then
             b.shot.fouled = true                       -- the shot plays out first
-            banner("FOUL!", "IF IT GOES IN: AND ONE", 1, 0.85, 0.3)
+            banner("FOUL!", nil, 1, 0.85, 0.3)
             sound.play("bb_whistle", 0.6)
           end
         elseif s.holder == 1 - i and o then
-          local low = s.hs.mode == "dribble" and b.y > o.y - 8
+          local low = s.hs.mode == "dribble" and s.hs.bouncing and b.y > o.y - 8
           local behind = face_of(o) ~= sign(p.x - o.x)
           if math.abs(b.x - hx) < 8 and math.abs(b.y - hy) < 9 and (low or behind) then
             loose(face * 1.8, -2.2)
@@ -675,7 +690,6 @@ return function(native, fx, sound, is_solid, lib)
             fx.burst(b.x, b.y, 10, 2.4, 10, 1, 1, 1, { gravity = 0.05 })
             lib.request_freeze(3)
           elseif math.abs(o.x - hx) < 10 then
-            popup("PROTECTED", o.x, o.y - 24, 0.8, 0.8, 0.8)
             sound.play("casing", 0.4)
           end
         elseif s.holder == nil and math.abs(b.x - hx) < 8 and math.abs(b.y - hy) < 10 then
@@ -736,7 +750,7 @@ return function(native, fx, sound, is_solid, lib)
     -- Jump ball to start.
     if s.tipoff then
       s.tipoff = s.tipoff - 1
-      if s.tipoff == 30 then banner("TIP OFF!", "FIRST TO " .. native.score_target(), 1, 0.7, 0.3, true) end
+      if s.tipoff == 30 then banner("TIP OFF!", nil, 1, 0.7, 0.3, true) end
       if s.tipoff <= 0 then
         s.tipoff = nil
         local b = s.ball
