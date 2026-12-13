@@ -7,7 +7,7 @@
 -- The tail light leaves a long red streak. lib/draw.lua draws it from
 -- assets/bike.png.
 
-return function(native, fx, sound, is_solid, lib)
+return function(native, fx, sound, is_solid, world)
   local bit = native.bit
   local CMD_ATTACK, CMD_JUMP, CMD_RIGHT, CMD_LEFT, CMD_DOWN, CMD_UP = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20
   local CMD_RELOAD = 0x100
@@ -35,7 +35,7 @@ return function(native, fx, sound, is_solid, lib)
   local function ease(t) t = math.max(0, math.min(1, t)) return t * t * (3 - 2 * t) end
 
   local function new(settings, is_armed, find_g17)
-    local B = { kind = "bike", spec = { label = "BIKE", bike = true }, cfg = settings, rotate = lib.rotate }
+    local B = { kind = "bike", spec = { label = "BIKE", bike = true }, cfg = settings }
     local s = {
       mode = "hidden", timer = 0, x = 0, y = 0, vx = 0, vy = 0, face = 1, grounded = false,
       angle = 0, pitch = 0, flip = 0, jumps = 0, rider = nil, holder = nil, gun = nil,
@@ -51,7 +51,7 @@ return function(native, fx, sound, is_solid, lib)
 
     -- A point in the sprite's frame (x forward, y down, from its centre) -> world.
     local function to_world(lx, ly)
-      local wx, wy = lib.rotate(lx, ly, s.face, s.angle)
+      local wx, wy = world.rotate(lx, ly, s.face, s.angle)
       return s.x + wx, s.y - CENTRE + wy
     end
     B.to_world = to_world
@@ -73,7 +73,7 @@ return function(native, fx, sound, is_solid, lib)
     function B.force_drop(x) reset(); s.mode, s.timer, s.tx = "warning", 90, x end
 
     -- ------------------------------------------------------------ ground
-    local function solid(x, y) return lib.solid_any(x, y) end
+    local function solid(x, y) return world.solid_any(x, y) end
 
     -- First solid pixel at column x between `from` and `from + depth`.
     local function ground_at(x, from, depth)
@@ -124,7 +124,7 @@ return function(native, fx, sound, is_solid, lib)
       native.shake(5 * fx.shake_scale, 0.86)
       fx.burst(s.x, s.y - 6, 18, 3.5, 12, 1, 0.9, 0.4, { gravity = 0.12, bounce = 0.3 })
       fx.dust(s.x, s.y, 12)
-      lib.request_freeze(4)
+      world.request_freeze(4)
     end
 
     -- ------------------------------------------------------------ hitting things
@@ -135,7 +135,7 @@ return function(native, fx, sound, is_solid, lib)
       fx.burst(p.x, p.y - 6, 22, 3.5, 18, 0.85, 0.05, 0.05, { gravity = 0.18, bounce = 0.2 })
       native.shake(5 * fx.shake_scale, 0.86)
       sound.play("tank_crush", 0.8)
-      lib.request_freeze(6)
+      world.request_freeze(6)
       s.vx = s.vx * 0.75
       s.sf = s.sf + 2
     end
@@ -183,7 +183,7 @@ return function(native, fx, sound, is_solid, lib)
       if impact > 3.5 then
         native.shake(3 * fx.shake_scale, 0.85)
         fx.burst(s.x, s.y, 10, 3, 8, 1, 0.9, 0.5, { gravity = 0.15, from = math.pi, to = 2 * math.pi })
-        lib.request_freeze(2)
+        world.request_freeze(2)
       end
       sound.play("bike_land", math.min(0.8, 0.3 + impact / 8))
     end
@@ -342,7 +342,7 @@ return function(native, fx, sound, is_solid, lib)
           if bit.band(cmd, CMD_UP) ~= 0 then target = -40 elseif bit.band(cmd, CMD_DOWN) ~= 0 then target = 30 end
           s.aim = s.aim < target and math.min(target, s.aim + 8) or math.max(target, s.aim - 8)
           local hx, hy = to_world(3, -3 + (s.sf + s.sr) / 2)
-          local gx, gy = lib.rotate(3.5, -0.5, s.face, s.aim + s.angle)
+          local gx, gy = world.rotate(3.5, -0.5, s.face, s.aim + s.angle)
           s.gun.ride_tick(p, cmd, press, hx + gx, hy + gy, s.aim + s.angle, s.face)
         end
       end
@@ -411,7 +411,7 @@ return function(native, fx, sound, is_solid, lib)
       if s.timer > 0 and s.ty then return end
       -- Same as the tank: onto a real floor inside the map, near the players.
       local view_top = view.cam_y - view.cam_h / 2
-      local x, floor, top = lib.find_landing(s.tx, 22, HEIGHT + 4, view)
+      local x, floor, top = world.find_landing(s.tx, 22, HEIGHT + 4, view)
       if not x then x, floor, top = s.tx, view.cam_y, view_top end
       s.tx, s.ty = x, math.min(floor - 1, math.max(top + HEIGHT + 2, view_top))
       if s.timer > 0 then

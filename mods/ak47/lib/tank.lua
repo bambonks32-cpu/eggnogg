@@ -8,7 +8,7 @@
 -- or five anti-materiel rounds destroy it; everything else ricochets off.
 -- lib/draw.lua draws it from assets/tank.png.
 
-return function(native, fx, sound, is_solid, lib)
+return function(native, fx, sound, is_solid, world, portals)
   local bit = native.bit
   local CMD_ATTACK, CMD_JUMP, CMD_RIGHT, CMD_LEFT, CMD_DOWN, CMD_UP = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20
 
@@ -35,7 +35,7 @@ return function(native, fx, sound, is_solid, lib)
   local function rnd(a, b) return a + math.random() * (b - a) end
 
   local function new(settings, is_armed)
-    local T = { kind = "tank", spec = { label = "TANK", tank = true }, cfg = settings, rotate = lib.rotate }
+    local T = { kind = "tank", spec = { label = "TANK", tank = true }, cfg = settings }
     local s = {
       mode = "hidden", timer = 0, x = 0, y = 0, vx = 0, vy = 0, face = 1, grounded = false,
       hp = HP, aim = 0, reload = 0, ammo = 1, recoil = 0, squash = 0, dangle = 0, tilt = 0,
@@ -74,7 +74,7 @@ return function(native, fx, sound, is_solid, lib)
 
     -- A point given along / above the tank (forward, up negative) -> world.
     local function to_world(lx, ly)
-      local wx, wy = lib.rotate(lx, ly, s.face, s.tilt)
+      local wx, wy = world.rotate(lx, ly, s.face, s.tilt)
       return s.x + wx, s.y + wy
     end
     T.to_world = to_world
@@ -138,7 +138,7 @@ return function(native, fx, sound, is_solid, lib)
         sound.play("tank_crush", 1)
         native.shake(5 * fx.shake_scale, 0.85)
         native.add_velocity(p.ptr, s.vx * 2, -1)
-        lib.request_freeze(7)
+        world.request_freeze(7)
       end
     end
 
@@ -147,7 +147,7 @@ return function(native, fx, sound, is_solid, lib)
       local d = s.driver
       s.mode, s.wreck, s.vx = "wreck", 420, 0
       if d ~= nil then                                  -- the crew does not make it
-        lib.crew[d] = false
+        world.crew[d] = false
         s.driver, s.holder = nil, nil
         local p = players[d]
         if p and not p.dead then
@@ -157,7 +157,7 @@ return function(native, fx, sound, is_solid, lib)
         end
       end
       local ex, ey = s.x, s.y - 16
-      lib.request_freeze(lib.explode_at(ex, ey, 18, players) + 4)
+      world.request_freeze(world.explode_at(ex, ey, 18, players) + 4)
       fx.flash(0.75)
       native.shake(16 * fx.shake_scale, 0.93, 18)
       chunks(ex, ey, 40, true)
@@ -178,7 +178,7 @@ return function(native, fx, sound, is_solid, lib)
       fx.smoke(x, y, heavy and 4 or 2)
       native.shake((heavy and 7 or 4) * fx.shake_scale, 0.88)
       sound.play("tank_hit", heavy and 1 or 0.8)
-      lib.request_freeze(heavy and 6 or 4)
+      world.request_freeze(heavy and 6 or 4)
       s.vx = s.vx + (x < s.x and 0.4 or -0.4)
       if s.hp <= 0 then destroy() end
     end
@@ -232,7 +232,7 @@ return function(native, fx, sound, is_solid, lib)
     -- ------------------------------------------------------------ getting in and out
     local function enter(index, p)
       s.driver, s.holder, s.seat_x = index, index, nil
-      lib.crew[index] = true
+      world.crew[index] = true
       s.engine, s.squash = 1, 3
       native.set_velocity(p.ptr, 0, 0)
       fx.dust(s.x, s.y, 8)
@@ -246,7 +246,7 @@ return function(native, fx, sound, is_solid, lib)
 
     local function leave(p)
       local d = s.driver
-      lib.crew[d] = false
+      world.crew[d] = false
       s.driver, s.holder, s.engine = nil, nil, 0
       if p and not p.dead then
         local hx, hy = to_world(HATCH_X, -TURRET_TOP - 2)
@@ -262,7 +262,7 @@ return function(native, fx, sound, is_solid, lib)
     -- ------------------------------------------------------------ the cannon
     local function fire()
       local px, py = pivot()
-      local dx, dy = lib.rotate(1, 0, s.face, s.aim + (s.hull_tilt or s.tilt))
+      local dx, dy = world.rotate(1, 0, s.face, s.aim + (s.hull_tilt or s.tilt))
       local mx, my = px + dx * MUZZLE, py + dy * MUZZLE
       s.bullets[#s.bullets + 1] = { x = mx, y = my, vx = dx * SHELL_SPEED, vy = dy * SHELL_SPEED, life = 160, age = 0 }
       s.reload, s.ammo, s.recoil, s.jolt = RELOAD_TICKS, 0, 5, 4
@@ -281,7 +281,7 @@ return function(native, fx, sound, is_solid, lib)
       fx.dust(s.x + s.face * 30, s.y, 12)
       s.flash_x, s.flash_y, s.flash = mx, my, 4
       native.shake(10 * fx.shake_scale, 0.9, 14)
-      lib.request_freeze(5)
+      world.request_freeze(5)
       fx.flash(0.25)
       sound.play("tank_fire", 1)
     end
@@ -299,26 +299,26 @@ return function(native, fx, sound, is_solid, lib)
         for _ = 1, steps do
           if not alive then break end
           local nx, ny = b.x + b.vx / steps, b.y + b.vy / steps
-          local px, py, pvx, pvy = lib.portals.carry_point(b.x, b.y, nx, ny, b.vx, b.vy)
+          local px, py, pvx, pvy = portals.carry_point(b.x, b.y, nx, ny, b.vx, b.vy)
           if px then nx, ny, b.vx, b.vy = px, py, pvx, pvy end     -- through a portal
           local hit = is_solid(nx, ny) or native.mine_at(nx, ny)
           if not hit then
             for index = 0, 1 do
               local p = players[index]
-              if p and not p.dead and not lib.crew[index] and math.abs(p.x - nx) < 5 and ny > p.y - 15 and ny < p.y + 1 then
+              if p and not p.dead and not world.crew[index] and math.abs(p.x - nx) < 5 and ny > p.y - 15 and ny < p.y + 1 then
                 hit = true
               end
             end
           end
           if hit then
             if native.mine_at(nx, ny) then native.trigger_mine(nx, ny) end
-            lib.request_freeze(lib.explode_at(b.x, b.y, 26, players))
+            world.request_freeze(world.explode_at(b.x, b.y, 26, players))
             alive = false
           else
             b.x, b.y = nx, ny
           end
         end
-        if alive and b.life <= 0 then lib.request_freeze(lib.explode_at(b.x, b.y, 26, players)) alive = false end
+        if alive and b.life <= 0 then world.request_freeze(world.explode_at(b.x, b.y, 26, players)) alive = false end
         if alive then keep = keep + 1; s.bullets[keep] = b end
       end
       for i = keep + 1, #s.bullets do s.bullets[i] = nil end
@@ -399,7 +399,7 @@ return function(native, fx, sound, is_solid, lib)
         if h[i] and o * dir * s.face > 0 and h[i] < s.y + t * o - STEP_MAX then return true end
       end
       for _, pt in ipairs(CEILING) do
-        local wx, wy = lib.rotate(pt[1], pt[2], s.face, s.tilt)
+        local wx, wy = world.rotate(pt[1], pt[2], s.face, s.tilt)
         if is_solid(x + wx, s.y + wy) then return true end
       end
       return false
@@ -416,14 +416,14 @@ return function(native, fx, sound, is_solid, lib)
       if impact > 1.5 then
         native.shake(math.min(14, impact * 3) * fx.shake_scale, 0.9, 14)
         sound.play("tank_land", math.min(1, impact / 4))
-        if impact > 3 then lib.request_freeze(4) end
+        if impact > 3 then world.request_freeze(4) end
       else
         sound.play("thud", 0.6)
       end
       -- Anyone underneath is flattened.
       for index = 0, 1 do
         local p = players[index]
-        if p and not p.dead and not lib.crew[index] and math.abs(p.x - s.x) < HALF_W + 2
+        if p and not p.dead and not world.crew[index] and math.abs(p.x - s.x) < HALF_W + 2
            and p.y > base_at(p.x) - 14 and p.y <= base_at(p.x) + 2 then
           kill_player(p, "crush")
         end
@@ -524,7 +524,7 @@ return function(native, fx, sound, is_solid, lib)
       for index = 0, 1 do
         local p = players[index]
         local climbing = s.climbing and s.climbing.index == index
-        if not p or p.dead or lib.crew[index] or climbing then
+        if not p or p.dead or world.crew[index] or climbing then
           standing[index], last[index] = false, nil
         else
           local was, prev = standing[index], last[index]
@@ -622,7 +622,7 @@ return function(native, fx, sound, is_solid, lib)
       for index = 0, 1 do
         local level = standing[index]
         local p = level and native.player(index)
-        if p and not p.dead and not lib.crew[index] then
+        if p and not p.dead and not world.crew[index] then
           local lx = local_x(p.x)
           local in_turret = s.mode ~= "wreck" and lx >= TURRET_X0 and lx <= TURRET_X1
           local y = base_at(p.x) - (level == "roof" and TURRET_TOP or DECK)
@@ -661,7 +661,7 @@ return function(native, fx, sound, is_solid, lib)
       local d = s.driver
       local p = players[d]
       if not p or p.dead then                         -- killed some other way: out of the tank
-        lib.crew[d] = false
+        world.crew[d] = false
         s.driver, s.holder, s.engine = nil, nil, 0
         return
       end
@@ -721,7 +721,7 @@ return function(native, fx, sound, is_solid, lib)
       -- on the last tick, in case the map was blown apart meanwhile. It falls
       -- in from the top of the view, or from under the ceiling if that is lower.
       local view_top = view.cam_y - view.cam_h / 2
-      local x, floor, top = lib.find_landing(s.tx, HALF_W - 2, TURRET_TOP + 4, view)
+      local x, floor, top = world.find_landing(s.tx, HALF_W - 2, TURRET_TOP + 4, view)
       if not x then x, floor, top = s.tx, view.cam_y, view_top end
       s.tx, s.ty = x, math.min(floor - 1, math.max(top + TURRET_TOP + 2, view_top))
       if s.timer > 0 then
@@ -779,7 +779,7 @@ return function(native, fx, sound, is_solid, lib)
         if s.reload == 0 then s.ammo = 1; sound.play("tank_ready", 1); s.squash = math.max(s.squash, 1) end
         if s.reload > RELOAD_TICKS - 50 and s.age % 6 == 0 then   -- the barrel keeps smoking for a while
           local px, py = pivot()
-          local dx, dy = lib.rotate(1, 0, s.face, s.aim + s.tilt)
+          local dx, dy = world.rotate(1, 0, s.face, s.aim + s.tilt)
           fx.smoke(px + dx * MUZZLE, py + dy * MUZZLE, 1)
         end
       end

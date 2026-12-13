@@ -1,7 +1,8 @@
 -- Everything the AK-47 mod puts on screen. Drawn every frame on top of the game,
 -- in world space, at the game's own pixel scale.
 
-return function(fx)
+return function(fx, world)
+  local rotate = world.rotate
   local weapon                           -- the gun currently being drawn (set per gun in D.frame)
   local D = {}
   local cam, sw, sh, scale = nil, 960, 640, 4
@@ -91,16 +92,16 @@ return function(fx)
   local function draw_weapon(s, x, y, face, degrees, open)
     local spec = weapon.spec
     if spec.rocket and s.ammo > 0 then                  -- loaded: the rocket sticks out of the muzzle
-      local ox, oy = weapon.rotate(spec.rocket_x, spec.rocket_y, face, degrees)
+      local ox, oy = rotate(spec.rocket_x, spec.rocket_y, face, degrees)
       cell(spec.cell_item, x + ox, y + oy, face, degrees)
     end
     cell(body_cell(s, open), x, y, face, degrees)      -- (drawn over the rocket's tail)
     if spec.cell_ext then                               -- the barrel half, one cell further along
-      local ox, oy = weapon.rotate(16, 0, face, degrees)
+      local ox, oy = rotate(16, 0, face, degrees)
       cell(spec.cell_ext, x + ox, y + oy, face, degrees)
     end
     if spec.grenade and s.fuse then                     -- live: a light on the fuse head, flaring on each tick
-      local ox, oy = weapon.rotate(-0.5, -1.5, face, degrees)
+      local ox, oy = rotate(-0.5, -1.5, face, degrees)
       local hot = s.blink > 0
       mod.ui.flush()
       pixel(x + ox, y + oy, 1, 1, hot and 1 or 0.55, hot and 0.45 or 0.05, 1)
@@ -279,8 +280,8 @@ return function(fx)
       -- Broken open: the stock half stays in the hands and the barrel half is
       -- drawn rotated about the hinge.
       cell(spec.cell_open, q.cx, q.cy, q.face, q.angle)
-      local hx0, hy0 = weapon.rotate(spec.hinge_x, spec.hinge_y, q.face, q.angle)
-      local bx0, by0 = weapon.rotate(-spec.hinge_x, -spec.hinge_y, q.face, q.angle + hinge)
+      local hx0, hy0 = rotate(spec.hinge_x, spec.hinge_y, q.face, q.angle)
+      local bx0, by0 = rotate(-spec.hinge_x, -spec.hinge_y, q.face, q.angle + hinge)
       cell(spec.cell_barrels, q.cx + hx0 + bx0, q.cy + hy0 + by0, q.face, q.angle + hinge)
     else
       draw_weapon(s, q.cx, q.cy, q.face, q.angle, mag_out)
@@ -288,7 +289,7 @@ return function(fx)
     if s.flash > 0 and s.flash_x then
       local aim = s.flash_angle or 0
       local big = spec.flash_size
-      local ox, oy = weapon.rotate(4 * big, 0, q.face, aim)
+      local ox, oy = rotate(4 * big, 0, q.face, aim)
       cell(s.flash >= 2 and 4 or 5, s.flash_x + ox, s.flash_y + oy, q.face, aim, big)
     end
 
@@ -568,7 +569,7 @@ return function(fx)
       local hull_tilt = s.hull_tilt or tilt
       local spread = 36 * math.abs(math.tan(math.rad(tilt)) - math.tan(math.rad(hull_tilt)))
       local function part(index, up, tint, lean)
-        local wx, wy = weapon.rotate(0, -24 + up, face, lean)
+        local wx, wy = rotate(0, -24 + up, face, lean)
         tcell(index, x0 + wx, y0 + wy, face, lean, tint, true)
       end
       if s.mode == "wreck" then
@@ -587,13 +588,13 @@ return function(fx)
         part(math.floor(s.track) % 3, 0, tint, tilt)                                -- tracks
         part(3, hull_dy, tint, hull_tilt)                                            -- hull
         -- barrel: turns about the mantlet, slides back on recoil
-        local pvx, pvy = weapon.rotate(16, -28 + hull_dy, face, hull_tilt)
+        local pvx, pvy = rotate(16, -28 + hull_dy, face, hull_tilt)
         local px, py = x0 + pvx, y0 + pvy
-        local rx, ry = weapon.rotate(-s.recoil, 0, face, s.aim + hull_tilt)
+        local rx, ry = rotate(-s.recoil, 0, face, s.aim + hull_tilt)
         tcell(6, px + rx, py + ry, face, s.aim + hull_tilt, tint, true)
         part(s.driver == nil and 5 or 4, hull_dy, tint, hull_tilt)                   -- turret, hatch open when empty
         if s.flash and s.flash > 0 then                 -- its own flash, at the same pixel size as the tank
-          local dx, dy = weapon.rotate(1, 0, face, s.aim + hull_tilt)
+          local dx, dy = rotate(1, 0, face, s.aim + hull_tilt)
           local reach = s.flash >= 3 and 54 or 46
           tcell(s.flash >= 3 and 10 or 11, px + dx * reach, py + dy * reach, face, s.aim + hull_tilt, nil, true)
         end
@@ -602,7 +603,7 @@ return function(fx)
         mod.ui.flush()
         for k = 0, 14 do
           local bend = math.floor(s.sway * (k / 13) ^ 2 + 0.5)
-          local ax, ay = weapon.rotate(-14 + bend, -34 + hull_dy - k, face, tilt)
+          local ax, ay = rotate(-14 + bend, -34 + hull_dy - k, face, tilt)
           if k < 14 then pixel(x0 + ax, y0 + ay, 1, 0.44, 0.44, 0.5, 1) else pixel(x0 + ax, y0 + ay, 1, 1, 0.25, 0.1, 1) end
         end
       end
@@ -666,7 +667,7 @@ return function(fx)
     bcell(spin, cx, cy, face, angle)
     local sink = (s.sf + s.sr) / 2
     local pitch = math.deg(math.atan2(s.sf - s.sr, 31))
-    local ox, oy = weapon.rotate(0, sink, face, angle)
+    local ox, oy = rotate(0, sink, face, angle)
     local bx, by = cx + ox, cy + oy
     local body_angle = angle + pitch
     bcell(3, bx, by, face, body_angle)
@@ -683,7 +684,7 @@ return function(fx)
       bcell(7, bx, by, face, body_angle, { sr, sg, sb, 1 })
       mod.ui.flush()
       local function at(lx, ly)
-        local wx, wy = weapon.rotate(lx, ly, face, body_angle)
+        local wx, wy = rotate(lx, ly, face, body_angle)
         return bx + wx, by + wy
       end
       local function arm(x0, y0, x1, y1)
@@ -699,12 +700,12 @@ return function(fx)
         local pr = weapon.reload_progress()
         draw_weapon(gs, gs.ride.cx, gs.ride.cy, face, gs.ride.angle, pr ~= nil and pr >= 0.18 and pr < 0.70)
         if gs.flash > 0 and gs.flash_x then
-          local fx2, fy2 = weapon.rotate(4 * weapon.spec.flash_size, 0, face, gs.flash_angle or 0)
+          local fx2, fy2 = rotate(4 * weapon.spec.flash_size, 0, face, gs.flash_angle or 0)
           cell(gs.flash >= 2 and 4 or 5, gs.flash_x + fx2, gs.flash_y + fy2, face, gs.flash_angle or 0, weapon.spec.flash_size)
         end
         weapon = saved
         mod.ui.flush()
-        local hx, hy = weapon.rotate(-3.5, 0.5, face, gs.ride.angle)
+        local hx, hy = rotate(-3.5, 0.5, face, gs.ride.angle)
         arm(shx - 0.5, shy - 0.5, gs.ride.cx + hx - 0.5, gs.ride.cy + hy - 0.5)
       end
     elseif s.rider == nil then

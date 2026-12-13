@@ -18,7 +18,7 @@
 --     three-pointer; 1 more if the shot went in anyway: AND ONE).
 -- The fighting is off on the court: attack never punches or kicks there.
 
-return function(native, fx, sound, is_solid, lib)
+return function(native, fx, sound, is_solid, world)
   local bit = native.bit
   local CMD_ATTACK, CMD_JUMP, CMD_RIGHT, CMD_LEFT, CMD_DOWN, CMD_UP = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20
   local CMD_DRIBBLE = 0x200        -- the dribble key (main.lua: L for player 1)
@@ -223,10 +223,10 @@ return function(native, fx, sound, is_solid, lib)
     native.shake((how == "dunk" and 9 or 3 + points) * fx.shake_scale, 0.86)
     sound.play("bb_cheer", points == 1 and 0.5 or (points == 3 and 1 or 0.8))
     if how == "dunk" then
-      lib.request_freeze(8)
+      world.request_freeze(8)
       fx.flash(0.25)
     elseif points == 3 then
-      lib.request_freeze(4)
+      world.request_freeze(4)
     end
     -- Three baskets in a row and the ball is on fire, until the other one scores.
     s.streak[who], s.streak[1 - who] = s.streak[who] + 1, 0
@@ -616,7 +616,7 @@ return function(native, fx, sound, is_solid, lib)
       sound.play("bb_block", 1)
       banner("BLOCKED!", nil, colour(1 - shot.shooter))
       native.shake(5 * fx.shake_scale, 0.85)
-      lib.request_freeze(5)
+      world.request_freeze(5)
       fx.burst(b.x, b.y, 14, 2.8, 12, 1, 1, 1, { gravity = 0.05 })
       fx.ring(b.x, b.y, 1, 1, 1, 1.4)
       s.pickup_cool[shot.shooter] = 16
@@ -688,7 +688,7 @@ return function(native, fx, sound, is_solid, lib)
             sound.play("bb_steal", 1)
             banner("STEAL!", nil, colour(i))
             fx.burst(b.x, b.y, 10, 2.4, 10, 1, 1, 1, { gravity = 0.05 })
-            lib.request_freeze(3)
+            world.request_freeze(3)
           elseif math.abs(o.x - hx) < 10 then
             sound.play("casing", 0.4)
           end
