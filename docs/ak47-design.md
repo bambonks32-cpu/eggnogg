@@ -24,7 +24,7 @@ stop the native punch) was dropped; it is in the git history before this file's 
 | How many | One of each weapon per match. A weapon stays all match and changes hands (the grenade is gone once it explodes and can drop again). |
 | Arrival | One shared drop timer (`drop_min_seconds` to `drop_max_seconds`). Each time it runs out a random weapon that is not in play falls in, in the current room or a neighbour (anywhere, with `drop_anywhere`), unless `max_weapons` (default 3) are out already. A warning first, then it falls in. It always comes down on a real floor inside the map with room for it, the one nearest the players (never on top of the map's roof), falling from the top of the view or from under the ceiling. The tank and the bike drop into the room being played. |
 | Indicator | Built like the game's GO arrow, labelled "AK". On the screen edge nearest the gun, at the gun's own height. Hovers over the gun when it is on screen. |
-| Pickup | Exactly like a rapier: down + jump on it (duck, or slide when running), empty-handed and not already holding a gun. Running over it, even with down held, does nothing. Sound: the game's sword ring pitched down plus a rack. No sparkles. One weapon at a time: after putting a weapon down, nothing can be picked up until down or jump is let go (no swapping in one move), and ducking onto a rapier while holding a mod weapon does not arm you (the mod puts the rapier back on the floor just behind you). |
+| Pickup | Exactly like a rapier: down + jump on it (duck, or slide when running), empty-handed and not already holding a gun. Running over it, even with down held, does nothing. Sound: a rack. No sparkles. One weapon at a time: after putting a weapon down, nothing can be picked up until down or jump is let go (no swapping in one move), and ducking onto a rapier while holding a mod weapon does not arm you (the mod puts the rapier back on the floor just behind you). |
 | Hold | At the hip, both hands on the gun: hip fire. While a player holds the gun the mod hides the game's body and draws its own arm-less body frames, then draws the arms pixel by pixel from the shoulders to the gun. The grip is pinned to a whole-pixel hand position on every body frame, so the gun sits on the body's pixel grid and moves with the run cycle. |
 | Fire | AK: full auto while attack is held, 4 shots per second. The holder cannot punch; every other input goes to the game untouched. Recoil pushes the shooter away from where the barrel points, so firing straight down lifts them: a full magazine is a short flight. |
 | Aim | Up: diagonal up. Down: straight down. The gun swings toward the target angle (about 11 degrees per tick), like a rapier changing height, and can fire at any point of the swing; the bullet leaves the barrel at the gun's current angle. |
@@ -49,15 +49,24 @@ Tunables are in `mods/ak47/config.cfg` and appear in Options → Mods → AK-47.
 
 ## How it works
 
+`main.lua` owns the match: it reads the settings, builds one instance per enabled weapon or
+vehicle, runs the drop timer and calls every module once per tick and once per frame. The
+modules are plain Lua files loaded with `mod.dofile`; each returns a constructor that is
+given the modules it uses, so the dependencies are visible at the top of `main.lua`.
+
 | Piece | File | Notes |
 | --- | --- | --- |
-| Native access | `lib/native.lua` | LuaJIT FFI: reads player and "thing" structs, calls the game's own death routine, mine trigger and camera shake, and reads and clears map tiles (the map is one array of four-byte cells that the game draws and collides from every frame). Addresses are the ones Yule's source uses. |
-| Rules | `lib/weapon.lua` | One table of numbers per weapon kind, then one tick at a time: drop, pickup, aim, fire, dry fire, reload, throw, bullets, rockets, fuse, explosions, craters, stun. Removes the attack bit from the holder's input so there is no punch. |
-| Effects | `lib/fx.lua` | Pixel particles with gravity and bounce, plus the game's ring, sparkle and smoke sprites. |
-| Drawing | `lib/draw.lua` | World-space overlay at the game's pixel scale: gun, hands in the player's skin colour, reload animation, tracers, indicator. |
-| Sound | `lib/sound.lua`, `assets/*.wav` | Generated 8-bit effects (`art/ak47/make_sounds.py`). |
-| Art | `assets/ak47.png` | Generated from ASCII grids (`art/ak47/make_sheet.py`). |
-| Body frames | `assets/body.png` | Arm-less versions of the six frames a bare-fisted player uses, plus a hunched reload frame, as skin / clothing / dark masks (`art/ak47/make_body.py`). |
+| Native access | `lib/native.lua` | LuaJIT FFI: reads player and "thing" structs, calls the game's own death routine, mine trigger and camera shake, reads and clears map tiles (the map is one array of four-byte cells that the game draws and collides from every frame), the score and the camera. Addresses are the ones Yule's source uses. |
+| Shared world | `lib/world.lua` | What weapons and vehicles share: players riding inside a vehicle, solid things that are not map tiles, freeze-frame requests (every module asks here; `main.lua` blocks the game's update for the longest one), the put-down lock, the stun from a thrown weapon, explosions and the craters they leave, where a drop can land and a vehicle's drop warning, plus small helpers (`rnd`, `sign`, `ease`, `rotate`, `player_colour`). |
+| Guns | `lib/weapon.lua` | One table of numbers per weapon kind, then one tick at a time: drop, pickup, aim, fire, dry fire, reload, throw, bullets, rockets, fuse, stun. Removes the attack bit from the holder's input so there is no punch. |
+| Portals | `lib/portal.lua` | The portal pair, placing it, and carrying players, swords, bullets and shells through. |
+| Vehicles | `lib/tank.lua`, `lib/bike.lua` | Same interface as a gun (`tick`, `post_tick`, `holds`, `replaces_body`, `drop`), so `main.lua` treats them alike. |
+| Basketball | `lib/basketball.lua` | The AK Court's rules and ball physics. |
+| Effects | `lib/fx.lua` | Pixel particles with gravity and bounce, plus the game's ring, sparkle and smoke sprites. A particle that has come to rest stops testing for collisions. |
+| Drawing | `lib/draw.lua`, `lib/draw_court.lua` | World-space overlay at the game's pixel scale: guns, bodies and arms, vehicles, portals, tracers, indicators, the court. Sprites are drawn by global sprite id (sheet bases looked up once a frame) with one reused options table. Lines, streaks, portal glow and letters go out as runs of rectangles rather than one call per pixel, particles off screen are skipped, and an error while drawing still closes the overlay. |
+| Sound | `lib/sound.lua`, `assets/sfx/` | See "Sound" below. |
+| Test harness | `lib/dev.lua` | Scripted test matches. Inert unless the mod folder holds a `dev_scenario.lua`, which is never shipped (`tools/cloud/test_mod.sh` installs one). |
+| Art | `assets/*.png` | Generated by the scripts in `art/ak47/` (gun sheet from ASCII grids, arm-less body frames, tank, bike, ball). |
 
 Two facts measured in the game that the code depends on: a player's position is at the feet
 (the sprite reaches about 15 pixels up), and the game draws the world 5.5 pixels lower than
@@ -72,8 +81,17 @@ Yule plays a mod's sound files at the files' own level (the volume options are i
   0.22 and 0.13, all under a shared headroom (0.32 of full scale), into `assets/sfx/`, and
   writes their lengths to `lib/sound_lengths.lua`.
 - `lib/sound.lua` plays the step nearest the volume the code asks for (times the
-  `sound_volume` setting), keeps count of what is still playing, and skips minor sounds
-  (clicks, casings, rubble) when six or more are playing, so they never cut into a shot.
+  `sound_volume` setting).
+- Yule hands out a mod's 8 channels in rotation and, when all are busy, cuts off the one the
+  rotation points at. `lib/sound.lua` runs the same rotation with each sound's length, so it
+  knows which sound a new one would cut off (with 3 ticks of slack for the mixer's buffer).
+  Every sound has a priority (small details and the engines' looping grains 1, most sounds
+  2, explosions, cannon, sniper, crashes and the court's whistle and buzzer 3); a sound that
+  would cut off a more important one is skipped instead. The rotation is reset at the start
+  of every match.
+- A sound plays at most once per tick, so several bullets hitting at once do not stack.
+  Some repeat on purpose less often: a portal's enter sound at most every 8 ticks, crumbling
+  rubble once per crater, a rapier's ping off the tank once per throw.
 - No built-in game sounds are layered on top any more (they always play at full level).
 
 Measured by recording the game's output in the cloud test install (same scripted fight,
@@ -127,6 +145,50 @@ into nine, each a full 33-tile screen with a flat floor and a ceiling:
 Install: copy the folder into the game's `maps/` folder, so its manifest is at
 `<game>/maps/ak_proving_ground/data.json`, and pick **AK Proving Ground** from the map list.
 The cloud test runs it with `MAP=maps/ak_proving_ground tools/cloud/test_mod.sh ...`.
+
+## Notes for other modders
+
+- **Layout.** Every module is a constructor that takes what it uses, so `main.lua`'s first
+  40 lines show the whole dependency graph. Weapons and vehicles share one small interface
+  (`tick`, `holds`, `replaces_body`, `drop`, optional `post_tick`, `solid_at`, `blast`,
+  `bullet_hit`), so the main loop does not care which is which.
+- **Per tick vs per frame.** Rules run in `mod.on_tick` (before the game's own update);
+  `mod.on_tick_post` puts back what the game's update undid (players standing on the
+  tank); drawing runs in `mod.on_frame`. Leaving a match is noticed in both, because menus
+  do not always tick.
+- **Freeze-frames.** `mod.game.block_next_tick(true)` called inside `on_tick` holds that same
+  tick's update, and only that one; call it again each tick for a longer freeze.
+- **Cheap drawing.** Draw by sprite id (`mod.ui.sheet_base(name) + cell`, looked up again
+  every frame because atlas rebuilds move it) and reuse one options table; by name, Yule
+  searches for the sheet on every call. Merge pixels into rectangles where you can.
+- **Online.** This mod changes gameplay, so Yule suspends it online. What would have to
+  change for lockstep play: every `math.random` in rules code would need a seeded,
+  synchronised generator (effects can stay random); the FFI writes (kills, positions,
+  velocities, tiles) would have to come from inputs both sides see; and sound, particles
+  and drawing must never feed back into the rules (here they do not).
+
+## Status (2026-12-13, cleanup for sharing)
+
+Went through every file for structure, dead code, speed and bugs.
+
+- Shared code moved into `lib/world.lua` (stun, drop spot, vehicle drop warning, helpers);
+  copies of `rnd`, `sign`, `ease`, the player colour lookup, the room picker and the drop
+  warnings removed from the other files. All freeze-frames go through one request.
+- Dead code removed: unused exports and fields in the tank and bike, `fx.glint`, the
+  pickup and tank-jump sounds (their wav files too), the court's unused parameters.
+- Bugs fixed: the tank kept players' standing state, its walk speeds and shells across
+  drops; climbing out dropped the player straight back into the hatch; a player holding a
+  rapier could get in; a rapier inside the hull pinged every tick; the barrel's muzzle was
+  computed differently for firing, smoke and drawing; turning on the spot confused which
+  side a player came from; an empty tank ran people over; a tank or bike that fell out of
+  the map exploded or kept its rider. On the court: free throws after a missed, rebounded
+  or and-one shot, a ball scored while dead, timers firing after free throws were called,
+  the hint and pick-up guards. Portals: diagonal hits, the exit check, swords moved without
+  their previous position, portals left on a surface that was blown away.
+- Speed: no tables built per tick or per frame in the hot paths (tank ground samples, bike
+  trail, ball trail, laser, poses, particle options), sprites by id, run-merged lines.
+- Checked in the cloud test install: weapons, crater, tank, bike, court and portal
+  scenarios, no errors in the log.
 
 ## Status (2026-12-03, basketball: speed, less text, tap to dribble)
 

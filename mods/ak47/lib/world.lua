@@ -10,8 +10,20 @@ return function(native, fx, sound, is_solid)
 
   local W = {}
 
+  -- Small helpers every module uses.
   local function rnd(a, b) return a + math.random() * (b - a) end
   W.rnd = rnd
+  function W.sign(v) return v > 0 and 1 or (v < 0 and -1 or 0) end
+  function W.ease(t)                                        -- smoothstep, t clamped to 0..1
+    t = math.max(0, math.min(1, t))
+    return t * t * (3 - 2 * t)
+  end
+  -- A player's colour (clothing, or skin), as r, g, b.
+  function W.player_colour(index, clothing)
+    local c = mod.game.player_colour(index, clothing and 1 or 0)
+    if type(c) == "table" then return c[1] or 1, c[2] or 1, c[3] or 1 end
+    return 1, 1, 1
+  end
 
   -- Players riding inside a vehicle: no bullet or blast reaches them.
   W.crew = { [0] = false, [1] = false }
@@ -50,8 +62,24 @@ return function(native, fx, sound, is_solid)
     end
   end
 
+  -- Hit by a thrown weapon: no input for a while, sliding for the first part of
+  -- it. main.lua applies it after every weapon has ticked, so nothing undoes it.
+  W.stun, W.stun_dir = { [0] = 0, [1] = 0 }, { [0] = 1, [1] = 1 }
+  function W.tick_stun(players, out)
+    for index = 0, 1 do
+      local left = W.stun[index]
+      if left > 0 then
+        W.stun[index] = left - 1
+        out[index] = 0
+        local p = players[index]
+        if p and not p.dead and left > 15 then native.set_velocity(p.ptr, W.stun_dir[index] * 2.4, p.vy) end
+      end
+    end
+  end
+
   -- Tiles a blast is about to remove, and smoke left hanging over the hole.
   local pending, smokers = {}, {}
+  local rubble_quiet = 0                                    -- ticks until the rubble sound may play again
 
   -- Blow one map tile to pieces: chunks in the tile's own colour thrown away
   -- from the blast, grit, dust and a puff of smoke.
@@ -110,9 +138,10 @@ return function(native, fx, sound, is_solid)
       end
     end
     for i = #pending, keep + 1, -1 do pending[i] = nil end
+    if rubble_quiet > 0 then rubble_quiet = rubble_quiet - 1 end
     if broke > 0 then
       native.shake(1.6 * broke * fx.shake_scale, 0.9, 14)
-      sound.play("rubble", 0.9)
+      if rubble_quiet == 0 then sound.play("rubble", 0.9); rubble_quiet = 30 end   -- one crumble per crater
     end
     keep = 0
     for i = 1, #smokers do
@@ -134,6 +163,7 @@ return function(native, fx, sound, is_solid)
   function W.reset()
     W.crew[0], W.crew[1] = false, false
     W.locks[0], W.locks[1] = false, false
+    W.stun[0], W.stun[1] = 0, 0
     for i = #W.obstacles, 1, -1 do W.obstacles[i] = nil end
     for i = #pending, 1, -1 do pending[i] = nil end
     for i = #smokers, 1, -1 do smokers[i] = nil end
@@ -183,8 +213,8 @@ return function(native, fx, sound, is_solid)
         end
       end
     end
-    for ox = -32, 32, 8 do
-      for oy = -32, 32, 8 do
+    for ox = -32, 32, 16 do                               -- (mines sit one per 16-pixel tile)
+      for oy = -32, 32, 16 do
         if native.mine_at(x + ox, y + oy) then native.trigger_mine(x + ox, y + oy) end
       end
     end
@@ -198,6 +228,18 @@ return function(native, fx, sound, is_solid)
       if obstacles[i].blast then obstacles[i].blast(x, y, hole) end
     end
     return freeze
+  end
+
+  -- Where a drop comes in: a random x in the room being played (or a
+  -- neighbour, with `nearby`; any room, with `anywhere`), `margin` pixels in
+  -- from the room's edges.
+  function W.pick_drop_x(view, anywhere, nearby, margin)
+    local room_w = view.room_w
+    local rooms = math.max(1, math.floor(view.map_w / room_w + 0.5))
+    local room = math.floor(view.cam_x / room_w)
+    if anywhere then room = math.random(0, rooms - 1) elseif nearby then room = room + math.random(-1, 1) end
+    room = math.max(0, math.min(rooms - 1, room))
+    return room * room_w + math.random(margin, room_w - margin)
   end
 
   -- Local offset -> world offset for something facing `face` (1 or -1), turned
@@ -243,6 +285,29 @@ return function(native, fx, sound, is_solid)
         end
       end
     end
+  end
+
+  -- A vehicle's drop warning (s.timer counts down, s.tx is where it was
+  -- announced): two soft blips, the arrow hovering over where it will land, and
+  -- on the last tick the spot it comes in at, returned as x, y (its bottom
+  -- centre). It lands on a real floor with room for half x height, found again
+  -- on that last tick in case the map was blown apart meanwhile, falling from
+  -- the top of the view, or from under the ceiling if that is lower.
+  function W.tick_vehicle_warning(s, view, half, height)
+    if s.timer == 120 or s.timer == 60 then sound.play("warn", 0.35) end
+    s.timer = s.timer - 1
+    if s.timer > 0 and s.ty then return nil end
+    local view_top = view.cam_y - view.cam_h / 2
+    local x, floor, top = W.find_landing(s.tx, half, height + 4, view)
+    if not x then x, floor, top = s.tx, view.cam_y, view_top end
+    s.tx, s.ty = x, math.min(floor - 1, math.max(top + height + 2, view_top))
+    if s.timer > 0 then
+      s.ty = math.max(s.ty - height - 4, view_top + 10)     -- where the arrow hovers
+      return nil
+    end
+    local y = s.ty
+    s.ty = nil
+    return x, y
   end
 
   return W

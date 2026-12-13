@@ -9,14 +9,12 @@
 
 return function(native, fx, sound, is_solid, world)
   local bit = native.bit
-  local CMD_ATTACK, CMD_JUMP, CMD_RIGHT, CMD_LEFT, CMD_DOWN, CMD_UP = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20
-  local CMD_RELOAD = 0x100
+  local CMD_JUMP, CMD_RIGHT, CMD_LEFT, CMD_DOWN, CMD_UP = 0x02, 0x04, 0x08, 0x10, 0x20
 
   -- Shape, from the point under the middle of the bike on the ground, facing
   -- right. The sprite's centre is CENTRE pixels above that point.
   local CENTRE = 15
   local REAR_X, FRONT_X = -14.5, 16.5       -- wheel axles, from the centre
-  local AXLE_Y = 8.5                        -- axles below the centre
   local NOSE, TAIL, HEIGHT = 19, -23, 20    -- reach in front, behind, and height
   -- The motor's sound: which grains play from which speed, and how loud.
   local ENGINE_TICKS = 12                 -- must match art/ak47/make_sounds.py
@@ -31,23 +29,24 @@ return function(native, fx, sound, is_solid, world)
   local JUMP, DOUBLE_JUMP, FLIP_TICKS = 4.3, 3.9, 34
   local TRAIL = 30                          -- tail light positions kept for the streak
 
-  local function rnd(a, b) return a + math.random() * (b - a) end
-  local function ease(t) t = math.max(0, math.min(1, t)) return t * t * (3 - 2 * t) end
+  local rnd, solid = world.rnd, world.solid_any
+  local ease = world.ease
 
   local function new(settings, is_armed, find_g17)
-    local B = { kind = "bike", spec = { label = "BIKE", bike = true }, cfg = settings }
+    local B = { kind = "bike", spec = { label = "BIKE" } }
     local s = {
       mode = "hidden", timer = 0, x = 0, y = 0, vx = 0, vy = 0, face = 1, grounded = false,
       angle = 0, pitch = 0, flip = 0, jumps = 0, rider = nil, holder = nil, gun = nil,
       sf = 0, sfv = 0, sr = 0, srv = 0,      -- suspension: front fork and rear shock (pixels compressed)
-      spin = 0, hum = 0, age = 0, aim = 0, nomount = 0, tumble = 0, trail = {},
-      ammo = 1, reload = 0, bullets = {}, hitstop = 0, crash = 0,
+      spin = 0, hum = 0, take = 0, age = 0, aim = 0, nomount = 0, tumble = 0,
+      trail = {},                            -- the tail light's last TRAIL positions, newest first
+      ammo = 1, reload = 0, bullets = {},
     }
     B.state = s
     local players = {}
 
     function B.holds(index) return s.rider == index end
-    function B.replaces_body(index) return s.rider == index end
+    B.replaces_body = B.holds
 
     -- A point in the sprite's frame (x forward, y down, from its centre) -> world.
     local function to_world(lx, ly)
@@ -57,24 +56,18 @@ return function(native, fx, sound, is_solid, world)
     B.to_world = to_world
 
     -- ------------------------------------------------------------ dropping in
-    local function pick_drop_x(view)
-      local room_w = view.room_w
-      local rooms = math.max(1, math.floor(view.map_w / room_w + 0.5))
-      local room = math.floor(view.cam_x / room_w)
-      if settings.drop_anywhere then room = math.random(0, rooms - 1) end   -- else the room being played
-      room = math.max(0, math.min(rooms - 1, room))
-      return room * room_w + math.random(50, room_w - 50)
-    end
     local function reset()
       s.vx, s.vy, s.angle, s.pitch, s.flip, s.jumps, s.rider, s.holder, s.gun = 0, 0, 0, 0, 0, 0, nil, nil, nil
-      s.sf, s.sfv, s.sr, s.srv, s.tumble, s.trail, s.crash = 0, 0, 0, 0, 0, {}, 0
+      s.sf, s.sfv, s.sr, s.srv, s.tumble, s.nomount, s.seat_x = 0, 0, 0, 0, 0, 0, nil
+      for i = #s.trail, 1, -1 do s.trail[i] = nil end
     end
-    function B.drop(view) reset(); s.mode, s.timer, s.tx = "warning", 120, pick_drop_x(view) end
+    function B.drop(view)
+      reset()
+      s.mode, s.timer, s.tx = "warning", 120, world.pick_drop_x(view, settings.drop_anywhere, false, 50)
+    end
     function B.force_drop(x) reset(); s.mode, s.timer, s.tx = "warning", 90, x end
 
     -- ------------------------------------------------------------ ground
-    local function solid(x, y) return world.solid_any(x, y) end
-
     -- First solid pixel at column x between `from` and `from + depth`.
     local function ground_at(x, from, depth)
       for y = from, from + depth do
@@ -107,7 +100,7 @@ return function(native, fx, sound, is_solid, world)
       return index
     end
 
-    local function get_on(index, p)
+    local function get_on(index)
       s.rider, s.holder, s.seat_x = index, index, nil
       s.gun = find_g17 and find_g17(index) or nil
       if s.gun then s.gun.start_riding() end
@@ -117,7 +110,7 @@ return function(native, fx, sound, is_solid, world)
     end
 
     -- Thrown off: a botched landing or a crash.
-    local function bail(why)
+    local function bail()
       local vx = s.vx * 0.9 + s.face * 1.2
       let_go(vx, -3.6, "bike_crash")
       s.tumble = 40
@@ -140,9 +133,8 @@ return function(native, fx, sound, is_solid, world)
       s.sf = s.sf + 2
     end
 
-    -- Blasts toss the bike.
+    -- Blasts toss the bike (it is one of world.obstacles for that alone).
     function B.solid_at() return false end
-    function B.bullet_hit() return nil end
     function B.blast(x, y)
       if s.mode ~= "active" then return end
       local dx = s.x - x
@@ -170,9 +162,7 @@ return function(native, fx, sound, is_solid, world)
       local tilt = ((s.angle % 360) + 360) % 360
       local off = math.min(tilt, 360 - tilt)
       if s.rider ~= nil and off > 55 then
-        bail("landing")                           -- botched the flip
-      elseif off > 30 then
-        s.crash = 10
+        bail()                                    -- botched the flip
       end
       s.angle, s.flip, s.pitch = 0, 0, 0
       -- the shocks take it: the rear first if it came down nose up
@@ -204,7 +194,7 @@ return function(native, fx, sound, is_solid, world)
             s.vx = s.vx - (s.vx > 0 and 1 or -1) * BRAKE
             s.sfv = s.sfv + 0.4                    -- braking dives the front
             if s.age % 2 == 0 then
-              local rx = select(1, wheels_x())
+              local rx = wheels_x()
               fx.burst(rx, s.y, 2, 2, 6, 1, 0.85, 0.4, { gravity = 0.1 })
               fx.dust(rx, s.y, 1)
             end
@@ -215,7 +205,7 @@ return function(native, fx, sound, is_solid, world)
           s.vx = math.max(-MAX_SPEED, math.min(MAX_SPEED, s.vx + dir * ACCEL))
           accel = math.abs(s.vx) - before
           s.srv = s.srv + accel * 2.5              -- accelerating squats the rear
-          if s.age % 3 == 0 then fx.dust(select(1, wheels_x()), s.y, 1) end
+          if s.age % 3 == 0 then fx.dust((wheels_x()), s.y, 1) end
         else
           s.vx = s.vx * 0.985
           if math.abs(s.vx) < 0.03 then s.vx = 0 end
@@ -287,7 +277,7 @@ return function(native, fx, sound, is_solid, world)
         local hit = solid(nx + d * reach, s.y - 5) or solid(nx + d * reach, s.y - 14)
         if hit then
           if math.abs(s.vx) > 2.6 and s.rider ~= nil then
-            bail("wall")
+            bail()
           elseif math.abs(s.vx) > 1 then
             fx.burst(nx + d * reach, s.y - 8, 6, 2, 8, 1, 0.9, 0.5, { gravity = 0.1 })
             sound.play("bike_land", 0.5)
@@ -299,10 +289,9 @@ return function(native, fx, sound, is_solid, world)
       end
       s.spin = s.spin + s.vx * s.face * 0.25
       if s.tumble > 0 then s.tumble = s.tumble - 1 end
-      if s.crash > 0 then s.crash = s.crash - 1 end
     end
 
-    local function tick_active(cmds, pressed, out)
+    local function tick_active(cmds, pressed, view, out)
       s.age = s.age + 1
       if s.nomount > 0 then s.nomount = s.nomount - 1 end
       local cmd, press = 0, 0
@@ -356,7 +345,7 @@ return function(native, fx, sound, is_solid, world)
              and math.abs(q.x - seat_x) < 7 and q.y >= seat_y - 4 and q.y <= seat_y + 6 then
             local g = find_g17 and find_g17(index)
             if not is_armed(index) or (g and g.holds(index)) then
-              get_on(index, q)
+              get_on(index)
               break
             end
           end
@@ -376,9 +365,11 @@ return function(native, fx, sound, is_solid, world)
       end
 
       -- The tail light's streak.
-      local lx, ly = to_world(TAIL_LIGHT[1], TAIL_LIGHT[2] + s.sr)
-      table.insert(s.trail, 1, { lx, ly })
-      if #s.trail > TRAIL then s.trail[#s.trail] = nil end
+      local trail = s.trail
+      local pt = trail[TRAIL] or {}                 -- the oldest point becomes the newest
+      for i = math.min(#trail, TRAIL - 1), 1, -1 do trail[i + 1] = trail[i] end
+      pt[1], pt[2] = to_world(TAIL_LIGHT[1], TAIL_LIGHT[2] + s.sr)
+      trail[1] = pt
 
       -- The motor: a soft hum at rest that rises to a turbine with speed. It is
       -- a stream of overlapping grains, one every ENGINE_TICKS, each twice that
@@ -394,38 +385,26 @@ return function(native, fx, sound, is_solid, world)
           for i = #ENGINE, 1, -1 do
             if speed >= ENGINE[i].from then tier = ENGINE[i] break end
           end
-          s.take = (s.take or 0) % 3 + 1
+          s.take = s.take % 3 + 1
           sound.play("bike_" .. tier.name .. s.take, tier.volume)
         end
       end
 
-      if s.y > 2000 then                            -- fell out of the world
+      if s.y > view.map_h + 64 then                 -- fell out of the world
         if s.rider ~= nil then let_go(0, 0, nil) end
         s.mode = "hidden"
       end
     end
 
-    local function tick_warning(view)
-      if s.timer == 120 or s.timer == 60 then sound.play("warn", 0.35) end
-      s.timer = s.timer - 1
-      if s.timer > 0 and s.ty then return end
-      -- Same as the tank: onto a real floor inside the map, near the players.
-      local view_top = view.cam_y - view.cam_h / 2
-      local x, floor, top = world.find_landing(s.tx, 22, HEIGHT + 4, view)
-      if not x then x, floor, top = s.tx, view.cam_y, view_top end
-      s.tx, s.ty = x, math.min(floor - 1, math.max(top + HEIGHT + 2, view_top))
-      if s.timer > 0 then
-        s.ty = math.max(s.ty - HEIGHT - 4, view_top + 10)
-        return
-      end
-      s.mode, s.x, s.y, s.vy, s.grounded, s.face = "active", s.tx, s.ty, 1, false, math.random() < 0.5 and -1 or 1
-      s.ty = nil
-    end
-
     function B.tick(ps, cmds, pressed, view, out)
       players = ps
-      if s.mode == "warning" then tick_warning(view)
-      elseif s.mode == "active" then tick_active(cmds, pressed, out)
+      if s.mode == "warning" then
+        local x, y = world.tick_vehicle_warning(s, view, 22, HEIGHT)
+        if x then
+          s.mode, s.x, s.y, s.vy, s.grounded = "active", x, y, 1, false
+          s.face = math.random() < 0.5 and -1 or 1
+        end
+      elseif s.mode == "active" then tick_active(cmds, pressed, view, out)
       end
     end
 

@@ -10,7 +10,8 @@ function fx.flash(amount)
   fx.flash_level = math.max(fx.flash_level, amount)
 end
 
-local MISC_SQUARE, MISC_SPARKLE, MISC_RING, MISC_PUFF, MISC_GLINT = 11, 10, 12, 25, 36
+local MISC_SPARKLE, MISC_RING, MISC_PUFF = 10, 12, 25
+local NONE = {}                                 -- for calls without options
 
 local function rnd(a, b) return a + math.random() * (b - a) end
 
@@ -21,7 +22,7 @@ end
 
 -- A single square pixel that falls and bounces.
 function fx.pixel(x, y, vx, vy, life, r, g, b, opts)
-  opts = opts or {}
+  opts = opts or NONE
   return add({
     kind = "pixel", x = x, y = y, vx = vx, vy = vy, life = life, max = life,
     r = r, g = g, b = b, size = opts.size or 1, gravity = opts.gravity or 0.12,
@@ -31,31 +32,31 @@ end
 
 -- A built-in white sprite that grows or shrinks and fades.
 function fx.sprite(misc, x, y, life, scale_from, scale_to, r, g, b, opts)
-  opts = opts or {}
+  opts = opts or NONE
   return add({
     kind = "sprite", misc = misc, x = x, y = y, vx = opts.vx or 0, vy = opts.vy or 0,
     life = life, max = life, s0 = scale_from, s1 = scale_to, r = r, g = g, b = b,
-    gravity = 0, drag = opts.drag or 1, spin = opts.spin or 0, angle = opts.angle or 0,
+    gravity = 0, bounce = 0, drag = opts.drag or 1, spin = opts.spin or 0, angle = opts.angle or 0,
   })
 end
 
 -- One of the mod's own sheet cells (magazine, casing) tumbling under gravity.
 function fx.debris(cell, x, y, vx, vy, life, opts)
-  opts = opts or {}
+  opts = opts or NONE
   return add({
     kind = "debris", cell = cell, x = x, y = y, vx = vx, vy = vy, life = life, max = life,
     gravity = 0.15, bounce = opts.bounce or 0.4, drag = 1, spin = opts.spin or 12,
-    angle = 0, flip = opts.flip, on_bounce = opts.on_bounce,
+    angle = 0, on_bounce = opts.on_bounce,
   })
 end
 
+-- Pixels flung out from one point, at angles from opts.from to opts.to.
 function fx.burst(x, y, count, speed, life, r, g, b, opts)
-  opts = opts or {}
+  opts = opts or NONE
   local from, to = opts.from or 0, opts.to or math.pi * 2
   for _ = 1, count do
     local a, s = rnd(from, to), rnd(speed * 0.3, speed)
-    fx.pixel(x, y, math.cos(a) * s, math.sin(a) * s, life + math.random(0, life),
-      r, g, b, { gravity = opts.gravity, bounce = opts.bounce, size = opts.size, drag = opts.drag })
+    fx.pixel(x, y, math.cos(a) * s, math.sin(a) * s, life + math.random(0, life), r, g, b, opts)
   end
 end
 
@@ -65,10 +66,6 @@ end
 
 function fx.sparkle(x, y, r, g, b)
   fx.sprite(MISC_SPARKLE, x, y, 10, 1.4, 0.2, r, g, b, { spin = 9 })
-end
-
-function fx.glint(x, y)
-  fx.sprite(MISC_GLINT, x, y, 14, 0.3, 1.1, 1, 1, 1)
 end
 
 function fx.smoke(x, y, count)
@@ -95,7 +92,7 @@ function fx.update(is_solid)
       p.vy = p.vy + p.gravity
       p.vx, p.vy = p.vx * p.drag, p.vy * p.drag
       local nx, ny = p.x + p.vx, p.y + p.vy
-      if p.bounce and p.bounce > 0 and p.kind ~= "sprite" then
+      if p.bounce > 0 and (p.vx ~= 0 or p.vy ~= 0) then   -- (one that has come to rest stays put)
         if is_solid(nx, p.y) then p.vx, nx = -p.vx * p.bounce, p.x end
         if is_solid(nx, ny) then
           if math.abs(p.vy) > 0.6 and p.on_bounce then p.on_bounce(p) end

@@ -32,14 +32,14 @@ local fx = mod.dofile("lib/fx.lua")
 local sound = mod.dofile("lib/sound.lua")
 local function is_solid(x, y) return mod.game.is_solid(x, y) end
 local world = mod.dofile("lib/world.lua")(native, fx, sound, is_solid)
-local portals = mod.dofile("lib/portal.lua")(native, fx, sound, is_solid)
+local portals = mod.dofile("lib/portal.lua")(native, fx, sound, is_solid, world)
 local weapons_lib = mod.dofile("lib/weapon.lua")(native, fx, sound, is_solid, world, portals)
 local tank_lib = mod.dofile("lib/tank.lua")(native, fx, sound, is_solid, world, portals)
 local bike_lib = mod.dofile("lib/bike.lua")(native, fx, sound, is_solid, world)
 local basketball = mod.dofile("lib/basketball.lua")(native, fx, sound, is_solid, world)
 local draw = mod.dofile("lib/draw.lua")(fx, world)
 draw.portals = portals
-draw.court_state, draw.court_K = basketball.state, basketball.constants
+draw.court_K = basketball.constants
 
 -- Sprite sheets. At load time these usually report "waiting for graphics atlas
 -- rebuild": the sheet is registered and becomes drawable once the game rebuilds.
@@ -96,6 +96,7 @@ local dev = mod.dofile("lib/dev.lua")({
 -- ------------------------------------------------------------ match state
 local in_match, match_tick, frames = false, 0, 0
 local freeze = 0                             -- freeze-frame ticks left (big hits)
+local blocked = false                        -- this tick's native update was blocked
 local last_cmd = { [0] = 0, [1] = 0 }
 local cmds, pressed, forced = {}, {}, {}     -- reused every tick
 local players = {}
@@ -145,13 +146,12 @@ local function start_match_state()
   local cfg = {}
   for key, default in pairs(CONFIG_KEYS) do cfg[key] = config.get(key, default) end
   sound.volume = cfg.sound_volume
+  sound.reset()
   fx.shake_scale = cfg.screen_shake
   fx.clear()
   world.reset()
-  portals.reset()
+  portals.reset(cfg.portal_color_a, cfg.portal_color_b)
   basketball.start_match()
-  portals.colors[1] = portals.parse_color(cfg.portal_color_a) or { 0.25, 0.88, 1.0 }
-  portals.colors[2] = portals.parse_color(cfg.portal_color_b) or { 1.0, 0.31, 0.82 }
   weapons = {}
   for _, entry in ipairs(KINDS) do
     local key, kind = entry[1], entry[2]
@@ -211,11 +211,25 @@ end
 -- ------------------------------------------------------------ per tick
 local view = {}
 
+-- Out of a match (menus, or the mod switched off): give the players their
+-- own bodies back. The next match starts from scratch.
+local function leave_match()
+  in_match = false
+  set_body_hidden(0, false)
+  set_body_hidden(1, false)
+end
+
+-- block_next_tick called from on_tick blocks this very tick's native update
+-- (Yule consumes it right after on_tick).
+local function block_tick()
+  mod.game.block_next_tick(true)
+  blocked = true
+end
+
 mod.on_tick(function()
+  blocked = false
   if not (mod.ui.state_name() == "game" and config.get("enabled", true)) then
-    in_match = false
-    set_body_hidden(0, false)
-    set_body_hidden(1, false)
+    if in_match then leave_match() end
     return
   end
   if not in_match then
@@ -227,7 +241,7 @@ mod.on_tick(function()
   -- so is everything the mod moves (particles, bullets, weapons).
   if freeze > 0 then
     freeze = freeze - 1
-    mod.game.block_next_tick(true)
+    block_tick()
     return
   end
   match_tick = match_tick + 1
@@ -256,12 +270,8 @@ mod.on_tick(function()
     world.update_locks(cmds)
     for i = 1, #weapons do
       weapons[i].tick(players, cmds, pressed, view, forced)
-      local s = weapons[i].state
-      if s.hitstop > 0 then
-        freeze = math.max(freeze, s.hitstop)
-        s.hitstop = 0
-      end
     end
+    world.tick_stun(players, forced)      -- after every weapon, so nothing undoes it
     -- Players and loose swords that walk, fall or fly into a portal come out of
     -- the other one (bullets and dropped weapons are carried in lib/weapon.lua).
     portals.tick(players, cmds, seated)
@@ -269,7 +279,7 @@ mod.on_tick(function()
   freeze = math.max(freeze, world.take_freeze())
   world.tick()
   fx.update(world.solid_any)
-  if freeze > 0 then mod.game.block_next_tick(true) end    -- the freeze starts with the next tick
+  if freeze > 0 then block_tick() end   -- the game stops here: this tick's update is the first one held
 
   for index = 0, 1 do
     local replace = false
@@ -288,7 +298,7 @@ end)
 -- After the game's own update: vehicles put back players standing on them, and
 -- on the court the camera frames the play.
 mod.on_tick_post(function()
-  if not in_match or freeze > 0 then return end
+  if not in_match or blocked then return end
   if basketball.state.active then
     local cam = mod.game.camera()
     if cam and cam.w and cam.w > 0 then
@@ -304,11 +314,11 @@ end)
 mod.on_frame(function()
   frames = frames + 1
   if dev then dev.frame(frames) end
-  if not in_match or mod.ui.state_name() ~= "game" then return end
+  if not in_match then return end
+  if mod.ui.state_name() ~= "game" then leave_match() return end   -- (menus may not tick)
   players[0], players[1] = native.player(0), native.player(1)
   if players[0] and players[1] then
-    draw.court_state, draw.court_target = basketball.state, native.score_target()   -- (a new table each match)
-    draw.frame(players, weapons)
+    draw.frame(players, weapons, basketball.state)          -- (a new state table each match)
   end
 end)
 

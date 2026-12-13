@@ -5,9 +5,9 @@
 -- are whole rectangles and words use the game's own font (a draw call each),
 -- since every call costs frame time.
 
-return function(h)       -- h: helpers from lib/draw.lua (pixel, rect, w2s, colour, screen, scale, frame, sprite)
+return function(h)       -- h: helpers from lib/draw.lua (pixel, line, rect, w2s, colour, in_view_x, screen, scale, frame, sprite)
   local C = {}
-  local pixel, rect, colour = h.pixel, h.rect, h.colour
+  local pixel, rect, line, colour = h.pixel, h.rect, h.line, h.colour
 
   -- Words in the game's own 8x8 font, centred on x, with a dark drop shadow.
   local function words(text, x, y, size, r, g, b, a)
@@ -21,14 +21,6 @@ return function(h)       -- h: helpers from lib/draw.lua (pixel, rect, w2s, colo
     t = math.max(0, math.min(1, t))
     local c = 1.9
     return 1 + (c + 1) * (t - 1) ^ 3 + c * (t - 1) ^ 2
-  end
-
-  local function line(x0, y0, x1, y1, r, g, b, a)
-    local steps = math.max(1, math.floor(math.max(math.abs(x1 - x0), math.abs(y1 - y0)) + 0.5))
-    for i = 0, steps do
-      local t = i / steps
-      pixel(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, 1, r, g, b, a)
-    end
   end
 
   -- ------------------------------------------------------------ the court
@@ -48,6 +40,7 @@ return function(h)       -- h: helpers from lib/draw.lua (pixel, rect, w2s, colo
     rect(c.mid, y, 1, 3, 1, 1, 1, 0.75)
   end
 
+  local knots = {}                                      -- the net's knots by row and column (reused)
   local function draw_hoop(s, hp, K)
     local frame = h.frame()
     local face = hp.cx + hp.side * K.BOARD_GAP
@@ -80,7 +73,7 @@ return function(h)       -- h: helpers from lib/draw.lua (pixel, rect, w2s, colo
       pixel(x, yy, 1, 0.78, 0.28, 0.06)
     end
     -- net: strings, and a mesh between every other row of knots
-    local knots = {}
+    for key in pairs(knots) do knots[key] = nil end
     for _, n in ipairs(hp.net) do knots[n.k * 10 + n.j] = n end
     for k = 0, 4 do
       local px = face - hp.side * (1 + k / 4 * (K.RIM_HALF * 2))
@@ -211,7 +204,10 @@ return function(h)       -- h: helpers from lib/draw.lua (pixel, rect, w2s, colo
     if not s or not s.active then return end
     draw_lines(s, K)
     draw_ball(s, K)                                       -- behind the net
-    for k = 1, 2 do draw_hoop(s, s.hoops[k], K) end
+    for k = 1, 2 do
+      local hp = s.hoops[k]
+      if h.in_view_x(hp.cx, 24) then draw_hoop(s, hp, K) end   -- (pole and board reach ~20 px out)
+    end
     draw_players(s, players, K)
   end
 

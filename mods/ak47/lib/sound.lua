@@ -17,6 +17,7 @@ local lengths = mod.dofile("lib/sound_lengths.lua")
 
 local CHANNELS = 8
 local TICKS_PER_SECOND = 60
+local SLACK = 3                             -- ticks a sound may start late (the mixer's 1024-sample buffer)
 
 -- Priority: what may cut off what. Unlisted sounds are 2.
 local PRIORITY = {
@@ -24,18 +25,29 @@ local PRIORITY = {
   casing = 1, dry = 1, mag_out = 1, mag_in = 1, throw = 1, thud = 1, rubble = 1, impact = 1,
   fuse = 1, bolt = 1, pistol_slide = 1, tank_turret = 1, bike_skid = 1, bb_tick = 1, bb_squeak = 1,
   bb_dribble = 1, bb_bounce = 1, bb_catch = 1,
+  -- the engines run all the time: they give way to everything else
+  tank_idle = 1, tank_move = 1,
   -- 3: the big moments, never cut off by anything smaller
   boom = 3, tank_fire = 3, tank_destroyed = 3, tank_crush = 3, rocket = 3, sniper = 3,
-  bike_crash = 3, bb_dunk = 3, bb_whistle = 3, bb_buzzer = 3, bb_cheer = 3, portal_enter = 3,
+  bike_crash = 3, bb_dunk = 3, bb_whistle = 3, bb_buzzer = 3, bb_cheer = 3,
 }
 
 local sound = { volume = 0.8, clock = 0, failed = false, trace = nil }
 local slot_end, slot_priority = {}, {}      -- per channel: clock tick it frees up, priority playing
-for i = 0, CHANNELS - 1 do slot_end[i], slot_priority[i] = 0, 0 end
+for _, tier in ipairs({ "idle", "low", "mid", "high" }) do      -- the bike's motor grains
+  for take = 1, 3 do PRIORITY["bike_" .. tier .. take] = 1 end
+end
 local next_slot = 0                         -- Yule's rotation pointer
 local last_played = {}                      -- name -> clock tick it last played (one per tick)
 
 function sound.tick() sound.clock = sound.clock + 1 end
+
+-- Start of a match: nothing of ours is playing any more (the clock may have
+-- stood still in the menus). Yule's rotation pointer carries on, so ours does too.
+function sound.reset()
+  for i = 0, CHANNELS - 1 do slot_end[i], slot_priority[i] = 0, 0 end
+end
+sound.reset()
 
 -- The loudness step nearest `level` (in the log sense), or nil for silence.
 local LEVELS = lengths.levels
@@ -70,18 +82,12 @@ function sound.play(name, volume)
   if sound.trace then sound.trace(name, ok, err) end
   if ok then
     next_slot = (slot + 1) % CHANNELS
-    slot_end[slot] = sound.clock + math.ceil((lengths.seconds[name] or 0.5) * TICKS_PER_SECOND)
+    slot_end[slot] = sound.clock + SLACK + math.ceil((lengths.seconds[name] or 0.5) * TICKS_PER_SECOND)
     slot_priority[slot] = priority
   elseif not sound.failed then
     sound.failed = true                     -- report once, then stay quiet
     mod.warn("sound unavailable: " .. tostring(err))
   end
-end
-
--- Picking a gun up: the rack. (It used to add the game's own sword ring too,
--- but the game's built-in sounds always play at full level and clipped the mix.)
-function sound.pickup()
-  sound.play("bolt", 0.9)
 end
 
 return sound

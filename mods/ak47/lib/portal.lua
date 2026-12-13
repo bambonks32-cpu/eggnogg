@@ -14,28 +14,33 @@
 -- (one of the four directions) and a tangent along the face. lib/draw.lua draws
 -- them from M.portals.
 
-return function(native, fx, sound, is_solid)
+return function(native, fx, sound, is_solid, world)
   local bit = native.bit
-  local M = { portals = { nil, nil }, colors = { { 0.25, 0.88, 1.0 }, { 1.0, 0.31, 0.82 } } }
+  local DEFAULT_COLORS = { { 0.25, 0.88, 1.0 }, { 1.0, 0.31, 0.82 } }
+  local M = { portals = { nil, nil }, colors = { DEFAULT_COLORS[1], DEFAULT_COLORS[2] } }
   local TILE = 16
   local HALF = 16                         -- half the portal's length (two tiles)
   local ROOM_W = 528
   local COOLDOWN = 6                      -- ticks before the same thing can go through again
   local clock = 0
-  local recent = setmetatable({}, { __mode = "k" })   -- thing -> tick it last came out
+  local recent = {}                       -- thing (player index, sword address, item) -> tick it came out
+  local quiet_until = 0                   -- the enter sound plays at most every few ticks
 
-  local function rnd(a, b) return a + math.random() * (b - a) end
+  local rnd = world.rnd
 
   -- "#rrggbb" (or "rrggbb") -> r, g, b in 0..1; nil if it does not parse.
-  function M.parse_color(text)
+  local function parse_color(text)
     local hex = type(text) == "string" and text:match("^%s*#?(%x%x%x%x%x%x)%s*$")
     if not hex then return nil end
     return { tonumber(hex:sub(1, 2), 16) / 255, tonumber(hex:sub(3, 4), 16) / 255, tonumber(hex:sub(5, 6), 16) / 255 }
   end
 
-  function M.reset()
+  -- Start of a match: no portals, and the colours from the settings.
+  function M.reset(color_a, color_b)
     M.portals[1], M.portals[2] = nil, nil
-    clock = 0
+    for k in pairs(recent) do recent[k] = nil end
+    M.colors[1] = parse_color(color_a) or DEFAULT_COLORS[1]
+    M.colors[2] = parse_color(color_b) or DEFAULT_COLORS[2]
   end
 
   -- A quarter turn, and how many of them carry direction a onto direction b.
@@ -62,6 +67,22 @@ return function(native, fx, sound, is_solid)
   end
   M.paired = paired
 
+  local function enter_sound(volume)
+    if clock < quiet_until then return end
+    quiet_until = clock + 8
+    sound.play("portal_enter", volume)
+  end
+
+  -- Is the surface under portal p still there (a blast can take it away)? Both
+  -- tiles behind it solid, both in front of it open.
+  local function still_fits(p)
+    for side = -1, 1, 2 do
+      local ax, ay = p.x + p.tx * side * 8, p.y + p.ty * side * 8
+      if not is_solid(ax - p.nx * 8, ay - p.ny * 8) or is_solid(ax + p.nx * 8, ay + p.ny * 8) then return false end
+    end
+    return true
+  end
+
   -- Effects for a portal: a ring of sparks in its colour off its face.
   local function sparks(p, count, speed)
     local col = M.colors[p.color]
@@ -73,7 +94,6 @@ return function(native, fx, sound, is_solid)
         col[1], col[2], col[3], { gravity = 0, drag = 0.9, size = math.random(1, 2), shrink = true })
     end
   end
-  M.sparks = sparks
 
   function M.fizzle(x, y, color)
     local col = M.colors[color]
@@ -88,7 +108,9 @@ return function(native, fx, sound, is_solid)
     local tc, tr = math.floor(hx / TILE), math.floor(hy / TILE)
     local pc, pr = math.floor(px / TILE), math.floor(py / TILE)
     if not cell_solid(tc, tr) or (pc == tc and pr == tr) then return false end
-    -- Which face was hit: the axis whose tile boundary was crossed last.
+    -- Which face was hit. A diagonal step crosses a row line and a column line:
+    -- if the tile past the first one it crossed is solid, that tile's face was
+    -- hit; otherwise the face of the line crossed last.
     local nx, ny = 0, 0
     if pc ~= tc and pr ~= tr then
       local dx, dy = hx - px, hy - py
@@ -96,7 +118,11 @@ return function(native, fx, sound, is_solid)
       local by = (dy > 0) and tr * TILE or (tr + 1) * TILE
       local tx = math.abs(dx) > 1e-6 and (bx - px) / dx or math.huge
       local ty = math.abs(dy) > 1e-6 and (by - py) / dy or math.huge
-      if tx > ty then nx = pc < tc and -1 or 1 else ny = pr < tr and -1 or 1 end
+      if tx > ty then                                 -- the row line first, into (pc, tr)
+        if cell_solid(pc, tr) then tc, ny = pc, pr < tr and -1 or 1 else nx = pc < tc and -1 or 1 end
+      else                                            -- the column line first, into (tc, pr)
+        if cell_solid(tc, pr) then tr, nx = pr, pc < tc and -1 or 1 else ny = pr < tr and -1 or 1 end
+      end
     elseif pc ~= tc then
       nx = pc < tc and -1 or 1
     else
@@ -126,7 +152,7 @@ return function(native, fx, sound, is_solid)
         if other and other.nx == nx and other.ny == ny and math.abs(other.x - x) + math.abs(other.y - y) < 2 * HALF then
           return false                                          -- would overlap the other portal
         end
-        if other and room_of(other.x + nx) ~= room_of(x + nx) then M.portals[3 - color] = nil end
+        if other and room_of(other.x + other.nx) ~= room_of(x + nx) then M.portals[3 - color] = nil end
         local p = { color = color, x = x, y = y, nx = nx, ny = ny, tx = tx, ty = ty, open = 0, age = 0 }
         M.portals[color] = p
         sparks(p, 24, 2.2)
@@ -210,7 +236,7 @@ return function(native, fx, sound, is_solid)
         local p = M.portals[i]
         local d0 = (x0 - p.x) * p.nx + (y0 - p.y) * p.ny
         local d1 = (x1 - p.x) * p.nx + (y1 - p.y) * p.ny
-        if d0 >= 0 and d1 < 0.5 then
+        if d0 >= 0 and d1 < 0 then                        -- crosses the face this step
           local t = d0 / math.max(1e-6, d0 - d1)
           local cx, cy = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
           local u = (cx - p.x) * p.tx + (cy - p.y) * p.ty
@@ -218,7 +244,7 @@ return function(native, fx, sound, is_solid)
             local nx, ny, wx, wy = through(i, cx, cy, 0, 0, vx, vy, 0.5)
             report("shot", i, vx, vy, wx, wy)
             flash(i, nx, ny)
-            sound.play("portal_enter", 0.4)
+            enter_sound(0.4)
             return nx, ny, wx, wy
           end
         end
@@ -241,11 +267,29 @@ return function(native, fx, sound, is_solid)
         report("item", i, vx, vy, o.vx, o.vy)
         recent[o] = clock
         flash(i, o.x, o.y)
-        sound.play("portal_enter", 0.5)
+        enter_sound(0.5)
         return true
       end
     end
     return false
+  end
+
+  -- A loose sword going into a portal (native.each_loose_thing callback).
+  local function carry_sword(what, ptr, x, y)
+    if what ~= "sword" or (recent[ptr] or -100) > clock - COOLDOWN then return end
+    local vx, vy = native.thing_velocity(ptr)
+    for i = 1, 2 do
+      if entering(i, x, y, 4, 2, vx, vy, false) then
+        local nx, ny, wx, wy = through(i, x, y, 4, 2, vx, vy, 1.2)
+        report("sword", i, vx, vy, wx, wy)
+        native.teleport(ptr, nx, ny)
+        native.set_velocity(ptr, wx, wy)
+        recent[ptr] = clock
+        flash(i, nx, ny)
+        enter_sound(0.6)
+        return
+      end
+    end
   end
 
   -- Once per tick, before the game's own update: players and loose swords.
@@ -258,19 +302,22 @@ return function(native, fx, sound, is_solid)
         p.age = p.age + 1
         if p.open < 10 then p.open = p.open + 1 end
         if p.age % 6 == 0 then sparks(p, 1, paired(i) and 0.7 or 0.35) end
+        if p.age % 10 == 0 and not still_fits(p) then   -- blown off its wall
+          M.fizzle(p.x, p.y, p.color)
+          M.portals[i] = nil
+        end
       end
     end
-    if not (paired(1) or paired(2)) then return end
+    if not paired(1) then return end                  -- (paired(1) and paired(2) always agree)
 
     for index = 0, 1 do
       local pl = players[index]
-      local key = "player" .. index
-      if pl and not pl.dead and not busy(index) and (recent[key] or -100) <= clock - COOLDOWN then
+      if pl and not pl.dead and not busy(index) and (recent[index] or -100) <= clock - COOLDOWN then
         local cmd = cmds[index] or 0
         local cx, cy, ex, ey = pl.x, pl.y - 7.5, 4, 7.5
         for i = 1, 2 do
           local p = M.portals[i]
-          if paired(i) then
+          do
             -- Pushing into a wall portal, or standing on a floor portal, counts.
             local push = (p.nx > 0 and bit.band(cmd, 0x08) ~= 0) or (p.nx < 0 and bit.band(cmd, 0x04) ~= 0)
               or p.ny < 0
@@ -279,13 +326,13 @@ return function(native, fx, sound, is_solid)
               local min_out = q.ny < 0 and 2.6 or (q.ny > 0 and 0.4 or 1.6)
               local nx, ny, vx, vy = through(i, cx, cy, ex, ey, pl.vx, pl.vy, min_out)
               report("player" .. index, i, pl.vx, pl.vy, vx, vy)
-              native.set_position(pl.ptr, nx, ny + 7.5)
+              native.teleport(pl.ptr, nx, ny + 7.5)          -- (not swept from where they were)
               native.set_velocity(pl.ptr, vx, vy)
               pl.x, pl.y, pl.vx, pl.vy = nx, ny + 7.5, vx, vy
-              recent[key] = clock
+              recent[index] = clock
               flash(i, nx, ny)
               native.shake(1.5 * fx.shake_scale, 0.8)
-              sound.play("portal_enter", 0.9)
+              enter_sound(0.9)
               break
             end
           end
@@ -293,24 +340,7 @@ return function(native, fx, sound, is_solid)
       end
     end
 
-    native.each_loose_thing(function(what, ptr, x, y)
-      if what ~= "sword" then return end
-      local key = "sword" .. ptr
-      if (recent[key] or -100) > clock - COOLDOWN then return end
-      local vx, vy = native.thing_velocity(ptr)
-      for i = 1, 2 do
-        if paired(i) and entering(i, x, y, 4, 2, vx, vy, false) then
-          local nx, ny, wx, wy = through(i, x, y, 4, 2, vx, vy, 1.2)
-          report("sword", i, vx, vy, wx, wy)
-          native.set_position(ptr, nx, ny)
-          native.set_velocity(ptr, wx, wy)
-          recent[key] = clock
-          flash(i, nx, ny)
-          sound.play("portal_enter", 0.6)
-          return
-        end
-      end
-    end)
+    native.each_loose_thing(carry_sword)
   end
 
   return M

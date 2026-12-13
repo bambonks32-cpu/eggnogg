@@ -6,7 +6,7 @@ return function(native, fx, sound, is_solid, world, portals)
   local bit = native.bit
   -- Measured with real key presses: down is 0x10 and up is 0x20. Yule's documented
   -- CMD_UP / CMD_DOWN constants are the other way round, so they are not used here.
-  local CMD_ATTACK, CMD_JUMP, CMD_DOWN, CMD_UP = 0x01, 0x02, 0x10, 0x20
+  local CMD_ATTACK, CMD_JUMP, CMD_RIGHT, CMD_LEFT, CMD_DOWN, CMD_UP = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20
   local CMD_RELOAD = 0x100               -- not a game command: the mod's own reload key
   local GRAVITY = 0.15
 
@@ -82,7 +82,7 @@ return function(native, fx, sound, is_solid, world, portals)
     },
     -- The big two (rifle, RPG) cannot be aimed down on the ground: down makes the
     -- holder duck instead. In the air they aim down like everything else. Both
-    -- are heavy: slower running (max_run), lower jumps and harder landings (heavy).
+    -- are heavy: slower running (max_run), lower jumps and harder landings (weight).
     --
     -- Anti-materiel rifle: bolt action. Each pull of the trigger alternates: fire,
     -- then work the bolt (the spent case flies out), then fire again. Huge round
@@ -92,7 +92,7 @@ return function(native, fx, sound, is_solid, world, portals)
       recoil = 3.4, lift = 5, kick = 2.4, shake = 9, shot = "sniper", flash_size = 2.4,
       muzzle_x = 22, pierce = true, laser = true, duck_on_down = true,
       bolt_action = true, bolt_ticks = 28, freeze = 5, flash_screen = 0.2,
-      reload_style = "heavy", reload_tilt = -10, max_run = 1.25, heavy = 0.05,
+      reload_style = "heavy", reload_tilt = -10, max_run = 1.25, weight = 0.05,
       fore_x = 7, fore_y = 0, arm_upper = 3, arm_fore = 3.5,   -- support hand on the handguard
       well_x = 3, well_y = 2, bolt_x = -1, bolt_y = -3,
       cell = 16, cell_open = 18, cell_item = 19, cell_ext = 17, casing_cell = 7,
@@ -105,14 +105,10 @@ return function(native, fx, sound, is_solid, world, portals)
       kick = 2.4, shake = 7, shot = "rocket", flash_size = 2.2, rocket = true, crater = 36,
       muzzle_x = 7.5, muzzle_y = -0.5, rocket_x = 8, rocket_y = -0.5,
       shoulder = true, duck_on_down = true, grip_x = 1.5, grip_y = 1.5, fore_x = -3, fore_y = 0,
-      reload_style = "stand", reload_tilt = 0, max_run = 1.05, heavy = 0.06,
+      reload_style = "stand", reload_tilt = 0, max_run = 1.05, weight = 0.06,
       freeze = 3, flash_screen = 0.12, reach_upper = 3.5, reach_fore = 4.5, arm_upper = 2.5, arm_fore = 3,
       cell = 20, cell_item = 22,
     },
-    -- Grenade: the reload key pulls the pin. Attack works the way it does with a
-    -- rapier: tap for an ordinary melee attack (grenade still in the fist); hold
-    -- and the thrower winds up and stays in the pose; let go and it flies, pinned
-    -- or not. Heavier than a gun: more friction, less bounce.
     -- Portal gun: each pull shoots a bolt, alternating portal 1 and portal 2
     -- (lib/portal.lua opens them where the bolts land). No ammo and no reload,
     -- just a short wait between shots; it never hurts anyone by itself.
@@ -121,6 +117,10 @@ return function(native, fx, sound, is_solid, world, portals)
       kick = 0.9, shake = 1.2, muzzle_x = 8, muzzle_y = -1, bolt_speed = 6.5,
       cell = 27, cell_open = 27, cell_item = 28,
     },
+    -- Grenade: the reload key pulls the pin. Attack works the way it does with a
+    -- rapier: tap for an ordinary melee attack (grenade still in the fist); hold
+    -- and the thrower winds up and stays in the pose; let go and it flies, pinned
+    -- or not. Heavier than a gun: more friction, less bounce.
     grenade = {
       label = "NADE", grenade = true, magazine = 1, grip_x = 0, grip_y = 2.5,
       cell = 24, cell_unpinned = 25, cell_item = 26, bounce = 0.22, friction = 0.45,
@@ -134,14 +134,24 @@ return function(native, fx, sound, is_solid, world, portals)
   end
 
   local rnd, rotate = world.rnd, world.rotate
-  local crew, obstacles, locks = world.crew, world.obstacles, world.locks
+  local crew, locks, stun = world.crew, world.locks, world.stun
   local obstacle_at, solid_any = world.obstacle_at, world.solid_any
-  local request_freeze, explode_at, find_landing = world.request_freeze, world.explode_at, world.find_landing
+  local explode_at, find_landing = world.explode_at, world.find_landing
 
-  local function ease(t)
-    t = math.max(0, math.min(1, t))
-    return t * t * (3 - 2 * t)
+  local ease = world.ease
+
+  -- Debris callbacks (fx.debris on_bounce): one sound on the first bounce. Made
+  -- once here, not a new closure for every casing.
+  local function clink(name, volume, dust)
+    return function(c)
+      if c.tinked then return end
+      c.tinked = true
+      sound.play(name, volume)
+      if dust then fx.dust(c.x, c.y + 2, 5) end
+    end
   end
+  local CASING, BIG_CASING, SHELL, PIN = clink("casing", 0.5), clink("casing", 0.9), clink("casing", 0.6), clink("casing", 0.5)
+  local MAG, HEAVY_MAG = clink("mag_out", 0.6), clink("mag_heavy_out", 0.6, true)
 
   -- kind: a key of KINDS. settings: magazine, fire_ticks, reload_ticks, fuse_ticks,
   -- bullet_speed, drop_anywhere (anything left out comes from KINDS).
@@ -151,22 +161,32 @@ return function(native, fx, sound, is_solid, world, portals)
     for _, key in ipairs({ "magazine", "fire_ticks", "reload_ticks", "fuse_ticks" }) do
       if settings[key] == nil then settings[key] = spec[key] end
     end
-    local W = { kind = kind, spec = spec, cfg = settings, rotate = rotate }
+    local W = { kind = kind, spec = spec }
     local GRIP_X, GRIP_Y, MUZZLE_X, MUZZLE_Y = spec.grip_x, spec.grip_y, spec.muzzle_x, spec.muzzle_y
 
-    W.state = {
+    local s = {
       mode = "hidden", timer = 0, pinned = true, fuse = nil, hold = 0, melee = 0, windup = 0, blink = 0,
       chambered = true, spent = false, bolt = 0, bolt_total = 1, follow = 0, fall = 0,
       x = 0, y = 0, vx = 0, vy = 0, angle = 0, spin = 0, resting = false,
       holder = nil, thrower = nil, nograb = 0, face = 1, aim = 0,
       ammo = settings.magazine, cool = 0, reload = 0,
-      kick = 0, flash = 0, age = 0, jitter = 0, hitstop = 0, dip = 0, reload_total = 1,
-      bullets = {}, stun = { [0] = 0, [1] = 0 }, stun_dir = { [0] = 1, [1] = 1 },
+      kick = 0, flash = 0, age = 0, jitter = 0, dip = 0, reload_total = 1,
+      bullets = {},
     }
+    W.state = s
+
+    function W.bolt_progress()
+      if s.bolt <= 0 then return nil end
+      return 1 - s.bolt / s.bolt_total
+    end
+
+    function W.reload_progress()
+      if s.reload <= 0 then return nil end
+      return 1 - s.reload / s.reload_total
+    end
 
     -- Visual tilt of a held gun: the aim angle plus recoil, rattle and reload.
-    function W.held_angle()
-      local s = W.state
+    local function held_angle()
       if spec.grenade then return 0 end
       local angle = s.aim - s.kick * 9
       if s.jitter > 0 then angle = angle + (s.jitter % 2 == 0 and 7 or -7) end   -- dry-fire rattle
@@ -181,14 +201,9 @@ return function(native, fx, sound, is_solid, world, portals)
       return angle
     end
 
-    function W.bolt_progress()
-      local s = W.state
-      if s.bolt <= 0 then return nil end
-      return 1 - s.bolt / s.bolt_total
-    end
 
     -- RPG reload: 0 = on the shoulder, 1 = standing upright on the floor.
-    function W.stand_amount()
+    local function stand_amount()
       local pr = W.reload_progress()
       if not pr or spec.reload_style ~= "stand" then return 0 end
       if pr < 0.15 then return ease(pr / 0.15) end
@@ -198,7 +213,7 @@ return function(native, fx, sound, is_solid, world, portals)
     end
 
     -- G-17 reload: how far the pistol is pulled in from arm's length (0..1).
-    function W.pistol_close()
+    local function pistol_close()
       local pr = W.reload_progress()
       if not pr or not spec.extended then return 0 end
       if pr < 0.1 then return ease(pr / 0.1) end
@@ -206,17 +221,11 @@ return function(native, fx, sound, is_solid, world, portals)
       return 1
     end
 
-    function W.reload_progress()
-      local s = W.state
-      if s.reload <= 0 then return nil end
-      return 1 - s.reload / s.reload_total
-    end
 
     -- How far the barrels are folded down, in degrees (0 = shut, 90 = fully open).
     -- They swing down as the gun is broken open, stay down while shells go in,
     -- and are slammed shut in the last few ticks.
     function W.hinge_angle()
-      local s = W.state
       if s.reload <= 0 or not spec.cell_barrels then return 0 end
       local elapsed = s.reload_total - s.reload
       if elapsed < spec.open_ticks then
@@ -231,7 +240,6 @@ return function(native, fx, sound, is_solid, world, portals)
     -- Shell-by-shell reload (shotgun): which step is playing and how far along.
     -- Returns "open" | "shell" | "close", 0..1 within the step.
     function W.shell_step()
-      local s = W.state
       if s.reload <= 0 or not spec.shell_ticks then return nil end
       local elapsed = s.reload_total - s.reload
       if elapsed < spec.open_ticks then return "open", elapsed / spec.open_ticks end
@@ -241,8 +249,9 @@ return function(native, fx, sound, is_solid, world, portals)
 
     -- Everything needed to place and draw a held gun for player p.
     -- Cell coordinates are for a body facing right; mirror x for facing left.
+    -- The same table is refilled on every call.
+    local pose = {}
     function W.pose(p)
-      local s = W.state
       local anchor = ANCHORS[p.sprite]
       if anchor then s.last_anchor = anchor end
       local replace = anchor ~= nil and not anchor.native
@@ -253,13 +262,13 @@ return function(native, fx, sound, is_solid, world, portals)
         anchor = RELOAD_ANCHOR
       end
       if replace and spec.grenade and s.windup > 0 and anchor.column <= 2 then anchor = WINDUP_ANCHOR end
-      local angle = W.held_angle()
+      local angle = held_angle()
       local kick = math.floor(s.kick * 2 + 0.5)                -- recoil in whole pixels
       local jolt = s.jitter > 0 and (s.jitter % 2 == 0 and -1 or 0) or 0
       local gx, gy = anchor.gx - kick, anchor.gy + jolt
       if spec.shoulder then gy = (anchor.hy or anchor.sy + 2) + jolt end   -- tube along the shoulder line
       if spec.extended then                                    -- held out at chest height
-        local close = W.pistol_close()
+        local close = pistol_close()
         gx = math.floor(anchor.sx + 3 - 2 * close + 0.5) - kick
         gy = math.floor(anchor.sy + 2 + 2 * close + 0.5) + jolt
       end
@@ -279,7 +288,7 @@ return function(native, fx, sound, is_solid, world, portals)
       local grip_y = top + gy + 0.5
       local ox, oy = rotate(-GRIP_X, -GRIP_Y, s.face, angle)    -- grip -> gun sprite centre
       local cx, cy = grip_x + ox, grip_y + oy
-      local stand = W.stand_amount()
+      local stand = stand_amount()
       if stand > 0 then
         -- Swing the tube down to stand on its rear end, upright, just in front.
         local floor_y = math.floor(p.y + BODY_TOP + 0.5) + 16
@@ -293,88 +302,66 @@ return function(native, fx, sound, is_solid, world, portals)
         gx = math.floor((s.face > 0 and (wx - left - 0.5) or (left + 16 - wx - 0.5)) + 0.5)
         gy = math.floor(wy - top)
       end
-      return {
-        replace = replace, column = anchor.column, face = s.face, angle = angle,
-        gx = gx, gy = gy, sx = anchor.sx, sy = anchor.sy, hip = anchor.gy, left = left, top = top,
-        cx = cx, cy = cy, stand = stand,
-      }
+      local q = pose
+      q.replace, q.column, q.face, q.angle, q.gx, q.gy = replace, anchor.column, s.face, angle, gx, gy
+      q.sx, q.sy, q.hip, q.left, q.top, q.cx, q.cy, q.stand = anchor.sx, anchor.sy, anchor.gy, left, top, cx, cy, stand
+      return q
     end
 
     -- The thrower's follow-through after a grenade leaves the hand: the arm
     -- swings out in front for a few ticks.
+    local follow = { replace = true }
     function W.follow_pose(p)
-      local s = W.state
       local anchor = ANCHORS[p.sprite] or FALLBACK_ANCHOR
       if anchor.column and anchor.column <= 2 then anchor = ANCHORS[32] end
-      return {
-        replace = true, column = anchor.column, face = s.follow_face or 1,
-        sx = anchor.sx, sy = anchor.sy, hip = anchor.gy,
-        left = math.floor(p.x + 0.5) - 8, top = math.floor(p.y + BODY_TOP + 0.5), t = s.follow / 10,
-      }
+      local q = follow
+      q.column, q.face, q.sx, q.sy, q.hip = anchor.column, s.follow_face or 1, anchor.sx, anchor.sy, anchor.gy
+      q.left, q.top, q.t = math.floor(p.x + 0.5) - 8, math.floor(p.y + BODY_TOP + 0.5), s.follow / 10
+      return q
     end
 
-    function W.held_centre(p)
-      local s = W.state
+    local function held_centre(p)
       if s.mode == "riding" and s.ride then return s.ride.cx, s.ride.cy, s.ride.angle end
-      local pose = W.pose(p)
-      return pose.cx, pose.cy, pose.angle
+      local q = W.pose(p)
+      return q.cx, q.cy, q.angle
     end
 
     -- Should the mod draw this player's body itself (and the game hide its own)?
     function W.replaces_body(index, p)
-      local s = W.state
       if p == nil or p.dead or ANCHORS[p.sprite] == nil or ANCHORS[p.sprite].native then return false end
       if s.mode == "held" and s.holder == index then return true end
       return s.follow > 0 and s.follow_index == index
     end
 
     function W.holds(index)
-      local s = W.state
       return (s.mode == "held" or s.mode == "riding") and s.holder == index
     end
 
     local function release(x, y, vx, vy, spin)
-      local s = W.state
       s.mode, s.holder = "loose", nil
       s.x, s.y, s.vx, s.vy = x, y, vx, vy
       s.spin, s.resting, s.reload, s.kick, s.jitter, s.aim = spin or 0, false, 0, 0, 0, 0
-      s.laser, s.bolt, s.hold, s.windup = nil, 0, 0, 0
-    end
-
-    local function pick_drop_x(view)
-      local room_w = view.room_w
-      local rooms = math.max(1, math.floor(view.map_w / room_w + 0.5))
-      local room = math.floor(view.cam_x / room_w)
-      if settings.drop_anywhere then
-        room = math.random(0, rooms - 1)
-      else
-        room = room + math.random(-1, 1)
-      end
-      room = math.max(0, math.min(rooms - 1, room))
-      return room * room_w + math.random(40, room_w - 40)
+      s.laser, s.bolt, s.hold, s.windup, s.fall, s.flash, s.dip = nil, 0, 0, 0, 0, 0, 0
     end
 
     -- Dev hook: announce a drop at world x right now.
     function W.force_drop(x)
-      local s = W.state
       s.mode, s.timer, s.tx = "warning", 90, x
     end
 
     -- Called by the drop timer in main.lua: announce this weapon, then it falls in.
     function W.drop(view)
-      local s = W.state
-      s.mode, s.timer, s.tx = "warning", 120, pick_drop_x(view)
+      s.mode, s.timer, s.tx = "warning", 120, world.pick_drop_x(view, settings.drop_anywhere, true, 40)
       s.ammo, s.pinned, s.fuse = settings.magazine, true, nil
       s.chambered, s.spent = true, false
     end
 
     local function explode(x, y, hole)
-      W.state.hitstop = math.max(W.state.hitstop, explode_at(x, y, hole, W.players))
+      world.request_freeze(explode_at(x, y, hole, W.players))
     end
 
     -- A grenade's fuse runs wherever it is: in a hand, in the air, on the floor.
     local function tick_fuse()
-      local s = W.state
       if s.blink > 0 then s.blink = s.blink - 1 end
       if not s.fuse then return end
       s.fuse = s.fuse - 1
@@ -391,7 +378,6 @@ return function(native, fx, sound, is_solid, world, portals)
     end
 
     local function tick_warning(view)
-      local s = W.state
       if s.timer == 120 or s.timer == 60 then sound.play("warn", 0.35) end   -- two soft blips, no more
       s.timer = s.timer - 1
       local view_top = view.cam_y - view.cam_h / 2
@@ -408,9 +394,8 @@ return function(native, fx, sound, is_solid, world, portals)
     end
 
     local function knock_back(victim, dir)
-      local s = W.state
       native.set_velocity(victim.ptr, dir * 3.5, -2.6)
-      s.stun[victim.index], s.stun_dir[victim.index] = 26, dir
+      stun[victim.index], world.stun_dir[victim.index] = 26, dir
       fx.ring(victim.x, victim.y - 7, 1, 1, 1, 1.4)
       fx.burst(victim.x, victim.y - 8, 10, 2.2, 10, 1, 1, 1, { gravity = 0.1 })
       native.shake(3 * fx.shake_scale, 0.85)
@@ -423,10 +408,12 @@ return function(native, fx, sound, is_solid, world, portals)
       return bit.band(cmd, CMD_DOWN) ~= 0 and bit.band(cmd, CMD_JUMP) ~= 0
     end
 
-    local function tick_loose(players, cmds)
-      local s = W.state
+    local function tick_loose(players, cmds, view)
       if s.nograb > 0 then s.nograb = s.nograb - 1 end
-      s.age = s.age + 1
+      if s.y > view.map_h + 64 then           -- fell out of the map: out of play until it drops again
+        s.mode, s.fuse, s.pinned, s.thrower = "hidden", nil, true, nil
+        return
+      end
 
       if portals.carry_item(s, 7, 3) then   -- 7: loose items meet walls that far out
         s.resting = false
@@ -472,9 +459,7 @@ return function(native, fx, sound, is_solid, world, portals)
             s.hold, s.melee, s.windup = -1, 0, 0
             s.face = p.facing ~= 0 and p.facing or 1
             s.kick, s.cool, s.angle, s.spin, s.aim = 0.6, 10, 0, 0, 0
-            -- No sparkle: just the game's own pickup ring, pitched down, and the
-            -- gun being racked.
-            sound.pickup()
+            sound.play("bolt", 0.9)                -- picked up: the gun being racked
             return
           end
         end
@@ -482,34 +467,24 @@ return function(native, fx, sound, is_solid, world, portals)
     end
 
     local function eject_casing(p, big)
-      local s = W.state
-      local cx, cy, angle = W.held_centre(p)
+      local cx, cy, angle = held_centre(p)
       local ex, ey = rotate(EJECT_X, EJECT_Y, s.face, angle)
       fx.debris(big and spec.casing_cell or 6, cx + ex, cy + ey, -s.face * rnd(0.8, 1.6) + p.vx * 0.5,
-        big and rnd(-3.2, -2.4) or rnd(-2.6, -1.6), 90, {
-        bounce = 0.45, spin = 25 * s.face,
-        on_bounce = function(c) if not c.tinked then c.tinked = true; sound.play("casing", big and 0.9 or 0.5) end end,
-      })
+        big and rnd(-3.2, -2.4) or rnd(-2.6, -1.6), big and 90 or 70,
+        { bounce = 0.45, spin = 25 * s.face, on_bounce = big and BIG_CASING or CASING })
       if big then fx.smoke(cx + ex, cy + ey, 1) end
     end
 
+    -- The magazine falls out: from here on the gun is empty until the new one goes in.
     local function drop_mag(p, heavy)
-      local s = W.state
-      local cx, cy = W.held_centre(p)
-      fx.debris(spec.cell_item, cx, cy + 2, -s.face * 0.3 + p.vx * 0.5, 0.4, 110, {
-        bounce = heavy and 0.15 or 0.35, spin = (heavy and 4 or 9) * s.face,
-        on_bounce = function(c)
-          if not c.tinked then
-            c.tinked = true
-            sound.play(heavy and "mag_heavy_out" or "mag_out", 0.6)
-            if heavy then fx.dust(c.x, c.y + 2, 5) end
-          end
-        end })
+      local cx, cy = held_centre(p)
+      s.ammo = 0
+      fx.debris(spec.cell_item, cx, cy + 2, -s.face * 0.3 + p.vx * 0.5, 0.4, 110,
+        { bounce = heavy and 0.15 or 0.35, spin = (heavy and 4 or 9) * s.face, on_bounce = heavy and HEAVY_MAG or MAG })
     end
 
     local function fire(p)
-      local s = W.state
-      local cx, cy, angle = W.held_centre(p)
+      local cx, cy = held_centre(p)
       local mx, my = rotate(MUZZLE_X, MUZZLE_Y, s.face, s.aim)
       mx, my = cx + mx, cy + my
       local ax, ay = rotate(1, 0, s.face, s.aim)             -- where the barrel points right now
@@ -522,24 +497,18 @@ return function(native, fx, sound, is_solid, world, portals)
           x = mx, y = my, vx = dx * speed, vy = dy * speed, age = 0,
           owner = s.holder, life = spec.rocket and 260 or (spec.life + (spec.pellets > 1 and math.random(-4, 4) or 0)),
           angle = a, face = s.face, pellet = spec.pellets > 1, pierce = spec.pierce, rocket = spec.rocket,
-          heavy = spec.freeze ~= nil,
+          hard = spec.freeze ~= nil,                  -- the big rounds: a longer freeze on a kill
         }
       end
       s.ammo, s.cool, s.kick, s.flash = s.ammo - 1, settings.fire_ticks, spec.kick, 3
       s.flash_x, s.flash_y, s.flash_angle = mx, my, s.aim
       if spec.bolt_action then s.chambered, s.spent = false, true end
       if spec.freeze then                                 -- a short freeze-frame and a flash: it hits hard
-        s.hitstop = math.max(s.hitstop, spec.freeze)
+        world.request_freeze(spec.freeze)
         fx.flash(spec.flash_screen or 0.1)
       end
 
-      if spec.casing_on_fire then
-        local ex, ey = rotate(EJECT_X, EJECT_Y, s.face, angle)
-        fx.debris(6, cx + ex, cy + ey, -s.face * rnd(0.6, 1.4) + p.vx * 0.5, rnd(-2.6, -1.6), 70, {
-          bounce = 0.45, spin = 25 * s.face,
-          on_bounce = function(c) if not c.tinked then c.tinked = true; sound.play("casing", 0.5) end end,
-        })
-      end
+      if spec.casing_on_fire then eject_casing(p, false) end
       fx.burst(mx, my, 5 + spec.pellets, 2.4 + spec.kick, 5, 1, 0.84, 0.25, { gravity = 0.02, drag = 0.9 })
       fx.burst(mx, my, 6, 3.2, 4, 1, 1, 1, { gravity = 0, drag = 0.85 })
       fx.ring(mx + ax * 3, my + ay * 3, 1, 0.9, 0.5, 0.5 + spec.kick * 0.3)
@@ -570,8 +539,7 @@ return function(native, fx, sound, is_solid, world, portals)
     -- Pulling the trigger on an empty gun: it rattles, clicks and coughs smoke.
     -- That is the only "out of ammo" signal; reloading is the player's job.
     local function dry_fire(p)
-      local s = W.state
-      local cx, cy, angle = W.held_centre(p)
+      local cx, cy, angle = held_centre(p)
       local mx, my = rotate(MUZZLE_X, MUZZLE_Y, s.face, s.aim)
       local ex, ey = rotate(EJECT_X, EJECT_Y, s.face, angle)
       s.jitter, s.kick, s.cool = 10, 0.4, math.max(12, settings.fire_ticks)
@@ -581,7 +549,6 @@ return function(native, fx, sound, is_solid, world, portals)
     end
 
     local function start_reload(p)
-      local s = W.state
       local style = spec.reload_style
       if style == "shell" then                             -- open + one step per missing shell + close
         s.reload_total = spec.open_ticks + spec.shell_ticks * (settings.magazine - s.ammo) + spec.close_ticks
@@ -589,14 +556,14 @@ return function(native, fx, sound, is_solid, world, portals)
         s.reload_total = settings.reload_ticks
       end
       s.reload = s.reload_total
-      local cx, cy = W.held_centre(p)
+      local cx, cy = held_centre(p)
       if style == "mag" then                               -- the AK drops its magazine straight away
         drop_mag(p, false)
         sound.play("mag_out", 0.8)
       elseif style == "shell" then                         -- the shotgun kicks out its spent shells
         for i = 1, settings.magazine - s.ammo do
-          fx.debris(spec.cell_item, cx, cy - 1, -s.face * (0.8 + i * 0.4) + p.vx * 0.5, -1.8, 80, { bounce = 0.4, spin = 20 * s.face,
-            on_bounce = function(c) if not c.tinked then c.tinked = true; sound.play("casing", 0.6) end end })
+          fx.debris(spec.cell_item, cx, cy - 1, -s.face * (0.8 + i * 0.4) + p.vx * 0.5, -1.8, 80,
+            { bounce = 0.4, spin = 20 * s.face, on_bounce = SHELL })
         end
         fx.smoke(cx, cy - 2, 2)
         sound.play("mag_out", 0.8)
@@ -609,7 +576,6 @@ return function(native, fx, sound, is_solid, world, portals)
 
     -- Reload milestones for the styles that are not shell by shell.
     local function reload_events(p, before, after)
-      local s = W.state
       local style = spec.reload_style
       if style == "mag" then
         if crossed(before, after, 0.55) then sound.play("mag_in", 0.9); s.kick, s.dip = 0.5, 5 end
@@ -658,15 +624,38 @@ return function(native, fx, sound, is_solid, world, portals)
       end
     end
 
-    local function tick_held(players, cmds, pressed, out)
-      local s = W.state
-      local p = players[s.holder]
+    -- Recoil, flash, cooldown, rattle and dip wind down every tick in a hand.
+    local function settle()
       s.kick = s.kick * 0.72
       if s.kick < 0.06 then s.kick = 0 end                -- settle exactly, not almost
       if s.flash > 0 then s.flash = s.flash - 1 end
       if s.cool > 0 then s.cool = s.cool - 1 end
       if s.jitter > 0 then s.jitter = s.jitter - 1 end
       if s.dip > 0 then s.dip = s.dip - 1 end
+    end
+
+    -- The end of the laser beam: the first wall, obstacle or other player along
+    -- it, stepped 4 pixels at a time and the last few one by one.
+    local function laser_end(x, y, dx, dy, other)
+      if other and other.dead then other = nil end
+      for _ = 1, 85 do
+        local nx, ny = x + dx * 4, y + dy * 4
+        if solid_any(nx, ny) then
+          for _ = 1, 3 do
+            if solid_any(x + dx, y + dy) then break end
+            x, y = x + dx, y + dy
+          end
+          return x, y
+        end
+        if other and math.abs(other.x - nx) < 5 and ny > other.y - 15 and ny < other.y + 1 then return nx, ny end
+        x, y = nx, ny
+      end
+      return x, y
+    end
+
+    local function tick_held(players, cmds, pressed, out)
+      local p = players[s.holder]
+      settle()
 
       if not p or p.dead then                -- holder died: the gun pops out of their hands
         release(s.x, s.y - 2, rnd(-0.8, 0.8), -2.6, 17)
@@ -682,9 +671,10 @@ return function(native, fx, sound, is_solid, world, portals)
       end
 
       local cmd, press = cmds[s.holder] or 0, pressed[s.holder] or 0
+      if stun[s.holder] > 0 then cmd, press = 0, 0 end       -- stunned: hands do nothing either
       local target = 0
       local down = bit.band(cmd, CMD_DOWN) ~= 0
-      local grounded = is_solid(p.x, p.y + 2)
+      local grounded = solid_any(p.x, p.y + 2)               -- (the tank's deck counts)
       local duck = spec.duck_on_down and down and grounded    -- on the ground with a big gun
       if bit.band(cmd, CMD_UP) ~= 0 then target = spec.aim_up or AIM_UP elseif down and not duck then target = AIM_DOWN end
       if s.aim < target then s.aim = math.min(target, s.aim + AIM_SPEED)
@@ -698,10 +688,10 @@ return function(native, fx, sound, is_solid, world, portals)
       -- Weight: a heavy weapon caps running speed, pulls the holder down in the
       -- air (lower jumps) and lands with a thump.
       if spec.max_run then
-        local dir = (bit.band(cmd, 0x04) ~= 0 and 1 or 0) - (bit.band(cmd, 0x08) ~= 0 and 1 or 0)
+        local dir = (bit.band(cmd, CMD_RIGHT) ~= 0 and 1 or 0) - (bit.band(cmd, CMD_LEFT) ~= 0 and 1 or 0)
         local vx, vy = p.vx, p.vy
         if dir ~= 0 and vx * dir > spec.max_run then vx = dir * spec.max_run end
-        if not grounded then vy = vy + spec.heavy end
+        if not grounded then vy = vy + spec.weight end
         if vx ~= p.vx or vy ~= p.vy then
           native.set_velocity(p.ptr, vx, vy)
           p.vx, p.vy = vx, vy
@@ -715,7 +705,7 @@ return function(native, fx, sound, is_solid, world, portals)
         s.fall = grounded and 0 or vy
       end
 
-      local cx, cy = W.held_centre(p)
+      local cx, cy = held_centre(p)
       s.x, s.y = cx, cy
 
       -- Down + jump while standing still: put the gun down. Nothing can be picked
@@ -729,30 +719,20 @@ return function(native, fx, sound, is_solid, world, portals)
         return
       end
 
-      if spec.laser then                                    -- where the beam ends this tick
+      if spec.laser and s.reload <= 0 then                -- where the beam ends this tick (not drawn in a reload)
         local mx, my = rotate(MUZZLE_X, MUZZLE_Y, s.face, s.aim)
         local dx, dy = rotate(1, 0, s.face, s.aim)
-        local lx, ly = cx + mx, cy + my
-        local ex, ey = lx, ly
-        for _ = 1, 170 do
-          local nx, ny = ex + dx * 2, ey + dy * 2
-          if solid_any(nx, ny) then break end
-          local other = players[1 - s.holder]
-          if other and not other.dead and math.abs(other.x - nx) < 5 and ny > other.y - 15 and ny < other.y + 1 then
-            ex, ey = nx, ny
-            break
-          end
-          ex, ey = nx, ny
-        end
-        s.laser = { lx, ly, ex, ey }
+        local l = s.laser or {}
+        l[1], l[2] = cx + mx, cy + my
+        l[3], l[4] = laser_end(l[1], l[2], dx, dy, players[1 - s.holder])
+        s.laser = l
       end
 
       if spec.grenade then
         if bit.band(press, CMD_RELOAD) ~= 0 and s.pinned then      -- pull the pin
           s.pinned, s.fuse = false, settings.fuse_ticks
           s.dip = 4
-          fx.debris(spec.cell_item, cx, cy - 3, -s.face * 1.2, -2, 70, { bounce = 0.3, spin = 20,
-            on_bounce = function(c) if not c.tinked then c.tinked = true; sound.play("casing", 0.5) end end })
+          fx.debris(spec.cell_item, cx, cy - 3, -s.face * 1.2, -2, 70, { bounce = 0.3, spin = 20, on_bounce = PIN })
           sound.play("pin", 1)
         end
         if s.melee > 0 then                                        -- a tap: punch or kick
@@ -772,9 +752,9 @@ return function(native, fx, sound, is_solid, world, portals)
             -- Aimed with up / down like a thrown rapier; running adds distance.
             local vx = s.face * (up and 2.5 or (down and 2.8 or 3.5)) + p.vx * 0.8
             local vy = up and -3.5 or (down and 0.3 or -1.6)
-            local fuse, pinned, face, holder = s.fuse, s.pinned, s.face, s.holder
+            local face, holder = s.face, s.holder
             release(p.x + face * 3, p.y - 13, vx, vy, 14 * face)
-            s.fuse, s.pinned, s.thrower, s.nograb = fuse, pinned, holder, 20
+            s.thrower, s.nograb = holder, 20
             s.follow, s.follow_index, s.follow_face = 10, holder, face
             fx.dust(p.x, p.y, 3)
             sound.play("throw", 1)
@@ -879,7 +859,7 @@ return function(native, fx, sound, is_solid, world, portals)
         if trigger and s.cool <= 0 then                   -- this pull works the bolt
           s.bolt, s.bolt_total = spec.bolt_ticks, spec.bolt_ticks
         end
-      elseif s.ammo <= 0 or (spec.bolt_action and not s.chambered) then
+      elseif s.ammo <= 0 then
         if trigger and s.cool <= 0 then
           dry_fire(p)
         else
@@ -898,17 +878,14 @@ return function(native, fx, sound, is_solid, world, portals)
     -- While its holder rides the bike, the bike says where the hand is and the
     -- pistol does the rest here: one shot per pull, dry fire, and its reload.
     function W.start_riding()
-      local s = W.state
       s.mode, s.reload, s.jitter, s.kick = "riding", 0, 0, 0
     end
 
     function W.stop_riding()
-      local s = W.state
       s.mode, s.ride = "held", nil
     end
 
     function W.drop_from_ride(x, y, vx, vy)
-      local s = W.state
       s.ride = nil
       release(x, y, vx, vy, 15)
       s.nograb = 30
@@ -916,15 +893,11 @@ return function(native, fx, sound, is_solid, world, portals)
 
     -- hand_x, hand_y: the gun's centre; aim: degrees for a gun facing `face`.
     function W.ride_tick(p, cmd, press, hand_x, hand_y, aim, face)
-      local s = W.state
       s.face, s.aim = face, aim
-      s.ride = { cx = hand_x, cy = hand_y, angle = aim - s.kick * 9 }
-      s.x, s.y = hand_x, hand_y
-      s.kick = s.kick * 0.72
-      if s.kick < 0.06 then s.kick = 0 end
-      if s.flash > 0 then s.flash = s.flash - 1 end
-      if s.cool > 0 then s.cool = s.cool - 1 end
-      if s.jitter > 0 then s.jitter = s.jitter - 1 end
+      local ride = s.ride or {}
+      ride.cx, ride.cy, ride.angle = hand_x, hand_y, aim - s.kick * 9
+      s.ride, s.x, s.y = ride, hand_x, hand_y
+      settle()
       if s.reload > 0 then
         local before = 1 - s.reload / s.reload_total
         s.reload = s.reload - 1
@@ -947,8 +920,22 @@ return function(native, fx, sound, is_solid, world, portals)
       sound.play("impact", 0.5)
     end
 
+    -- Loose swords and corpses near a bullet (native.each_loose_thing): swords
+    -- are knocked out of the air and stop it; corpses are shoved.
+    local hit_bullet, hit_stopped
+    local function hit_loose_thing(what, ptr, x, y)
+      local b = hit_bullet
+      if hit_stopped or math.abs(x - b.x) >= 6 or math.abs(y - b.y) >= 6 then return end
+      if what == "sword" then
+        native.add_velocity(ptr, b.vx * 0.35, 1.2)
+        sound.play("casing", 0.9)
+        hit_stopped = true
+      else
+        native.add_velocity(ptr, b.vx * 0.06, -0.15)
+      end
+    end
+
     local function tick_bullets(players)
-      local s = W.state
       local keep = 0
       for i = 1, #s.bullets do
         local b = s.bullets[i]
@@ -1000,46 +987,35 @@ return function(native, fx, sound, is_solid, world, portals)
             elseif result ~= "ricochet" then
               alive = false
             end
-          elseif native.mine_at(nx, ny) then
-            native.trigger_mine(nx, ny)
-            if b.rocket then explode(b.x, b.y, spec.crater) end
-            alive = false
-          elseif is_solid(nx, ny) then
-            if b.rocket then explode(b.x, b.y, spec.crater) else bullet_impact(b, b.x, b.y) end
+          elseif native.mine_at(nx, ny) or is_solid(nx, ny) then
+            if native.mine_at(nx, ny) then native.trigger_mine(nx, ny) end
+            if b.rocket then explode(b.x, b.y, spec.crater) elseif is_solid(nx, ny) then bullet_impact(b, b.x, b.y) end
             alive = false
           else
             b.x, b.y = nx, ny
             for index = 0, 1 do
               local p = players[index]
-              if crew[index] then p = nil end           -- riding inside a vehicle
-              if alive and b.rocket and p and not p.dead and index ~= b.owner
+              if alive and p and not p.dead and not crew[index] and index ~= b.owner   -- (crew: inside a vehicle)
                  and math.abs(p.x - b.x) < 5 and b.y > p.y - 15 and b.y < p.y + 1 then
-                explode(b.x, b.y, spec.crater)
-                alive = false
-              elseif alive and p and not p.dead and index ~= b.owner
-                 and math.abs(p.x - b.x) < 5 and b.y > p.y - 15 and b.y < p.y + 1 then
-                local toward = math.atan2(b.vy, b.vx)
-                fx.burst(b.x, b.y, 16, 4.2, 18, 1, 0.1, 0.1, { from = toward - 0.7, to = toward + 0.7, gravity = 0.14, bounce = 0.2 })
-                native.shake(6 * fx.shake_scale, 0.88)
-                native.kill(p)
-                native.add_velocity(p.ptr, b.vx * 0.45, -1.4)     -- the body is thrown by the hit
-                p.dead = true
-                s.hitstop = math.max(s.hitstop, b.heavy and 10 or 4)   -- freeze-frame on a kill
-                if not b.pierce then alive = false end             -- heavy rounds carry on through
+                if b.rocket then
+                  explode(b.x, b.y, spec.crater)
+                  alive = false
+                else
+                  local toward = math.atan2(b.vy, b.vx)
+                  fx.burst(b.x, b.y, 16, 4.2, 18, 1, 0.1, 0.1, { from = toward - 0.7, to = toward + 0.7, gravity = 0.14, bounce = 0.2 })
+                  native.shake(6 * fx.shake_scale, 0.88)
+                  native.kill(p)
+                  native.add_velocity(p.ptr, b.vx * 0.45, -1.4)     -- the body is thrown by the hit
+                  p.dead = true
+                  world.request_freeze(b.hard and 10 or 4)           -- freeze-frame on a kill
+                  if not b.pierce then alive = false end             -- the rifle's round carries on through
+                end
               end
             end
             if alive then
-              native.each_loose_thing(function(what, ptr, x, y)
-                if alive and math.abs(x - b.x) < 6 and math.abs(y - b.y) < 6 then
-                  if what == "sword" then    -- swords get knocked out of the air
-                    native.add_velocity(ptr, b.vx * 0.35, 1.2)
-                    sound.play("casing", 0.9)
-                    alive = false
-                  else                       -- corpses get shoved; the bullet carries on
-                    native.add_velocity(ptr, b.vx * 0.06, -0.15)
-                  end
-                end
-              end)
+              hit_bullet, hit_stopped = b, false
+              native.each_loose_thing(hit_loose_thing)
+              alive = not hit_stopped
             end
           end
         end
@@ -1054,10 +1030,9 @@ return function(native, fx, sound, is_solid, world, portals)
     -- cmds/pressed: command masks per player (0 and 1) for this tick.
     -- Fills `out` with command masks to force for this tick.
     function W.tick(players, cmds, pressed, view, out)
-      local s = W.state
       W.players = players
       if s.mode == "warning" then tick_warning(view)
-      elseif s.mode == "loose" then tick_loose(players, cmds)
+      elseif s.mode == "loose" then tick_loose(players, cmds, view)
       elseif s.mode == "held" then tick_held(players, cmds, pressed, out)
       end
       if s.mute ~= nil then                  -- just threw it: ignore attack until the button comes up
@@ -1071,16 +1046,6 @@ return function(native, fx, sound, is_solid, world, portals)
       if s.follow > 0 then s.follow = s.follow - 1 end
       tick_bullets(players)
       tick_fuse()
-      for index = 0, 1 do                    -- a thrown gun stuns: no input, keep sliding
-        if s.stun[index] > 0 then
-          s.stun[index] = s.stun[index] - 1
-          out[index] = 0
-          local p = players[index]
-          if p and not p.dead and s.stun[index] > 14 then
-            native.set_velocity(p.ptr, s.stun_dir[index] * 2.4, p.vy)
-          end
-        end
-      end
     end
 
     return W

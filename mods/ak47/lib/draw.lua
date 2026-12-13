@@ -6,6 +6,7 @@ return function(fx, world)
   local weapon                           -- the gun currently being drawn (set per gun in D.frame)
   local D = {}
   local cam, sw, sh, scale = nil, 960, 640, 4
+  local half_w, half_h = 120, 80             -- half the view in world pixels, plus a margin
   local frame = 0
 
   local function round(v) return math.floor(v + 0.5) end
@@ -13,15 +14,45 @@ return function(fx, world)
   -- Built-in white primitives from the game's misc sheet.
   local MISC_ARROW = 15
 
+  -- Sprites are drawn by global id. Yule hands each sheet a base id when it packs
+  -- its atlas (and again on every rebuild), so the bases are looked up once a
+  -- frame here: drawing by sheet name instead makes Yule search for the sheet by
+  -- name on every single draw.
+  local SHEET_NAMES = { "misc", "ak", "akbody", "tank", "bike", "ball" }
+  local base = {}
+  local by_name = mod.ui.sheet_base == nil         -- an older Yule: fall back to names
+  local DESC = { sheet = "", index = 0 }
+  local function refresh_bases()
+    if by_name then return end
+    for i = 1, #SHEET_NAMES do
+      local name = SHEET_NAMES[i]
+      local id = mod.ui.sheet_base(name)
+      base[name] = (id and id >= 0) and id or false
+    end
+  end
+  -- One options table for every draw: Yule reads it before draw_sprite returns.
+  -- Every field is set each time so nothing carries over from the last draw.
+  local OPTS = { scale_x = 1, scale_y = 1, angle = 0, flip = false, r = 1, g = 1, b = 1, a = 1 }
+  local function sprite(sheet, index, sx, sy, kx, ky, angle, flip, r, g, b, a)
+    local o = OPTS
+    o.scale_x, o.scale_y, o.angle, o.flip = kx, ky, angle or 0, flip or false
+    o.r, o.g, o.b, o.a = r or 1, g or 1, b or 1, a or 1
+    if by_name then
+      DESC.sheet, DESC.index = sheet, index
+      mod.ui.draw_sprite(DESC, sx, sy, o)
+      return
+    end
+    local first = base[sheet]
+    if first then mod.ui.draw_sprite(first + index, sx, sy, o) end   -- (false: not packed yet)
+  end
+
   function D.begin()
     cam = mod.game.camera()
     sw, sh = mod.ui.screen_size()
     if not cam or not cam.w or cam.w <= 0 then return false end
+    refresh_bases()
     scale = sw / cam.w
-    if D.view then                       -- a render camera override (the basketball court's)
-      cam = { x = D.view.x, y = D.view.y, w = cam.w, h = cam.h }
-      scale = scale * D.view.zoom
-    end
+    half_w, half_h = sw / scale / 2 + 24, sh / scale / 2 + 24
     frame = frame + 1
     return true
   end
@@ -53,24 +84,25 @@ return function(fx, world)
   local function cell(index, x, y, face, degrees, size)
     if (degrees or 0) % 90 == 0 then x, y = math.floor(x + 0.5), math.floor(y + 0.5) end
     local sx, sy = w2s(x, y)
-    mod.ui.draw_sprite({ sheet = "ak", index = index }, sx, sy, {
-      scale = scale * (size or 1), flip = face < 0,      -- mirror with flip; a negative scale turns it upside down
-      angle = (degrees or 0) * (face < 0 and -1 or 1),   -- screen angles turn clockwise
-    })
+    local k = scale * (size or 1)
+    -- Mirror with flip (a negative scale turns it upside down); screen angles
+    -- turn clockwise.
+    sprite("ak", index, sx, sy, k, k, (degrees or 0) * (face < 0 and -1 or 1), face < 0)
   end
 
   local function misc(index, x, y, size, r, g, b, a, degrees)
     local sx, sy = w2s(x, y)
-    mod.ui.draw_sprite({ sheet = "misc", index = index }, sx, sy, {
-      scale = scale * size, angle = degrees or 0, tint = { r, g, b, a or 1 },
-    })
+    sprite("misc", index, sx, sy, scale * size, scale * size, degrees, false, r, g, b, a)
   end
 
   local function draw_particles()
-    for i = 1, #fx.list do
-      local p = fx.list[i]
+    local list, cx, cy = fx.list, cam.x, cam.y
+    for i = 1, #list do
+      local p = list[i]
       local t = p.life / p.max
-      if p.kind == "pixel" then
+      if math.abs(p.x - cx) > half_w or math.abs(p.y - cy) > half_h then
+        -- off screen
+      elseif p.kind == "pixel" then
         local size = p.shrink and math.max(1, math.floor(p.size * t + 0.5)) or p.size
         pixel(p.x, p.y, size, p.r, p.g, p.b, (t < 0.3 and not p.shrink) and t / 0.3 or 1)
       elseif p.kind == "sprite" then
@@ -108,25 +140,31 @@ return function(fx, world)
     end
   end
 
-  -- A one-pixel line on the world's pixel grid.
+  -- Every world pixel from one corner to the other, in one call.
+  local function block(x0, y0, x1, y1, r, g, b, a)
+    x0, y0, x1, y1 = math.floor(x0), math.floor(y0), math.floor(x1), math.floor(y1)
+    local sx, sy = w2s(math.min(x0, x1), math.min(y0, y1))
+    mod.ui.rect(sx, sy, (math.abs(x1 - x0) + 1) * scale, (math.abs(y1 - y0) + 1) * scale, r, g, b, a or 1)
+  end
+
+  -- A one-pixel line on the world's pixel grid, ends included. Pixels sharing
+  -- a row (a shallow line) or a column (a steep one) go in one call.
   local function line(x0, y0, x1, y1, r, g, b, a)
     local dx, dy = x1 - x0, y1 - y0
-    local steps = math.max(math.abs(dx), math.abs(dy))
-    if steps < 1 then return end
-    if math.abs(dy) < 0.5 then                          -- flat: one long rectangle
-      local sx0, sy = w2s(math.floor(math.min(x0, x1)), math.floor(y0))
-      mod.ui.rect(sx0, sy, math.floor(math.abs(dx)) * scale, scale, r, g, b, a)
-      return
+    local steps = math.floor(math.max(math.abs(dx), math.abs(dy)) + 0.5)
+    if steps < 1 then block(x0, y0, x0, y0, r, g, b, a) return end
+    local flat = math.abs(dx) >= math.abs(dy)
+    local ax, ay = math.floor(x0), math.floor(y0)       -- the run so far: first and last pixel
+    local px, py = ax, ay
+    for i = 1, steps do
+      local x, y = math.floor(x0 + dx * i / steps), math.floor(y0 + dy * i / steps)
+      if (flat and y ~= ay) or (not flat and x ~= ax) then
+        block(ax, ay, px, py, r, g, b, a)
+        ax, ay = x, y
+      end
+      px, py = x, y
     end
-    if math.abs(dx) < 0.5 then
-      local sx, sy0 = w2s(math.floor(x0), math.floor(math.min(y0, y1)))
-      mod.ui.rect(sx, sy0, scale, math.floor(math.abs(dy)) * scale, r, g, b, a)
-      return
-    end
-    steps = math.floor(steps)
-    for i = 0, steps do
-      pixel(x0 + dx * i / steps, y0 + dy * i / steps, 1, r, g, b, a)
-    end
+    block(ax, ay, px, py, r, g, b, a)
   end
 
   -- Laser sight: an always-on thin red beam from the muzzle to the first thing
@@ -139,13 +177,7 @@ return function(fx, world)
     pixel(l[3] - 1, l[4] - 1, 2, 1, pulse and 0.6 or 0.15, pulse and 0.5 or 0.1, 1)
   end
 
-  local function colour(index, clothing)
-    local c = mod.game.player_colour(index, clothing and 1 or 0)   -- 0 = skin, 1 = clothing
-    if type(c) == "table" then return c[1] or 1, c[2] or 1, c[3] or 1 end
-    return 1, 1, 1
-  end
-
-  local function sign(v) return v > 0 and 1 or (v < 0 and -1 or 0) end
+  local colour, sign = world.player_colour, world.sign
 
   local function between(ax, ay, bx, by, t)
     t = math.max(0, math.min(1, t))
@@ -158,13 +190,10 @@ return function(fx, world)
     local sx, sy = w2s(bx, by)
     local sr, sg, sb = colour(p.index, false)
     local cr, cg, cb = colour(p.index, true)
-    local opts = { scale = scale, flip = q.face < 0 }
-    opts.tint = { cr, cg, cb, 1 }
-    mod.ui.draw_sprite({ sheet = "akbody", index = 16 + q.column }, sx, sy, opts)
-    opts.tint = { sr, sg, sb, 1 }
-    mod.ui.draw_sprite({ sheet = "akbody", index = q.column }, sx, sy, opts)
-    opts.tint = { 0.125, 0.125, 0.125, 1 }
-    mod.ui.draw_sprite({ sheet = "akbody", index = 32 + q.column }, sx, sy, opts)
+    local flip = q.face < 0
+    sprite("akbody", 16 + q.column, sx, sy, scale, scale, 0, flip, cr, cg, cb)              -- clothes
+    sprite("akbody", q.column, sx, sy, scale, scale, 0, flip, sr, sg, sb)                   -- skin
+    sprite("akbody", 32 + q.column, sx, sy, scale, scale, 0, flip, 0.125, 0.125, 0.125)     -- outline
   end
 
   -- Arm drawing for one posed player. Everything is in whole pixels of the 16x16
@@ -205,8 +234,8 @@ return function(fx, world)
       end
     end
 
-    -- An arm with a fixed upper-arm and forearm length. Built in this order:
-    -- hand, shoulder, elbow, then the pixels between them. A hand target out of
+    -- An arm with a fixed upper-arm and forearm length: the hand, then the
+    -- pixels from shoulder to elbow to hand. A hand target out of
     -- reach is pulled in to full extension, so an arm never stretches.
     -- elbow_down picks which way the elbow bends.
     function P.arm(shoulder_x, shoulder_y, hand_x, hand_y, elbow_down, upper, forearm)
@@ -230,10 +259,8 @@ return function(fx, world)
         if not elbow_down then use_a = not use_a end
         if use_a then elbow_x, elbow_y = round(ax), round(ay) else elbow_x, elbow_y = round(bx2), round(by2) end
       end
-      fist(hand_x, hand_y)                               -- 1. hand
-      dot(shoulder_x, shoulder_y)                        -- 2. shoulder
-      dot(elbow_x, elbow_y)                              -- 3. elbow
-      segment(shoulder_x, shoulder_y, elbow_x, elbow_y, true)   -- 4. fill between them
+      fist(hand_x, hand_y)
+      segment(shoulder_x, shoulder_y, elbow_x, elbow_y, true)
       segment(elbow_x, elbow_y, hand_x, hand_y, false)
       return hand_x, hand_y
     end
@@ -435,12 +462,11 @@ return function(fx, world)
   -- It sits on the screen edge nearest the gun at the gun's own height, pointing
   -- outward at it. When the gun is on screen a smaller one hovers above it.
   -- "AK" in chunky 5x7 letters, drawn as blocks so the size is exact.
-  local LETTER_A = { ".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#" }
-  local LETTER_K = { "#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#" }
-  local LETTER_S = { ".####", "#....", "#....", ".###.", "....#", "....#", "####." }
-  local LETTER_G = { ".####", "#....", "#....", "#.###", "#...#", "#...#", ".###." }
   local LETTERS = {
-    A = LETTER_A, K = LETTER_K, S = LETTER_S, G = LETTER_G,
+    A = { ".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#" },
+    K = { "#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#" },
+    S = { ".####", "#....", "#....", ".###.", "....#", "....#", "####." },
+    G = { ".####", "#....", "#....", "#.###", "#...#", "#...#", ".###." },
     R = { "####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#" },
     P = { "####.", "#...#", "#...#", "####.", "#....", "#....", "#...." },
     M = { "#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#" },
@@ -454,15 +480,20 @@ return function(fx, world)
     ["1"] = { "..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###." },
     ["7"] = { "#####", "....#", "...#.", "..#..", "..#..", ".#...", ".#..." },
   }
-
-  local function letter(rows, x, y, unit)
+  -- Each letter as runs of blocks along its rows: row, first column, length, ...
+  for ch, rows in pairs(LETTERS) do
+    local runs = {}
     for row = 1, 7 do
-      local line = rows[row]
-      for col = 1, 5 do
-        if line:sub(col, col) == "#" then
-          mod.ui.rect(x + (col - 1) * unit, y + (row - 1) * unit, unit, unit, 0, 0, 0, 1)
-        end
+      for first, marks in rows[row]:gmatch("()(#+)") do
+        runs[#runs + 1], runs[#runs + 2], runs[#runs + 3] = row - 1, first - 1, #marks
       end
+    end
+    LETTERS[ch] = runs
+  end
+
+  local function letter(runs, x, y, unit)
+    for i = 1, #runs, 3 do
+      mod.ui.rect(x + runs[i + 1] * unit, y + runs[i] * unit, runs[i + 2] * unit, unit, 0, 0, 0, 1)
     end
   end
 
@@ -482,9 +513,7 @@ return function(fx, world)
     local shaft_w, shaft_h = (text_units() + 6) * k, 9 * k
     local left = x + dir * (2 * k - shaft_w)
     mod.ui.rect(math.min(left, left + dir * shaft_w), y - 4 * k, shaft_w, shaft_h, r, g, b, 1)
-    mod.ui.draw_sprite({ sheet = "misc", index = MISC_ARROW }, x + dir * 7 * k, y, {
-      scale_x = k * dir, scale_y = k, tint = { r, g, b, 1 },
-    })
+    sprite("misc", MISC_ARROW, x + dir * 7 * k, y, k * dir, k, 0, false, r, g, b)
     arrow_text(left + dir * shaft_w / 2, y + k * 0.5, 7 * k)
   end
 
@@ -492,14 +521,13 @@ return function(fx, world)
     local shaft_w, shaft_h = (text_units() + 3) * k, 9 * k
     if text_units() % 2 == 1 then shaft_w = shaft_w + k end        -- keep the text on whole pixels
     mod.ui.rect(x - shaft_w / 2, y - 14 * k - shaft_h, shaft_w, shaft_h, r, g, b, 1)
-    mod.ui.draw_sprite({ sheet = "misc", index = MISC_ARROW }, x, y - 8 * k, {
-      scale = k, angle = 90, tint = { r, g, b, 1 },
-    })
+    sprite("misc", MISC_ARROW, x, y - 8 * k, k, k, 90, false, r, g, b)
     arrow_text(x, y - 14 * k - shaft_h / 2, 7 * k)
   end
 
   -- Drawn at the game's own pixel size (one art pixel = one game pixel) and
   -- stepped in whole game pixels, so it matches the background's resolution.
+  local function grid(v) return round(v / scale) * scale end
   local function draw_indicator(s)
     local wx, wy = s.x, s.y
     if s.mode == "warning" then wx, wy = s.tx, s.ty or cam.y end
@@ -508,7 +536,6 @@ return function(fx, world)
     if s.mode == "warning" and frame % 12 < 6 then r, g, b = 1, 1, 1 end
     local k = scale
     local bob = round(math.sin(frame * 0.15) * 1.4) * k
-    local function grid(v) return round(v / k) * k end
     if sx < 0 or sx > sw then                          -- off screen: edge arrow at the gun's height
       local dir = sx > sw / 2 and 1 or -1
       local y = math.max(12 * k, math.min(sh - 12 * k, sy))
@@ -543,13 +570,14 @@ return function(fx, world)
   -- parts share the tank's origin, the bottom centre where the tracks meet the
   -- ground; pass that point. Centred parts (barrel, flash, flying turret) pass
   -- their centre.
+  local SCORCHED = { 0.82, 0.8, 0.78 }                -- tint of a badly hurt tank
   local function tcell(index, x, y, face, degrees, tint, centred)
     if not centred then y = y - 24 end
     if (degrees or 0) % 90 == 0 then x, y = math.floor(x + 0.5), math.floor(y + 0.5) end
     local sx, sy = w2s(x, y)
-    mod.ui.draw_sprite({ sheet = "tank", index = index }, sx, sy, {
-      scale = scale, flip = face < 0, angle = (degrees or 0) * (face < 0 and -1 or 1), tint = tint,
-    })
+    local r, g, b = 1, 1, 1
+    if tint then r, g, b = tint[1], tint[2], tint[3] end
+    sprite("tank", index, sx, sy, scale, scale, (degrees or 0) * (face < 0 and -1 or 1), face < 0, r, g, b)
   end
 
   local function draw_tank(T)
@@ -563,11 +591,8 @@ return function(fx, world)
       if s.hit > 0 then jx = jx + (s.hit % 2 == 0 and 1 or -1) end
       x0 = x0 + jx
       -- The tracks lean with the ground; the hull rides on springs above them
-      -- with its own (lagging) lean. It is lowered just enough that the tracks
-      -- only ever push up into it (compressed at one end, flush at the other),
-      -- plus the bounce from bumps and landings.
-      local hull_tilt = s.hull_tilt or tilt
-      local spread = 36 * math.abs(math.tan(math.rad(tilt)) - math.tan(math.rad(hull_tilt)))
+      -- with its own (lagging) lean, lowered by T.hull_drop().
+      local hull_tilt = s.hull_tilt
       local function part(index, up, tint, lean)
         local wx, wy = rotate(0, -24 + up, face, lean)
         tcell(index, x0 + wx, y0 + wy, face, lean, tint, true)
@@ -582,9 +607,8 @@ return function(fx, world)
           if math.abs(s.vx) > 0.25 then bob = math.floor(s.track / 3) % 2 else bob = (frame % 8 < 4) and 0 or 1 end
         end
         if not s.grounded then bob = 0 end
-        local hull_dy = math.floor(spread + (s.bounce or 0) + 0.5) + s.squash + bob
-        local tint = nil
-        if s.hp <= 4 then tint = { 0.82, 0.8, 0.78, 1 } end
+        local hull_dy = T.hull_drop() + bob
+        local tint = s.hp <= 4 and SCORCHED or nil
         part(math.floor(s.track) % 3, 0, tint, tilt)                                -- tracks
         part(3, hull_dy, tint, hull_tilt)                                            -- hull
         -- barrel: turns about the mantlet, slides back on recoil
@@ -593,7 +617,7 @@ return function(fx, world)
         local rx, ry = rotate(-s.recoil, 0, face, s.aim + hull_tilt)
         tcell(6, px + rx, py + ry, face, s.aim + hull_tilt, tint, true)
         part(s.driver == nil and 5 or 4, hull_dy, tint, hull_tilt)                   -- turret, hatch open when empty
-        if s.flash and s.flash > 0 then                 -- its own flash, at the same pixel size as the tank
+        if s.flash > 0 then                             -- its own flash, at the same pixel size as the tank
           local dx, dy = rotate(1, 0, face, s.aim + hull_tilt)
           local reach = s.flash >= 3 and 54 or 46
           tcell(s.flash >= 3 and 10 or 11, px + dx * reach, py + dy * reach, face, s.aim + hull_tilt, nil, true)
@@ -624,20 +648,27 @@ return function(fx, world)
   end
 
   -- ---------------------------------------------------------------- the bike
-  local function bcell(index, x, y, face, degrees, tint)
+  local function bcell(index, x, y, face, degrees, r, g, b)
     if (degrees or 0) % 360 == 0 then x, y = math.floor(x + 0.5), math.floor(y + 0.5) end
     local sx, sy = w2s(x, y)
-    mod.ui.draw_sprite({ sheet = "bike", index = index }, sx, sy, {
-      scale = scale, flip = face < 0, angle = (degrees or 0) * (face < 0 and -1 or 1), tint = tint,
-    })
+    sprite("bike", index, sx, sy, scale, scale, (degrees or 0) * (face < 0 and -1 or 1), face < 0, r, g, b)
   end
 
-  -- A run of single pixels between two world points.
+  -- A line of size x size blocks between two world points, the end left for
+  -- the next piece. Blocks sharing a row (or a column) go in one call.
   local function streak(x0, y0, x1, y1, size, r, g, b, a)
-    local steps = math.max(1, math.floor(math.max(math.abs(x1 - x0), math.abs(y1 - y0)) + 0.5))
-    for i = 0, steps - 1 do
-      local t = i / steps
-      pixel(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, size, r, g, b, a)
+    local dx, dy = x1 - x0, y1 - y0
+    local steps = math.max(1, math.floor(math.max(math.abs(dx), math.abs(dy)) + 0.5))
+    local flat = math.abs(dx) >= math.abs(dy)
+    local ax, ay = math.floor(x0), math.floor(y0)
+    local px, py = ax, ay
+    for i = 1, steps do
+      local x, y = math.floor(x0 + dx * i / steps), math.floor(y0 + dy * i / steps)
+      if i == steps or (flat and y ~= ay) or (not flat and x ~= ax) then
+        block(ax, ay, px + size - 1, py + size - 1, r, g, b, a)
+        ax, ay = x, y
+      end
+      px, py = x, y
     end
   end
 
@@ -678,10 +709,10 @@ return function(fx, world)
       -- The seated rider (art/ak47/make_bike.py): clothing, skin, dark, and
       -- the arm out to the grip, which stays there even with the G-17 out
       -- (then it is the far arm, and the near one holds the pistol).
-      bcell(5, bx, by, face, body_angle, { cr, cg, cb, 1 })
-      bcell(4, bx, by, face, body_angle, { sr, sg, sb, 1 })
-      bcell(6, bx, by, face, body_angle, { 0.125, 0.125, 0.125, 1 })
-      bcell(7, bx, by, face, body_angle, { sr, sg, sb, 1 })
+      bcell(5, bx, by, face, body_angle, cr, cg, cb)
+      bcell(4, bx, by, face, body_angle, sr, sg, sb)
+      bcell(6, bx, by, face, body_angle, 0.125, 0.125, 0.125)
+      bcell(7, bx, by, face, body_angle, sr, sg, sb)
       mod.ui.flush()
       local function at(lx, ly)
         local wx, wy = rotate(lx, ly, face, body_angle)
@@ -717,10 +748,7 @@ return function(fx, world)
   -- portal's colour sunk into the surface, and a glow above it in three flat
   -- steps whose height wavers a pixel or two column by column. While it waits
   -- for its partner the glow is one low step. Opening, it grows from the middle.
-  local function ease(t)
-    t = math.max(0, math.min(1, t))
-    return t * t * (3 - 2 * t)
-  end
+  local ease = world.ease
 
   local GLOW = { 0.55, 0.3, 0.14 }           -- the three steps, nearest the surface first
 
@@ -743,14 +771,21 @@ return function(fx, world)
           for k = 1, steps do
             local h = 3 + ((k == steps) and wave or 0)
             if end_col then h = math.max(1, h - 2) end
-            for _ = 1, h do
-              pixel(x0 + p.nx * (w + 0.5), y0 + p.ny * (w + 0.5), 1, col[1], col[2], col[3], GLOW[k])
-              w = w + 1
-            end
+            block(x0 + p.nx * (w + 0.5), y0 + p.ny * (w + 0.5), x0 + p.nx * (w + h - 0.5), y0 + p.ny * (w + h - 0.5),
+              col[1], col[2], col[3], GLOW[k])
+            w = w + h
           end
-          -- the line, two pixels deep in the surface
-          pixel(x0 - p.nx * 0.5, y0 - p.ny * 0.5, 1, col[1], col[2], col[3], 1)
-          if not end_col then pixel(x0 - p.nx * 1.5, y0 - p.ny * 1.5, 1, col[1], col[2], col[3], 1) end
+        end
+        -- the line, two pixels deep in the surface (one at its ends)
+        if half > 0 then
+          local a, b = 0.5 - half, half - 0.5           -- first and last column, along the surface
+          block(p.x + p.tx * a - p.nx * 0.5, p.y + p.ty * a - p.ny * 0.5, p.x + p.tx * b - p.nx * 0.5, p.y + p.ty * b - p.ny * 0.5,
+            col[1], col[2], col[3], 1)
+          if half > 1 then
+            a, b = a + 1, b - 1
+            block(p.x + p.tx * a - p.nx * 1.5, p.y + p.ty * a - p.ny * 1.5, p.x + p.tx * b - p.nx * 1.5, p.y + p.ty * b - p.ny * 1.5,
+              col[1], col[2], col[3], 1)
+          end
         end
       end
     end
@@ -758,25 +793,23 @@ return function(fx, world)
 
   -- Basketball (lib/draw_court.lua), drawn with the same helpers.
   local court = mod.dofile("lib/draw_court.lua")({
-    pixel = pixel, w2s = w2s, colour = colour,
+    pixel = pixel, line = line, w2s = w2s, colour = colour,
     rect = function(x, y, w, hgt, r, g, b, a)      -- a whole block of world pixels in one call
       if w <= 0 or hgt <= 0 then return end
       local sx, sy = w2s(math.floor(x), math.floor(y))
       mod.ui.rect(sx, sy, math.floor(w + 0.5) * scale, math.floor(hgt + 0.5) * scale, r, g, b, a or 1)
     end,
+    in_view_x = function(x, margin) return math.abs(x - cam.x) < half_w + margin end,
     screen = function() return sw, sh end, scale = function() return scale end, frame = function() return frame end,
     sprite = function(sheet, index, x, y, degrees, sx, sy)
       local px, py = w2s(x, y)
-      mod.ui.draw_sprite({ sheet = sheet, index = index }, px, py,
-        { scale_x = scale * (sx or 1), scale_y = scale * (sy or 1), angle = degrees or 0 })
+      sprite(sheet, index, px, py, scale * (sx or 1), scale * (sy or 1), degrees)
     end,
   })
 
-  function D.frame(players, weapons)
-    if not D.begin() then return end
-    mod.ui.begin_overlay()
+  local function draw_all(players, weapons, court_state)
     draw_portals()
-    if D.court_state and D.court_state.active then court.draw(D.court_state, players, D.court_K, D.court_target) end
+    if court_state.active then court.draw(court_state, players, D.court_K) end
     for i = 1, #weapons do                              -- vehicles first: everything else goes over them
       weapon = weapons[i]
       if weapon.kind == "tank" then draw_tank(weapon) end
@@ -816,14 +849,22 @@ return function(fx, world)
         if (s.mode == "loose" and not s.fuse) or s.mode == "warning" then draw_indicator(s) end
       end
     end
-    if D.court_state and D.court_state.active then mod.ui.flush(); court.draw_top(D.court_state) end
+    if court_state.active then mod.ui.flush(); court.draw_top(court_state) end
     if fx.flash_level > 0.02 then                       -- big hits whiten the whole screen for a moment
       mod.ui.rect(0, 0, sw, sh, 1, 1, 1, fx.flash_level)
       fx.flash_level = fx.flash_level * 0.62
     else
       fx.flash_level = 0
     end
+  end
+
+  -- An error while drawing still closes the overlay, then goes on to Yule's log.
+  function D.frame(players, weapons, court_state)
+    if not D.begin() then return end
+    mod.ui.begin_overlay()
+    local ok, err = pcall(draw_all, players, weapons, court_state)
     mod.ui.end_overlay()
+    if not ok then error(err, 0) end
   end
 
   return D

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate the AK-47 mod's sound effects as small 8-bit WAV files.
 
-    python3 art/ak47/make_sounds.py       # writes mods/ak47/assets/*.wav
+    python3 art/ak47/make_sounds.py   # writes mods/ak47/assets/sfx/<name>_<step>.wav
+                                      # and mods/ak47/lib/sound_lengths.lua
 
 Deliberately lo-fi (22,050 Hz, 8-bit, hard clipped) to sit next to the game's
 synth blips. Deterministic: the noise uses a fixed seed.
@@ -103,11 +104,6 @@ def make(out):
     # Casing: a tiny bright tink.
     save(out / "casing.wav", render(0.05, lambda t, i:
          0.6 * math.sin(2 * math.pi * 3400 * t) * math.exp(-t * 90)))
-    # Pickup: rising three-note square arpeggio.
-    def pickup(t, i):
-        note = (330, 495, 660)[min(2, int(t / 0.055))]
-        return 0.55 * square(t, note) * math.exp(-(t % 0.055) * 12)
-    save(out / "pickup.wav", render(0.2, pickup))
     # Incoming notice: one soft, low, rounded blip (a sine with a gentle attack and
     # decay). The old two-tone square beep was harsh and far too loud.
     save(out / "warn.wav", render(0.12, lambda t, i:
@@ -302,11 +298,6 @@ def make(out):
         ring = 0.7 * (math.sin(2 * math.pi * 690 * t) + 0.6 * math.sin(2 * math.pi * 1130 * t)) * math.exp(-t * 6)
         return crunch + thud + ring
     save(out / "tank_hit.wav", render(0.8, tank_hit), 1.0, 2.0)
-    def tank_jump(t, i):                           # hydraulics: hiss and a heavy clunk
-        hiss = 0.8 * held_noise(i, 1) * math.exp(-t * 9) * min(1.0, t / 0.02)
-        clunk = 1.4 * math.sin(2 * math.pi * 110 * t) * math.exp(-t * 20) + 0.8 * held_noise(i, 4) * math.exp(-t * 40)
-        return hiss + clunk
-    save(out / "tank_jump.wav", render(0.35, tank_jump), 1.0, 1.5)
     def tank_land(t, i):                           # forty tonnes coming down, tracks rattling
         slam = 3.0 * math.sin(2 * math.pi * (60 - 30 * t) * t) * math.exp(-t * 6) + 2.0 * held_noise(i, 5) * math.exp(-t * 20)
         rattle = 0.0

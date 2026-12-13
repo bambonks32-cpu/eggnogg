@@ -133,7 +133,7 @@ return function(env)       -- env: native, sound, portals, basketball, world
       if s.mode ~= "hidden" then
         local extra = ""
         if s.tilt then
-          extra = (" tilt=%.1f hp=%d top=%d%d"):format(s.tilt, s.hp, s.on_top[0] and 1 or 0, s.on_top[1] and 1 or 0)
+          extra = (" tilt=%.1f hp=%d top=%d%d"):format(s.tilt, s.hp, s.standing[0] and 1 or 0, s.standing[1] and 1 or 0)
         elseif s.sf then
           extra = (" ang=%.0f vx=%.1f gr=%s j=%d sf=%.1f sr=%.1f"):format(s.angle, s.vx, tostring(s.grounded), s.jumps, s.sf, s.sr)
         end

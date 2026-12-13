@@ -20,7 +20,7 @@
 
 return function(native, fx, sound, is_solid, world)
   local bit = native.bit
-  local CMD_ATTACK, CMD_JUMP, CMD_RIGHT, CMD_LEFT, CMD_DOWN, CMD_UP = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20
+  local CMD_ATTACK = 0x01
   local CMD_DRIBBLE = 0x200        -- the dribble key (main.lua: L for player 1)
   local BOUNCE_TICKS, BOUNCE_TICKS_RUN = 18, 13
   local DRIBBLE_ALIVE = 40         -- ticks after a bounce to tap again before the dribble ends
@@ -46,8 +46,8 @@ return function(native, fx, sound, is_solid, world)
   local SWEET, SWEET_HALF = 0.84, 0.055
   local STEPS_ALLOWED = 26         -- pixels a holder may walk without dribbling (two steps)
 
-  local function rnd(a, b) return a + math.random() * (b - a) end
-  local function sign(v) return v > 0 and 1 or (v < 0 and -1 or 0) end
+  local rnd = world.rnd
+  local sign = world.sign
 
   local B = {}
   local s
@@ -58,26 +58,21 @@ return function(native, fx, sound, is_solid, world)
       active = false, court = nil, hoops = {}, target = {}, ball = nil, holder = nil, hs = nil,
       swipe = { [0] = 0, [1] = 0 }, swipe_cool = { [0] = 0, [1] = 0 }, pickup_cool = { [0] = 0, [1] = 0 },
       shooting_until = { [0] = -1, [1] = -1 }, banners = {}, popups = {}, ft = nil, dunk = nil,
-      pending = {}, hint_ticks = 0, possessions = 0, tipoff = 60, game_over = false, keys = {},
-      foul_shot = nil, lock = { [0] = false, [1] = false },
+      pending = {}, hint_ticks = 0, tipoff = 60, game_over = false, keys = {},
+      lock = { [0] = false, [1] = false },
       streak = { [0] = 0, [1] = 0 }, fire = nil, last_frame = { [0] = 0, [1] = 0 },
     }
     B.state = s
   end
   clear()
 
-  local function colour(index)
-    local c = mod.game.player_colour(index, 1)
-    if type(c) == "table" then return c[1] or 1, c[2] or 1, c[3] or 1 end
-    return 1, 1, 1
-  end
-  B.colour = colour
+  local function colour(index) return world.player_colour(index, true) end
 
   local function after(ticks, fn) s.pending[#s.pending + 1] = { at = tick + ticks, fn = fn } end
 
   -- Words across the screen (lib/draw_court.lua animates them).
-  local function banner(text, sub, r, g, b, big)
-    s.banners[#s.banners + 1] = { text = text, sub = sub, r = r or 1, g = g or 1, b = b or 1, big = big, t = 0 }
+  local function banner(text, r, g, b, big)
+    s.banners[#s.banners + 1] = { text = text, r = r or 1, g = g or 1, b = b or 1, big = big, t = 0 }
     if #s.banners > 3 then table.remove(s.banners, 1) end
   end
   -- Small words that rise from a point in the world.
@@ -102,9 +97,7 @@ return function(native, fx, sound, is_solid, world)
     if native.score_target() <= 0 then return nil end
     local rooms = math.floor(view.map_w / ROOM_W + 0.5)
     if rooms ~= 3 then return nil end
-    local left = ROOM_W
-    local right = left + ROOM_W
-    local mid = left + ROOM_W / 2
+    local left, right, mid = ROOM_W, 2 * ROOM_W, 1.5 * ROOM_W     -- the middle room
     local floor
     for y = 20, view.map_h - 1 do
       if is_solid(mid, y) then floor = y break end
@@ -117,11 +110,8 @@ return function(native, fx, sound, is_solid, world)
   end
 
   local function new_hoop(cx, side, attacker)
-    local h = {
-      cx = cx, y = 0, side = side, attacker = attacker, bend = 0, bend_v = 0, wob = 0, wob_v = 0,
-      shake = 0, glow = 0, net = {},
-    }
-    return h
+    return { cx = cx, y = 0, side = side, attacker = attacker, bend = 0, bend_v = 0, wob = 0, wob_v = 0,
+             shake = 0, glow = 0, net = {} }
   end
 
   -- The net: 5 strings hanging from the rim, 4 knots each, on springs.
@@ -150,7 +140,7 @@ return function(native, fx, sound, is_solid, world)
     s.active, s.court = true, c
     -- Each player shoots at the hoop at the far end from where they start.
     local p0, p1 = players[0], players[1]
-    local zero_left = (p0 and p1) and p0.x <= p1.x or true
+    local zero_left = not (p0 and p1) or p0.x <= p1.x
     s.hoops[1] = new_hoop(c.inner_l + HOOP_IN - 16, -1, zero_left and 1 or 0)
     s.hoops[2] = new_hoop(c.inner_r - HOOP_IN + 16, 1, zero_left and 0 or 1)
     for i = 1, 2 do
@@ -179,7 +169,8 @@ return function(native, fx, sound, is_solid, world)
              was_grounded = grounded(p), meter = 0, t = 0, hinted = false }
     s.ball.hidden, s.ball.rest, s.ball.shot = false, false, nil
     s.ball.x, s.ball.y = hand(p)
-    s.possessions = s.possessions + 1
+    local trail = s.ball.trail
+    for k = #trail, 1, -1 do trail[k] = nil end
     if why == "inbound" then
       fx.burst(s.ball.x, s.ball.y, 10, 1.6, 12, 1, 0.6, 0.2, { gravity = 0.02 })
       fx.ring(s.ball.x, s.ball.y, 1, 0.7, 0.3, 0.9)
@@ -194,15 +185,16 @@ return function(native, fx, sound, is_solid, world)
   end
 
   -- A whistle: the ball is taken off `from` and goes to the other player.
-  local function violation(from, title, sub)
+  local function violation(from, title)
     sound.play("bb_whistle", 0.9)
-    banner(title, sub, 1, 0.35, 0.3, true)
+    banner(title, 1, 0.35, 0.3, true)
     local p = players[from]
     if s.holder == from and p then loose(face_of(p) * 0.8, -2.5) end
     s.pickup_cool[from] = 60
     s.pickup_cool[1 - from] = 60
     s.dead = true
     after(55, function()
+      if s.ft then return end              -- free throws were called meanwhile; they hand the ball out
       s.dead = false
       give(1 - from, "inbound")
     end)
@@ -214,10 +206,9 @@ return function(native, fx, sound, is_solid, world)
     local r, g, b = colour(who)
     native.add_score(who, points)
     h.glow = 40
-    local words = how == "dunk" and "DUNK!" or (points == 3 and "THREE!" or (points == 1 and "FREE THROW" or "BUCKET!"))
-    if how == "swish" and points > 1 then words = "SWISH!" end
-    if points == 1 then words = nil end
-    if words then banner(words, nil, r, g, b, points > 1) end
+    if points > 1 then                                -- (a free throw gets the popup alone)
+      banner(how == "dunk" and "DUNK!" or how == "swish" and "SWISH!" or points == 3 and "THREE!" or "BUCKET!", r, g, b, true)
+    end
     popup("+" .. points, h.cx, h.y - 10, r, g, b)
     confetti(h.cx, h.y + 4, how == "dunk" and 70 or (points * 14 + 8), who)
     native.shake((how == "dunk" and 9 or 3 + points) * fx.shake_scale, 0.86)
@@ -233,13 +224,13 @@ return function(native, fx, sound, is_solid, world)
     if s.fire ~= nil and s.fire ~= who then s.fire = nil end
     if s.streak[who] == 3 and s.fire == nil then
       s.fire = who
-      after(40, function() banner("ON FIRE!", nil, 1, 0.55, 0.15, true) sound.play("bb_cheer", 1) end)
+      after(40, function() banner("ON FIRE!", 1, 0.55, 0.15, true) sound.play("bb_cheer", 1) end)
     end
     local s0, s1 = native.scores()
     local target = native.score_target()
     if (who == 0 and s0 or s1) >= target then
       s.game_over = true
-      after(30, function() banner("GAME!", nil, r, g, b, true) sound.play("bb_buzzer", 1) end)
+      after(30, function() banner("GAME!", r, g, b, true) sound.play("bb_buzzer", 1) end)
     end
   end
 
@@ -247,6 +238,7 @@ return function(native, fx, sound, is_solid, world)
   local function next_possession(conceded)
     s.dead = true
     after(70, function()
+      if s.ft then return end
       s.dead = false
       if not s.game_over then give(conceded, "inbound") end
     end)
@@ -254,9 +246,11 @@ return function(native, fx, sound, is_solid, world)
 
   -- ------------------------------------------------------------ free throws
   local function free_throws(shooter, count, title)
-    s.ft = { shooter = shooter, left = count, total = count, phase = "setup", made_last = false }
+    if s.holder ~= nil then loose(0, -1) end
+    s.ball.shot = nil
+    s.ft = { shooter = shooter, left = count, total = count, phase = "setup", made_last = false, wait = 0 }
     s.dead = true
-    banner(title or "FOUL!", nil, 1, 0.85, 0.3, true)
+    banner(title or "FOUL!", 1, 0.85, 0.3, true)
     sound.play("bb_whistle", 0.9)
     after(60, function()
       local h = s.target[shooter]
@@ -276,6 +270,15 @@ return function(native, fx, sound, is_solid, world)
       give(shooter)
       s.hs.gathered = true                 -- no dribbling at the line
     end)
+  end
+
+  -- A fouled shot has ended (in, out, or rebounded): the ball is dead at once,
+  -- nobody can pick it up, and the free throws follow.
+  local function fouled_shot_over(shooter, count, title, delay)
+    if s.holder ~= nil then loose(s.ball.vx, s.ball.vy) end
+    s.ball.shot = nil
+    s.dead = true
+    after(delay, function() free_throws(shooter, count, title) end)
   end
 
   -- ------------------------------------------------------------ shooting
@@ -299,8 +302,7 @@ return function(native, fx, sound, is_solid, world)
     s.holder, s.hs = nil, nil
     b.x, b.y, b.vx, b.vy, b.rest = from_x, from_y, vx, vy0, false
     b.shot = { shooter = i, points = points, hoop = h, touched = false, perfect = perfect, age = 0, ft = s.ft ~= nil,
-               fouled = s.foul_shot == i }
-    s.foul_shot = nil
+               fouled = false }
     s.pickup_cool[i] = 14
     s.shooting_until[i] = tick + 22
     sound.play("bb_shoot", 0.7)
@@ -511,7 +513,10 @@ return function(native, fx, sound, is_solid, world)
       b.x, b.y = b.x + b.vx / 2, b.y + b.vy / 2
       -- floor and ceiling
       if b.vy > 0 and is_solid(b.x, b.y + R) then
-        while is_solid(b.x, b.y + R) do b.y = math.floor(b.y - 1) end    -- just on top of the floor
+        for _ = 1, 16 do                                    -- just on top of the floor
+          if not is_solid(b.x, b.y + R) then break end
+          b.y = math.floor(b.y - 1)
+        end
         b.y = b.y + 0.5
         if b.vy > 0.9 then
           sound.play("bb_bounce", math.min(1, b.vy / 4))
@@ -555,12 +560,10 @@ return function(native, fx, sound, is_solid, world)
           end
         end
         local inside = math.abs(b.x - h.cx) < RIM_HALF - 1
-        if inside and py < h.y and b.y >= h.y and b.vy > 0 then
+        if inside and py < h.y and b.y >= h.y and b.vy > 0 and not s.dead then   -- (a dead ball scores nothing)
           -- Through the hoop.
           local how = b.shot and b.shot.dunk and "dunk" or ((b.shot and not b.shot.touched) and "swish" or "make")
-          local points = 2
-          if b.shot and b.shot.hoop == h then points = b.shot.points end
-          if not (b.shot and b.shot.hoop == h) and h.attacker ~= (b.shot and b.shot.shooter) then points = 2 end
+          local points = (b.shot and b.shot.hoop == h) and b.shot.points or 2
           for _, n in ipairs(h.net) do n.vy = n.vy + (how == "swish" and 2.4 or 1.4) * (n.j / 4) end
           sound.play(how == "swish" and "bb_swish" or "bb_net", 0.9)
           local shot = b.shot
@@ -570,9 +573,7 @@ return function(native, fx, sound, is_solid, world)
           if s.ft and shot and shot.ft then
             s.ft.made_last = true
           elseif shot and shot.fouled then
-            after(50, function() free_throws(h.attacker, 1, "AND ONE!") end)
-          elseif h.attacker == (shot and shot.shooter) or not shot then
-            next_possession(1 - h.attacker)
+            fouled_shot_over(h.attacker, 1, "AND ONE!", 50)
           else
             next_possession(1 - h.attacker)
           end
@@ -588,15 +589,20 @@ return function(native, fx, sound, is_solid, world)
     b.spin = b.spin + b.vx * 14
     if b.squash > 0 then b.squash = math.max(0, b.squash - 0.12) end
     local speed = math.sqrt(b.vx * b.vx + b.vy * b.vy)
-    table.insert(b.trail, 1, { b.x, b.y })
-    if #b.trail > 6 then b.trail[#b.trail] = nil end
-    if speed < 2.6 then b.trail = {} end
+    local trail = b.trail                    -- the last six positions while it is fast
+    if speed >= 2.6 then
+      local pt = #trail >= 6 and table.remove(trail) or {}
+      pt[1], pt[2] = b.x, b.y
+      table.insert(trail, 1, pt)
+    else
+      for k = #trail, 1, -1 do trail[k] = nil end
+    end
 
     -- A shot that missed: a fouled shot that missed gets its free throws.
     if b.shot and b.shot.landed then
       local shot = b.shot
       b.shot = nil
-      if shot.fouled then after(30, function() free_throws(shot.shooter, shot.points) end) end
+      if shot.fouled then fouled_shot_over(shot.shooter, shot.points, nil, 30) end
       if s.ft and shot.ft then s.ft.made_last = false end
     end
   end
@@ -614,7 +620,7 @@ return function(native, fx, sound, is_solid, world)
       b.vy = 1.2
       b.shot = nil
       sound.play("bb_block", 1)
-      banner("BLOCKED!", nil, colour(1 - shot.shooter))
+      banner("BLOCKED!", colour(1 - shot.shooter))
       native.shake(5 * fx.shake_scale, 0.85)
       world.request_freeze(5)
       fx.burst(b.x, b.y, 14, 2.8, 12, 1, 1, 1, { gravity = 0.05 })
@@ -629,16 +635,17 @@ return function(native, fx, sound, is_solid, world)
     local b = s.ball
     if b.hidden or s.holder ~= nil or s.dead or s.dunk then return end
     if b.shot and b.shot.age < 6 then return end
+    if s.ft and not s.ft.last_released then return end   -- between free throws the ball is handed back
     for i = 0, 1 do
       local p = players[i]
-      if p and not p.dead and s.pickup_cool[i] <= 0 and not (s.ft and s.ft.phase ~= "shoot" and false) then
+      if p and not p.dead and s.pickup_cool[i] <= 0 then
         local dx, dy = b.x - p.x, b.y - (p.y - 8)
         if math.abs(dx) < 8 and math.abs(dy) < 10 then
           if b.shot then
             -- a rebound off the rim: whoever grabs it
             local shot = b.shot
             b.shot = nil
-            if shot.fouled then after(30, function() free_throws(shot.shooter, shot.points) end) return end
+            if shot.fouled then fouled_shot_over(shot.shooter, shot.points, nil, 30) return end
           end
           if s.ft and s.ft.last_released then s.ft = nil end
           give(i)
@@ -676,7 +683,7 @@ return function(native, fx, sound, is_solid, world)
             free_throws(1 - i, points)
           elseif b.shot and b.shot.shooter == 1 - i then
             b.shot.fouled = true                       -- the shot plays out first
-            banner("FOUL!", nil, 1, 0.85, 0.3)
+            banner("FOUL!", 1, 0.85, 0.3)
             sound.play("bb_whistle", 0.6)
           end
         elseif s.holder == 1 - i and o then
@@ -686,7 +693,7 @@ return function(native, fx, sound, is_solid, world)
             loose(face * 1.8, -2.2)
             s.pickup_cool[1 - i], s.pickup_cool[i] = 22, 4
             sound.play("bb_steal", 1)
-            banner("STEAL!", nil, colour(i))
+            banner("STEAL!", colour(i))
             fx.burst(b.x, b.y, 10, 2.4, 10, 1, 1, 1, { gravity = 0.05 })
             world.request_freeze(3)
           elseif math.abs(o.x - hx) < 10 then
@@ -728,9 +735,11 @@ return function(native, fx, sound, is_solid, world)
   end
 
   -- ------------------------------------------------------------ per tick
+  local view = nil                                   -- the court camera (B.camera)
   function B.start_match()
     clear()
     tick = 0
+    view = nil
   end
 
   -- Returns true while the court is in play (main.lua then keeps the weapons out).
@@ -750,7 +759,7 @@ return function(native, fx, sound, is_solid, world)
     -- Jump ball to start.
     if s.tipoff then
       s.tipoff = s.tipoff - 1
-      if s.tipoff == 30 then banner("TIP OFF!", nil, 1, 0.7, 0.3, true) end
+      if s.tipoff == 30 then banner("TIP OFF!", 1, 0.7, 0.3, true) end
       if s.tipoff <= 0 then
         s.tipoff = nil
         local b = s.ball
@@ -761,11 +770,14 @@ return function(native, fx, sound, is_solid, world)
     end
 
     -- Timers.
-    local due = {}
+    local due
     for k = #s.pending, 1, -1 do
-      if s.pending[k].at <= tick then due[#due + 1] = s.pending[k]; table.remove(s.pending, k) end
+      if s.pending[k].at <= tick then
+        due = due or {}
+        due[#due + 1] = table.remove(s.pending, k)
+      end
     end
-    for k = #due, 1, -1 do due[k].fn() end
+    if due then for k = #due, 1, -1 do due[k].fn() end end
 
     -- Free throws keep both players where they were put.
     if s.ft and s.ft.phase ~= "setup" and not s.ft.last_released then
@@ -776,7 +788,9 @@ return function(native, fx, sound, is_solid, world)
     end
     if s.ft and s.ft.phase == "wait" and not s.ft.last_released then
       local b = s.ball
-      if b.shot == nil and (b.rest or s.ft.made_last) and #s.pending == 0 then
+      s.ft.wait = s.ft.wait + 1
+      if (b.shot == nil and (b.rest or s.ft.made_last) and #s.pending == 0) or s.ft.wait > 240 then
+        s.ft.wait = 0
         s.ft.phase = "between"
         after(40, function()
           if s.ft then s.ft.phase = "shoot"; s.ft.made_last = false; give(s.ft.shooter); s.hs.gathered = true end
@@ -826,7 +840,7 @@ return function(native, fx, sound, is_solid, world)
     for k = #s.popups, 1, -1 do
       local pu = s.popups[k]
       pu.t = pu.t + 1
-      if pu.t > 60 or pu.text == "" then table.remove(s.popups, k) end
+      if pu.t > 60 then table.remove(s.popups, k) end
     end
     return true
   end
@@ -836,7 +850,6 @@ return function(native, fx, sound, is_solid, world)
   -- attacks, else the one nearest the ball), at the game's own size (zooming
   -- out would let the game skip drawing players outside its own view). The
   -- floor sits near the bottom. Eases there. native_cam: mod.game.camera().
-  local view = nil
   function B.camera(native_cam)
     if not s.active or not s.court then view = nil return nil end
     local c = s.court
@@ -881,6 +894,5 @@ return function(native, fx, sound, is_solid, world)
 
   B.constants = { R = R, RIM_HALF = RIM_HALF, BOARD_GAP = BOARD_GAP, BOARD_UP = BOARD_UP, BOARD_DOWN = BOARD_DOWN,
                   THREE = THREE, FREE_THROW = FREE_THROW, SWEET = SWEET, SWEET_HALF = SWEET_HALF }
-  B.tick_count = function() return tick end
   return B
 end

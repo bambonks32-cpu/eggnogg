@@ -32,28 +32,45 @@ return function(native, fx, sound, is_solid, world, portals)
   local AIM_MIN, AIM_MAX, AIM_SPEED = -30, 8, 1.2
   local SHELL_SPEED = 6.5
 
-  local function rnd(a, b) return a + math.random() * (b - a) end
+  local rnd = world.rnd
+  -- tan() of every whole-degree lean the tank can settle at.
+  local TAN = {}
+  for deg = -TILT_MAX, TILT_MAX do TAN[deg] = math.tan(math.rad(deg)) end
 
   local function new(settings, is_armed)
-    local T = { kind = "tank", spec = { label = "TANK", tank = true }, cfg = settings }
+    local T = { kind = "tank", spec = { label = "TANK" } }
     local s = {
       mode = "hidden", timer = 0, x = 0, y = 0, vx = 0, vy = 0, face = 1, grounded = false,
-      hp = HP, aim = 0, reload = 0, ammo = 1, recoil = 0, squash = 0, dangle = 0, tilt = 0,
-      hull_tilt = 0, hull_tilt_v = 0, bounce = 0, bounce_v = 0,
+      hp = HP, aim = 0, reload = 0, ammo = 1, recoil = 0, squash = 0, tilt = 0,
+      hull_tilt = 0, hull_tilt_v = 0, bounce = 0, bounce_v = 0, flash = 0,
       track = 0, driver = nil, holder = nil, engine = 0, hum = 0, age = 0, jolt = 0, hit = 0,
-      sway = 0, sway_v = 0, hitstop = 0, bullets = {}, debris = nil, wreck = 0, turning = 0,
-      servo = 0, last_hit_tick = -1, tick = 0, on_top = { [0] = false, [1] = false },
+      sway = 0, sway_v = 0, bullets = {}, debris = nil, wreck = 0,
+      servo = 0, ping = 0, last_hit_tick = -1, tick = 0,
     }
     T.state = s
     local players = {}
 
+    -- Players around it (see interact): standing on it (false, "deck" or
+    -- "roof"), where each was last tick (along the tank, and y; nil when not
+    -- around), their run-cycle counters and walking speed, and ticks before
+    -- they may climb back in.
+    local standing = { [0] = false, [1] = false }
+    local last_lx, last_y = {}, {}
+    local stride = { [0] = 0, [1] = 0 }
+    local walk = { [0] = 0, [1] = 0 }
+    local nomount = { [0] = 0, [1] = 0 }
+    s.standing = standing
+
     -- ------------------------------------------------------------ shape
     -- The tank leans by s.tilt degrees (positive: nose down). Its tracks rest on
     -- the line through (s.x, s.y) at that slope.
-    local function slope() return math.tan(math.rad(s.tilt)) end
+    local slope_tilt, slope_tan = 0, 0
+    local function slope()
+      if s.tilt ~= slope_tilt then slope_tilt, slope_tan = s.tilt, math.tan(math.rad(s.tilt)) end
+      return slope_tan
+    end
     local function local_x(px) return (px - s.x) * s.face end      -- along the tank, forward positive
     local function base_at(px) return s.y + slope() * local_x(px) end
-    T.base_at = base_at
 
     -- Height of the top surface at world x, or nil past the tank's ends.
     local function top_at(px)
@@ -62,7 +79,6 @@ return function(native, fx, sound, is_solid, world, portals)
       if rel >= -HALF_W and rel <= HALF_W - 1 then return base_at(px) - DECK end
       return nil
     end
-    T.top_at = top_at
 
     local function present() return s.mode == "active" or s.mode == "wreck" end
 
@@ -80,31 +96,38 @@ return function(native, fx, sound, is_solid, world, portals)
     T.to_world = to_world
 
     function T.holds(index) return s.driver == index end
-    function T.replaces_body(index) return s.driver == index end
+    T.replaces_body = T.holds
 
-    local function pivot() return to_world(PIVOT_X, -PIVOT_Y) end
-    T.pivot = pivot
-
-    -- ------------------------------------------------------------ dropping in
-    local function pick_drop_x(view)
-      local room_w = view.room_w
-      local rooms = math.max(1, math.floor(view.map_w / room_w + 0.5))
-      local room = math.floor(view.cam_x / room_w)
-      if settings.drop_anywhere then room = math.random(0, rooms - 1) end   -- else the room being played
-      room = math.max(0, math.min(rooms - 1, room))
-      return room * room_w + math.random(80, room_w - 80)
+    -- How far the hull sits down on its springs: lowered so the tracks only
+    -- ever push up into it, plus bounce and squash. lib/draw.lua draws it there.
+    function T.hull_drop()
+      local spread = HALF_W * math.abs(slope() - math.tan(math.rad(s.hull_tilt)))
+      return math.floor(spread + s.bounce + 0.5) + s.squash
     end
 
+    -- The barrel, as drawn: where it turns, and which way it points.
+    local function barrel()
+      local px, py = world.rotate(PIVOT_X, -PIVOT_Y + T.hull_drop(), s.face, s.hull_tilt)
+      local dx, dy = world.rotate(1, 0, s.face, s.aim + s.hull_tilt)
+      return s.x + px, s.y + py, dx, dy
+    end
+
+    -- ------------------------------------------------------------ dropping in
     local function reset()
-      s.hp, s.aim, s.reload, s.ammo, s.recoil, s.squash, s.dangle, s.tilt = HP, 0, 0, 1, 0, 0, 0, 0
-      s.hull_tilt, s.hull_tilt_v, s.bounce, s.bounce_v = 0, 0, 0, 0
+      s.hp, s.aim, s.reload, s.ammo, s.recoil, s.squash, s.tilt, s.flash = HP, 0, 0, 1, 0, 0, 0, 0
+      s.hull_tilt, s.hull_tilt_v, s.bounce, s.bounce_v, s.sway, s.sway_v = 0, 0, 0, 0, 0, 0
       s.vx, s.vy, s.driver, s.holder, s.engine, s.debris, s.wreck, s.jolt, s.hit = 0, 0, nil, nil, 0, nil, 0, 0, 0
-      s.bullets = {}
+      s.climbing, s.carry_x, s.seat_x, s.last_y, s.last_vx, s.last_tilt = nil, nil, nil, nil, nil, nil
+      for i = #s.bullets, 1, -1 do s.bullets[i] = nil end
+      for index = 0, 1 do
+        standing[index], last_lx[index], last_y[index] = false, nil, nil
+        stride[index], walk[index], nomount[index] = 0, 0, 0
+      end
     end
 
     function T.drop(view)
       reset()
-      s.mode, s.timer, s.tx = "warning", 120, pick_drop_x(view)
+      s.mode, s.timer, s.tx = "warning", 120, world.pick_drop_x(view, settings.drop_anywhere, false, 80)
     end
 
     function T.force_drop(x)
@@ -165,7 +188,7 @@ return function(native, fx, sound, is_solid, world, portals)
       fx.smoke(ex, ey - 6, 14)
       sound.play("tank_destroyed", 1)
       -- The turret is blown clean off and comes down somewhere nearby.
-      s.debris = { x = s.x - s.face, y = s.y - 30, vx = rnd(-1.4, 1.4), vy = -6, angle = 0, spin = rnd(-12, 12) }
+      s.debris = { x = s.x - s.face, y = s.y - 30, vx = rnd(-1.4, 1.4), vy = -6, angle = 0, spin = rnd(-12, 12), age = 0 }
     end
 
     local function damage(amount, x, y, heavy)
@@ -192,7 +215,7 @@ return function(native, fx, sound, is_solid, world, portals)
         return "stop"
       end
       if b.rocket then damage(5, x, y, true) return "explode" end
-      if b.heavy and not b.pellet then damage(2, x, y, false) return "stop" end
+      if b.hard and not b.pellet then damage(2, x, y, false) return "stop" end
       b.ricochets = (b.ricochets or 0) + 1
       if b.ricochets > 2 then sparks(b.x, b.y, 4, 2) return "stop" end
       -- Off the roof (coming from above) or off the side.
@@ -254,6 +277,7 @@ return function(native, fx, sound, is_solid, world, portals)
         native.set_position(p.ptr, p.x, p.y)
         native.set_velocity(p.ptr, p.vx, p.vy)
         s.climbing = { index = d, ticks = 12 }       -- left alone by the collision for a moment
+        nomount[d] = 40                               -- and not straight back down the hatch
       end
       sound.play("tank_ready", 0.8)
       fx.smoke(p and p.x or s.x, (p and p.y or s.y) - 2, 2)
@@ -261,8 +285,7 @@ return function(native, fx, sound, is_solid, world, portals)
 
     -- ------------------------------------------------------------ the cannon
     local function fire()
-      local px, py = pivot()
-      local dx, dy = world.rotate(1, 0, s.face, s.aim + (s.hull_tilt or s.tilt))
+      local px, py, dx, dy = barrel()
       local mx, my = px + dx * MUZZLE, py + dy * MUZZLE
       s.bullets[#s.bullets + 1] = { x = mx, y = my, vx = dx * SHELL_SPEED, vy = dy * SHELL_SPEED, life = 160, age = 0 }
       s.reload, s.ammo, s.recoil, s.jolt = RELOAD_TICKS, 0, 5, 4
@@ -358,19 +381,20 @@ return function(native, fx, sound, is_solid, world, portals)
       return nil
     end
 
+    -- The ground under each offset (one table, refilled: only one is in use at a time).
+    local H = {}
     local function sample_ground(x, depth)
-      local h, tilt = {}, math.tan(math.rad(s.tilt))
+      local t = slope()
       for i = 1, #OFFSETS do
         local o = OFFSETS[i]
-        local line = s.y + tilt * o
-        h[i] = ground_at(x + s.face * o, math.floor(line) - STEP_MAX - 2, depth + STEP_MAX + 2)
+        H[i] = ground_at(x + s.face * o, math.floor(s.y + t * o) - STEP_MAX - 2, depth + STEP_MAX + 2)
       end
-      return h
+      return H
     end
 
-    -- How low the middle of the tracks can sit at `tilt` (nil: nothing under it).
-    local function rest_height(h, tilt)
-      local t, best = math.tan(math.rad(tilt)), nil
+    -- How low the middle of the tracks can sit with slope t (nil: nothing under it).
+    local function rest_height(h, t)
+      local best = nil
       for i = 1, #OFFSETS do
         if h[i] then
           local c = h[i] - t * OFFSETS[i]
@@ -381,10 +405,10 @@ return function(native, fx, sound, is_solid, world, portals)
     end
 
     local function stable_tilt(h)
-      local best_tilt, best_c = s.tilt, rest_height(h, s.tilt)
+      local best_tilt, best_c = s.tilt, rest_height(h, slope())
       if not best_c then return 0 end
       for deg = -TILT_MAX, TILT_MAX do
-        local c = rest_height(h, deg)
+        local c = rest_height(h, TAN[deg])
         if c and c > best_c + 0.05 then best_tilt, best_c = deg, c end
       end
       return best_tilt
@@ -393,13 +417,13 @@ return function(native, fx, sound, is_solid, world, portals)
     -- Is the ground ahead too tall to crawl over, or would the hull hit a block?
     local CEILING = { { TURRET_X1, -TURRET_TOP }, { TURRET_X0, -TURRET_TOP }, { HALF_W - 6, -DECK }, { -HALF_W + 4, -DECK } }
     local function blocked_at(x, h, dir)
-      local t = math.tan(math.rad(s.tilt))
+      local t = slope()
       for i = 1, #OFFSETS do
         local o = OFFSETS[i]
         if h[i] and o * dir * s.face > 0 and h[i] < s.y + t * o - STEP_MAX then return true end
       end
-      for _, pt in ipairs(CEILING) do
-        local wx, wy = world.rotate(pt[1], pt[2], s.face, s.tilt)
+      for i = 1, #CEILING do
+        local wx, wy = world.rotate(CEILING[i][1], CEILING[i][2], s.face, s.tilt)
         if is_solid(x + wx, s.y + wy) then return true end
       end
       return false
@@ -459,13 +483,13 @@ return function(native, fx, sound, is_solid, world, portals)
       local want = stable_tilt(h)
       if not s.grounded then want = want * 0.5 end
       s.tilt = s.tilt < want and math.min(want, s.tilt + TILT_RATE) or math.max(want, s.tilt - TILT_RATE)
-      local rest = rest_height(h, s.tilt)
+      local rest = rest_height(h, slope())
       -- Moving there would mean lifting more than the tracks can climb in one
       -- tick: stay put and keep rearing up against the edge instead.
       if x ~= s.x and rest and rest < s.y - LIFT_RATE then
         x = s.x
         h = sample_ground(s.x, depth)
-        rest = rest_height(h, s.tilt)
+        rest = rest_height(h, slope())
         s.vx = s.vx * 0.85
       end
       if x ~= s.x then
@@ -509,51 +533,61 @@ return function(native, fx, sound, is_solid, world, portals)
     -- low end of a leaning deck can be stepped up onto.
     local STEP_UP = 7
     local JUMP = 2.6                                 -- the game's own jump (measured on the floor)
-    local standing = { [0] = false, [1] = false }    -- false, "deck" or "roof"
-    local last = { [0] = nil, [1] = nil }            -- where each player was last tick, along the tank
-    local stride = { [0] = 0, [1] = 0 }              -- run-cycle counters for players walking on it
-    local walk = { [0] = 0, [1] = 0 }                -- their speed, run the way the game runs on a floor
+
+    -- Put a player on the surface at y.
+    local function stand(p, y)
+      native.set_position(p.ptr, p.x, y)
+      native.set_velocity(p.ptr, p.vx, 0)
+      native.set_grounded(p.ptr)
+      p.y = y
+    end
+
+    -- A thrown rapier that hits the armour bounces off with a ping. One the
+    -- tank came down on is pushed out of it without a sound (it is then moving
+    -- up and away, so it never pings on its way out).
+    local function bounce_sword(what, ptr, tx, ty)
+      if what ~= "sword" or not T.solid_at(tx, ty) then return end
+      local vx, vy = native.thing_velocity(ptr)
+      local away = tx < s.x and -1 or 1
+      native.set_velocity(ptr, away * 1.6, -2)
+      if s.ping == 0 and (vy > 1 or vx * away < -1) then
+        sparks(tx, ty, 8, 3)
+        sound.play("ricochet", 0.7)
+        s.ping = 6
+      end
+    end
 
     local function interact(cmds, pressed)
       if s.climbing then
         s.climbing.ticks = s.climbing.ticks - 1
         if s.climbing.ticks <= 0 then s.climbing = nil end
       end
+      if s.ping > 0 then s.ping = s.ping - 1 end
       local moved = s.x - (s.carry_x or s.x)          -- how far the tank went this tick
       s.carry_x = s.x
+      local hatch_x, hatch_y = to_world(HATCH_X, -TURRET_TOP)
       for index = 0, 1 do
         local p = players[index]
-        local climbing = s.climbing and s.climbing.index == index
-        if not p or p.dead or world.crew[index] or climbing then
-          standing[index], last[index] = false, nil
-        else
-          local was, prev = standing[index], last[index]
-          standing[index] = false
+        if nomount[index] > 0 then nomount[index] = nomount[index] - 1 end
+        local was, from = standing[index], last_lx[index]
+        local before_y = last_y[index]
+        standing[index], last_lx[index], last_y[index] = false, nil, nil
+        if p and not p.dead and not world.crew[index] and not (s.climbing and s.climbing.index == index) then
           if was then                                 -- ride along
             p.x = p.x + moved
             native.set_position(p.ptr, p.x, p.y)
           end
           local lx = local_x(p.x)
+          from, before_y = from or lx, before_y or p.y
           local rising = p.vy < -0.5
           local base = base_at(math.max(s.x - HALF_W, math.min(s.x + HALF_W - 1, p.x)))
           local near = math.abs(p.x - s.x) < HALF_W + 4 and p.y > base - TURRET_TOP - 2 and p.y - 15 < base
-          local hatch_x, hatch_y = to_world(HATCH_X, -TURRET_TOP)
-          local in_hull = lx >= -HALF_W and lx <= HALF_W - 1
           local in_turret = s.mode ~= "wreck" and lx >= TURRET_X0 and lx <= TURRET_X1
-          local deck = base_at(p.x) - DECK
-          local roof = base_at(p.x) - TURRET_TOP
-          local surf = in_turret and roof or (in_hull and deck or nil)
-          local before_y = prev and prev.y or p.y
-
-          local function stand(y)
-            native.set_position(p.ptr, p.x, y)
-            native.set_velocity(p.ptr, p.vx, 0)
-            native.set_grounded(p.ptr)
-            p.y = y
-            standing[index] = (in_turret and y < deck - 4) and "roof" or "deck"
-            s.on_top[index] = true
-            if not was then walk[index] = p.vx end
-          end
+          local under = base_at(p.x)
+          local deck = under - DECK
+          local surf = in_turret and under - TURRET_TOP or ((lx >= -HALF_W and lx <= HALF_W - 1) and deck or nil)
+          local level = in_turret and "roof" or "deck"
+          local on = nil                              -- the surface they stand on this tick
           local cmd, press = cmds[index] or 0, pressed[index] or 0
 
           if not near then
@@ -563,49 +597,43 @@ return function(native, fx, sound, is_solid, world, portals)
             -- let them jump: jump for it, as high as it would from the floor.
             native.set_velocity(p.ptr, p.vx, -JUMP)
             p.vy = -JUMP
-          elseif s.driver == nil and s.mode == "active" and p.vy > 0.4 and math.abs(p.x - hatch_x) < 6
-             and p.y >= hatch_y - 4 and p.y <= hatch_y + 6 and not is_armed(index) then
+          elseif s.driver == nil and s.mode == "active" and nomount[index] == 0 and p.vy > 0.4
+             and math.abs(p.x - hatch_x) < 6 and p.y >= hatch_y - 4 and p.y <= hatch_y + 6
+             and not p.has_sword and not is_armed(index) then
             enter(index, p)                           -- dropped into the hatch
-          elseif surf and not rising and was and math.abs(p.y - surf) <= 8 then
-            stand(surf)                               -- still on it
-          elseif surf and not rising and before_y <= surf + 3 and p.y >= surf - 1 then
-            stand(surf)                               -- came down onto it
+          elseif surf and not rising and (was and math.abs(p.y - surf) <= 8 or before_y <= surf + 3 and p.y >= surf - 1) then
+            on = surf                                 -- still on it, or came down onto it
           elseif surf and (p.y < surf - 1 or (rising and p.y <= surf + 4)) then
             -- in the air over it, or just jumped off it
           elseif in_turret and p.y <= deck + 4 then
             -- At deck height, walking into the turret: back out of the side they came from.
             local mid = (TURRET_X0 + TURRET_X1) / 2
-            local from = prev and prev.lx or lx
             local edge = (from > TURRET_X1 or (from >= TURRET_X0 and from > mid)) and TURRET_X1 + 4.5 or TURRET_X0 - 3.5
             p.x, p.vx, walk[index] = s.x + s.face * edge, 0, 0
             native.set_position(p.ptr, p.x, p.y)
             native.set_velocity(p.ptr, 0, p.vy)
-            if was or p.y >= base_at(p.x) - DECK - 2 then stand(base_at(p.x) - DECK) end
+            if was or p.y >= base_at(p.x) - DECK - 2 then on, level = base_at(p.x) - DECK, "deck" end
           elseif surf and not rising and p.y - surf <= STEP_UP and p.y >= surf then
-            stand(surf)                               -- stepping up onto a low end of the deck
+            on = surf                                 -- stepping up onto a low end of the deck
           elseif not s.grounded and s.vy > 1 and p.y > base - 12 then
             kill_player(p, "crush")                   -- landed on
-          elseif s.grounded and math.abs(s.vx) > 0.35 and (s.vx > 0) == (p.x > s.x) and p.y > base - 10 then
+          elseif s.driver ~= nil and s.grounded and math.abs(s.vx) > 0.35 and (s.vx > 0) == (p.x > s.x) and p.y > base - 10 then
             kill_player(p, "crush")                   -- driven over
           else
             -- Against its side: back out of the end they came from.
-            local from = prev and prev.lx or lx
-            local side = (from >= 0) and 1 or -1
-            p.x = s.x + s.face * side * (HALF_W + 5)
+            p.x = s.x + s.face * (from >= 0 and 1 or -1) * (HALF_W + 5)
             native.set_position(p.ptr, p.x, p.y)
             if (p.vx > 0) ~= (p.x > s.x) then native.set_velocity(p.ptr, s.vx, p.vy) end
           end
-          last[index] = { lx = local_x(p.x), y = p.y }
+          if on then
+            stand(p, on)
+            standing[index] = level
+            if not was then walk[index] = p.vx end
+          end
+          last_lx[index], last_y[index] = local_x(p.x), p.y
         end
       end
-      -- Thrown rapiers bounce off the armour with a ping.
-      native.each_loose_thing(function(what, ptr, tx, ty)
-        if what == "sword" and T.solid_at(tx, ty) then
-          native.set_velocity(ptr, (tx < s.x and -1 or 1) * 1.6, -2)
-          sparks(tx, ty, 8, 3)
-          sound.play("ricochet", 0.7)
-        end
-      end)
+      native.each_loose_thing(bounce_sword)
     end
 
     -- After the game's own update. The game thinks a player standing up here is
@@ -684,9 +712,13 @@ return function(native, fx, sound, is_solid, world, portals)
       local dir = (bit.band(cmd, CMD_RIGHT) ~= 0 and 1 or 0) - (bit.band(cmd, CMD_LEFT) ~= 0 and 1 or 0)
       if dir ~= 0 and dir ~= s.face then
         if math.abs(s.vx) < 0.25 then                 -- turn round on the spot
-          s.face, s.turning, s.squash = dir, 8, math.max(s.squash, 1)
+          s.face, s.squash = dir, math.max(s.squash, 1)
           s.tilt = -s.tilt                            -- the same slope, seen from the other end
           s.hull_tilt, s.hull_tilt_v = -s.hull_tilt, -s.hull_tilt_v
+          s.last_tilt = s.last_tilt and -s.last_tilt
+          for index = 0, 1 do                         -- players on it: the same spot, seen from the other end
+            if last_lx[index] then last_lx[index] = -last_lx[index] end
+          end
           fx.dust(s.x, s.y, 8)
           sound.play("tank_land", 0.3)
         else
@@ -712,28 +744,7 @@ return function(native, fx, sound, is_solid, world, portals)
     end
 
     -- ------------------------------------------------------------ per tick
-    local function tick_warning(view)
-      if s.timer == 120 or s.timer == 90 or s.timer == 60 then sound.play("warn", 0.35) end
-      s.timer = s.timer - 1
-      if s.timer > 0 and s.ty then return end
-      -- Come down onto a real floor with room for the whole tank, inside the map
-      -- (never up on the map's roof), the one nearest the players. Found again
-      -- on the last tick, in case the map was blown apart meanwhile. It falls
-      -- in from the top of the view, or from under the ceiling if that is lower.
-      local view_top = view.cam_y - view.cam_h / 2
-      local x, floor, top = world.find_landing(s.tx, HALF_W - 2, TURRET_TOP + 4, view)
-      if not x then x, floor, top = s.tx, view.cam_y, view_top end
-      s.tx, s.ty = x, math.min(floor - 1, math.max(top + TURRET_TOP + 2, view_top))
-      if s.timer > 0 then
-        s.ty = math.max(s.ty - TURRET_TOP - 4, view_top + 10)     -- the arrow hovers over the roof
-        return
-      end
-      s.mode, s.x, s.y, s.vy, s.grounded, s.face, s.tilt = "active", s.tx, s.ty, 2, false, math.random() < 0.5 and -1 or 1, 0
-      s.ty = nil
-    end
-
-    local function tick_active(cmds, pressed, out)
-      s.on_top[0], s.on_top[1] = false, false
+    local function tick_active(cmds, pressed, view, out)
       if s.driver ~= nil then drive(cmds, pressed, out) end
       if s.mode ~= "active" then return end
 
@@ -763,8 +774,7 @@ return function(native, fx, sound, is_solid, world, portals)
       if s.recoil > 0 then s.recoil = math.max(0, s.recoil - 0.35) end
       if s.jolt > 0 then s.jolt = s.jolt - 1 end
       if s.hit > 0 then s.hit = s.hit - 1 end
-      if s.turning > 0 then s.turning = s.turning - 1 end
-      if s.flash and s.flash > 0 then s.flash = s.flash - 1 end
+      if s.flash > 0 then s.flash = s.flash - 1 end
       -- whip antenna: a spring pulled by acceleration
       local accel = (s.vx - (s.last_vx or 0)) * 40 + (s.grounded and 0 or s.vy * 0.4) + (s.tilt - (s.last_tilt or 0)) * 0.6
       s.last_tilt = s.tilt
@@ -778,8 +788,7 @@ return function(native, fx, sound, is_solid, world, portals)
         if s.reload == RELOAD_TICKS - 60 then sound.play("tank_reload", 0.9); s.jolt = 1 end
         if s.reload == 0 then s.ammo = 1; sound.play("tank_ready", 1); s.squash = math.max(s.squash, 1) end
         if s.reload > RELOAD_TICKS - 50 and s.age % 6 == 0 then   -- the barrel keeps smoking for a while
-          local px, py = pivot()
-          local dx, dy = world.rotate(1, 0, s.face, s.aim + s.tilt)
+          local px, py, dx, dy = barrel()
           fx.smoke(px + dx * MUZZLE, py + dy * MUZZLE, 1)
         end
       end
@@ -817,8 +826,16 @@ return function(native, fx, sound, is_solid, world, portals)
         if math.random() < 0.15 then sparks(s.x - s.face * rnd(6, 28), s.y - DECK - 1, 3, 2) end
       end
 
-      -- Fell out of the world.
-      if s.y > 2000 then destroy(); s.wreck = 1 end
+      -- Fell out of the world: gone, and whoever was driving with it.
+      if s.y > view.map_h + 64 then
+        local d = s.driver
+        if d ~= nil then
+          world.crew[d], s.driver, s.holder = false, nil, nil
+          local p = players[d]
+          if p and not p.dead then native.kill(p); p.dead = true end
+        end
+        s.mode = "hidden"
+      end
     end
 
     local function tick_wreck()
@@ -838,7 +855,6 @@ return function(native, fx, sound, is_solid, world, portals)
         d.vy = math.min(d.vy + 0.18, 7)
         d.x, d.y = d.x + d.vx, d.y + d.vy
         d.angle = d.angle + d.spin
-        if d.age == nil then d.age = 0 end
         d.age = d.age + 1
         if d.age % 2 == 0 then fx.smoke(d.x, d.y, 1) end
         if d.vy > 0 and is_solid(d.x, d.y + 7) then
@@ -863,8 +879,13 @@ return function(native, fx, sound, is_solid, world, portals)
       s.cmds = cmds
       players = ps
       s.tick = s.tick + 1
-      if s.mode == "warning" then tick_warning(view)
-      elseif s.mode == "active" then tick_active(cmds, pressed, out)
+      if s.mode == "warning" then
+        local x, y = world.tick_vehicle_warning(s, view, HALF_W - 2, TURRET_TOP)
+        if x then
+          s.mode, s.x, s.y, s.vy, s.grounded, s.tilt = "active", x, y, 2, false, 0
+          s.face = math.random() < 0.5 and -1 or 1
+        end
+      elseif s.mode == "active" then tick_active(cmds, pressed, view, out)
       elseif s.mode == "wreck" then
         physics()
         interact(cmds, pressed)
