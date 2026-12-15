@@ -3,7 +3,8 @@
 -- A run in a room:
 --   leaving  the cover closes over the place being left
 --   settle   the players are in the new room, under the cover; after a few
---            ticks the room's first tick is saved (every attempt starts there)
+--            ticks the room's first tick is saved (every attempt starts there).
+--            It is the same first tick whatever happened before: see "rooms"
 --   card     (first time in) the room's card: name, goal, medals; a press closes it
 --   ready    the game is held still until the player presses something
 --   run      the clock counts game ticks; the room's objects are checked
@@ -30,13 +31,15 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
 
   local FEET = 0.15                       -- a standing player's y is this far above the floor's top edge
   local SEED, SEED_STEP = 20261224, 7919
-  local SETTLE_SAME, SETTLE_NEW_LOOK = 8, 36   -- the game takes 32 ticks to fade to another big room's colours
+  local SETTLE_LOOK, SETTLE_REST = 36, 8  -- ticks: the game takes 32 to fade to a big room's colours; a placed player is at rest after 8
   local ACTION = 0x3F                     -- the six play buttons
   local ATTACK, JUMP, UP, MENU = 0x01, 0x02, 0x20, 0x40
 
   local wanted, selector = false, 5       -- launched from the menu; map selector being tried
   local start_blob, pending
-  local settle, released = 0, false
+  local pristine, bases = nil, {}         -- the match's first tick; per big room, the game at rest in it (see "rooms")
+  local settle, settling, released = 0, nil, false
+  local spots                             -- where the players of the room being entered stand
   local cam = { x = 0, y = 0, zoom = 1 }
   local want_retry, want_back = false, false
   local held = false                      -- this tick's game update is being held still
@@ -125,23 +128,54 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
   end
 
   -- Put the players into a room at once (no cover). Use A.go from play.
+  --
+  -- A room's first tick must not depend on what happened before: a tape only
+  -- is its run from exactly the same start, in every session. So nothing is
+  -- carried over. The whole game goes back to a saved state, and the players
+  -- are placed from there:
+  --   pristine     the match as it began (saved when the Arcade boots)
+  --   bases[r]     big room r made ready: pristine, both players put in r's
+  --                closets, and the ticks the game takes to fade to r's
+  --                colours. Made on the first visit to r, kept for the session.
+  --   start_blob   the room's first tick: bases[r], the players put on the
+  --                room's marks, a few ticks for them to come to rest.
+  -- Every tick on the way has its own fixed random seed, and none of it
+  -- depends on which room was visited first. Loose swords, bodies, a death:
+  -- whatever was left behind is gone with the old state.
+  local function closet(feet) return { x = feet[1], y = feet[2] - FEET, facing = 1, sword = false } end
+
+  local function rest(base)
+    game.load(base)
+    local ok, err = game.place(A.room.room, spots)
+    log("enter", A.room_id, ok, err)
+    settling, settle = "rest", SETTLE_REST
+  end
+
   function A.enter(id)
     local room = assert(rooms[id], "no room " .. tostring(id))
     local marks = room.marks
     local right, left = marks[">"], marks["<"]
     local armed = room.sword ~= "no"
-    local spots = { [0] = right and spot_of(right[1], 1, armed) or spot_of(left[1], -1, armed) }
-    local park = rooms._park[room.room + 1]
-    spots[1] = marks.d and spot_of(marks.d[1], -1, true) or { x = park[1], y = park[2] - FEET, facing = 1, sword = false }
-    local new_look = not A.room or A.room.room ~= room.room
-    local ok, err = game.place(room.room, spots)
-    log("enter", id, ok, err)
-    A.room, A.room_id = room, id
-    A.state, settle = "settle", A.settle_ticks or (new_look and SETTLE_NEW_LOOK or SETTLE_SAME)
+    local closets = rooms._closets[room.room + 1]
+    spots = { [0] = right and spot_of(right[1], 1, armed) or spot_of(left[1], -1, armed) }
+    spots[1] = marks.d and spot_of(marks.d[1], -1, true) or closet(closets[1])
+    A.room, A.room_id, A.state = room, id, "settle"
+    if bases[room.room] then
+      rest(bases[room.room])
+    else
+      game.load(pristine)
+      game.place(room.room, { [0] = closet(closets[2]), [1] = closet(closets[1]) })
+      settling, settle = "look", A.look_ticks or SETTLE_LOOK
+    end
+    hold()                                -- the ticks to come are counted from the next one
+    actor.posed = false
     cam.zoom = 1
     game.read()
     aim_camera(true)
   end
+
+  -- The room's first tick (a whole-game state), for the tests and the solver.
+  function A.first_tick() return start_blob end
 
   -- Go to a room behind the cover.
   function A.go(id)
@@ -187,23 +221,32 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     }
   end
 
-  -- Play a tape from the room's first tick, as fast as the game can, nothing
-  -- drawn. Returns the run's poses, or nil when the tape does not end in a
-  -- finished run exactly on its last tick. The room is left on its first tick.
+  -- Play buttons from the room's first tick, as fast as the game can, nothing
+  -- drawn. `source` is a tape's list of masks (its last one is held on if the
+  -- list is shorter than `limit`) or a function(tick, player) giving the mask
+  -- for a tick. Returns the tick on which the run was finished (nil if it was
+  -- not within `limit`), then the poses and the masks up to there; `light`
+  -- skips the poses. The room is left on its first tick.
   -- Not used while playing: a mod cannot mute the game's own sounds, and a run
   -- played in an instant is all of its sounds at once. It is how the tests
-  -- prove that a tape is its run, and how the developer's ghosts are made.
-  function A.bake(list, n)
-    local out, finished_at = {}, nil
+  -- prove that a tape is its run, and how the developer's runs are found and
+  -- their ghosts made (tools/arcade/solve.lua).
+  function A.bake(source, limit, light)
+    local out, played, finished_at = {}, {}, nil
+    local list = type(source) == "table" and source or nil
     game.load(start_blob)
     things.reset(A.room)
-    for t = 1, n do
+    game.read()
+    for t = 1, limit do
+      local mask = list and (list[t] or list[#list]) or source(t, game.player(0))
+      if not mask then break end
+      played[t] = mask
       game.seed(seed_for(t))
-      game.press(0, list[t])
+      game.press(0, mask)
       game.step()
       if not game.read() then break end
       local p = game.player(0)
-      out[t] = keep(game.pose(0))
+      if not light then out[t] = keep(game.pose(0)) end
       if things.update(p, true) then finished_at = t break end
       if p.dead then break end
     end
@@ -211,7 +254,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     game.read()
     things.reset(A.room)
     actor.posed = false
-    return finished_at == n and out or nil
+    return finished_at, out, played
   end
 
   local function ghost_path(id) return game.path(("ghosts/%s.txt"):format(id)) end
@@ -330,6 +373,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
   local function boot()
     save_ghost()
     A.state, A.room, A.room_id, pending, start_blob = "boot", nil, nil, nil, nil
+    pristine, bases = nil, {}
     actor.posed = false
     fx.shut(true)
   end
@@ -392,6 +436,8 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     local state = A.state
     if state == "boot" then
       game.solo(true)
+      game.pin_clock(SEED)
+      pristine = game.save()
       A.enter("hub")                      -- (placing the players also ends the game's start countdown)
     elseif state == "leaving" then
       hold()
@@ -400,8 +446,15 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
         pending = nil
       end
     elseif state == "settle" then
-      settle = settle - 1
-      if settle <= 0 then
+      if settle > 0 then
+        game.seed(seed_for(-settle))
+        settle = settle - 1
+      elseif settling == "look" then
+        hold()
+        game.pin_clock(SEED)
+        bases[A.room.room] = game.save()
+        rest(bases[A.room.room])
+      else
         hold()
         game.pin_clock(SEED)
         start_blob = game.save()
@@ -506,6 +559,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     save_ghost()
     if game.in_match() then unpose() else actor.posed = false end
     A.state, A.room, A.room_id, A.view, start_blob, pending = "off", nil, nil, nil, nil, nil
+    pristine, bases = nil, {}
     fx.open(true)
     game.free_camera()
     game.solo(false)

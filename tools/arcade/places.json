@@ -1,0 +1,9 @@
+{
+ "rooms": [["hall1", "hall"], ["cave1", "cave"]],
+ "places": {
+  "hub": ["hall1", 9, 9, 46, 11],
+  "t_eggs": ["cave1", 9, 9, 15, 10],
+  "t_line": ["cave1", 30, 9, 15, 10],
+  "t_run": ["cave1", 51, 9, 30, 11]
+ }
+}

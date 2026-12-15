@@ -25,6 +25,33 @@ return function(game, arcade, parts)
     out:flush()
   end
 
+  -- A short checksum of a string (Adler-32).
+  function dev.sum(text)
+    local a, b = 1, 0
+    for i = 1, #text do
+      a = (a + text:byte(i)) % 65521
+      b = (b + a) % 65521
+    end
+    return ("%04x%04x"):format(b, a)
+  end
+
+  -- A whole-game state without the game's particles. Yule keeps those out of
+  -- what two online players must agree on: they are made with random numbers
+  -- of their own, at the pace of the screen, and nothing in play reads them.
+  -- Two states that play the same are equal here, byte for byte. (In the blob
+  -- the particles are the last 0x19900 bytes of the header; after the header
+  -- come the two players and the things, 0x15C bytes each, then the tile map.)
+  function dev.play_part(blob)
+    local function int_at(at) local a, b, c, d = blob:byte(at + 1, at + 4) return a + b * 256 + c * 65536 + d * 16777216 end
+    local things, tiles = int_at(8), 0
+    for at = 0, 400, 4 do                        -- tilemap_w, tilemap_h ... tilemap_bytes = w * h * 4
+      local w, h = int_at(at), int_at(at + 4)
+      if w > 0 and h > 0 and w <= 4096 and h <= 4096 and int_at(at + 24) == w * h * 4 then tiles = w * h * 4 break end
+    end
+    local header = #blob - tiles - (things + 2) * 0x15C
+    return blob:sub(1, header - 0x19900) .. blob:sub(header + 1)
+  end
+
   local function mask_of(buttons)
     if type(buttons) == "number" then return buttons end
     local m = 0
