@@ -123,16 +123,18 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     local room, p = A.room, game.player(0)
     if not room or not p or not p.x then return end
     local vw, vh = game.view()
-    local tx = fit(p.x + (p.facing or 1) * 20, room.x, room.w, vw / cam.zoom)
-    local ty = fit(p.y - 16, room.y, room.h, vh / cam.zoom)
+    local zoom = cam.zoom
+    if A.whole_room then zoom = math.min(1, vw / room.w, vh / room.h) end     -- (for the tools: all of a room in one picture)
+    local tx = fit(p.x + (p.facing or 1) * 20, room.x, room.w, vw / zoom)
+    local ty = fit(p.y - 16, room.y, room.h, vh / zoom)
     if snap then cam.x, cam.y = tx, ty
     else cam.x, cam.y = cam.x + (tx - cam.x) * 0.1, cam.y + (ty - cam.y) * 0.1 end
     -- whole screen pixels, so the mod's drawings never shimmer against the game's
-    local scale = draw.unit() * cam.zoom
+    local scale = draw.unit() * zoom
     local x = math.floor((cam.x + fx.shake_x) * scale + 0.5) / scale
     local y = math.floor((cam.y + fx.shake_y) * scale + 0.5) / scale
-    A.view = { x = x, y = y, zoom = cam.zoom, vw = vw, vh = vh }
-    game.set_camera(x, y, cam.zoom)
+    A.view = { x = x, y = y, zoom = zoom, vw = vw, vh = vh }
+    game.set_camera(x, y, zoom)
   end
 
   ---------------------------------------------------------------- rooms

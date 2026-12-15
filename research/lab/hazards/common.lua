@@ -47,5 +47,23 @@ function C.track(lab, i, n, in0, in1, other)
   return r
 end
 
+
+-- ===== session 2 additions =====
+local set_tile_fn = ffi.cast("void (__cdecl *)(int, int, int)", 0x434B00)
+C.SOLID, C.EMPTY, C.WATER = 1, 0x14, 0x0f
+C.FL = 143.85
+-- centre-room tile col c (0..32), row r (0..11)
+function C.set(c, r, id) set_tile_fn(33 + c, r, id) end
+function C.box(c1, r1, c2, r2, id)
+  for c = math.min(c1, c2), math.max(c1, c2) do for r = math.min(r1, r2), math.max(r1, r2) do C.set(c, r, id) end end
+end
+function C.tx(c) return 528 + 16 * c end
+local STN = { [0x428550]="stance", [0x428ab0]="run", [0x428f80]="jump", [0x4262b0]="duck",
+  [0x41e4a0]="punch", [0x424680]="kick", [0x4272f0]="stab", [0x427000]="throw", [0x427ca0]="stun",
+  [0x41f5f0]="dead", [0x421d50]="eggnogg", [0x41dea0]="nothing" }
+function C.sn(lab, i) local v = lab.peek(i, 0x158, "u32") return STN[v] or ("%x"):format(v) end
+-- park player i out of the way (inside the ceiling, frozen); call park_tick every tick
+function C.park(lab, i) lab.place(i, { x = 60, y = 12, facing = 1 }) lab.poke(i, 0x0D, "i8", 120) end
+
 function C.f(v) return v and ("%.2f"):format(v) or "-" end
 return C

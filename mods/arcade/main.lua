@@ -23,7 +23,7 @@ local ghost = mod.dofile("lib/ghost.lua")
 local art = mod.dofile("lib/art.lua")
 draw.white(art.white)
 local fx = mod.dofile("lib/fx.lua")(draw)
-local things = mod.dofile("lib/things.lua")(draw, fx, art)
+local things = mod.dofile("lib/things.lua")(draw, fx, art, game)
 local hud = mod.dofile("lib/hud.lua")(draw, art)
 local arcade = mod.dofile("lib/arcade.lua")(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
 

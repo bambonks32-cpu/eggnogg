@@ -1,0 +1,31 @@
+{
+ "format": "eggnogg-map/v1",
+ "id": "hzE",
+ "name": "hzE",
+ "author": "bambonks32-cpu",
+ "description": "hazard lab",
+ "sort_order": 0,
+ "rules": {
+  "mode": "swords",
+  "round_end_rooms": "inner_only",
+  "score_target": null,
+  "armed_respawn_limit": 4
+ },
+ "layout": {
+  "kind": "mirrored_source_rooms",
+  "room_format": "vanilla_33x12",
+  "order": [
+   "center",
+   "outer"
+  ]
+ },
+ "defaults": {
+  "room": {
+   "ambient": "none"
+  }
+ },
+ "rooms": {
+  "center": {},
+  "outer": {}
+ }
+}

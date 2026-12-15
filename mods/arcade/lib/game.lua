@@ -67,10 +67,35 @@ end
 function game.countdown() return snap and snap.start_countdown or 0 end
 function game.map_size() return G.map_size() end
 
--- Loose swords (flying or lying): a list of { x, y, vx, vy }.
+-- Loose swords (flying, lying or stuck): a list of { x, y, prev_x, prev_y, vx, vy, ... }.
 function game.loose_swords()
   local s = G.sword_snapshot()
   return s and s.swords or {}
+end
+
+-- The float whose 8 hex digits start at character `i` of `s` (the game's
+-- blobs arrive as hex text).
+local HEX = {}
+for i = 0, 9 do HEX[48 + i] = i end
+for i = 0, 5 do HEX[65 + i], HEX[97 + i] = 10 + i, 10 + i end
+local function float_at(s, i)
+  local c1, c2, c3, c4, c5, c6, c7, c8 = s:byte(i, i + 7)
+  local b1, b2, b3 = HEX[c3] * 16 + HEX[c4], HEX[c5] * 16 + HEX[c6], HEX[c7] * 16 + HEX[c8]
+  local exp = (b3 % 128) * 2 + math.floor(b2 / 128)
+  local frac = (b2 % 128) * 65536 + b1 * 256 + HEX[c1] * 16 + HEX[c2]
+  local v = exp == 0 and math.ldexp(frac, -149) or math.ldexp(frac + 8388608, exp - 150)
+  return b3 >= 128 and -v or v
+end
+
+-- A player's sword in the hand, as the game computes with it: the hand and
+-- the point that kills (world pixels). In a stance the point is 12.9 px in
+-- front of the body; the drawn blade reaches about 4.5 px further.
+-- Nil without a sword.
+function game.blade(index)
+  local p = snap and (index == 0 and snap.player or snap.enemy)
+  if not p or not p.has_sword then return nil end
+  local a = p.action_blob
+  return float_at(a, 1), float_at(a, 9), float_at(a, 17), float_at(a, 25)
 end
 
 -- Buttons held right now, on any device: both players' keys and controllers

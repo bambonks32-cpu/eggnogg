@@ -2,18 +2,23 @@
 -- They exist only in the mod (the game knows nothing of them); a room's text
 -- file says where they are with marker letters (tools/arcade/rooms/*.txt):
 --
---   o   an egg: pops when the player's body touches it
+--   o   an egg: pops when the player's body touches it, or the sword in the
+--       player's hand, or a sword in flight
 --   g   the cup: touching it ends the run, once every egg is popped
 --
 -- Every popped egg sends a few drops flying to the cup, which fills up as they
 -- land. That is only the picture: the cup counts as full from the tick the
 -- last egg pops, so the clock never waits for a drop.
 
-return function(draw, fx, art)
+return function(draw, fx, art, game)
   local T = { eggs = {}, left = 0, total = 0, goal = nil }
 
   local EGG_HALF_W, EGG_HALF_H = 4, 5
   local DROPS_PER_EGG = 3
+  local BLADE_BEYOND = 4.5                -- px the drawn blade reaches past the point the game kills with
+  local FLYING_AHEAD = 6                  -- px of a flying sword in front of its own position
+  local FLYING_SPEED = 0.5                -- px/tick: slower than this, a loose sword is lying or stuck
+  local WALL_STEP = 4                     -- px between the points of a sword's line that are tested for a wall
 
   function T.reset(room)
     T.eggs, T.goal = {}, nil
@@ -38,11 +43,46 @@ return function(draw, fx, art)
     return p.x - half, top, p.x + half, p.y + 7
   end
 
-  local function pop(e, p, quiet)
-    e.alive = false
+  -- Does the line from (ax, ay) to (bx, by) reach egg `e`? Steel does not go
+  -- through stone: a wall on the way to the egg stops it.
+  local function line_hits(e, ax, ay, bx, by)
+    local t0, t1 = 0, 1
+    local dx, dy = bx - ax, by - ay
+    -- cut the line down to the part inside each side of the egg's box
+    local p, q = -dx, ax - (e.x - EGG_HALF_W)
+    for side = 1, 4 do
+      if side == 2 then p, q = dx, e.x + EGG_HALF_W - ax
+      elseif side == 3 then p, q = -dy, ay - (e.y - EGG_HALF_H)
+      elseif side == 4 then p, q = dy, e.y + EGG_HALF_H - ay end
+      if p == 0 then
+        if q < 0 then return false end
+      else
+        local r = q / p
+        if p < 0 then
+          if r > t1 then return false end
+          if r > t0 then t0 = r end
+        else
+          if r < t0 then return false end
+          if r < t1 then t1 = r end
+        end
+      end
+    end
+    -- the line enters the egg at t0 of its length: is the way there open?
+    local steps = math.ceil(math.max(math.abs(dx), math.abs(dy)) * t0 / WALL_STEP)
+    for i = 0, steps do
+      local k = steps > 0 and t0 * i / steps or 0
+      if game.solid(ax + dx * k, ay + dy * k) then return false end
+    end
+    return true
+  end
+
+  -- `push`: the sideways speed of whatever popped the egg (the shell flies along).
+  -- `by`: what popped it ("body", "blade" or "sword").
+  local function pop(e, push, quiet, by)
+    e.alive, e.by = false, by
     T.left = T.left - 1
     if quiet then return end
-    local away = (p.vx or 0) * 0.35
+    local away = (push or 0) * 0.35
     fx.ring(e.x, e.y, 3, 13, 10)
     fx.burst(e.x, e.y, 8, { speed_lo = 0.7, speed_hi = 2.2, up = 0.9, life_lo = 12, life_hi = 24 })
     fx.chunk("arcade", art.shell_top, e.x, e.y - 2, { vx = away - 0.7, vy = -2.2, spin = -9, life = 34 })
@@ -71,10 +111,36 @@ return function(draw, fx, art)
   -- only, show nothing (a tape is being played under the cover).
   function T.update(p, quiet)
     local l, t, r, b = body(p)
-    for i = 1, #T.eggs do
-      local e = T.eggs[i]
-      if e.alive and e.x + EGG_HALF_W >= l and e.x - EGG_HALF_W <= r and e.y + EGG_HALF_H >= t and e.y - EGG_HALF_H <= b then
-        pop(e, p, quiet)
+    if T.left > 0 then
+      for i = 1, #T.eggs do
+        local e = T.eggs[i]
+        if e.alive and e.x + EGG_HALF_W >= l and e.x - EGG_HALF_W <= r and e.y + EGG_HALF_H >= t and e.y - EGG_HALF_H <= b then
+          pop(e, p.vx, quiet, "body")
+        end
+      end
+      -- the sword in the hand: from the hand to the end of the drawn blade
+      local hx, hy, tx, ty = game.blade(0)
+      if hx then
+        local dx, dy = tx - hx, ty - hy
+        local len = math.sqrt(dx * dx + dy * dy)
+        if len > 0.5 then tx, ty = tx + dx / len * BLADE_BEYOND, ty + dy / len * BLADE_BEYOND end
+        for i = 1, #T.eggs do
+          local e = T.eggs[i]
+          if e.alive and line_hits(e, hx, hy, tx, ty) then pop(e, (p.vx or 0) + (p.facing or 1), quiet, "blade") end
+        end
+      end
+      -- swords in flight: the way each came on this tick, and its front half
+      local loose = game.loose_swords()
+      for k = 1, #loose do
+        local s = loose[k]
+        local speed = math.sqrt(s.vx * s.vx + s.vy * s.vy)
+        if speed > FLYING_SPEED then
+          local front_x, front_y = s.x + s.vx / speed * FLYING_AHEAD, s.y + s.vy / speed * FLYING_AHEAD
+          for i = 1, #T.eggs do
+            local e = T.eggs[i]
+            if e.alive and line_hits(e, s.prev_x, s.prev_y, front_x, front_y) then pop(e, s.vx, quiet, "sword") end
+          end
+        end
       end
     end
     local g = T.goal

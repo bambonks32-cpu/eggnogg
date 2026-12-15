@@ -32,7 +32,7 @@ depth protocol, report format): hand it to any agent that continues an area.
 | Slide and momentum | `verified_momentum.md` | run curve (75 ticks to full speed), braking and turning, slide rules and distances, speed sources (none lasts; unarmed running is the fastest sustained movement), pit / step / tunnel costs; open: 1000 px leader run (`lead1.lua` output unread), forced run in duel range, pushes, demos |
 | Thrown swords | `verified_things.md` | complete: throw rule (release 15 ticks after the press), 11 aim vectors, flight, bounces (walls x-0.5), ceilings and windows, kill and block boxes, target tables, 14 passing demos; open list in its section 8 |
 | Pickups and re-arming | `verified_pickups.md` | pickup ranges and timing, catch windows, volley, disarm drops, mine-launched swords; open: races (`p60_race` output unread), player 1, throw-slide loops |
-| Stage hazards | `verified_hazards.md` | mines (fuse 44 ticks, kill 24 px, push 32 px, mine jump window), spikes (kill only on landing or rising into them), spike ball, water, pits, hazards of all five built-in maps; open: thrown sword onto a mine (`h14_throwmine.lua` not run), pushing the opponent into hazards, demos |
+| Stage hazards | `verified_hazards.md` | complete (two sessions): mine timing and blast field, the mine jump as full tables (52 px high, lands up to 91 px out), mine plus wall jumps (5 and 6 tile walls), mines give no ground speed, water and pit gaps (no coyote time over water), every way of arriving on spikes, spike ceilings by clearance, throws that light mines, blast ring-outs, mine chase, the ball geyser of built-in map 2, level-design tables, 11 room and drill designs with measured times, 11 passing demos; open: jump windows over a resting spike ball, balls on ledges, a second boost from a mine in a platform, head bounce across gaps |
 | Spawns and spawn camping | `verified_spawns.md` | complete: respawn timer and placement formula, the seed that picks the spot (for the mod's dummy drills), camping tables against 24 victim behaviours, a spawn-camping manual, room-entry rules, armed respawn limit, round start, 12 passing demos, 8 drill designs with medal numbers; open: mines near a spawn, built-in maps, other window sizes |
 | Aerial combat | `verified_aerial.md` | flat ground, player 0 jumping: air stab, air throw, unarmed air kick (disarms), head bounce and pin, anti-air, air against air; open: walls, ledges, ceilings, landing follow-ups, demos |
 | Action cancel matrix | `verified_cancels.md` | done for about 25 actions, armed and unarmed, flat floor, opponent far, player 0: glide stab, landing stab, slide entries, buffer table; open: situation scripts (stun, hitstop, respawn, duel range, player 1) and the other environments need rerunning |
@@ -71,10 +71,12 @@ fleche 5, wind-up 16); `lab.reset()` does not restore the second random generato
 arena's middle room has a block at x 608 and a step from x 960, use `ENV=flat` for clean
 measurements; never put a hazard in an end room (softlock).
 
-## 2. Catalogue and challenge design (step 2): not started
+## 2. Catalogue and challenge design (step 2): catalogue written, challenge list next
 
-To write: `docs/eggnogg-tech.md` (every verified technique with recipe, window, counter) and
-the challenge list (families: movement sprints, wall climbs, slide courses, throw targets and
+`docs/eggnogg-tech.md` is the technique catalogue: every measured technique with what it
+does, how, its window and a difficulty from 1 to 5, in twelve sections (written from the
+reports' summary tables; the reports hold the full tables). Still to write: the challenge
+list (families: movement sprints, wall climbs, slide courses, throw targets and
 trick shots, duel drills against a scripted dummy, disarm, parry, spawn camping, hazards and
 mine jumps, bot ladder, full-map speedruns). Medal thresholds from a developer time D found by
 scripted runs: roughly 2.65 D, 1.75 D, 1.29 D, D, and a top tier near the scripted optimum.
@@ -112,6 +114,12 @@ What works, each checked in the game:
   players on the room's marks and lets 8 ticks pass, each with its own fixed seed. So a tape
   recorded in one session is the same run in any other (`d7_tape.lua` run twice, the second
   time with `KEEP=1` after playing other rooms first).
+- Eggs pop when the player's body touches them, or the sword in the hand (the line from
+  the hand to the end of the drawn blade, 4.5 px past the point the game kills with), or a
+  sword in flight (the way it came on that tick and 6 px ahead of it). A wall between the
+  sword and the egg stops it. The room hash contains a rules number (`RULES` in
+  `build_map.py`): raise it whenever a rule changes what a tape does, and every stored run
+  is forgotten.
 - Developer runs are found by search, not played by hand (`tools/arcade/solve.py`, the
   search itself is `solve.lua` running inside the game). A room file carries a rough route
   (`route:` lines: "right until col 6, right jump for 2, right until land ..."); the solver
@@ -173,16 +181,17 @@ are in `tools/arcade/tests/`: `d4_slice` (the loop), `d6_ghost` (a ghost changes
 `d8_noise` (sound), `d9_keys`, `d10_pause`, `d11_quit` (real key presses and mouse clicks
 through xdotool: `dev.real()`, `dev.keys(...)`, `dev.wait_frames(n)`, `dev.snap(name)`),
 `d12_start` (a room's first tick after different ways of getting there), `check_dev` (every
-developer run replays; also `tools/arcade/solve.py --check`).
+developer run replays; also `tools/arcade/solve.py --check`), `trace_dev` (a picture of
+every solved room, whole, with the developer run's path, its button presses and what
+popped each egg: `.game/inst/0/shots/trace_<room>.png`).
 Offline: `luajit tools/arcade/test_tape.lua`, `luajit tools/arcade/test_ghost.lua`.
 
-Next, roughly in this order: the technique catalogue and the challenge list (section 2);
+Next, roughly in this order: the challenge list (section 2);
 real rooms, family by family, each with a route so its developer run is found; the
 developer's ghost and a demonstration (the developer tape played live with an input
 display) on the room's card; ghost choice (best, developer, none); a hold-to-leave
-indicator; sounds; the hall with doors per discipline and medals on show; targets a blade
-or a thrown sword can break; dummy drills (with the spawn seed); bots; full-map speedruns;
-tutorial boards.
+indicator; sounds; the hall with doors per discipline and medals on show; dummy drills
+(with the spawn seed); bots; full-map speedruns; tutorial boards.
 
 Design decisions taken so far (not yet shown to the user for confirmation): the rooms in a
 few small companion maps (wings), each chamber sealed in rock; the unused player parked in a

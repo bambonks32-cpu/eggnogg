@@ -62,6 +62,7 @@ GAP = 5                         # solid cells between two chambers (a wide windo
 CLOSETS = (3, 6)                # columns of the two sealed closets in the top left corner (rows 3 and 4)
 SORT_ORDER = 1000000            # the maps come last in the game's own map list
 DEV_MARGIN = 0.04               # the developer medal: this close to the developer's own run
+RULES = 2                       # raise when the mod changes what decides a run (lib/things.lua): runs saved before no longer count
 
 # Lines of a chamber file that do not change how the room plays. Everything else, the
 # drawing and the room's place go into its hash: a saved best run counts only for the
@@ -118,7 +119,7 @@ def read_chamber(path):
 
 def room_hash(ch, place):
     play = ["%s:%s" % (k, v) for k, v in sorted(ch["head"].items()) if k not in NOT_PLAY and not k.startswith("door")]
-    text = "\n".join(play + ["".join(row) for row in ch["grid"]] + ["@%s,%d,%d" % tuple(place[:3])])
+    text = "\n".join(play + ["".join(row) for row in ch["grid"]] + ["@%s,%d,%d" % tuple(place[:3])] + ["rules %d" % RULES])
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
 
 
