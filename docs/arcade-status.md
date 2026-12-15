@@ -71,15 +71,20 @@ fleche 5, wind-up 16); `lab.reset()` does not restore the second random generato
 arena's middle room has a block at x 608 and a step from x 960, use `ENV=flat` for clean
 measurements; never put a hazard in an end room (softlock).
 
-## 2. Catalogue and challenge design (step 2): catalogue written, challenge list next
+## 2. Catalogue and challenge design (step 2): written, to be proven room by room
 
-`docs/eggnogg-tech.md` is the technique catalogue: every measured technique with what it
-does, how, its window and a difficulty from 1 to 5, in twelve sections (written from the
-reports' summary tables; the reports hold the full tables). Still to write: the challenge
-list (families: movement sprints, wall climbs, slide courses, throw targets and
-trick shots, duel drills against a scripted dummy, disarm, parry, spawn camping, hazards and
-mine jumps, bot ladder, full-map speedruns). Medal thresholds from a developer time D found by
-scripted runs: roughly 2.65 D, 1.75 D, 1.29 D, D, and a top tier near the scripted optimum.
+- `docs/eggnogg-tech.md` is the technique catalogue: every measured technique with what it
+  does, how, its window and a difficulty from 1 to 5, in twelve sections (written from the
+  reports' summary tables; the reports hold the full tables).
+- `docs/arcade-challenges.md` is the content design: the rules in one page, how a room
+  teaches (a teacher ghost with its buttons shown, then the run, then the medal), the hall
+  with doors of three rooms each, about sixty rooms in nine wings (FOOTWORK, WALLS, THE
+  RANGE, DANGER, THE SALLE, FISTS, THE CAMP, THE LONG RUN, SPARRING) each with its idea and
+  its tight part, dares, hat-tricks, a cellar for the one-tick rooms, the speedrun
+  categories, a table of which room holds which technique, the feel of every moment, and
+  the order of building. Races only: no score attacks.
+- A room is only accepted when the solver's run uses the technique the room is about
+  (look at its trace picture). Rooms that fail that are redrawn or dropped.
 
 ## 3. The mod (step 3): the core loop works, content and polish to come
 
@@ -186,7 +191,7 @@ every solved room, whole, with the developer run's path, its button presses and 
 popped each egg: `.game/inst/0/shots/trace_<room>.png`).
 Offline: `luajit tools/arcade/test_tape.lua`, `luajit tools/arcade/test_ghost.lua`.
 
-Next, roughly in this order: the challenge list (section 2);
+Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan):
 real rooms, family by family, each with a route so its developer run is found; the
 developer's ghost and a demonstration (the developer tape played live with an input
 display) on the room's card; ghost choice (best, developer, none); a hold-to-leave

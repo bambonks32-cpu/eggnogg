@@ -12,7 +12,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 S = sys.argv[1]
 KEEP_EXT = {".lua", ".py", ".md", ".sh", ".txt", ".json", ".map"}
 SKIP_NAMES = {"dllstrings.txt", "sdl2_strings.txt"}
-SKIP_DIRS = {"hzF"}          # test maps that re-type a room of a built-in map: game data
+SKIP_DIRS = {"hzF", "private"}   # re-typed rooms of built-in maps and dumps of them: game data
 MAX_BYTES = 100 * 1024
 
 
