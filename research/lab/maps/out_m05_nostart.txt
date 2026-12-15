@@ -1,0 +1,33 @@
+# lab ready after 90 ticks, state blob 272648 bytes
+# env nostart
+# start (after countdown): p0 488.00,271.85 f1 room0 | p1 1048.00,271.85 f-1 room0
+# [2.5s] p2 respawn, leader p1 at x=120: 200,256 r0 x10; 216,256 r0 x6; 184,256 r0 x4 | ticks min 120 median 120 max 120
+# [7.0s] p2 respawn, leader p1 at x=400: 488,256 r0 x22; 472,256 r0 x18 | ticks min 120 median 120 max 120
+# [9.2s] p2 respawn, leader p1 at x=760: 728,256 r0 x11; 712,256 r0 x9 | ticks min 120 median 120 max 120
+# [11.3s] p2 respawn, leader p1 at x=1200: 1160,256 r0 x20 | ticks min 120 median 120 max 120
+# [13.5s] p2 respawn, leader p1 at x=1480: 1432,256 r0 x10; 1448,256 r0 x10 | ticks min 120 median 120 max 120
+# [15.3s] p2 respawn, leader p1 in chamber D x=240: 328,256 r0 x10; 312,256 r0 x10 | ticks min 120 median 120 max 120
+# [19.6s] p1 respawn, leader p2 at x=300: 216,256 r0 x23; 232,256 r0 x14; 200,256 r0 x3 | ticks min 120 median 120 max 120
+# [21.9s] p1 respawn, leader p2 at x=760: 808,256 r0 x12; 792,256 r0 x8 | ticks min 120 median 120 max 120
+# [24.0s] p1 respawn, leader p2 at x=1200: 1240,256 r0 x20 | ticks min 120 median 120 max 120
+# [26.0s] p1 respawn, no leader, both killed: 232,256 r0 x20 | ticks min 120 median 120 max 120
+# [28.2s] p2 respawn, no leader, both killed: 296,256 r0 x20 | ticks min 120 median 120 max 120
+# leader entered small: room=1 p2=dead
+# p2 after 1200 ticks in never-room: not back; dead
+# leader in shaft: p2 back 1608.0,431.9 r2 after 1
+# p2 state while leader idles in small: dead room 0
+# p2 back in big before leader leaves: armed/st0/air x=440.0 leader=0
+E 1 p0 st 1>0 | p0 gnd 1>0
+E 2 p0 gnd 0>1 | p1 st 0>1 | p1 gnd 0>1
+E 10 p1 inv 1>0
+E 38 p0 gnd 1>0
+E 39 p0 room 0>1 | thing- s3 ty2 | thing- s4 ty3 | thing- s5 ty2 | game aroom 0>1
+E 41 p0 gnd 0>1
+# leader entered small with p2 alive: p0 room=1 p2=armed/st1 x=1400.0 y=271.9 room=0
+# 300 ticks later: p2=armed/st1 x=1400.0 y=271.9 room=0
+# p2 placed alive in small: armed/st1 room=1
+# p2 killed inside small: not back; dead
+# p2 placed alive in small: dead room=1
+# p2 killed inside small: not back; dead
+# leader walked back left: p0 x=1544.0 room=1; p2 not back
+## DONE

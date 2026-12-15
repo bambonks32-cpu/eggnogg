@@ -28,6 +28,8 @@ under "Not tested yet" was not.
 | Respawn hop | vy -2 at appearance | hold up | held on appearance tick | 1 | 3/1 | confirmed |
 | Respawn throw stance | state 4 from tick +1 | hold attack | held on appearance tick | 1 | ? | partly (outcome not measured) |
 | Spawn on wall/platform tops | appears on any top surface in the column | - | - | - | 3/2 | confirmed (walls, shafts, ceilings) |
+| Hazard funnel | spawn slides to the first safe floor after a pit/hazard: one exact spot | stand just before a pit or hazard | 100% one column | 2 | 5/2 | confirmed (placement only) |
+| Spike-ball spawn kill | spawn beside a spike ball dies when its invulnerability ends | leader x=988 in ENV hazards | 48/48 | 2 | 4/1 | confirmed, one spot |
 | Spawn camping setups | - | - | - | - | - | **not tested yet** (s06 written) |
 | Room entry respawn | - | - | - | - | - | **not tested yet** (s07 written) |
 | Armed limit | - | - | - | - | - | **not tested yet** (s08 written) |
@@ -61,7 +63,9 @@ under "Not tested yet" was not.
 - walls: spawns on top of 1-, 2-, 3-, 4- and 6-high walls (y = top - 16); on the 6-high wall the head starts inside the ceiling rows and the player ends standing on the wall top in a 1-tile gap. No column is skipped, nobody died, nobody stuck.
 - shafts: spawns either on top of the 1-tile pillars (y 32 -> stands at 48 under the ceiling) or at the shaft floor (inside the shaft). No skip.
 - ceilings: columns with a ceiling block: top of the block or the tunnel floor beneath, about 50/50 (spawn inside a 1-tile tunnel happens). Platform columns likewise.
-- ledges, pits, hazards: **runs did not finish before the stop** (outputs `s04_geo@ledges.txt` etc. may be partial or absent). Code reading says only solid tiles of type 2 with a free tile above count, columns failing that are skipped toward a direction, and columns within 1 of the opponent are skipped; not measured.
+- ledges and pits (finished after the stop notice; P0 leader rows read): **pit columns are never used.** When the target column is over a pit, the search moves forward (in the leader's goal direction) to the first floor column after the pit: e.g. in `pits` every leader x from 828 to 892 sends 48/48 spawns to x=984, the first floor tile after the 6-wide pit. In `ledges` leader x 588-636 sends all spawns to x=728 (past the 5-wide pit). Nobody ever spawned over a pit or fell in. Stepped ground: spawns sit 16 px above each step (y 112/96/80/64).
+- hazards: mine, spike and water columns are skipped the same way (spawns cluster at x=680, 744 and 968, the floor columns after the hazards). **Exception: the column beside the spike ball (`K`, x~1016): leader at x=988 sent 48/48 spawns to x=1016 and all 48 victims died right after their invulnerability ended** (death recorded on the first tick of the watch, which starts once the victim has landed and its 15 invulnerable ticks are over). A spike ball next to a floor tile is a guaranteed spawn kill. When the leader stood in the water (y 159.9, x 924-956) all spawns went to x=824, about 100-130 px behind it; this case is not understood yet (the leader may have been dead or sinking).
+- Practical rule: **you cannot make the opponent appear over a pit, water, spikes or a mine; the spawn slides forward to the next safe floor.** Standing just before a hazard field therefore makes the spawn spot fully predictable (one column, 100%). That is the best camping setup found so far (exact spot, no randomness), not yet tested with attacks.
 
 ### Victim input at the appearance tick (F; held from death, pressed on the tick, or pressed 1 tick before: all identical)
 - none / down / up+down: vy +2.0, lands +7 in stance (state 1).
@@ -90,4 +94,4 @@ under "Not tested yet" was not.
 
 ## Coverage
 - Placement rule: leader x swept every 4 px over the whole room (predecessor) and every 8 px in 3 ENVs; 200-1000 seeds per point at key spots; leader air/facing/velocity tested at one x. Kill methods: lab.kill, stab, throw. Victim inputs: 15 combinations x 3 press timings, one seed.
-- Not covered: pits, ledges, hazards, water, mines (runs unfinished); real double KOs; built-in maps.
+- Pits, ledges and hazards: P0-leader rows read, P1-leader rows not yet analysed. Not covered: real double KOs, built-in maps.

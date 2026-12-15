@@ -1,0 +1,288 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# jump from x=855.1
+# M pit_runjump | baseline: j1-53 X154-87
+# T pit_runjump tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T pit_runjump 1   t2   t2   t2   t2   .    .    t2   s37  l1   .    r37  .    r37  s37  l1   t2   t2   t2   l1   l1   l1   .    l1   s1   
+# T pit_runjump 2   t2   t2   t2   t2   .    .    t2   s37  s37  .    r37  .    r37  s37  s37  t2   t2   t2   t2   g2   r37  .    s37  s37  
+# T pit_runjump 3   t3   t3   t3   t3   .    .    t3   s37  s37  .    r37  .    r37  s37  s37  t3   t3   t3   t3   g3   r37  .    s37  s37  
+# T pit_runjump 4   t4   t4   t4   t4   .    .    t4   s37  s37  .    r37  .    r37  s37  s37  t4   t4   t4   t4   g4   r37  .    s37  s37  
+# T pit_runjump 5   t5   t5   t5   t5   .    .    t5   s37  s37  .    r37  .    r37  s37  s37  t5   t5   t5   t5   g5   r37  .    s37  s37  
+# T pit_runjump 6   t6   t6   t6   t6   .    .    t6   s37  s37  .    r37  .    r37  s37  s37  t6   t6   t6   t6   g6   r37  .    s37  s37  
+# T pit_runjump 7   t7   t7   t7   t7   .    .    t7   s37  s37  .    r37  .    r37  s37  s37  t7   t7   t7   t7   g7   r37  .    s37  s37  
+# T pit_runjump 8   t8   t8   t8   t8   .    .    t8   s37  s37  .    r37  .    r37  s37  s37  t8   t8   t8   t8   g8   r37  .    s37  s37  
+# T pit_runjump 9   t9   t9   t9   t9   .    .    t9   s37  s37  .    r37  .    r37  s37  s37  t9   t9   t9   t9   g9   r37  .    s37  s37  
+# T pit_runjump 10  t10  t10  t10  t10  .    .    t10  v10  v10  .    r37  .    r37  v10  v10  t10  t10  t10  t10  g10  r37  .    v10  v10  
+# T pit_runjump 11  t11  t11  t11  t11  .    .    t11  v11  v11  .    r37  .    r37  v11  v11  t11  t11  t11  t11  g11  r37  .    v11  v11  
+# T pit_runjump 12  t12  t12  t12  t12  .    .    t12  v12  v12  .    r37  .    r37  v12  v12  t12  t12  t12  t12  g12  r37  .    v12  v12  
+# T pit_runjump 13  t13  t13  t13  t13  .    .    t13  v13  v13  .    r37  .    r37  v13  v13  t13  t13  t13  t13  g13  r37  .    v13  v13  
+# T pit_runjump 14  t14  t14  t14  t14  .    .    t14  X53  X53  .    r37  .    r37  X53  X53  t14  t14  t14  t14  g14  r37  .    X53  X53  
+# T pit_runjump 15  t15  t15  t15  t15  .    .    t15  X53  X53  .    r37  .    r37  X53  X53  t15  t15  t15  t15  g15  r37  .    X53  X53  
+# T pit_runjump 16  t16  t16  t16  t16  .    .    t16  X53  X53  .    r37  .    r37  X53  X53  t16  t16  t16  t16  g16  r37  .    X53  X53  
+# T pit_runjump 17  t17  t17  t17  t17  .    .    t17  X53  X53  .    r37  .    r37  X53  X53  t17  t17  t17  t17  g17  r37  .    X53  X53  
+# T pit_runjump 18  t18  t18  t18  t18  .    .    t18  X53  X53  .    r37  .    r37  X53  X53  t18  t18  t18  t18  g18  r37  .    X53  X53  
+# T pit_runjump 19  t19  t19  t19  t19  .    .    t19  X53  X53  .    r37  .    r37  X53  X53  t19  t19  t19  t19  g19  r37  .    X53  X53  
+# T pit_runjump 20  t20  t20  t20  t20  .    .    t20  X53  X53  .    r37  .    r37  X53  X53  t20  t20  t20  t20  g20  r37  .    X53  X53  
+# T pit_runjump 21  t21  t21  t21  t21  .    .    t21  X53  X53  .    J40  .    J40  X53  X53  t21  t21  t21  t21  g21  J40  .    X53  X53  
+# T pit_runjump 22  t22  t22  t22  t22  .    .    t22  X53  X53  .    J43  .    J43  X53  X53  t22  t22  t22  t22  g22  J43  .    X53  X53  
+# T pit_runjump 23  t23  t23  t23  t23  .    .    t23  X53  X53  .    J45  .    J45  X53  X53  t23  t23  t23  t23  g23  J45  .    X53  X53  
+# T pit_runjump 24  t24  t24  t24  t24  .    .    t24  X53  X53  .    J48  .    J48  X53  X53  t24  t24  t24  t24  g24  J48  .    X53  X53  
+# T pit_runjump 25  t25  t25  t25  t25  .    .    t25  X53  X53  .    J51  .    J51  X53  X53  t25  t25  t25  t25  g25  J51  .    X53  X53  
+# T pit_runjump 26  t26  t26  t26  t26  .    .    t26  X53  X53  .    J53  .    J53  X53  X53  t26  t26  t26  t26  g26  J53  .    X53  X53  
+# T pit_runjump 27  t27  t27  t27  t27  .    .    t27  X53  X53  .    v27  .    v27  X53  X53  t27  t27  t27  t27  g27  v27  .    X53  X53  
+# T pit_runjump 28  t28  t28  t28  t28  .    .    t28  X53  X53  .    X53  .    X53  X53  X53  t28  t28  t28  t28  g28  X53  .    X53  X53  
+# T pit_runjump 29  t29  t29  t29  t29  .    .    t29  X53  X53  .    X53  .    X53  X53  X53  t29  t29  t29  t29  g29  X53  .    X53  X53  
+# T pit_runjump 30  t30  t30  t30  t30  .    .    t30  X53  X53  .    X53  .    X53  X53  X53  t30  t30  t30  t30  g30  X53  .    X53  X53  
+# T pit_runjump 31  t31  t31  t31  t31  .    .    t31  X53  X53  .    X53  .    X53  X53  X53  t31  t31  t31  t31  g31  X53  .    X53  X53  
+# T pit_runjump 32  t32  t32  t32  t32  .    .    t32  X53  X53  .    X53  .    X53  X53  X53  t32  t32  t32  t32  g32  X53  .    X53  X53  
+# T pit_runjump 33  t33  t33  t33  t33  .    .    t33  X53  X53  .    X53  .    X53  X53  X53  t33  t33  t33  t33  g33  X53  .    X53  X53  
+# T pit_runjump 34  t34  t34  t34  t34  .    .    t34  X53  X53  .    X53  .    X53  X53  X53  t34  t34  t34  t34  g34  X53  .    X53  X53  
+# T pit_runjump 35  t35  t35  t35  t35  .    .    t35  X53  X53  .    X53  .    X53  X53  X53  t35  t35  t35  t35  g35  X53  .    X53  X53  
+# T pit_runjump 36  t36  t36  t36  t36  .    .    t36  X53  X53  .    X53  .    X53  X53  X53  t36  t36  t36  t36  g36  X53  .    X53  X53  
+# T pit_runjump 37  t37  t37  t37  t37  .    .    t37  X53  X53  .    X53  .    X53  X53  X53  t37  t37  t37  t37  g37  X53  .    X53  X53  
+# T pit_runjump 38  t38  t38  t38  t38  .    .    t38  X53  X53  .    X53  .    X53  X53  X53  t38  t38  t38  t38  g38  X53  .    X53  X53  
+# T pit_runjump 39  t39  t39  t39  t39  .    .    t39  X53  X53  .    X53  .    X53  X53  X53  t39  t39  t39  t39  g39  X53  .    X53  X53  
+# T pit_runjump 40  t40  t40  t40  t40  .    .    t40  X53  X53  .    X53  .    X53  X53  X53  t40  t40  t40  t40  g40  X53  .    X53  X53  
+# T pit_runjump 41  t41  t41  t41  t41  .    .    t41  X53  X53  .    X53  .    X53  X53  X53  t41  t41  t41  t41  g41  X53  .    X53  X53  
+# T pit_runjump 42  t42  t42  t42  t42  .    .    t42  X53  X53  .    X53  .    X53  X53  X53  t42  t42  t42  t42  g42  X53  .    X53  X53  
+# T pit_runjump 43  t43  t43  t43  t43  .    .    t43  v43  v43  .    X53  .    X53  v43  v43  t43  t43  t43  t43  g43  X53  .    v43  v43  
+# T pit_runjump 44  t44  t44  t44  t44  .    .    t44  v44  v44  .    v44  .    v44  v44  v44  t44  t44  t44  t44  g44  v44  .    v44  v44  
+# T pit_runjump 45  t45  t45  t45  t45  .    .    t45  v45  v45  .    v45  .    v45  v45  v45  t45  t45  t45  t45  g45  v45  .    v45  v45  
+# K pit_runjump a1: 1-2:t@2[t>b>j>r] 3-45:t+0[t>b>j>r>j]
+# K pit_runjump a3: 1-2:t@2[t>b>j>r] 3-45:t+0[t>b>j>r>j]
+# K pit_runjump a8: 1-2:t@2[t>b>j>r] 3-45:t+0[t>b>j>r]
+# K pit_runjump a20: 1-2:t@2[t>j>r] 3-45:t+0[t>j>r]
+# K pit_runjump j1: 1-45:.
+# K pit_runjump j10: 1-45:.
+# K pit_runjump ja: 1-2:t@2[t>b>j>r] 3-45:t+0[t>b>j>r>j]
+# K pit_runjump u: 1-9:s@37 10-13:v+0 14-42:X@53 43-45:v+0
+# K pit_runjump d: 1-1:l@1[l>j>X] 2-9:s@37 10-13:v+0 14-42:X@53 43-45:v+0
+# K pit_runjump f: 1-45:.
+# K pit_runjump b: 1-20:r@37 21-21:J@40 22-22:J@43 23-23:J@45 24-24:J@48 25-25:J@51 26-26:J@53[j>X] 27-27:v@27 28-43:X@53 44-45:v+0
+# K pit_runjump fj: 1-45:.
+# K pit_runjump bj: 1-20:r@37 21-21:J@40 22-22:J@43 23-23:J@45 24-24:J@48 25-25:J@51 26-26:J@53[j>X] 27-27:v@27 28-43:X@53 44-45:v+0
+# K pit_runjump uj: 1-9:s@37 10-13:v+0 14-42:X@53 43-45:v+0
+# K pit_runjump dj: 1-1:l@1[l>j>X] 2-9:s@37 10-13:v+0 14-42:X@53 43-45:v+0
+# K pit_runjump fa: 1-2:t@2[t>b>j>r] 3-45:t+0[t>b>j>r>j]
+# K pit_runjump ba: 1-2:t@2[t>b>j>r] 3-45:t+0[t>b>j>r]
+# K pit_runjump ua: 1-2:t@2[t>b>j>s] 3-45:t+0[t>b>j>s]
+# K pit_runjump da: 1-1:l@1[l>j>X] 2-45:t+0[t>b>j>s]
+# K pit_runjump fdj: 1-1:l@1[l>j] 2-45:g+0
+# K pit_runjump bdj: 1-1:l@1[l>j] 2-20:r@37 21-21:J@40[j>X] 22-22:J@43[j>X] 23-23:J@45[j>X] 24-24:J@48[j>X] 25-25:J@51[j>X] 26-26:J@53[j>X] 27-27:v@27 28-43:X@53 44-45:v+0
+# K pit_runjump lr: 1-45:.
+# K pit_runjump ud: 1-1:l@1[l>j>X] 2-9:s@37 10-13:v+0 14-42:X@53 43-45:v+0
+# K pit_runjump rel: 1-1:s@1 2-9:s@37 10-13:v+0 14-42:X@53 43-45:v+0
+# M pit_falloff | baseline: r1-18 j19-44 X145-87
+# T pit_falloff tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T pit_falloff 1   t1   t1   t1   t1   j1   j1   j1   s1   s1   .    r19  j1   j1   j1   l1   t1   t1   b1   b1   l1   l1   .    s1   s1   
+# T pit_falloff 2   t2   t2   t2   t2   j2   j2   j2   s2   s2   .    r19  j2   j2   j2   l2   t2   t2   b2   b2   l2   l2   .    s2   s2   
+# T pit_falloff 3   t3   t3   t3   t3   j3   j3   j3   s3   s3   .    r19  j3   j3   j3   l3   t3   t3   b3   b3   l3   l3   .    s3   s3   
+# T pit_falloff 4   t4   t4   t4   t4   j4   j4   j4   s4   s4   .    r19  j4   j4   j4   l4   t4   t4   b4   b4   l4   l4   .    s4   s4   
+# T pit_falloff 5   t5   t5   t5   t5   j5   j5   j5   s5   s5   .    r19  j5   j5   j5   l5   t5   t5   b5   b5   l5   l5   .    s5   s5   
+# T pit_falloff 6   t6   t6   t6   t6   j6   j6   j6   s6   s6   .    r19  j6   j6   j6   l6   t6   t6   b6   b6   l6   l6   .    s6   s6   
+# T pit_falloff 7   t7   t7   t7   t7   j7   j7   j7   s7   s7   .    r19  j7   j7   j7   l7   t7   t7   b7   b7   l7   l7   .    s7   s7   
+# T pit_falloff 8   t8   t8   t8   t8   j8   j8   j8   s8   s8   .    r19  j8   j8   j8   l8   t8   t8   b8   b8   l8   l8   .    s8   s8   
+# T pit_falloff 9   t9   t9   t9   t9   j9   j9   j9   s9   s9   .    r19  j9   j9   j9   l9   t9   t9   b9   b9   l9   l9   .    s9   s9   
+# T pit_falloff 10  t10  t10  t10  t10  j10  j10  j10  s10  s10  .    r19  j10  j10  j10  l10  t10  t10  b10  b10  l10  l10  .    s10  s10  
+# T pit_falloff 11  t11  t11  t11  t11  j11  j11  j11  s11  s11  .    r19  j11  j11  j11  l11  t11  t11  b11  b11  l11  l11  .    s11  s11  
+# T pit_falloff 12  t12  t12  t12  t12  j12  j12  j12  s12  s12  .    r19  j12  j12  j12  l12  t12  t12  b12  b12  l12  l12  .    s12  s12  
+# T pit_falloff 13  t13  t13  t13  t13  j13  j13  j13  s13  s13  .    r19  j13  j13  j13  l13  t13  t13  b13  b13  l13  l13  .    s13  s13  
+# T pit_falloff 14  t14  t14  t14  t14  j14  j14  j14  s14  s14  .    r19  j14  j14  j14  l14  t14  t14  b14  b14  l14  l14  .    s14  s14  
+# T pit_falloff 15  t15  t15  t15  t15  j15  j15  j15  s15  s15  .    r19  j15  j15  j15  l15  t15  t15  b15  b15  l15  l15  .    s15  s15  
+# T pit_falloff 16  t16  t16  t16  t16  j16  j16  j16  s16  s16  .    r19  j16  j16  j16  l16  t16  t16  b16  b16  l16  l16  .    s16  s16  
+# T pit_falloff 17  t17  t17  t17  t17  j17  j17  j17  s17  s17  .    r19  j17  j17  j17  l17  t17  t17  b17  b17  l17  l17  .    s17  s17  
+# T pit_falloff 18  t18  t18  t18  t18  j18  j18  j18  s18  s18  .    J33  j18  j18  j18  l18  t18  t18  b18  b18  l18  l18  .    s18  s18  
+# T pit_falloff 19  t25  t25  t25  t25  j45  j45  t20  X44  X44  .    J36  j45  j45  j45  j45  t25  t25  t25  t25  j45  j45  .    X44  X44  
+# T pit_falloff 20  t25  t25  t25  t25  j45  j45  t21  X44  X44  .    J39  j45  j45  j45  j45  t25  t25  t25  t25  j45  j45  .    X44  X44  
+# T pit_falloff 21  t25  t25  t25  t25  j45  j45  t22  X44  X44  .    J41  j45  j45  j45  j45  t25  t25  t25  t25  j45  j45  .    X44  X44  
+# T pit_falloff 22  t25  t25  t25  t25  j45  j45  t23  X44  X44  .    J43  j45  j45  j45  j45  t25  t25  t25  t25  j45  j45  .    X44  X44  
+# T pit_falloff 23  t25  t25  t25  t25  j45  j45  t24  X44  X44  .    X44  j45  j45  j45  j45  t25  t25  t25  t25  j45  j45  .    X44  X44  
+# T pit_falloff 24  t25  t25  t25  t25  j45  j45  t25  X44  X44  .    X44  j45  j45  j45  j45  t25  t25  t25  t25  j45  j45  .    X44  X44  
+# T pit_falloff 25  t25  t25  t25  t25  .    .    t25  X44  X44  .    X44  .    X44  X44  X44  t25  t25  t25  t25  g25  X44  .    X44  X44  
+# T pit_falloff 26  t26  t26  t26  t26  .    .    t26  X44  X44  .    X44  .    X44  X44  X44  t26  t26  t26  t26  g26  X44  .    X44  X44  
+# T pit_falloff 27  t27  t27  t27  t27  .    .    t27  X44  X44  .    X44  .    X44  X44  X44  t27  t27  t27  t27  g27  X44  .    X44  X44  
+# T pit_falloff 28  t28  t28  t28  t28  .    .    t28  X44  X44  .    X44  .    X44  X44  X44  t28  t28  t28  t28  g28  X44  .    X44  X44  
+# T pit_falloff 29  t29  t29  t29  t29  .    .    t29  X44  X44  .    X44  .    X44  X44  X44  t29  t29  t29  t29  g29  X44  .    X44  X44  
+# T pit_falloff 30  t30  t30  t30  t30  .    .    t30  X44  X44  .    X44  .    X44  X44  X44  t30  t30  t30  t30  g30  X44  .    X44  X44  
+# T pit_falloff 31  t31  t31  t31  t31  .    .    t31  X44  X44  .    X44  .    X44  X44  X44  t31  t31  t31  t31  g31  X44  .    X44  X44  
+# T pit_falloff 32  t32  t32  t32  t32  .    .    t32  X44  X44  .    X44  .    X44  X44  X44  t32  t32  t32  t32  g32  X44  .    X44  X44  
+# T pit_falloff 33  t33  t33  t33  t33  .    .    t33  X44  X44  .    X44  .    X44  X44  X44  t33  t33  t33  t33  g33  X44  .    X44  X44  
+# T pit_falloff 34  t34  t34  t34  t34  .    .    t34  X44  X44  .    X44  .    X44  X44  X44  t34  t34  t34  t34  g34  X44  .    X44  X44  
+# T pit_falloff 35  t35  t35  t35  t35  .    .    t35  X44  X44  .    X44  .    X44  X44  X44  t35  t35  t35  t35  g35  X44  .    X44  X44  
+# T pit_falloff 36  t36  t36  t36  t36  .    .    t36  X44  X44  .    X44  .    X44  X44  X44  t36  t36  t36  t36  g36  X44  .    X44  X44  
+# T pit_falloff 37  t37  t37  t37  t37  .    .    t37  X44  X44  .    X44  .    X44  X44  X44  t37  t37  t37  t37  g37  X44  .    X44  X44  
+# T pit_falloff 38  t38  t38  t38  t38  .    .    t38  X44  X44  .    X44  .    X44  X44  X44  t38  t38  t38  t38  g38  X44  .    X44  X44  
+# T pit_falloff 39  t39  t39  t39  t39  .    .    t39  X44  X44  .    X44  .    X44  X44  X44  t39  t39  t39  t39  g39  X44  .    X44  X44  
+# T pit_falloff 40  t40  t40  t40  t40  .    .    t40  X44  X44  .    X44  .    X44  X44  X44  t40  t40  t40  t40  g40  X44  .    X44  X44  
+# T pit_falloff 41  t41  t41  t41  t41  .    .    t41  v41  v41  .    X44  .    X44  v41  v41  t41  t41  t41  t41  g41  X44  .    v41  v41  
+# T pit_falloff 42  t42  t42  t42  t42  .    .    t42  v42  v42  .    v42  .    v42  v42  v42  t42  t42  t42  t42  g42  v42  .    v42  v42  
+# T pit_falloff 43  t43  t43  t43  t43  .    .    t43  v43  v43  .    v43  .    v43  v43  v43  t43  t43  t43  t43  g43  v43  .    v43  v43  
+# T pit_falloff 44  t44  t44  t44  t44  .    .    t44  v44  v44  .    v44  .    v44  v44  v44  t44  t44  t44  t44  g44  v44  .    v44  v44  
+# T pit_falloff 45  .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    
+# K pit_falloff a1: 1-18:t+0[t>b>j>X] 19-25:t@25[t>b>X] 26-44:t+0[t>b>X] 45-45:.
+# K pit_falloff a3: 1-18:t+0[t>b>j>X] 19-25:t@25[t>b>X] 26-44:t+0[t>b>X] 45-45:.
+# K pit_falloff a8: 1-18:t+0[t>b>j] 19-25:t@25[t>b>X] 26-44:t+0[t>b>X] 45-45:.
+# K pit_falloff a20: 1-18:t+0[t>r] 19-25:t@25[t>b>X] 26-44:t+0[t>X] 45-45:.
+# K pit_falloff j1: 1-18:j+0 19-24:j@45 25-45:.
+# K pit_falloff j10: 1-18:j+0 19-24:j@45 25-45:.
+# K pit_falloff ja: 1-18:j+0[j>t>b>j>r] 19-24:t+1[t>b>j] 25-44:t+0[t>b>X] 45-45:.
+# K pit_falloff u: 1-18:s+0 19-40:X@44 41-44:v+0 45-45:.
+# K pit_falloff d: 1-18:s+0 19-40:X@44 41-44:v+0 45-45:.
+# K pit_falloff f: 1-45:.
+# K pit_falloff b: 1-17:r@19 18-18:J@33 19-19:J@36 20-20:J@39 21-21:J@41 22-22:J@43[j>X] 23-41:X@44 42-44:v+0 45-45:.
+# K pit_falloff fj: 1-18:j+0 19-24:j@45 25-45:.
+# K pit_falloff bj: 1-18:j+0[j>r] 19-24:j@45[j>r] 25-41:X@44 42-44:v+0 45-45:.
+# K pit_falloff uj: 1-18:j+0[j>s] 19-24:j@45 25-40:X@44 41-44:v+0 45-45:.
+# K pit_falloff dj: 1-18:l+0 19-24:j@45 25-40:X@44 41-44:v+0 45-45:.
+# K pit_falloff fa: 1-18:t+0[t>b>j>X] 19-25:t@25[t>b>X] 26-44:t+0[t>b>X] 45-45:.
+# K pit_falloff ba: 1-18:t+0[t>b>s>r] 19-25:t@25[t>b>X] 26-44:t+0[t>b>X] 45-45:.
+# K pit_falloff ua: 1-18:b+0[b>s] 19-25:t@25[t>b>X] 26-44:t+0[t>b>X] 45-45:.
+# K pit_falloff da: 1-18:b+0[b>s] 19-25:t@25[t>b>X] 26-44:t+0[t>b>X] 45-45:.
+# K pit_falloff fdj: 1-18:l+0 19-24:j@45 25-44:g+0 45-45:.
+# K pit_falloff bdj: 1-18:l+0 19-24:j@45[j>r] 25-41:X@44 42-44:v+0 45-45:.
+# K pit_falloff lr: 1-45:.
+# K pit_falloff ud: 1-18:s+0 19-40:X@44 41-44:v+0 45-45:.
+# K pit_falloff rel: 1-18:s+0 19-40:X@44 41-44:v+0 45-45:.
+# jump from x=866.1
+# M U_pit_runjump | baseline: j1-53 X154-87
+# T U_pit_runjump tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T U_pit_runjump 1   k2   k2   k2   k2   .    .    k2   s37  l1   .    r37  .    r37  s37  l1   k2   k2   k2   l1   l1   l1   .    l1   s1   
+# T U_pit_runjump 2   k2   k2   k2   k2   .    .    k2   s37  s37  .    r37  .    r37  s37  s37  k2   k2   k2   k2   g2   r37  .    s37  s37  
+# T U_pit_runjump 3   k3   k3   k3   k3   .    .    k3   v3   v3   .    r37  .    r37  v3   v3   k3   k3   k3   k3   g3   r37  .    v3   v3   
+# T U_pit_runjump 4   k4   k4   k4   k4   .    .    k4   v4   v4   .    r37  .    r37  v4   v4   k4   k4   k4   k4   g4   r37  .    v4   v4   
+# T U_pit_runjump 5   k5   k5   k5   k5   .    .    k5   v5   v5   .    r37  .    r37  v5   v5   k5   k5   k5   k5   g5   r37  .    v5   v5   
+# T U_pit_runjump 6   k6   k6   k6   k6   .    .    k6   v6   v6   .    r37  .    r37  v6   v6   k6   k6   k6   k6   g6   r37  .    v6   v6   
+# T U_pit_runjump 7   k7   k7   k7   k7   .    .    k7   v7   v7   .    r37  .    r37  v7   v7   k7   k7   k7   k7   g7   r37  .    v7   v7   
+# T U_pit_runjump 8   k8   k8   k8   k8   .    .    k8   v8   v8   .    r37  .    r37  v8   v8   k8   k8   k8   k8   g8   r37  .    v8   v8   
+# T U_pit_runjump 9   k9   k9   k9   k9   .    .    k9   v9   v9   .    r37  .    r37  v9   v9   k9   k9   k9   k9   g9   r37  .    v9   v9   
+# T U_pit_runjump 10  k10  k10  k10  k10  .    .    k10  v10  v10  .    r37  .    r37  v10  v10  k10  k10  k10  k10  g10  r37  .    v10  v10  
+# T U_pit_runjump 11  k11  k11  k11  k11  .    .    k11  v11  v11  .    r37  .    r37  v11  v11  k11  k11  k11  k11  g11  r37  .    v11  v11  
+# T U_pit_runjump 12  k12  k12  k12  k12  .    .    k12  v12  v12  .    r37  .    r37  v12  v12  k12  k12  k12  k12  g12  r37  .    v12  v12  
+# T U_pit_runjump 13  k13  k13  k13  k13  .    .    k13  X52  X52  .    r37  .    r37  X52  X52  k13  k13  k13  k13  g13  r37  .    X52  X52  
+# T U_pit_runjump 14  k14  k14  k14  k14  .    .    k14  X52  X52  .    r37  .    r37  X52  X52  k14  k14  k14  k14  g14  r37  .    X52  X52  
+# T U_pit_runjump 15  k15  k15  k15  k15  .    .    k15  X52  X52  .    r37  .    r37  X52  X52  k15  k15  k15  k15  g15  r37  .    X52  X52  
+# T U_pit_runjump 16  k16  k16  k16  k16  .    .    k16  X52  X52  .    J39  .    J39  X52  X52  k16  k16  k16  k16  g16  J39  .    X52  X52  
+# T U_pit_runjump 17  k17  k17  k17  k17  .    .    k17  X52  X52  .    J41  .    J41  X52  X52  k17  k17  k17  k17  g17  J41  .    X52  X52  
+# T U_pit_runjump 18  k18  k18  k18  k18  .    .    k18  X52  X52  .    J43  .    J43  X52  X52  k18  k18  k18  k18  g18  J43  .    X52  X52  
+# T U_pit_runjump 19  k19  k19  k19  k19  .    .    k19  X52  X52  .    J46  .    J46  X52  X52  k19  k19  k19  k19  g19  J46  .    X52  X52  
+# T U_pit_runjump 20  k20  k20  k20  k20  .    .    k20  X52  X52  .    J48  .    J48  X52  X52  k20  k20  k20  k20  g20  J48  .    X52  X52  
+# T U_pit_runjump 21  k21  k21  k21  k21  .    .    k21  X52  X52  .    J51  .    J51  X52  X52  k21  k21  k21  k21  g21  J51  .    X52  X52  
+# T U_pit_runjump 22  k22  k22  k22  k22  .    .    k22  X52  X52  .    X53  .    X53  X52  X52  k22  k22  k22  k22  g22  X53  .    X52  X52  
+# T U_pit_runjump 23  k23  k23  k23  k23  .    .    k23  X52  X52  .    X53  .    X53  X52  X52  k23  k23  k23  k23  g23  X53  .    X52  X52  
+# T U_pit_runjump 24  k24  k24  k24  k24  .    .    k24  X52  X52  .    X53  .    X53  X52  X52  k24  k24  k24  k24  g24  X53  .    X52  X52  
+# T U_pit_runjump 25  k25  k25  k25  k25  .    .    k25  X52  X52  .    X53  .    X53  X52  X52  k25  k25  k25  k25  g25  X53  .    X52  X52  
+# T U_pit_runjump 26  k26  k26  k26  k26  .    .    k26  X52  X52  .    X53  .    X53  X52  X52  k26  k26  k26  k26  g26  X53  .    X52  X52  
+# T U_pit_runjump 27  k27  k27  k27  k27  .    .    k27  X52  X52  .    X53  .    X53  X52  X52  k27  k27  k27  k27  g27  X53  .    X52  X52  
+# T U_pit_runjump 28  k28  k28  k28  k28  .    .    k28  X52  X52  .    X53  .    X53  X52  X52  k28  k28  k28  k28  g28  X53  .    X52  X52  
+# T U_pit_runjump 29  k29  k29  k29  k29  .    .    k29  X52  X52  .    X53  .    X53  X52  X52  k29  k29  k29  k29  g29  X53  .    X52  X52  
+# T U_pit_runjump 30  k30  k30  k30  k30  .    .    k30  X52  X52  .    X53  .    X53  X52  X52  k30  k30  k30  k30  g30  X53  .    X52  X52  
+# T U_pit_runjump 31  k31  k31  k31  k31  .    .    k31  X52  X52  .    X53  .    X53  X52  X52  k31  k31  k31  k31  g31  X53  .    X52  X52  
+# T U_pit_runjump 32  k32  k32  k32  k32  .    .    k32  X52  X52  .    X53  .    X53  X52  X52  k32  k32  k32  k32  g32  X53  .    X52  X52  
+# T U_pit_runjump 33  k33  k33  k33  k33  .    .    k33  X52  X52  .    X53  .    X53  X52  X52  k33  k33  k33  k33  g33  X53  .    X52  X52  
+# T U_pit_runjump 34  k34  k34  k34  k34  .    .    k34  X52  X52  .    X53  .    X53  X52  X52  k34  k34  k34  k34  g34  X53  .    X52  X52  
+# T U_pit_runjump 35  k35  k35  k35  k35  .    .    k35  X52  X52  .    X53  .    X53  X52  X52  k35  k35  k35  k35  g35  X53  .    X52  X52  
+# T U_pit_runjump 36  k36  k36  k36  k36  .    .    k36  X52  X52  .    X52  .    X52  X52  X52  k36  k36  k36  k36  g36  X52  .    X52  X52  
+# T U_pit_runjump 37  k37  k37  k37  k37  .    .    k37  X53  X53  .    X52  .    X52  X53  X53  k37  k37  k37  k37  g37  X52  .    X53  X53  
+# T U_pit_runjump 38  k38  k38  k38  k38  .    .    k38  X53  X53  .    X53  .    X53  X53  X53  k38  k38  k38  k38  g38  X53  .    X53  X53  
+# T U_pit_runjump 39  k39  k39  k39  k39  .    .    k39  X53  X53  .    X53  .    X53  X53  X53  k39  k39  k39  k39  g39  X53  .    X53  X53  
+# T U_pit_runjump 40  k40  k40  k40  k40  .    .    k40  X53  X53  .    X53  .    X53  X53  X53  k40  k40  k40  k40  g40  X53  .    X53  X53  
+# T U_pit_runjump 41  k41  k41  k41  k41  .    .    k41  X53  X53  .    X53  .    X53  X53  X53  k41  k41  k41  k41  g41  X53  .    X53  X53  
+# T U_pit_runjump 42  k42  k42  k42  k42  .    .    k42  X53  X53  .    X53  .    X53  X53  X53  k42  k42  k42  k42  g42  X53  .    X53  X53  
+# T U_pit_runjump 43  k43  k43  k43  k43  .    .    k43  X53  X53  .    X53  .    X53  X53  X53  k43  k43  k43  k43  g43  X53  .    X53  X53  
+# T U_pit_runjump 44  k44  k44  k44  k44  .    .    k44  X53  X53  .    X53  .    X53  X53  X53  k44  k44  k44  k44  g44  X53  .    X53  X53  
+# T U_pit_runjump 45  k45  k45  k45  k45  .    .    k45  X53  X53  .    X53  .    X53  X53  X53  k45  k45  k45  k45  g45  X53  .    X53  X53  
+# K U_pit_runjump a1: 1-2:k@2 3-45:k+0
+# K U_pit_runjump a3: 1-2:k@2 3-45:k+0
+# K U_pit_runjump a8: 1-2:k@2 3-45:k+0
+# K U_pit_runjump a20: 1-2:k@2 3-45:k+0
+# K U_pit_runjump j1: 1-45:.
+# K U_pit_runjump j10: 1-45:.
+# K U_pit_runjump ja: 1-2:k@2 3-45:k+0
+# K U_pit_runjump u: 1-2:s@37 3-12:v+0 13-36:X@52 37-45:X@53
+# K U_pit_runjump d: 1-1:l@1[l>j>X] 2-2:s@37 3-12:v+0 13-36:X@52 37-45:X@53
+# K U_pit_runjump f: 1-45:.
+# K U_pit_runjump b: 1-15:r@37 16-16:J@39 17-17:J@41 18-18:J@43 19-19:J@46 20-20:J@48 21-21:J@51 22-35:X@53 36-37:X@52 38-45:X@53
+# K U_pit_runjump fj: 1-45:.
+# K U_pit_runjump bj: 1-15:r@37 16-16:J@39 17-17:J@41 18-18:J@43 19-19:J@46 20-20:J@48 21-21:J@51 22-35:X@53 36-37:X@52 38-45:X@53
+# K U_pit_runjump uj: 1-2:s@37 3-12:v+0 13-36:X@52 37-45:X@53
+# K U_pit_runjump dj: 1-1:l@1[l>j>X] 2-2:s@37 3-12:v+0 13-36:X@52 37-45:X@53
+# K U_pit_runjump fa: 1-2:k@2 3-45:k+0
+# K U_pit_runjump ba: 1-2:k@2 3-45:k+0
+# K U_pit_runjump ua: 1-2:k@2 3-45:k+0
+# K U_pit_runjump da: 1-1:l@1[l>j>X] 2-45:k+0
+# K U_pit_runjump fdj: 1-1:l@1[l>j>X] 2-45:g+0
+# K U_pit_runjump bdj: 1-1:l@1[l>j>X] 2-15:r@37 16-16:J@39 17-17:J@41 18-18:J@43[j>X] 19-19:J@46[j>X] 20-20:J@48[j>X] 21-21:J@51[j>X] 22-35:X@53 36-37:X@52 38-45:X@53
+# K U_pit_runjump lr: 1-45:.
+# K U_pit_runjump ud: 1-1:l@1[l>j>X] 2-2:s@37 3-12:v+0 13-36:X@52 37-45:X@53
+# K U_pit_runjump rel: 1-1:s@1[s>j] 2-2:s@37 3-12:v+0 13-36:X@52 37-45:X@53
+# M U_pit_falloff | baseline: r1-15 j16-41 X142-87
+# T U_pit_falloff tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T U_pit_falloff 1   k1   k1   k1   k1   j1   j1   j1   s1   s1   .    r16  j1   j1   j1   l1   k1   k1   k1   k1   l1   l1   .    s1   s1   
+# T U_pit_falloff 2   k2   k2   k2   k2   j2   j2   j2   s2   s2   .    r16  j2   j2   j2   l2   k2   k2   k2   k2   l2   l2   .    s2   s2   
+# T U_pit_falloff 3   k3   k3   k3   k3   j3   j3   j3   s3   s3   .    r16  j3   j3   j3   l3   k3   k3   k3   k3   l3   l3   .    s3   s3   
+# T U_pit_falloff 4   k4   k4   k4   k4   j4   j4   j4   s4   s4   .    r16  j4   j4   j4   l4   k4   k4   k4   k4   l4   l4   .    s4   s4   
+# T U_pit_falloff 5   k5   k5   k5   k5   j5   j5   j5   s5   s5   .    r16  j5   j5   j5   l5   k5   k5   k5   k5   l5   l5   .    s5   s5   
+# T U_pit_falloff 6   k6   k6   k6   k6   j6   j6   j6   s6   s6   .    r16  j6   j6   j6   l6   k6   k6   k6   k6   l6   l6   .    s6   s6   
+# T U_pit_falloff 7   k7   k7   k7   k7   j7   j7   j7   s7   s7   .    r16  j7   j7   j7   l7   k7   k7   k7   k7   l7   l7   .    s7   s7   
+# T U_pit_falloff 8   k8   k8   k8   k8   j8   j8   j8   s8   s8   .    r16  j8   j8   j8   l8   k8   k8   k8   k8   l8   l8   .    s8   s8   
+# T U_pit_falloff 9   k9   k9   k9   k9   j9   j9   j9   s9   s9   .    r16  j9   j9   j9   l9   k9   k9   k9   k9   l9   l9   .    s9   s9   
+# T U_pit_falloff 10  k10  k10  k10  k10  j10  j10  j10  s10  s10  .    r16  j10  j10  j10  l10  k10  k10  k10  k10  l10  l10  .    s10  s10  
+# T U_pit_falloff 11  k11  k11  k11  k11  j11  j11  j11  s11  s11  .    r16  j11  j11  j11  l11  k11  k11  k11  k11  l11  l11  .    s11  s11  
+# T U_pit_falloff 12  k12  k12  k12  k12  j12  j12  j12  s12  s12  .    r16  j12  j12  j12  l12  k12  k12  k12  k12  l12  l12  .    s12  s12  
+# T U_pit_falloff 13  k13  k13  k13  k13  j13  j13  j13  s13  s13  .    r16  j13  j13  j13  l13  k13  k13  k13  k13  l13  l13  .    s13  s13  
+# T U_pit_falloff 14  k14  k14  k14  k14  j14  j14  j14  s14  s14  .    J28  j14  j14  j14  l14  k14  k14  k14  k14  l14  l14  .    s14  s14  
+# T U_pit_falloff 15  k15  k15  k15  k15  j15  j15  j15  s15  s15  .    J32  j15  j15  j15  l15  k15  k15  k15  k15  l15  l15  .    s15  s15  
+# T U_pit_falloff 16  k22  k22  k22  k22  j42  j42  k17  X41  X41  .    J35  j42  j42  j42  j42  k22  k22  k22  k22  j42  j42  .    X41  X41  
+# T U_pit_falloff 17  k22  k22  k22  k22  j42  j42  k18  X41  X41  .    J38  j42  j42  j42  j42  k22  k22  k22  k22  j42  j42  .    X41  X41  
+# T U_pit_falloff 18  k22  k22  k22  k22  j42  j42  k19  X41  X41  .    X41  j42  j42  j42  j42  k22  k22  k22  k22  j42  j42  .    X41  X41  
+# T U_pit_falloff 19  k22  k22  k22  k22  j42  j42  k20  X41  X41  .    X41  j42  j42  j42  j42  k22  k22  k22  k22  j42  j42  .    X41  X41  
+# T U_pit_falloff 20  k22  k22  k22  k22  j42  j42  k21  X41  X41  .    X41  j42  j42  j42  j42  k22  k22  k22  k22  j42  j42  .    X41  X41  
+# T U_pit_falloff 21  k22  k22  k22  k22  j42  j42  k22  X41  X41  .    X41  j42  j42  j42  j42  k22  k22  k22  k22  j42  j42  .    X41  X41  
+# T U_pit_falloff 22  k22  k22  k22  k22  .    .    k22  X41  X41  .    X41  .    X41  X41  X41  k22  k22  k22  k22  g22  X41  .    X41  X41  
+# T U_pit_falloff 23  k23  k23  k23  k23  .    .    k23  X41  X41  .    X41  .    X41  X41  X41  k23  k23  k23  k23  g23  X41  .    X41  X41  
+# T U_pit_falloff 24  k24  k24  k24  k24  .    .    k24  X41  X41  .    X41  .    X41  X41  X41  k24  k24  k24  k24  g24  X41  .    X41  X41  
+# T U_pit_falloff 25  k25  k25  k25  k25  .    .    k25  X41  X41  .    X41  .    X41  X41  X41  k25  k25  k25  k25  g25  X41  .    X41  X41  
+# T U_pit_falloff 26  k26  k26  k26  k26  .    .    k26  X41  X41  .    X41  .    X41  X41  X41  k26  k26  k26  k26  g26  X41  .    X41  X41  
+# T U_pit_falloff 27  k27  k27  k27  k27  .    .    k27  X41  X41  .    X41  .    X41  X41  X41  k27  k27  k27  k27  g27  X41  .    X41  X41  
+# T U_pit_falloff 28  k28  k28  k28  k28  .    .    k28  X41  X41  .    X41  .    X41  X41  X41  k28  k28  k28  k28  g28  X41  .    X41  X41  
+# T U_pit_falloff 29  k29  k29  k29  k29  .    .    k29  X41  X41  .    X41  .    X41  X41  X41  k29  k29  k29  k29  g29  X41  .    X41  X41  
+# T U_pit_falloff 30  k30  k30  k30  k30  .    .    k30  X41  X41  .    X41  .    X41  X41  X41  k30  k30  k30  k30  g30  X41  .    X41  X41  
+# T U_pit_falloff 31  k31  k31  k31  k31  .    .    k31  X41  X41  .    X41  .    X41  X41  X41  k31  k31  k31  k31  g31  X41  .    X41  X41  
+# T U_pit_falloff 32  k32  k32  k32  k32  .    .    k32  X41  X41  .    X41  .    X41  X41  X41  k32  k32  k32  k32  g32  X41  .    X41  X41  
+# T U_pit_falloff 33  k33  k33  k33  k33  .    .    k33  X41  X41  .    X41  .    X41  X41  X41  k33  k33  k33  k33  g33  X41  .    X41  X41  
+# T U_pit_falloff 34  k34  k34  k34  k34  .    .    k34  X41  X41  .    X41  .    X41  X41  X41  k34  k34  k34  k34  g34  X41  .    X41  X41  
+# T U_pit_falloff 35  k35  k35  k35  k35  .    .    k35  X41  X41  .    X41  .    X41  X41  X41  k35  k35  k35  k35  g35  X41  .    X41  X41  
+# T U_pit_falloff 36  k36  k36  k36  k36  .    .    k36  X41  X41  .    X41  .    X41  X41  X41  k36  k36  k36  k36  g36  X41  .    X41  X41  
+# T U_pit_falloff 37  k37  k37  k37  k37  .    .    k37  X41  X41  .    X41  .    X41  X41  X41  k37  k37  k37  k37  g37  X41  .    X41  X41  
+# T U_pit_falloff 38  k38  k38  k38  k38  .    .    k38  v38  v38  .    X41  .    X41  v38  v38  k38  k38  k38  k38  g38  X41  .    v38  v38  
+# T U_pit_falloff 39  k39  k39  k39  k39  .    .    k39  v39  v39  .    v39  .    v39  v39  v39  k39  k39  k39  k39  g39  v39  .    v39  v39  
+# T U_pit_falloff 40  k40  k40  k40  k40  .    .    k40  v40  v40  .    v40  .    v40  v40  v40  k40  k40  k40  k40  g40  v40  .    v40  v40  
+# T U_pit_falloff 41  k41  k41  k41  k41  .    .    k41  v41  v41  .    v41  .    v41  v41  v41  k41  k41  k41  k41  g41  v41  .    v41  v41  
+# T U_pit_falloff 42  .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    
+# T U_pit_falloff 43  .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    
+# T U_pit_falloff 44  .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    
+# T U_pit_falloff 45  .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    .    
+# K U_pit_falloff a1: 1-15:k+0[k>s>r>j] 16-22:k@22[k>X] 23-41:k+0[k>X] 42-45:.
+# K U_pit_falloff a3: 1-15:k+0[k>s>r>j] 16-22:k@22[k>X] 23-41:k+0[k>X] 42-45:.
+# K U_pit_falloff a8: 1-15:k+0[k>s>r>j] 16-22:k@22[k>X] 23-41:k+0[k>X] 42-45:.
+# K U_pit_falloff a20: 1-15:k+0[k>s>r>j] 16-22:k@22[k>X] 23-41:k+0[k>X] 42-45:.
+# K U_pit_falloff j1: 1-15:j+0 16-21:j@42 22-45:.
+# K U_pit_falloff j10: 1-15:j+0 16-21:j@42 22-45:.
+# K U_pit_falloff ja: 1-15:j+0[j>k>s>r] 16-21:k+1 22-41:k+0[k>X] 42-45:.
+# K U_pit_falloff u: 1-15:s+0 16-37:X@41 38-41:v+0 42-45:.
+# K U_pit_falloff d: 1-15:s+0 16-37:X@41 38-41:v+0 42-45:.
+# K U_pit_falloff f: 1-45:.
+# K U_pit_falloff b: 1-13:r@16 14-14:J@28 15-15:J@32 16-16:J@35 17-17:J@38 18-38:X@41 39-41:v+0 42-45:.
+# K U_pit_falloff fj: 1-15:j+0 16-21:j@42 22-45:.
+# K U_pit_falloff bj: 1-15:j+0[j>r] 16-21:j@42[j>r] 22-38:X@41 39-41:v+0 42-45:.
+# K U_pit_falloff uj: 1-15:j+0[j>s] 16-21:j@42 22-37:X@41 38-41:v+0 42-45:.
+# K U_pit_falloff dj: 1-15:l+0[l>j] 16-21:j@42 22-37:X@41 38-41:v+0 42-45:.
+# K U_pit_falloff fa: 1-15:k+0[k>s>r>j] 16-22:k@22[k>X] 23-41:k+0[k>X] 42-45:.
+# K U_pit_falloff ba: 1-15:k+0[k>s>r] 16-22:k@22[k>X] 23-41:k+0[k>X] 42-45:.
+# K U_pit_falloff ua: 1-15:k+0[k>s] 16-22:k@22[k>X] 23-41:k+0[k>X] 42-45:.
+# K U_pit_falloff da: 1-15:k+0[k>s] 16-22:k@22[k>X] 23-41:k+0[k>X] 42-45:.
+# K U_pit_falloff fdj: 1-15:l+0[l>j] 16-21:j@42 22-41:g+0 42-45:.
+# K U_pit_falloff bdj: 1-15:l+0[l>j] 16-21:j@42[j>r] 22-38:X@41 39-41:v+0 42-45:.
+# K U_pit_falloff lr: 1-45:.
+# K U_pit_falloff ud: 1-15:s+0 16-37:X@41 38-41:v+0 42-45:.
+# K U_pit_falloff rel: 1-15:s+0 16-37:X@41 38-41:v+0 42-45:.
+## DONE
