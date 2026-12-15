@@ -1,18 +1,28 @@
-# walls agent running log (instance 10)
+# walls agent running log (instance 10) - STOPPED EARLY, continue from here
 
-Tools: common.lua (C.S extended player read incl. real state from 0x158, cling 0x88, 0x89, wj 0x90;
-C.trace; C.climb policy runner; runtime tile drawing C.box/C.wall via map_coord_tile 0x434b30,
-solid id 1, empty id 20; reset restores the map). Maps in maps/ (blank, blankarmed = 33x24
-variable_cells, floor top y=352; tall = fixed walls). Park p1 unarmed at x=560 (C.PARKX).
-LESSON: p1 parked at 1040 got stabbed by armed p0 in wj1 L-side armed tests -> 6-tick global freeze
-(_freeze += 6 on a death). Those cells are invalid.
+Tools: common.lua (C.S = extended player read: real state from 0x158, cling 0x88, 0x89, wj 0x90, frz 0x0D;
+C.trace; C.climb = scripted climb policy; runtime tile drawing C.box/C.wall/C.tile via map_coord_tile 0x434b30:
+solid id 1, empty id 20; reset restores the map). Maps in maps/ (mk.py builds them): blank and blankarmed are
+33x24 variable_cells rooms with floor top y = 352 (run with MAP=<scratch>/lab/walls/maps/blankarmed); tall has
+fixed walls. Player 1 is parked unarmed at x = 560 (C.PARKX).
+LESSON: in wj1, player 1 parked at 1040 was killed by the armed player 0 (6-tick global freeze). Those cells are invalid.
 
-Established:
-- wall jump: needs solid tile at (x+-6, feet y); earliest 5 ticks after a ground jump press (vy gate);
-  buffered press from t3 fires at t6; vx +-2.0, vy -2.60/-2.05/-1.68; 3 max; down held on the press
-  tick -> vy 0.15 flat kick (only the press tick matters); held direction irrelevant.
-- cling: hang forever at wj0; 0.43 px/t at wj1; exhausted after 3.
-- single wall best heights (feet above floor): N0 23.85, N1 46.93, N2 61.98, N3 72.28 (press at each apex: ks 18,18,14)
-- mash chains: ~57 px single wall.
+Which script produces what:
+- probe1.lua (ENV=walls): first traces; cling hang at 0 px/tick, slide 0.429 px/tick after 1 wall jump.
+- wj1.lua (maps/tall): wall-jump distance range (6 px) and press tick x held direction tables.
+- probe2/probe3: debugging (the freeze came from a kill; the tile-poke test).
+- climb.lua (blankarmed): flat kick table, mashed-jump chains on a single wall and in shafts 1-4.
+- heights1.lua + heights_body.lua: single-wall best heights 23.85 / 46.93 / 61.98 / 72.28 (ks 18,18,14).
+- heights2.lua: shaft heights w1-4, hold "next". It WAS RUNNING (background) at shutdown; its output is
+  heights2.txt in inst/10/out if it finished (log h2.log).
 
-Next: shaft heights (heights2 running), cling details, frz, attack resets, ledges, coyote, ceilings, fall.
+Written, NOT run yet (run them next, each on MAP=blankarmed):
+- cling.lua: cling start table (distance x hold, both sides, armed), run-up arrival, hang inputs, slide by
+  wall-jump count, every exit (jump, attack, throw, down, away).
+- resets.lua: action after 3 wall jumps (counter reset?), attack-reset climbing loops, air attack durations.
+- ledges.lua: coyote table (run, glide, slide), standing at the edge, 1-3 tile holes, stairs.
+
+Still to write: ceilings (head bump vx/vy; feet-only collision; a low ceiling over a gap), falls (terminal
+speed, held direction, landing jump), the ledge-corner wall jump with no contact, walls of height h
+(standing on top or not), reachability ASCII grids, the other player or a corpse as a wall, player 1 runs,
+tech/ demo scripts.

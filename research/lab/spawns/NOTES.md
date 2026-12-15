@@ -1,15 +1,18 @@
-# spawns running log (instance 5)
+# spawns running log (instance 5) - stopped by shutdown
 
-Established (s01/s02 predecessor, s03 me):
-- lab.kill -> respawn exactly 120 ticks later; real kill (stab/throw) -> death tick + 126 (6 hitstop).
-- Spawn x = centre of tile column floor((Lx + g*d)/16), d = 16*frnd(4,6) uniform [64,96); g = leader goal dir.
-  Lx = leader x AFTER the leader's own update on the respawn tick (P0 updates first). y, facing, vx (except via position) irrelevant.
-- d is the 3rd RNG draw of the respawn tick (rng.py 60/60 match, k=2). Kill tick changes the outcome chaotically.
-- spawn y = floor surface - 16 (128 on 143.85 floor), vy +2.0 if no direction held, lands +7, inv 15 -> vulnerable at +15.
-- held up -> vy -2; down -> +2; L/R held -> vy ~ -0.25 and drift (lands much later); attack held -> state 4 (throw) from tick 1;
-  jump held -> jumps on landing tick 7.
-- behind rule: Lx + d >= roomR - 8 -> spawn at Lx - d/2 (snapped). Lx<=952 never, >=984 always (right edge 1056).
-  Ahead spawns clamp at column 31 (x=1032). Mirror for P1 leader: <=600 always, >=632 never.
-- Leader standing on a tile boundary (Lx%16==0): only 2 spawn spots (Lx+72, Lx+88), 50/50.
+Report: research/verified_spawns.md (partial, says what is measured and what is not).
 
-Running: s04_geo across ENVs (background). Next: s05_prim (attack primitives), s06 camping, s07 room entry, s08 armed limit.
+Done (script -> result):
+- s01_basic, s02_dist (predecessor): basic trace, leader x sweep (every 4 px), 600-seed histogram. rng.py on s02_S.txt: spawn d = 3rd mrand of the respawn tick (60/60).
+- s03_rule: kill-method timing (120 scripted / 126 real), which moment counts (leader x on the respawn tick), leader air/facing/vx, 1000-seed distributions, kill tick 0..119, victim inputs, behind threshold both edges.
+- s04_geo: per-ENV spawn placement. Finished: walls, shafts, ceilings. ledges/pits/hazards were running in background loop when stopped (check out/s04_geo@{ledges,pits,hazards}.txt; rerun if missing):
+  for e in ledges pits hazards; do ENV=$e XDG_RUNTIME_DIR=/run/user/0 tools/lab/run.sh <scratch>/lab/spawns/s04_geo.lua 5 800; done
+
+Written, NOT run yet (next steps, in this order):
+1. s05_prim.lua (arena): attack reach vs armed guard, aim; stab during victim inv. Needed to tune s06.
+2. s06_camp.lua (arena): camping table; SEEDS=60 for tuning, then set 300. Tune D / policies with s05 results.
+3. s07_room.lua with MAP=<scratch>/lab/spawns/maps/rooms : room entry (check whether the victim appears 160 ahead or near the entrance - code uses victim's OLD room for the edge check), warp threshold, double deaths, end room.
+4. s08_armed.lua (arena): armed respawn limit.
+5. Still to write: round start (poke 0x542048=90, hold inputs), speedrun clears (arena + map 0), hazards ENV camping (spawn over pit/spikes/mine), spawn markers/opponent_spawn maps, demo scripts in tech/.
+
+Key code facts (Ghidra L20161 find_good_spot, L22446 player_respawn): x clamped to columns 1..31 of active room; rnd5050 picks top-down/bottom-up column scan; accepts tile type 2 with non-solid tile above; skips columns within +-1 of the opponent; steps column by -self.goal (unconfirmed); fallbacks at base +- d/2. vy=2.0 set when no analog input. Armed limit: count type-2 things + armed type-1 things (incl. respawner) > limit and respawner in active room -> unarmed.

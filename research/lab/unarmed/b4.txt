@@ -1,0 +1,103 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A trace pattern A
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+#   t01 A kick   x760.0 vx1.71 y143.9 sp60 c89=38 act0 | V stance x788.0 hp100
+#   t02 A kick   x761.7 vx1.67 y142.5 sp60 c89=37 act1 | V stance x788.0 hp100
+#   t03 A kick   x763.4 vx1.63 y141.3 sp60 c89=36 act1 | V stance x788.0 hp100
+#   t04 A kick   x765.0 vx1.58 y140.3 sp60 c89=35 act1 | V stance x788.0 hp100
+#   t05 A kick   x766.6 vx1.55 y139.4 sp60 c89=34 act1 | V stance x788.0 hp100
+#   t06 A kick   x768.1 vx1.51 y138.6 sp60 c89=33 act1 | V stance x788.0 hp100
+#   t07 A kick   x769.6 vx1.47 y138.0 sp60 c89=32 act1 | V stance x788.0 hp100
+#   t08 A kick   x771.1 vx1.43 y137.6 sp60 c89=31 act1 | V stance x788.0 hp75
+#   t09 A kick   x771.1 vx1.43 y137.6 sp60 c89=31 act1 | V stun x788.0 hp75
+#   t10 A kick   x771.1 vx1.43 y137.6 sp60 c89=31 act1 | V stun x790.4 hp75
+#   t11 A kick   x772.5 vx1.40 y137.3 sp60 c89=30 act1 | V stun x792.7 hp75
+#   t12 A kick   x773.9 vx1.36 y137.1 sp60 c89=29 act1 | V stun x794.8 hp75
+#   t13 A kick   x775.3 vx1.33 y137.1 sp60 c89=28 act1 | V stun x796.7 hp75
+#   t14 A kick   x776.6 vx1.29 y137.3 sp60 c89=27 act1 | V stun x798.5 hp75
+#   t15 A kick   x777.9 vx1.26 y137.6 sp60 c89=26 act1 | V stun x800.1 hp75
+#   t16 A kick   x779.2 vx1.23 y138.0 sp60 c89=25 act1 | V stun x801.6 hp75
+#   t17 A kick   x780.4 vx1.20 y138.6 sp60 c89=24 act1 | V stun x803.0 hp75
+#   t18 A kick   x781.6 vx1.17 y139.4 sp60 c89=23 act1 | V stun x804.4 hp75
+#   t19 A kick   x782.8 vx1.14 y140.3 sp60 c89=22 act1 | V stun x805.6 hp75
+#   t20 A kick   x783.9 vx1.11 y141.3 sp60 c89=21 act1 | V stun x806.7 hp75
+#   t21 A kick   x785.0 vx1.08 y142.5 sp60 c89=20 act1 | V stun x807.7 hp75
+#   t22 A kick   x786.1 vx1.06 y143.9 sp60 c89=19 act1 | V stun x808.7 hp75
+#   t23 A kick   x787.2 vx1.71 y143.9 sp60 c89=38 act0 | V stun x809.5 hp75
+#   t24 A kick   x788.9 vx1.67 y142.5 sp60 c89=37 act1 | V stun x810.4 hp75
+#   t25 A kick   x790.6 vx1.63 y141.3 sp60 c89=36 act1 | V stun x811.1 hp75
+#   t26 A kick   x792.2 vx1.58 y140.3 sp60 c89=35 act1 | V stun x811.8 hp75
+#   t27 A kick   x793.8 vx1.55 y139.4 sp60 c89=34 act1 | V stun x812.5 hp75
+#   t28 A kick   x795.3 vx1.51 y138.6 sp60 c89=33 act1 | V stun x813.1 hp50
+#   t29 A kick   x795.3 vx1.51 y138.6 sp60 c89=33 act1 | V stun x813.6 hp50
+#   t30 A kick   x795.3 vx1.51 y138.6 sp60 c89=33 act1 | V stun x816.6 hp50
+#   t31 A kick   x796.8 vx1.47 y138.0 sp60 c89=32 act1 | V stun x819.3 hp50
+#   t32 A kick   x798.3 vx1.43 y137.6 sp60 c89=31 act1 | V stun x821.9 hp50
+#   t33 A kick   x799.7 vx1.40 y137.3 sp60 c89=30 act1 | V stun x824.3 hp50
+#   t34 A kick   x801.1 vx1.36 y137.1 sp60 c89=29 act1 | V stun x826.4 hp50
+#   t35 A kick   x802.5 vx1.33 y137.1 sp60 c89=28 act1 | V stun x828.5 hp50
+#   t36 A kick   x803.8 vx1.29 y137.3 sp60 c89=27 act1 | V stun x830.3 hp50
+#   t37 A kick   x805.1 vx1.26 y137.6 sp60 c89=26 act1 | V stun x832.0 hp50
+#   t38 A kick   x806.4 vx1.23 y138.0 sp60 c89=25 act1 | V stun x833.6 hp50
+#   t39 A kick   x807.6 vx1.20 y138.6 sp60 c89=24 act1 | V stun x835.1 hp50
+#   t40 A kick   x808.8 vx1.17 y139.4 sp60 c89=23 act1 | V stun x836.5 hp50
+#   t41 A kick   x810.0 vx1.14 y140.3 sp60 c89=22 act1 | V stun x837.8 hp50
+#   t42 A kick   x811.1 vx1.11 y141.3 sp60 c89=21 act1 | V stun x838.9 hp50
+#   t43 A kick   x812.2 vx1.08 y142.5 sp60 c89=20 act1 | V stun x840.0 hp50
+#   t44 A kick   x813.3 vx1.06 y143.9 sp60 c89=19 act1 | V stun x841.0 hp50
+#   t45 A kick   x814.4 vx1.71 y143.9 sp60 c89=38 act0 | V stun x841.9 hp50
+#   t46 A kick   x816.1 vx1.67 y142.5 sp60 c89=37 act1 | V stun x842.8 hp50
+#   t47 A kick   x817.7 vx1.63 y141.3 sp60 c89=36 act1 | V stun x843.6 hp50
+#   t48 A kick   x819.4 vx1.58 y140.3 sp60 c89=35 act1 | V stun x844.3 hp50
+#   t49 A kick   x820.9 vx1.55 y139.4 sp60 c89=34 act1 | V stun x845.0 hp50
+#   t50 A kick   x822.5 vx1.51 y138.6 sp60 c89=33 act1 | V stun x845.6 hp50
+#   t51 A kick   x824.0 vx1.47 y138.0 sp60 c89=32 act1 | V stun x846.2 hp50
+#   t52 A kick   x825.5 vx1.43 y137.6 sp60 c89=31 act1 | V stun x846.7 hp50
+#   t53 A kick   x826.9 vx1.40 y137.3 sp60 c89=30 act1 | V stun x847.2 hp50
+#   t54 A kick   x828.3 vx1.36 y137.1 sp60 c89=29 act1 | V stun x847.7 hp50
+#   t55 A kick   x829.7 vx1.33 y137.1 sp60 c89=28 act1 | V stun x848.1 hp50
+#   t56 A kick   x831.0 vx1.29 y137.3 sp60 c89=27 act1 | V stance x848.5 hp50
+#   t57 A kick   x832.3 vx1.26 y137.6 sp60 c89=26 act1 | V stance x848.8 hp25
+#   t58 A kick   x832.3 vx1.26 y137.6 sp60 c89=26 act1 | V stun x849.1 hp25
+#   t59 A kick   x832.3 vx1.26 y137.6 sp60 c89=26 act1 | V stun x851.5 hp25
+#   t60 A kick   x833.5 vx1.23 y138.0 sp60 c89=25 act1 | V stun x853.8 hp25
+#   t61 A kick   x834.8 vx1.20 y138.6 sp60 c89=24 act1 | V stun x856.0 hp25
+#   t62 A kick   x836.0 vx1.17 y139.4 sp60 c89=23 act1 | V stun x857.9 hp25
+#   t63 A kick   x837.1 vx1.14 y140.3 sp60 c89=22 act1 | V stun x859.7 hp25
+#   t64 A kick   x838.3 vx1.11 y141.3 sp60 c89=21 act1 | V stun x861.4 hp25
+#   t65 A kick   x839.4 vx1.08 y142.5 sp60 c89=20 act1 | V stun x863.0 hp25
+#   t66 A kick   x840.5 vx1.06 y143.9 sp60 c89=19 act1 | V stun x864.4 hp25
+#   t67 A kick   x841.5 vx1.71 y143.9 sp60 c89=38 act0 | V stun x865.7 hp25
+#   t68 A kick   x843.2 vx1.67 y142.5 sp60 c89=37 act1 | V stun x867.0 hp25
+#   t69 A kick   x844.9 vx1.63 y141.3 sp60 c89=36 act1 | V stun x868.1 hp25
+#   t70 A kick   x846.5 vx1.58 y140.3 sp60 c89=35 act1 | V stun x869.2 hp25
+#   t71 A kick   x848.1 vx1.55 y139.4 sp60 c89=34 act1 | V stun x870.1 hp25
+#   t72 A kick   x849.7 vx1.51 y138.6 sp60 c89=33 act1 | V stun x871.0 hp25
+#   t73 A kick   x851.2 vx1.47 y138.0 sp60 c89=32 act1 | V stun x871.9 hp25
+#   t74 A kick   x852.6 vx1.43 y137.6 sp60 c89=31 act1 | V stun x872.6 hp25
+#   t75 A kick   x854.1 vx1.40 y137.3 sp60 c89=30 act1 | V stun x873.3 hp25
+#   t76 A kick   x855.5 vx1.36 y137.1 sp60 c89=29 act1 | V stun x874.0 hp25
+#   t77 A kick   x856.8 vx1.33 y137.1 sp60 c89=28 act1 | V stun x874.6 hp25
+#   t78 A kick   x858.2 vx1.29 y137.3 sp60 c89=27 act1 | V stun x875.2 hp0
+#   t79 A kick   x858.2 vx1.29 y137.3 sp60 c89=27 act1 | V dead x875.7 hp0
+#   t80 A kick   x858.2 vx1.29 y137.3 sp60 c89=27 act1 | V dead x875.7 hp0
+#   t81 A kick   x858.2 vx1.29 y137.3 sp60 c89=27 act1 | V dead x875.7 hp0
+#   t82 A kick   x858.2 vx1.29 y137.3 sp60 c89=27 act1 | V dead x875.7 hp0
+#   t83 A kick   x858.2 vx1.29 y137.3 sp60 c89=27 act1 | V dead x875.7 hp0
+#   t84 A kick   x858.2 vx1.29 y137.3 sp60 c89=27 act1 | V dead x875.7 hp0
+#   t85 A kick   x858.2 vx1.29 y137.3 sp60 c89=27 act1 | V dead x875.7 hp0
+#   t86 A kick   x858.2 vx1.29 y137.3 sp60 c89=27 act1 | V dead x878.3 hp0
+#   t87 A kick   x859.4 vx1.26 y137.6 sp60 c89=26 act1 | V dead x878.3 hp0
+#   t88 A kick   x860.7 vx1.23 y138.0 sp60 c89=25 act1 | V dead x877.7 hp0
+#   t89 A kick   x861.9 vx1.20 y138.6 sp60 c89=24 act1 | V dead x877.2 hp0
+#   t90 A kick   x863.1 vx1.17 y139.4 sp60 c89=23 act1 | V dead x876.6 hp0
+## B kill search
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# BEST front gap12 (victim mid guard, attacker aims up) no kill within depth
+# BEST front gap28 no kill within depth
+# BEST behind gap12 kill at tick 45 via atk@1 tw1@17 atk
+# BEST behind gap28 kill at tick 30 via tw1@2 atk
+# BEST round start 760/824 front no kill within depth
+# BEST front gap12 wall (victim cornered right) no kill within depth
+# BEST behind gap12 wall kill at tick 57 via atk@1 tw1@17 atk@40 atk
+## DONE

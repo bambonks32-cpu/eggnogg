@@ -1,0 +1,420 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A selection/reach
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# SEL behind=true gap=6 A=1:punch 15:stance hit=2/24 vstun=3..15 vdx=19.8 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=7 A=1:punch 15:stance hit=2/24 vstun=3..15 vdx=19.8 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=8 A=1:punch 15:stance hit=2/24 vstun=3..15 vdx=19.8 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=9 A=1:punch 15:stance hit=2/24 vstun=3..15 vdx=19.8 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=10 A=1:punch 15:stance hit=2/24 vstun=3..15 vdx=19.8 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=11 A=1:punch 15:stance hit=2/24 vstun=3..15 vdx=19.8 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=12 A=1:punch 15:stance hit=2/24 vstun=3..15 vdx=19.6 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=13 A=1:punch 15:stance hit=2/24 vstun=3..15 vdx=19.1 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=14 A=1:punch 15:stance hit=2/24 vstun=3..15 vdx=13.7 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=15 A=1:punch 15:stance hit=3/24 vstun=4..16 vdx=18.2 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=16 A=1:punch 15:stance hit=3/24 vstun=4..16 vdx=12.9 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=17 A=1:punch 15:stance hit=3/24 vstun=4..16 vdx=12.1 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=18 A=1:punch 15:stance hit=4/24 vstun=5..17 vdx=11.8 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=19 A=1:punch 15:stance hit=4/24 vstun=5..17 vdx=10.3 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=20 A=1:punch 15:stance hit=4/24 vstun=5..17 vdx=10.3 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=21 A=1:punch 15:stance hit=5/24 vstun=6..18 vdx=10.3 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=22 A=1:punch 15:stance hit=5/24 vstun=6..18 vdx=10.3 afrz=1 vfrz=0 act=2..14
+# SEL behind=true gap=23 A=1:kick 25:stance hit=5/50 vstun=6..33 vdx=29.3 afrz=2 vfrz=0 act=3..24
+# SEL behind=true gap=24 A=1:kick 25:stance hit=5/50 vstun=6..33 vdx=29.3 afrz=2 vfrz=0 act=3..24
+# SEL behind=true gap=25 A=1:kick 25:stance hit=5/50 vstun=6..33 vdx=29.3 afrz=2 vfrz=0 act=3..24
+# SEL behind=true gap=26 A=1:kick 25:stance hit=6/50 vstun=7..34 vdx=26.9 afrz=2 vfrz=0 act=3..24
+# SEL behind=true gap=27 A=1:kick 25:stance hit=6/50 vstun=7..34 vdx=26.9 afrz=2 vfrz=0 act=3..24
+# SEL behind=true gap=28 A=1:kick 25:stance hit=6/50 vstun=7..34 vdx=26.9 afrz=2 vfrz=0 act=3..24
+# SEL behind=true gap=29 A=1:kick 25:stance hit=7/50 vstun=8..35 vdx=24.8 afrz=2 vfrz=0 act=3..24
+# SEL behind=true gap=30 A=1:kick 25:stance hit=8/50 vstun=9..36 vdx=23.0 afrz=2 vfrz=0 act=3..24
+# SEL behind=true gap=31 A=1:kick 25:stance hit=10/50 vstun=11..38 vdx=20.1 afrz=2 vfrz=0 act=3..24
+# SEL behind=true gap=32 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=true gap=33 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=true gap=34 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=true gap=35 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=true gap=36 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=true gap=37 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=true gap=38 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=true gap=39 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=true gap=40 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=false gap=6 A=1:punch 20:stance hit= vstun=nil..nil vdx=9.7 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=7 A=1:punch 20:stance hit= vstun=nil..nil vdx=9.7 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=8 A=1:punch 20:stance hit= vstun=nil..nil vdx=9.7 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=9 A=1:punch 20:stance hit= vstun=nil..nil vdx=9.7 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=10 A=1:punch 20:stance hit= vstun=nil..nil vdx=9.7 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=11 A=1:punch 20:stance hit= vstun=nil..nil vdx=9.7 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=12 A=1:punch 20:stance hit= vstun=nil..nil vdx=9.4 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=13 A=1:punch 20:stance hit= vstun=nil..nil vdx=8.9 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=14 A=1:punch 20:stance hit= vstun=nil..nil vdx=6.8 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=15 A=1:punch 20:stance hit= vstun=nil..nil vdx=8.2 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=16 A=1:punch 20:stance hit= vstun=nil..nil vdx=6.0 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=17 A=1:punch 20:stance hit= vstun=nil..nil vdx=5.6 afrz=1 vfrz=0 act=2..19
+# SEL behind=false gap=18 A=1:punch 15:stance hit=4/12 vstun=5..17 vdx=11.8 afrz=1 vfrz=0 act=2..14
+# SEL behind=false gap=19 A=1:punch 15:stance hit=4/12 vstun=5..17 vdx=10.3 afrz=1 vfrz=0 act=2..14
+# SEL behind=false gap=20 A=1:punch 15:stance hit=4/12 vstun=5..17 vdx=10.3 afrz=1 vfrz=0 act=2..14
+# SEL behind=false gap=21 A=1:punch 15:stance hit=5/12 vstun=6..18 vdx=10.3 afrz=1 vfrz=0 act=2..14
+# SEL behind=false gap=22 A=1:punch 15:stance hit=5/12 vstun=6..18 vdx=10.3 afrz=1 vfrz=0 act=2..14
+# SEL behind=false gap=23 A=1:kick 25:stance hit=5/25 vstun=6..33 vdx=29.3 afrz=2 vfrz=0 act=3..24
+# SEL behind=false gap=24 A=1:kick 25:stance hit=5/25 vstun=6..33 vdx=29.3 afrz=2 vfrz=0 act=3..24
+# SEL behind=false gap=25 A=1:kick 25:stance hit=5/25 vstun=6..33 vdx=29.3 afrz=2 vfrz=0 act=3..24
+# SEL behind=false gap=26 A=1:kick 25:stance hit=6/25 vstun=7..34 vdx=26.9 afrz=2 vfrz=0 act=3..24
+# SEL behind=false gap=27 A=1:kick 25:stance hit=6/25 vstun=7..34 vdx=26.9 afrz=2 vfrz=0 act=3..24
+# SEL behind=false gap=28 A=1:kick 25:stance hit=6/25 vstun=7..34 vdx=26.9 afrz=2 vfrz=0 act=3..24
+# SEL behind=false gap=29 A=1:kick 25:stance hit=7/25 vstun=8..35 vdx=24.8 afrz=2 vfrz=0 act=3..24
+# SEL behind=false gap=30 A=1:kick 25:stance hit=8/25 vstun=9..36 vdx=23.0 afrz=2 vfrz=0 act=3..24
+# SEL behind=false gap=31 A=1:kick 25:stance hit=10/25 vstun=11..38 vdx=20.1 afrz=2 vfrz=0 act=3..24
+# SEL behind=false gap=32 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=false gap=33 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=false gap=34 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=false gap=35 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=false gap=36 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=false gap=37 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=false gap=38 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=false gap=39 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+# SEL behind=false gap=40 A=1:kick 23:stance hit= vstun=nil..nil vdx=0.0 afrz=0 vfrz=0 act=3..22
+## B active window
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# ACT punch gap= 8 ticks1-30 XXXXXX......__________________
+# ACT punch gap=12 ticks1-30 XXXXXX......__________________
+# ACT punch gap=16 ticks1-30 ..XXXXX.....__________________
+# ACT punch gap=20 ticks1-30 ............__________________
+# ACT punch gap=22 ticks1-30 ............__________________
+# ACT punch gap=24 ticks1-30 ............__________________
+# ACT punch gap=26 ticks1-30 ............__________________
+# ACT punch gap=28 ticks1-30 ............__________________
+# ACT punch gap=30 ticks1-30 ............__________________
+# ACT punch gap=32 ticks1-30 ............__________________
+# ACT punch gap=34 ticks1-30 ............__________________
+# ACT kick gap= 8 ticks1-30 .XXXXXXXXX..........._________
+# ACT kick gap=12 ticks1-30 .XXXXXXXXX..........._________
+# ACT kick gap=16 ticks1-30 ..XXXXXXXX..........._________
+# ACT kick gap=20 ticks1-30 ....................._________
+# ACT kick gap=22 ticks1-30 ....................._________
+# ACT kick gap=24 ticks1-30 ....................._________
+# ACT kick gap=26 ticks1-30 ....................._________
+# ACT kick gap=28 ticks1-30 ....................._________
+# ACT kick gap=30 ticks1-30 ....................._________
+# ACT kick gap=32 ticks1-30 ....................._________
+# ACT kick gap=34 ticks1-30 ....................._________
+## C traces
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# TRACE punch hit behind
+#   t01 A punch x760.00 vx2.00 sp21 fr0 tm0 c89=13 act0 | V stance x776.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t02 A punch x762.00 vx1.80 sp32 fr0 tm1 c89=12 act1 | V stance x776.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t03 A punch x763.80 vx1.62 sp32 fr1 tm2 c89=11 act1 | V stance x776.00 vx0.00 sp25 fr0 hp76 r99=0
+#   t04 A punch x763.80 vx1.62 sp32 fr0 tm2 c89=11 act1 | V stun x776.00 vx1.00 sp56 fr0 hp76 r99=12
+#   t05 A punch x765.42 vx1.19 sp32 fr0 tm3 c89=10 act1 | V stun x777.00 vx1.19 sp56 fr0 hp76 r99=11
+#   t06 A punch x766.61 vx1.07 sp32 fr0 tm4 c89=9 act1 | V stun x778.19 vx1.10 sp56 fr0 hp76 r99=10
+#   t07 A punch x767.68 vx0.97 sp32 fr0 tm5 c89=8 act1 | V stun x779.29 vx1.02 sp56 fr0 hp76 r99=9
+#   t08 A punch x768.65 vx0.87 sp32 fr0 tm6 c89=7 act1 | V stun x780.31 vx0.94 sp56 fr0 hp76 r99=8
+#   t09 A punch x769.52 vx0.28 sp21 fr0 tm7 c89=6 act1 | V stun x781.26 vx0.87 sp56 fr0 hp76 r99=7
+#   t10 A punch x769.80 vx0.25 sp21 fr0 tm8 c89=5 act1 | V stun x782.13 vx0.81 sp57 fr0 hp76 r99=6
+#   t11 A punch x770.05 vx0.23 sp21 fr0 tm9 c89=4 act1 | V stun x782.94 vx0.75 sp57 fr0 hp76 r99=5
+#   t12 A punch x770.28 vx0.21 sp21 fr0 tm10 c89=3 act1 | V stun x783.68 vx0.69 sp57 fr0 hp76 r99=4
+#   t13 A punch x770.49 vx0.18 sp21 fr0 tm11 c89=2 act1 | V stun x784.37 vx0.64 sp57 fr0 hp76 r99=3
+#   t14 A punch x770.67 vx0.17 sp21 fr0 tm12 c89=1 act1 | V stun x785.01 vx0.59 sp57 fr0 hp76 r99=2
+#   t15 A stance x770.84 vx0.13 sp25 fr0 tm0 c89=0 act0 | V stun x785.60 vx0.55 sp57 fr0 hp76 r99=1
+#   t16 A stance x770.96 vx0.11 sp25 fr0 tm1 c89=0 act0 | V stance x786.15 vx0.42 sp25 fr0 hp76 r99=0
+#   t17 A stance x771.07 vx0.09 sp25 fr0 tm2 c89=0 act0 | V stance x786.57 vx0.36 sp25 fr0 hp76 r99=0
+#   t18 A stance x771.17 vx0.08 sp25 fr0 tm3 c89=0 act0 | V stance x786.92 vx0.30 sp24 fr0 hp76 r99=0
+#   t19 A stance x771.24 vx0.07 sp25 fr0 tm4 c89=0 act0 | V stance x787.22 vx0.26 sp24 fr0 hp76 r99=0
+#   t20 A stance x771.31 vx0.06 sp25 fr0 tm5 c89=0 act0 | V stance x787.48 vx0.22 sp24 fr0 hp76 r99=0
+#   t21 A stance x771.37 vx0.05 sp25 fr0 tm6 c89=0 act0 | V stance x787.70 vx0.19 sp24 fr0 hp76 r99=0
+#   t22 A stance x771.41 vx0.04 sp25 fr0 tm7 c89=0 act0 | V stance x787.88 vx0.16 sp24 fr0 hp76 r99=0
+#   t23 A stance x771.45 vx0.03 sp25 fr0 tm8 c89=0 act0 | V stance x788.04 vx0.13 sp24 fr0 hp76 r99=0
+#   t24 A stance x771.49 vx0.03 sp25 fr0 tm9 c89=0 act0 | V stance x788.17 vx0.11 sp24 fr0 hp76 r99=0
+#   t25 A stance x771.52 vx0.03 sp25 fr0 tm10 c89=0 act0 | V stance x788.29 vx0.10 sp24 fr0 hp76 r99=0
+#   t26 A stance x771.54 vx0.02 sp25 fr0 tm11 c89=0 act0 | V stance x788.39 vx0.08 sp24 fr0 hp76 r99=0
+#   t27 A stance x771.57 vx0.02 sp25 fr0 tm12 c89=0 act0 | V stance x788.47 vx0.07 sp24 fr0 hp76 r99=0
+#   t28 A stance x771.58 vx0.02 sp25 fr0 tm13 c89=0 act0 | V stance x788.54 vx0.06 sp24 fr0 hp76 r99=0
+#   t29 A stance x771.60 vx0.01 sp25 fr0 tm14 c89=0 act0 | V stance x788.60 vx0.05 sp24 fr0 hp76 r99=0
+#   t30 A stance x771.61 vx0.01 sp24 fr0 tm15 c89=0 act0 | V stance x788.65 vx0.04 sp24 fr0 hp76 r99=0
+#   t31 A stance x771.62 vx0.01 sp24 fr0 tm16 c89=0 act0 | V stance x788.69 vx0.04 sp24 fr0 hp76 r99=0
+#   t32 A stance x771.63 vx0.01 sp24 fr0 tm17 c89=0 act0 | V stance x788.73 vx0.03 sp24 fr0 hp76 r99=0
+#   t33 A stance x771.64 vx0.01 sp24 fr0 tm18 c89=0 act0 | V stance x788.76 vx0.03 sp24 fr0 hp76 r99=0
+#   t34 A stance x771.65 vx0.01 sp24 fr0 tm19 c89=0 act0 | V stance x788.78 vx0.02 sp24 fr0 hp76 r99=0
+#   t35 A stance x771.65 vx0.00 sp24 fr0 tm20 c89=0 act0 | V stance x788.81 vx0.02 sp24 fr0 hp76 r99=0
+#   t36 A stance x771.66 vx0.00 sp24 fr0 tm21 c89=0 act0 | V stance x788.83 vx0.02 sp25 fr0 hp76 r99=0
+# TRACE kick hit behind
+#   t01 A kick x760.00 vx2.56 sp36 fr0 tm0 c89=22 act0 | V stance x788.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t02 A kick x762.57 vx2.19 sp36 fr0 tm1 c89=21 act0 | V stance x788.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t03 A kick x764.76 vx1.88 sp36 fr0 tm2 c89=20 act1 | V stance x788.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t04 A kick x766.63 vx1.60 sp36 fr0 tm3 c89=19 act1 | V stance x788.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t05 A kick x768.24 vx1.37 sp36 fr0 tm4 c89=18 act1 | V stance x788.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t06 A kick x769.61 vx1.17 sp36 fr2 tm5 c89=17 act1 | V stance x788.00 vx0.00 sp25 fr0 hp50 r99=0
+#   t07 A kick x769.61 vx1.17 sp36 fr1 tm5 c89=17 act1 | V stun x788.00 vx2.17 sp56 fr0 hp50 r99=27
+#   t08 A kick x769.61 vx1.17 sp36 fr0 tm5 c89=17 act1 | V stun x790.17 vx2.01 sp56 fr0 hp50 r99=26
+#   t09 A kick x770.78 vx1.00 sp36 fr0 tm6 c89=16 act1 | V stun x792.18 vx1.86 sp56 fr0 hp50 r99=25
+#   t10 A kick x771.78 vx0.86 sp36 fr0 tm7 c89=15 act1 | V stun x794.04 vx1.72 sp56 fr0 hp50 r99=24
+#   t11 A kick x772.64 vx0.73 sp36 fr0 tm8 c89=14 act1 | V stun x795.76 vx1.59 sp56 fr0 hp50 r99=23
+#   t12 A kick x773.37 vx0.63 sp36 fr0 tm9 c89=13 act1 | V stun x797.35 vx1.47 sp56 fr0 hp50 r99=22
+#   t13 A kick x774.00 vx0.54 sp36 fr0 tm10 c89=12 act1 | V stun x798.82 vx1.36 sp56 fr0 hp50 r99=21
+#   t14 A kick x774.53 vx0.46 sp36 fr0 tm11 c89=11 act1 | V stun x800.18 vx1.26 sp56 fr0 hp50 r99=20
+#   t15 A kick x774.99 vx-0.66 sp36 fr0 tm12 c89=10 act1 | V stun x801.44 vx1.16 sp56 fr0 hp50 r99=19
+#   t16 A kick x774.33 vx-0.56 sp36 fr0 tm13 c89=9 act1 | V stun x802.60 vx1.08 sp56 fr0 hp50 r99=18
+#   t17 A kick x773.77 vx-0.48 sp36 fr0 tm14 c89=8 act1 | V stun x803.68 vx1.00 sp56 fr0 hp50 r99=17
+#   t18 A kick x773.29 vx-0.41 sp36 fr0 tm15 c89=7 act1 | V stun x804.68 vx0.92 sp56 fr0 hp50 r99=16
+#   t19 A kick x772.88 vx-0.35 sp36 fr0 tm16 c89=6 act1 | V stun x805.60 vx0.85 sp56 fr0 hp50 r99=15
+#   t20 A kick x772.52 vx-0.30 sp36 fr0 tm17 c89=5 act1 | V stun x806.45 vx0.79 sp56 fr0 hp50 r99=14
+#   t21 A kick x772.22 vx-0.26 sp36 fr0 tm18 c89=4 act1 | V stun x807.24 vx0.73 sp57 fr0 hp50 r99=13
+#   t22 A kick x771.97 vx-0.22 sp36 fr0 tm19 c89=3 act1 | V stun x807.97 vx0.67 sp57 fr0 hp50 r99=12
+#   t23 A kick x771.75 vx-0.19 sp36 fr0 tm20 c89=2 act1 | V stun x808.64 vx0.62 sp57 fr0 hp50 r99=11
+#   t24 A kick x771.56 vx-0.16 sp36 fr0 tm21 c89=1 act1 | V stun x809.26 vx0.58 sp57 fr0 hp50 r99=10
+#   t25 A stance x771.40 vx-0.12 sp25 fr0 tm0 c89=0 act0 | V stun x809.84 vx0.53 sp57 fr0 hp50 r99=9
+#   t26 A stance x771.28 vx-0.10 sp25 fr0 tm1 c89=0 act0 | V stun x810.38 vx0.49 sp57 fr0 hp50 r99=8
+#   t27 A stance x771.18 vx-0.08 sp25 fr0 tm2 c89=0 act0 | V stun x810.87 vx0.46 sp57 fr0 hp50 r99=7
+#   t28 A stance x771.10 vx-0.07 sp25 fr0 tm3 c89=0 act0 | V stun x811.33 vx0.42 sp57 fr0 hp50 r99=6
+#   t29 A stance x771.02 vx-0.06 sp25 fr0 tm4 c89=0 act0 | V stun x811.75 vx0.39 sp57 fr0 hp50 r99=5
+#   t30 A stance x770.96 vx-0.05 sp24 fr0 tm5 c89=0 act0 | V stun x812.14 vx0.36 sp57 fr0 hp50 r99=4
+#   t31 A stance x770.91 vx-0.04 sp24 fr0 tm6 c89=0 act0 | V stun x812.50 vx0.33 sp57 fr0 hp50 r99=3
+#   t32 A stance x770.87 vx-0.04 sp24 fr0 tm7 c89=0 act0 | V stun x812.84 vx0.31 sp57 fr0 hp50 r99=2
+#   t33 A stance x770.83 vx-0.03 sp24 fr0 tm8 c89=0 act0 | V stun x813.14 vx0.29 sp57 fr0 hp50 r99=1
+#   t34 A stance x770.80 vx-0.03 sp24 fr0 tm9 c89=0 act0 | V stance x813.43 vx0.22 sp24 fr0 hp50 r99=0
+#   t35 A stance x770.77 vx-0.02 sp24 fr0 tm10 c89=0 act0 | V stance x813.65 vx0.19 sp24 fr0 hp50 r99=0
+#   t36 A stance x770.75 vx-0.02 sp24 fr0 tm11 c89=0 act0 | V stance x813.84 vx0.16 sp25 fr0 hp50 r99=0
+# TRACE punch blocked
+#   t01 A punch x760.00 vx2.00 sp21 fr0 tm0 c89=13 act0 | V stance x776.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t02 A punch x762.00 vx1.80 sp32 fr0 tm1 c89=12 act1 | V stance x776.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t03 A punch x763.80 vx1.62 sp32 fr1 tm2 c89=11 act1 | V stance x776.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t04 A punch x763.80 vx1.12 sp32 fr0 tm2 c89=11 act1 | V stance x776.00 vx0.60 sp24 fr0 hp100 r99=-10
+#   t05 A punch x764.92 vx0.76 sp32 fr0 tm3 c89=10 act1 | V stance x776.60 vx0.76 sp24 fr0 hp100 r99=-9
+#   t06 A punch x765.68 vx0.67 sp32 fr0 tm4 c89=9 act1 | V stance x777.36 vx0.67 sp24 fr0 hp100 r99=-8
+#   t07 A punch x766.35 vx0.58 sp32 fr0 tm5 c89=8 act1 | V stance x778.03 vx0.58 sp24 fr0 hp100 r99=-7
+#   t08 A punch x766.93 vx0.51 sp32 fr0 tm6 c89=7 act1 | V stance x778.61 vx0.51 sp24 fr0 hp100 r99=-6
+#   t09 A punch x767.44 vx-0.54 sp21 fr0 tm7 c89=11 act1 | V stance x779.12 vx0.43 sp24 fr0 hp100 r99=-5
+#   t10 A punch x766.90 vx-0.49 sp21 fr0 tm8 c89=10 act1 | V stance x779.55 vx0.37 sp24 fr0 hp100 r99=-4
+#   t11 A punch x766.41 vx-0.44 sp21 fr0 tm9 c89=9 act1 | V stance x779.92 vx0.31 sp24 fr0 hp100 r99=-3
+#   t12 A punch x765.97 vx-0.39 sp21 fr0 tm10 c89=8 act1 | V stance x780.24 vx0.27 sp24 fr0 hp100 r99=-2
+#   t13 A punch x765.58 vx-0.36 sp21 fr0 tm11 c89=7 act1 | V stance x780.50 vx0.23 sp24 fr0 hp100 r99=-1
+#   t14 A punch x765.22 vx-0.32 sp21 fr0 tm12 c89=6 act1 | V stance x780.73 vx0.19 sp24 fr0 hp100 r99=0
+#   t15 A punch x764.90 vx-0.29 sp21 fr0 tm13 c89=5 act1 | V stance x780.92 vx0.16 sp24 fr0 hp100 r99=0
+#   t16 A punch x764.61 vx-0.26 sp21 fr0 tm14 c89=4 act1 | V stance x781.08 vx0.14 sp24 fr0 hp100 r99=0
+#   t17 A punch x764.35 vx-0.23 sp21 fr0 tm15 c89=3 act1 | V stance x781.22 vx0.12 sp24 fr0 hp100 r99=0
+#   t18 A punch x764.12 vx-0.21 sp21 fr0 tm16 c89=2 act1 | V stance x781.34 vx0.10 sp25 fr0 hp100 r99=0
+#   t19 A punch x763.91 vx-0.19 sp21 fr0 tm17 c89=1 act1 | V stance x781.44 vx0.09 sp25 fr0 hp100 r99=0
+#   t20 A stance x763.72 vx-0.14 sp25 fr0 tm0 c89=0 act0 | V stance x781.53 vx0.07 sp25 fr0 hp100 r99=0
+#   t21 A stance x763.58 vx-0.12 sp25 fr0 tm1 c89=0 act0 | V stance x781.60 vx0.06 sp25 fr0 hp100 r99=0
+#   t22 A stance x763.46 vx-0.10 sp25 fr0 tm2 c89=0 act0 | V stance x781.66 vx0.05 sp25 fr0 hp100 r99=0
+#   t23 A stance x763.35 vx-0.09 sp25 fr0 tm3 c89=0 act0 | V stance x781.71 vx0.04 sp25 fr0 hp100 r99=0
+#   t24 A stance x763.26 vx-0.08 sp25 fr0 tm4 c89=0 act0 | V stance x781.76 vx0.04 sp25 fr0 hp100 r99=0
+#   t25 A stance x763.19 vx-0.06 sp25 fr0 tm5 c89=0 act0 | V stance x781.79 vx0.03 sp25 fr0 hp100 r99=0
+#   t26 A stance x763.12 vx-0.05 sp25 fr0 tm6 c89=0 act0 | V stance x781.83 vx0.03 sp25 fr0 hp100 r99=0
+#   t27 A stance x763.07 vx-0.05 sp25 fr0 tm7 c89=0 act0 | V stance x781.85 vx0.02 sp25 fr0 hp100 r99=0
+#   t28 A stance x763.02 vx-0.04 sp25 fr0 tm8 c89=0 act0 | V stance x781.88 vx0.02 sp25 fr0 hp100 r99=0
+#   t29 A stance x762.98 vx-0.03 sp25 fr0 tm9 c89=0 act0 | V stance x781.90 vx0.02 sp25 fr0 hp100 r99=0
+#   t30 A stance x762.95 vx-0.03 sp24 fr0 tm10 c89=0 act0 | V stance x781.91 vx0.01 sp25 fr0 hp100 r99=0
+#   t31 A stance x762.92 vx-0.02 sp24 fr0 tm11 c89=0 act0 | V stance x781.93 vx0.01 sp25 fr0 hp100 r99=0
+#   t32 A stance x762.90 vx-0.02 sp24 fr0 tm12 c89=0 act0 | V stance x781.94 vx0.01 sp25 fr0 hp100 r99=0
+#   t33 A stance x762.88 vx-0.02 sp24 fr0 tm13 c89=0 act0 | V stance x781.95 vx0.01 sp25 fr0 hp100 r99=0
+#   t34 A stance x762.86 vx-0.01 sp24 fr0 tm14 c89=0 act0 | V stance x781.96 vx0.01 sp25 fr0 hp100 r99=0
+#   t35 A stance x762.84 vx-0.01 sp24 fr0 tm15 c89=0 act0 | V stance x781.97 vx0.01 sp25 fr0 hp100 r99=0
+#   t36 A stance x762.83 vx-0.01 sp24 fr0 tm16 c89=0 act0 | V stance x781.97 vx0.01 sp24 fr0 hp100 r99=0
+# TRACE kick blocked
+#   t01 A kick x760.00 vx2.56 sp36 fr0 tm0 c89=22 act0 | V stance x788.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t02 A kick x762.57 vx2.19 sp36 fr0 tm1 c89=21 act0 | V stance x788.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t03 A kick x764.76 vx1.88 sp36 fr0 tm2 c89=20 act1 | V stance x788.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t04 A kick x766.63 vx1.60 sp36 fr0 tm3 c89=19 act1 | V stance x788.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t05 A kick x768.24 vx1.37 sp36 fr0 tm4 c89=18 act1 | V stance x788.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t06 A kick x769.61 vx1.17 sp36 fr2 tm5 c89=17 act1 | V stance x788.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t07 A kick x769.61 vx0.67 sp36 fr1 tm5 c89=17 act1 | V stance x788.00 vx2.17 sp24 fr0 hp100 r99=-10
+#   t08 A kick x769.61 vx0.67 sp36 fr0 tm5 c89=17 act1 | V stance x790.17 vx1.85 sp24 fr0 hp100 r99=-9
+#   t09 A kick x770.28 vx0.57 sp36 fr0 tm6 c89=16 act1 | V stance x792.02 vx1.57 sp24 fr0 hp100 r99=-8
+#   t10 A kick x770.85 vx0.49 sp36 fr0 tm7 c89=15 act1 | V stance x793.59 vx1.33 sp24 fr0 hp100 r99=-7
+#   t11 A kick x771.34 vx0.42 sp36 fr0 tm8 c89=14 act1 | V stance x794.92 vx1.13 sp24 fr0 hp100 r99=-6
+#   t12 A kick x771.76 vx0.36 sp36 fr0 tm9 c89=13 act1 | V stance x796.06 vx0.96 sp24 fr0 hp100 r99=-5
+#   t13 A kick x772.12 vx0.31 sp36 fr0 tm10 c89=12 act1 | V stance x797.02 vx0.82 sp24 fr0 hp100 r99=-4
+#   t14 A kick x772.43 vx0.26 sp36 fr0 tm11 c89=11 act1 | V stance x797.84 vx0.70 sp24 fr0 hp100 r99=-3
+#   t15 A kick x772.69 vx-1.88 sp36 fr0 tm12 c89=10 act1 | V stance x798.53 vx0.59 sp24 fr0 hp100 r99=-2
+#   t16 A kick x770.82 vx-1.60 sp36 fr0 tm13 c89=9 act1 | V stance x799.13 vx0.50 sp24 fr0 hp100 r99=-1
+#   t17 A kick x769.21 vx-1.37 sp36 fr0 tm14 c89=8 act1 | V stance x799.63 vx0.43 sp24 fr0 hp100 r99=0
+#   t18 A kick x767.84 vx-1.17 sp36 fr0 tm15 c89=7 act1 | V stance x800.06 vx0.36 sp25 fr0 hp100 r99=0
+#   t19 A kick x766.67 vx-1.00 sp36 fr0 tm16 c89=6 act1 | V stance x800.42 vx0.31 sp25 fr0 hp100 r99=0
+#   t20 A kick x765.67 vx-0.86 sp36 fr0 tm17 c89=5 act1 | V stance x800.73 vx0.26 sp25 fr0 hp100 r99=0
+#   t21 A kick x764.81 vx-0.73 sp36 fr0 tm18 c89=4 act1 | V stance x800.99 vx0.22 sp25 fr0 hp100 r99=0
+#   t22 A kick x764.08 vx-0.63 sp36 fr0 tm19 c89=3 act1 | V stance x801.22 vx0.19 sp25 fr0 hp100 r99=0
+#   t23 A kick x763.45 vx-0.54 sp36 fr0 tm20 c89=2 act1 | V stance x801.40 vx0.16 sp25 fr0 hp100 r99=0
+#   t24 A kick x762.92 vx-0.46 sp36 fr0 tm21 c89=1 act1 | V stance x801.57 vx0.14 sp25 fr0 hp100 r99=0
+#   t25 A stance x762.46 vx-0.33 sp25 fr0 tm0 c89=0 act0 | V stance x801.70 vx0.12 sp25 fr0 hp100 r99=0
+#   t26 A stance x762.13 vx-0.28 sp25 fr0 tm1 c89=0 act0 | V stance x801.82 vx0.10 sp25 fr0 hp100 r99=0
+#   t27 A stance x761.84 vx-0.24 sp25 fr0 tm2 c89=0 act0 | V stance x801.92 vx0.08 sp25 fr0 hp100 r99=0
+#   t28 A stance x761.60 vx-0.20 sp25 fr0 tm3 c89=0 act0 | V stance x802.00 vx0.07 sp25 fr0 hp100 r99=0
+#   t29 A stance x761.40 vx-0.17 sp25 fr0 tm4 c89=0 act0 | V stance x802.07 vx0.06 sp25 fr0 hp100 r99=0
+#   t30 A stance x761.22 vx-0.15 sp24 fr0 tm5 c89=0 act0 | V stance x802.14 vx0.05 sp25 fr0 hp100 r99=0
+#   t31 A stance x761.08 vx-0.13 sp24 fr0 tm6 c89=0 act0 | V stance x802.19 vx0.04 sp25 fr0 hp100 r99=0
+#   t32 A stance x760.95 vx-0.11 sp24 fr0 tm7 c89=0 act0 | V stance x802.23 vx0.04 sp25 fr0 hp100 r99=0
+#   t33 A stance x760.84 vx-0.09 sp24 fr0 tm8 c89=0 act0 | V stance x802.27 vx0.03 sp25 fr0 hp100 r99=0
+#   t34 A stance x760.75 vx-0.08 sp24 fr0 tm9 c89=0 act0 | V stance x802.30 vx0.03 sp25 fr0 hp100 r99=0
+#   t35 A stance x760.68 vx-0.07 sp24 fr0 tm10 c89=0 act0 | V stance x802.33 vx0.02 sp25 fr0 hp100 r99=0
+#   t36 A stance x760.61 vx-0.06 sp24 fr0 tm11 c89=0 act0 | V stance x802.35 vx0.02 sp24 fr0 hp100 r99=0
+# TRACE kick whiff
+#   t01 A kick x760.00 vx2.56 sp36 fr0 tm0 c89=22 act0 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t02 A kick x762.57 vx2.19 sp36 fr0 tm1 c89=21 act0 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t03 A kick x764.76 vx1.88 sp36 fr0 tm2 c89=20 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t04 A kick x766.63 vx1.60 sp36 fr0 tm3 c89=19 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t05 A kick x768.24 vx1.37 sp36 fr0 tm4 c89=18 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t06 A kick x769.61 vx1.17 sp36 fr0 tm5 c89=17 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t07 A kick x770.78 vx1.00 sp36 fr0 tm6 c89=16 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t08 A kick x771.78 vx0.86 sp36 fr0 tm7 c89=15 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t09 A kick x772.64 vx0.73 sp36 fr0 tm8 c89=14 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t10 A kick x773.37 vx0.63 sp36 fr0 tm9 c89=13 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t11 A kick x774.00 vx0.54 sp36 fr0 tm10 c89=12 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t12 A kick x774.53 vx0.46 sp36 fr0 tm11 c89=11 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t13 A kick x774.99 vx-1.71 sp36 fr0 tm12 c89=10 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t14 A kick x773.28 vx-1.46 sp36 fr0 tm13 c89=9 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t15 A kick x771.82 vx-1.25 sp36 fr0 tm14 c89=8 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t16 A kick x770.57 vx-1.07 sp36 fr0 tm15 c89=7 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t17 A kick x769.50 vx-0.91 sp36 fr0 tm16 c89=6 act1 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t18 A kick x768.59 vx-0.78 sp36 fr0 tm17 c89=5 act1 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t19 A kick x767.81 vx-0.67 sp36 fr0 tm18 c89=4 act1 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t20 A kick x767.14 vx-0.57 sp36 fr0 tm19 c89=3 act1 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t21 A kick x766.57 vx-0.49 sp36 fr0 tm20 c89=2 act1 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t22 A kick x766.08 vx-0.42 sp36 fr0 tm21 c89=1 act1 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t23 A stance x765.67 vx-0.30 sp25 fr0 tm0 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t24 A stance x765.36 vx-0.26 sp25 fr0 tm1 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t25 A stance x765.11 vx-0.22 sp25 fr0 tm2 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t26 A stance x764.89 vx-0.19 sp25 fr0 tm3 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t27 A stance x764.70 vx-0.16 sp25 fr0 tm4 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t28 A stance x764.54 vx-0.13 sp25 fr0 tm5 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t29 A stance x764.41 vx-0.11 sp25 fr0 tm6 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t30 A stance x764.29 vx-0.10 sp24 fr0 tm7 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t31 A stance x764.20 vx-0.08 sp24 fr0 tm8 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t32 A stance x764.11 vx-0.07 sp24 fr0 tm9 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t33 A stance x764.04 vx-0.06 sp24 fr0 tm10 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t34 A stance x763.98 vx-0.05 sp24 fr0 tm11 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t35 A stance x763.93 vx-0.04 sp24 fr0 tm12 c89=0 act0 | V stance x840.00 vx0.00 sp25 fr0 hp100 r99=0
+#   t36 A stance x763.89 vx-0.04 sp24 fr0 tm13 c89=0 act0 | V stance x840.00 vx0.00 sp24 fr0 hp100 r99=0
+# TRACE punch hit front(vic up)
+#   t01 A punch x760.00 vx2.00 sp21 fr0 tm0 c89=13 act0 | V stance x776.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t02 A punch x762.00 vx1.80 sp32 fr0 tm1 c89=12 act1 | V stance x776.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t03 A punch x763.80 vx1.62 sp32 fr1 tm2 c89=11 act1 | V stance x776.00 vx0.00 sp24 fr0 hp100 r99=0
+#   t04 A punch x763.80 vx1.12 sp32 fr0 tm2 c89=11 act1 | V stance x776.00 vx0.60 sp24 fr0 hp100 r99=-10
+#   t05 A punch x764.92 vx0.76 sp32 fr0 tm3 c89=10 act1 | V stance x776.60 vx0.76 sp24 fr0 hp100 r99=-9
+#   t06 A punch x765.68 vx0.67 sp32 fr0 tm4 c89=9 act1 | V stance x777.36 vx0.67 sp24 fr0 hp100 r99=-8
+#   t07 A punch x766.35 vx0.58 sp32 fr0 tm5 c89=8 act1 | V stance x778.03 vx0.58 sp24 fr0 hp100 r99=-7
+#   t08 A punch x766.93 vx0.51 sp32 fr0 tm6 c89=7 act1 | V stance x778.61 vx0.51 sp24 fr0 hp100 r99=-6
+#   t09 A punch x767.44 vx-0.54 sp21 fr0 tm7 c89=11 act1 | V stance x779.12 vx0.43 sp24 fr0 hp100 r99=-5
+#   t10 A punch x766.90 vx-0.49 sp21 fr0 tm8 c89=10 act1 | V stance x779.55 vx0.37 sp24 fr0 hp100 r99=-4
+#   t11 A punch x766.41 vx-0.44 sp21 fr0 tm9 c89=9 act1 | V stance x779.92 vx0.31 sp24 fr0 hp100 r99=-3
+#   t12 A punch x765.97 vx-0.39 sp21 fr0 tm10 c89=8 act1 | V stance x780.24 vx0.27 sp24 fr0 hp100 r99=-2
+#   t13 A punch x765.58 vx-0.36 sp21 fr0 tm11 c89=7 act1 | V stance x780.50 vx0.23 sp24 fr0 hp100 r99=-1
+#   t14 A punch x765.22 vx-0.32 sp21 fr0 tm12 c89=6 act1 | V stance x780.73 vx0.19 sp24 fr0 hp100 r99=0
+#   t15 A punch x764.90 vx-0.29 sp21 fr0 tm13 c89=5 act1 | V stance x780.92 vx0.16 sp24 fr0 hp100 r99=0
+#   t16 A punch x764.61 vx-0.26 sp21 fr0 tm14 c89=4 act1 | V stance x781.08 vx0.14 sp24 fr0 hp100 r99=0
+#   t17 A punch x764.35 vx-0.23 sp21 fr0 tm15 c89=3 act1 | V stance x781.22 vx0.12 sp24 fr0 hp100 r99=0
+#   t18 A punch x764.12 vx-0.21 sp21 fr0 tm16 c89=2 act1 | V stance x781.34 vx0.10 sp25 fr0 hp100 r99=0
+#   t19 A punch x763.91 vx-0.19 sp21 fr0 tm17 c89=1 act1 | V stance x781.44 vx0.09 sp25 fr0 hp100 r99=0
+#   t20 A stance x763.72 vx-0.14 sp25 fr0 tm0 c89=0 act0 | V stance x781.53 vx0.07 sp25 fr0 hp100 r99=0
+#   t21 A stance x763.58 vx-0.12 sp25 fr0 tm1 c89=0 act0 | V stance x781.60 vx0.06 sp25 fr0 hp100 r99=0
+#   t22 A stance x763.46 vx-0.10 sp25 fr0 tm2 c89=0 act0 | V stance x781.66 vx0.05 sp25 fr0 hp100 r99=0
+#   t23 A stance x763.35 vx-0.09 sp25 fr0 tm3 c89=0 act0 | V stance x781.71 vx0.04 sp25 fr0 hp100 r99=0
+#   t24 A stance x763.26 vx-0.08 sp25 fr0 tm4 c89=0 act0 | V stance x781.76 vx0.04 sp25 fr0 hp100 r99=0
+#   t25 A stance x763.19 vx-0.06 sp25 fr0 tm5 c89=0 act0 | V stance x781.79 vx0.03 sp25 fr0 hp100 r99=0
+#   t26 A stance x763.12 vx-0.05 sp25 fr0 tm6 c89=0 act0 | V stance x781.83 vx0.03 sp25 fr0 hp100 r99=0
+#   t27 A stance x763.07 vx-0.05 sp25 fr0 tm7 c89=0 act0 | V stance x781.85 vx0.02 sp25 fr0 hp100 r99=0
+#   t28 A stance x763.02 vx-0.04 sp25 fr0 tm8 c89=0 act0 | V stance x781.88 vx0.02 sp25 fr0 hp100 r99=0
+#   t29 A stance x762.98 vx-0.03 sp25 fr0 tm9 c89=0 act0 | V stance x781.90 vx0.02 sp25 fr0 hp100 r99=0
+#   t30 A stance x762.95 vx-0.03 sp24 fr0 tm10 c89=0 act0 | V stance x781.91 vx0.01 sp25 fr0 hp100 r99=0
+#   t31 A stance x762.92 vx-0.02 sp24 fr0 tm11 c89=0 act0 | V stance x781.93 vx0.01 sp25 fr0 hp100 r99=0
+#   t32 A stance x762.90 vx-0.02 sp24 fr0 tm12 c89=0 act0 | V stance x781.94 vx0.01 sp25 fr0 hp100 r99=0
+#   t33 A stance x762.88 vx-0.02 sp24 fr0 tm13 c89=0 act0 | V stance x781.95 vx0.01 sp25 fr0 hp100 r99=0
+#   t34 A stance x762.86 vx-0.01 sp24 fr0 tm14 c89=0 act0 | V stance x781.96 vx0.01 sp25 fr0 hp100 r99=0
+#   t35 A stance x762.84 vx-0.01 sp24 fr0 tm15 c89=0 act0 | V stance x781.97 vx0.01 sp25 fr0 hp100 r99=0
+#   t36 A stance x762.83 vx-0.01 sp24 fr0 tm16 c89=0 act0 | V stance x781.97 vx0.01 sp24 fr0 hp100 r99=0
+## D held dir at press
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# DIR gap=14 dir=none pre=0 A=1:punch 15:stance hit=2/24 adx=10.9 vdx=13.7
+# DIR gap=14 dir=none pre=8 A=1:stance 9:punch 23:stance hit=10/24 adx=10.9 vdx=13.7
+# DIR gap=14 dir=right pre=0 A=1:punch 15:stance hit=2/24 adx=27.1 vdx=24.8
+# DIR gap=14 dir=right pre=8 A=1:stance 9:punch 23:stance 24:run 40:stance hit=10/24 adx=38.4 vdx=35.8
+# DIR gap=14 dir=left pre=0 A=1:punch 15:stance 17:run hit=2/24 adx=-29.5 vdx=13.7
+# DIR gap=14 dir=left pre=8 A=1:stance 4:run 9:kick 29:stance 30:run hit= adx=-67.7 vdx=0.0
+# DIR gap=14 dir=up pre=0 A=1:punch 15:stance hit=2/24 adx=10.9 vdx=13.7
+# DIR gap=14 dir=up pre=8 A=1:stance 9:punch 23:stance hit=11/24 adx=6.6 vdx=18.6
+# DIR gap=14 dir=down pre=0 A=1:punch 15:stance hit=2/24 adx=10.9 vdx=13.7
+# DIR gap=14 dir=down pre=8 A=1:stance 9:punch 23:stance hit=11/24 adx=6.6 vdx=18.6
+# DIR gap=14 dir=down+right pre=0 A=1:punch 15:stance hit=2/24 adx=27.1 vdx=24.8
+# DIR gap=14 dir=down+right pre=8 A=1:stance 9:punch 23:stance 24:run 40:stance hit=10/24 adx=38.4 vdx=35.8
+# DIR gap=14 dir=up+right pre=0 A=1:punch 15:stance hit=2/24 adx=27.1 vdx=24.8
+# DIR gap=14 dir=up+right pre=8 A=1:stance 9:punch 23:stance 24:run 40:stance hit=10/24 adx=38.4 vdx=35.8
+# DIR gap=14 dir=left+right pre=0 A=1:punch 15:stance hit=2/24 adx=27.1 vdx=24.8
+# DIR gap=14 dir=left+right pre=8 A=1:stance 9:punch 23:stance 24:run 40:stance hit=10/24 adx=38.4 vdx=35.8
+# DIR gap=20 dir=none pre=0 A=1:punch 15:stance hit=4/24 adx=13.9 vdx=10.2
+# DIR gap=20 dir=none pre=8 A=1:stance 9:punch 23:stance hit=12/24 adx=13.9 vdx=10.2
+# DIR gap=20 dir=right pre=0 A=1:punch 15:stance hit=4/24 adx=30.0 vdx=21.4
+# DIR gap=20 dir=right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=10/50 adx=45.2 vdx=36.6
+# DIR gap=20 dir=left pre=0 A=1:punch 15:stance 17:run hit=4/24 adx=-26.4 vdx=10.2
+# DIR gap=20 dir=left pre=8 A=1:run 9:kick 29:stance 30:run hit= adx=-68.8 vdx=0.0
+# DIR gap=20 dir=up pre=0 A=1:punch 15:stance hit=4/24 adx=13.9 vdx=10.2
+# DIR gap=20 dir=up pre=8 A=1:stance 9:punch 23:stance hit=13/24 adx=13.9 vdx=10.2
+# DIR gap=20 dir=down pre=0 A=1:punch 15:stance hit=4/24 adx=13.9 vdx=10.2
+# DIR gap=20 dir=down pre=8 A=1:stance 9:punch 23:stance hit=13/24 adx=13.9 vdx=10.2
+# DIR gap=20 dir=down+right pre=0 A=1:punch 15:stance hit=4/24 adx=30.0 vdx=21.4
+# DIR gap=20 dir=down+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=11/50 adx=44.7 vdx=36.0
+# DIR gap=20 dir=up+right pre=0 A=1:punch 15:stance hit=4/24 adx=30.0 vdx=21.4
+# DIR gap=20 dir=up+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=11/50 adx=44.7 vdx=36.0
+# DIR gap=20 dir=left+right pre=0 A=1:punch 15:stance hit=4/24 adx=30.0 vdx=21.4
+# DIR gap=20 dir=left+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=10/50 adx=45.2 vdx=36.6
+# DIR gap=24 dir=none pre=0 A=1:kick 25:stance hit=5/50 adx=10.7 vdx=28.8
+# DIR gap=24 dir=none pre=8 A=1:stance 9:kick 33:stance hit=13/50 adx=10.7 vdx=28.8
+# DIR gap=24 dir=right pre=0 A=1:kick 25:stance 26:run hit=5/50 adx=29.3 vdx=28.8
+# DIR gap=24 dir=right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=11/50 adx=53.5 vdx=41.2
+# DIR gap=24 dir=left pre=0 A=1:kick 25:stance 26:run hit=5/50 adx=-8.6 vdx=28.8
+# DIR gap=24 dir=left pre=8 A=1:run 9:kick 29:stance 30:run hit= adx=-68.8 vdx=0.0
+# DIR gap=24 dir=up pre=0 A=1:kick 25:stance hit=5/50 adx=10.7 vdx=28.8
+# DIR gap=24 dir=up pre=8 A=1:stance 9:kick 33:stance hit=13/50 adx=10.7 vdx=28.8
+# DIR gap=24 dir=down pre=0 A=1:kick 25:stance hit=5/50 adx=10.7 vdx=28.8
+# DIR gap=24 dir=down pre=8 A=1:stance 9:kick 33:stance hit=13/50 adx=10.7 vdx=28.8
+# DIR gap=24 dir=down+right pre=0 A=1:kick 25:stance 26:run hit=5/50 adx=29.3 vdx=28.8
+# DIR gap=24 dir=down+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=11/50 adx=53.5 vdx=41.2
+# DIR gap=24 dir=up+right pre=0 A=1:kick 25:stance 26:run hit=5/50 adx=29.3 vdx=28.8
+# DIR gap=24 dir=up+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=11/50 adx=53.5 vdx=41.2
+# DIR gap=24 dir=left+right pre=0 A=1:kick 25:stance 26:run hit=5/50 adx=29.3 vdx=28.8
+# DIR gap=24 dir=left+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=11/50 adx=53.5 vdx=41.2
+# DIR gap=28 dir=none pre=0 A=1:kick 25:stance hit=6/50 adx=10.7 vdx=26.3
+# DIR gap=28 dir=none pre=8 A=1:stance 9:kick 33:stance hit=14/50 adx=10.7 vdx=26.3
+# DIR gap=28 dir=right pre=0 A=1:kick 25:stance 26:run hit=6/50 adx=29.3 vdx=26.3
+# DIR gap=28 dir=right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=12/50 adx=55.6 vdx=39.2
+# DIR gap=28 dir=left pre=0 A=1:kick 25:stance 26:run hit=6/50 adx=-8.6 vdx=26.3
+# DIR gap=28 dir=left pre=8 A=1:run 9:kick 29:stance 30:run hit= adx=-68.8 vdx=0.0
+# DIR gap=28 dir=up pre=0 A=1:kick 25:stance hit=6/50 adx=10.7 vdx=26.3
+# DIR gap=28 dir=up pre=8 A=1:stance 9:kick 33:stance hit=14/50 adx=10.7 vdx=26.3
+# DIR gap=28 dir=down pre=0 A=1:kick 25:stance hit=6/50 adx=10.7 vdx=26.3
+# DIR gap=28 dir=down pre=8 A=1:stance 9:kick 33:stance hit=14/50 adx=10.7 vdx=26.3
+# DIR gap=28 dir=down+right pre=0 A=1:kick 25:stance 26:run hit=6/50 adx=29.3 vdx=26.3
+# DIR gap=28 dir=down+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=12/50 adx=55.6 vdx=39.2
+# DIR gap=28 dir=up+right pre=0 A=1:kick 25:stance 26:run hit=6/50 adx=29.3 vdx=26.3
+# DIR gap=28 dir=up+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=12/50 adx=55.6 vdx=39.2
+# DIR gap=28 dir=left+right pre=0 A=1:kick 25:stance 26:run hit=6/50 adx=29.3 vdx=26.3
+# DIR gap=28 dir=left+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=12/50 adx=55.6 vdx=39.2
+# DIR gap=36 dir=none pre=0 A=1:kick 23:stance hit= adx=3.8 vdx=0.0
+# DIR gap=36 dir=none pre=8 A=1:stance 9:kick 31:stance hit= adx=3.8 vdx=0.0
+# DIR gap=36 dir=right pre=0 A=1:kick 23:stance 24:run 40:stance hit= adx=25.9 vdx=1.5
+# DIR gap=36 dir=right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=16/50 adx=58.6 vdx=34.3
+# DIR gap=36 dir=left pre=0 A=1:kick 23:stance 24:run hit= adx=-19.9 vdx=0.0
+# DIR gap=36 dir=left pre=8 A=1:run 9:kick 29:stance 30:run hit= adx=-68.8 vdx=0.0
+# DIR gap=36 dir=up pre=0 A=1:kick 23:stance hit= adx=3.8 vdx=0.0
+# DIR gap=36 dir=up pre=8 A=1:stance 9:kick 31:stance hit= adx=3.8 vdx=0.0
+# DIR gap=36 dir=down pre=0 A=1:kick 23:stance hit= adx=3.8 vdx=0.0
+# DIR gap=36 dir=down pre=8 A=1:stance 9:kick 31:stance hit= adx=3.8 vdx=0.0
+# DIR gap=36 dir=down+right pre=0 A=1:kick 23:stance 24:run 40:stance hit= adx=25.9 vdx=1.5
+# DIR gap=36 dir=down+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=16/50 adx=58.6 vdx=34.3
+# DIR gap=36 dir=up+right pre=0 A=1:kick 23:stance 24:run 40:stance hit= adx=25.9 vdx=1.5
+# DIR gap=36 dir=up+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=16/50 adx=58.6 vdx=34.3
+# DIR gap=36 dir=left+right pre=0 A=1:kick 23:stance 24:run 40:stance hit= adx=25.9 vdx=1.5
+# DIR gap=36 dir=left+right pre=8 A=1:run 9:kick 31:stance 32:run 48:stance hit=16/50 adx=58.6 vdx=34.3
+# DIR gap=50 dir=none pre=0 A=1:kick 23:stance hit= adx=3.8 vdx=0.0
+# DIR gap=50 dir=none pre=8 A=1:stance 9:kick 31:stance hit= adx=3.8 vdx=0.0
+# DIR gap=50 dir=right pre=0 A=1:kick 23:stance 24:run hit= adx=27.4 vdx=0.0
+# DIR gap=50 dir=right pre=8 A=1:run 9:kick 29:stance hit= adx=48.6 vdx=10.5
+# DIR gap=50 dir=left pre=0 A=1:kick 23:stance 24:run hit= adx=-19.9 vdx=0.0
+# DIR gap=50 dir=left pre=8 A=1:run 9:kick 29:stance 30:run hit= adx=-68.8 vdx=0.0
+# DIR gap=50 dir=up pre=0 A=1:kick 23:stance hit= adx=3.8 vdx=0.0
+# DIR gap=50 dir=up pre=8 A=1:stance 9:kick 31:stance hit= adx=3.8 vdx=0.0
+# DIR gap=50 dir=down pre=0 A=1:kick 23:stance hit= adx=3.8 vdx=0.0
+# DIR gap=50 dir=down pre=8 A=1:stance 9:kick 31:stance hit= adx=3.8 vdx=0.0
+# DIR gap=50 dir=down+right pre=0 A=1:kick 23:stance 24:run hit= adx=27.4 vdx=0.0
+# DIR gap=50 dir=down+right pre=8 A=1:run 9:kick 29:stance hit= adx=48.6 vdx=10.5
+# DIR gap=50 dir=up+right pre=0 A=1:kick 23:stance 24:run hit= adx=27.4 vdx=0.0
+# DIR gap=50 dir=up+right pre=8 A=1:run 9:kick 29:stance hit= adx=48.6 vdx=10.5
+# DIR gap=50 dir=left+right pre=0 A=1:kick 23:stance 24:run hit= adx=27.4 vdx=0.0
+# DIR gap=50 dir=left+right pre=8 A=1:run 9:kick 29:stance hit= adx=48.6 vdx=10.5
+## DONE

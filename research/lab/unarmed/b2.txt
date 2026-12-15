@@ -1,0 +1,95 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# AIM unarmed up1-8 down9-16 none17-24 (0xc0/handY): 1:-10/142.6 2:-19/141.5 3:-27/140.5 4:-34/139.6 5:-40/138.9 6:-40/138.9 7:-40/138.9 8:-40/138.9 9:-26/140.6 10:-13/142.2 11:-2/143.6 12:8/144.9 13:17/146.0 14:26/147.0 15:33/148.0 16:40/148.8 17:36/148.3 18:32/147.9 19:29/147.5 20:26/147.1 21:23/146.8 22:21/146.5 23:19/146.2 24:17/146.0
+## A guard switch timing
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# GSW punch att=mid vic mid->up switch -6..+8: HHHHH..........
+# GSW punch att=mid vic mid->down switch -6..+8: HHHHH..........
+# GSW punch att=mid vic up->mid switch -6..+8: ......HHHHHHHHH
+# GSW punch att=mid vic up->down switch -6..+8: HH......HHHHHHH
+# GSW punch att=mid vic down->mid switch -6..+8: ......HHHHHHHHH
+# GSW punch att=mid vic down->up switch -6..+8: HH......HHHHHHH
+# GSW punch att=up vic mid->up switch -6..+8: .........HHHHHH
+# GSW punch att=up vic mid->down switch -6..+8: HHHHHHHHHHHHHHH
+# GSW punch att=up vic up->mid switch -6..+8: ...............
+# GSW punch att=up vic up->down switch -6..+8: HHHHHHH........
+# GSW punch att=up vic down->mid switch -6..+8: HHHHHHHHHHHHHHH
+# GSW punch att=up vic down->up switch -6..+8: ......HHHHHHHHH
+# GSW punch att=down vic mid->up switch -6..+8: HHHHHHHHHHHHHHH
+# GSW punch att=down vic mid->down switch -6..+8: .........HHHHHH
+# GSW punch att=down vic up->mid switch -6..+8: HHHHHHHHHHHHHHH
+# GSW punch att=down vic up->down switch -6..+8: ......HHHHHHHHH
+# GSW punch att=down vic down->mid switch -6..+8: ...............
+# GSW punch att=down vic down->up switch -6..+8: HHHHHHH........
+# GSW kick att=mid vic mid->up switch -6..+8: HHHHHHHHH......
+# GSW kick att=mid vic mid->down switch -6..+8: HHHHHHHHH......
+# GSW kick att=mid vic up->mid switch -6..+8: ..........HHHHH
+# GSW kick att=mid vic up->down switch -6..+8: HHHHHH......HHH
+# GSW kick att=mid vic down->mid switch -6..+8: ..........HHHHH
+# GSW kick att=mid vic down->up switch -6..+8: HHHHHH......HHH
+# GSW kick att=up vic mid->up switch -6..+8: ............HHH
+# GSW kick att=up vic mid->down switch -6..+8: HHHHHHHHHHHHHHH
+# GSW kick att=up vic up->mid switch -6..+8: ...............
+# GSW kick att=up vic up->down switch -6..+8: HHHHHHHHHH.....
+# GSW kick att=up vic down->mid switch -6..+8: HHHHHHHHHHHHHHH
+# GSW kick att=up vic down->up switch -6..+8: .........HHHHHH
+# GSW kick att=down vic mid->up switch -6..+8: HHHHHHHHHHHHHHH
+# GSW kick att=down vic mid->down switch -6..+8: ............HHH
+# GSW kick att=down vic up->mid switch -6..+8: HHHHHHHHHHHHHHH
+# GSW kick att=down vic up->down switch -6..+8: .........HHHHHH
+# GSW kick att=down vic down->mid switch -6..+8: ...............
+# GSW kick att=down vic down->up switch -6..+8: HHHHHHHHHH.....
+## B attacker aim change after press
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# ASW punch victim=mid att mid->up at press+0..8: .........
+# ASW punch victim=mid att mid->down at press+0..8: .........
+# ASW punch victim=up att up->mid at press+0..8: .........
+# ASW punch victim=up att up->down at press+0..8: .........
+# ASW punch victim=down att down->mid at press+0..8: .........
+# ASW punch victim=down att down->up at press+0..8: .........
+# ASW kick victim=mid att mid->up at press+0..8: .........
+# ASW kick victim=mid att mid->down at press+0..8: .........
+# ASW kick victim=up att up->mid at press+0..8: .........
+# ASW kick victim=up att up->down at press+0..8: .........
+# ASW kick victim=down att down->mid at press+0..8: .........
+# ASW kick victim=down att down->up at press+0..8: .........
+## C counter after block
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# CTR punch victim counter dir=none k=1..26: TvAAAAAAAAAAAAAAA.........  (A=attacker hit, B=attacker hit for >=24, v=victim hit, T=both)
+# CTR punch victim counter dir=up k=1..26: TvAAAAAAAAAAAAAAA.........  (A=attacker hit, B=attacker hit for >=24, v=victim hit, T=both)
+# CTR punch victim counter dir=down k=1..26: TvAAAAAAAAAAAAAAA.........  (A=attacker hit, B=attacker hit for >=24, v=victim hit, T=both)
+# CTR punch victim counter dir=left k=1..26: TvAAAAAAAAAAAAAAA.........  (A=attacker hit, B=attacker hit for >=24, v=victim hit, T=both)
+# CTR kick victim counter dir=none k=1..26: TTvvvv...BB...............  (A=attacker hit, B=attacker hit for >=24, v=victim hit, T=both)
+# CTR kick victim counter dir=up k=1..26: TTvvvv...BB...............  (A=attacker hit, B=attacker hit for >=24, v=victim hit, T=both)
+# CTR kick victim counter dir=down k=1..26: TTvvvv...BB...............  (A=attacker hit, B=attacker hit for >=24, v=victim hit, T=both)
+# CTR kick victim counter dir=left k=1..26: TTvvvv...BB...............  (A=attacker hit, B=attacker hit for >=24, v=victim hit, T=both)
+## D follow-up vs escape
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# FUP punch att=mid escape=none -> vic hits[13/12,28/12,44/12,59/12,74/12,89/12,106/25,180/25] dead=181 ; att hits[]
+# FUP punch att=mid escape=guardmid -> vic hits[13/12] dead=nil ; att hits[]
+# FUP punch att=mid escape=guarddown -> vic hits[13/12,50/12,63/12,79/12,96/25] dead=nil ; att hits[]
+# FUP punch att=mid escape=jumpmash -> vic hits[13/12,28/12] dead=nil ; att hits[]
+# FUP punch att=mid escape=atkmash -> vic hits[13/12,28/12,43/12,62/25,98/25,136/25] dead=137 ; att hits[43/12,62/25,98/25,136/25]
+# FUP punch att=mid escape=back -> vic hits[13/12,29/24] dead=nil ; att hits[]
+# FUP punch att=mid escape=duck -> vic hits[13/12,50/12,63/12,79/12,96/25] dead=nil ; att hits[]
+# FUP punch att=down escape=none -> vic hits[14/12,33/12,46/12,60/12,74/12,91/25] dead=nil ; att hits[]
+# FUP punch att=down escape=guardmid -> vic hits[14/12,33/12,46/12,60/12,74/12,91/25] dead=nil ; att hits[]
+# FUP punch att=down escape=guarddown -> vic hits[14/12] dead=nil ; att hits[]
+# FUP punch att=down escape=jumpmash -> vic hits[14/12] dead=nil ; att hits[]
+# FUP punch att=down escape=atkmash -> vic hits[14/12,31/12,47/12,66/25,102/25,127/25] dead=128 ; att hits[31/12,47/12,66/25]
+# FUP punch att=down escape=back -> vic hits[14/12] dead=nil ; att hits[]
+# FUP punch att=down escape=duck -> vic hits[14/12,33/12,85/12] dead=nil ; att hits[]
+# FUP kick att=mid escape=none -> vic hits[17/25,136/25] dead=nil ; att hits[]
+# FUP kick att=mid escape=guardmid -> vic hits[] dead=nil ; att hits[]
+# FUP kick att=mid escape=guarddown -> vic hits[116/25] dead=nil ; att hits[]
+# FUP kick att=mid escape=jumpmash -> vic hits[17/25,157/25] dead=nil ; att hits[]
+# FUP kick att=mid escape=atkmash -> vic hits[17/25,40/12,54/12,68/12,83/12,102/25,138/25] dead=139 ; att hits[83/12,102/25]
+# FUP kick att=mid escape=back -> vic hits[] dead=nil ; att hits[]
+# FUP kick att=mid escape=duck -> vic hits[17/25,135/25] dead=nil ; att hits[]
+# FUP kick att=down escape=none -> vic hits[17/25,136/25] dead=nil ; att hits[]
+# FUP kick att=down escape=guardmid -> vic hits[17/25,136/25] dead=nil ; att hits[]
+# FUP kick att=down escape=guarddown -> vic hits[17/25] dead=nil ; att hits[]
+# FUP kick att=down escape=jumpmash -> vic hits[] dead=nil ; att hits[]
+# FUP kick att=down escape=atkmash -> vic hits[17/25,41/12,54/12,69/12,88/25,124/25] dead=125 ; att hits[69/12,88/25]
+# FUP kick att=down escape=back -> vic hits[18/25] dead=nil ; att hits[]
+# FUP kick att=down escape=duck -> vic hits[17/25,135/25] dead=nil ; att hits[]
+## DONE

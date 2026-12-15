@@ -1,0 +1,87 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A entry
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# ENTRY from=stance(stance, vx0.00) input=attack first=[kick sp36 c89=22 vx2.56] seq=1:kick 23:stance rise=0.0 dx60=3.7
+# ENTRY from=stance(stance, vx0.00) input=right+attack first=[kick sp36 c89=22 vx2.56] seq=1:kick 23:stance rise=0.0 dx60=3.7
+# ENTRY from=stance(stance, vx0.00) input=jump+attack first=[kick sp36 c89=22 vx2.56] seq=1:kick 23:stance rise=0.0 dx60=3.7
+# ENTRY from=stance(stance, vx0.00) input=right+jump+attack first=[kick sp36 c89=22 vx2.56] seq=1:kick 23:stance rise=0.0 dx60=3.7
+# ENTRY from=stance(stance, vx0.00) input=down+jump+attack first=[kick sp36 c89=22 vx2.56] seq=1:kick 23:stance rise=0.0 dx60=3.7
+# ENTRY from=stance(stance, vx0.00) input=down+right+jump+attack first=[kick sp60 c89=38 vx1.71] seq=1:kick 21:stance rise=6.8 dx60=33.2
+# ENTRY from=stance(stance, vx0.00) input=down+right+attack first=[kick sp36 c89=22 vx2.56] seq=1:kick 23:stance rise=0.0 dx60=3.7
+# ENTRY from=stance(stance, vx0.00) input=down+attack first=[kick sp36 c89=22 vx2.56] seq=1:kick 23:stance rise=0.0 dx60=3.7
+# ENTRY from=stance(stance, vx0.00) input=up+attack first=[kick sp36 c89=22 vx2.56] seq=1:kick 23:stance rise=0.0 dx60=3.7
+# ENTRY from=stance(stance, vx0.00) input=up+right+jump+attack first=[kick sp36 c89=22 vx2.56] seq=1:kick 23:stance rise=0.0 dx60=3.7
+# ENTRY from=walk3(run, vx0.68) input=attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=7.3
+# ENTRY from=walk3(run, vx0.68) input=right+attack first=[kick sp60 c89=38 vx1.71] seq=1:kick 21:stance rise=6.8 dx60=33.8
+# ENTRY from=walk3(run, vx0.68) input=jump+attack first=[jump sp8 c89=0 vx0.31] seq=1:jump 2:kick 37:stance rise=23.9 dx60=8.7
+# ENTRY from=walk3(run, vx0.68) input=right+jump+attack first=[jump sp8 c89=0 vx0.50] seq=1:jump 2:kick 37:stance rise=23.9 dx60=13.7
+# ENTRY from=walk3(run, vx0.68) input=down+jump+attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=7.3
+# ENTRY from=walk3(run, vx0.68) input=down+right+jump+attack first=[kick sp60 c89=38 vx1.71] seq=1:kick 21:stance rise=6.8 dx60=33.8
+# ENTRY from=walk3(run, vx0.68) input=down+right+attack first=[kick sp60 c89=38 vx1.71] seq=1:kick 21:stance rise=6.8 dx60=33.8
+# ENTRY from=walk3(run, vx0.68) input=down+attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=7.3
+# ENTRY from=walk3(run, vx0.68) input=up+attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=7.3
+# ENTRY from=walk3(run, vx0.68) input=up+right+jump+attack first=[jump sp8 c89=0 vx0.50] seq=1:jump 2:kick 37:stance rise=23.9 dx60=13.7
+# ENTRY from=run10(run, vx1.64) input=attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=8.3
+# ENTRY from=run10(run, vx1.64) input=right+attack first=[kick sp60 c89=38 vx1.71] seq=1:kick 21:stance rise=6.8 dx60=34.8
+# ENTRY from=run10(run, vx1.64) input=jump+attack first=[jump sp8 c89=0 vx0.74] seq=1:jump 2:kick 37:stance rise=23.9 dx60=21.0
+# ENTRY from=run10(run, vx1.64) input=right+jump+attack first=[jump sp8 c89=0 vx0.93] seq=1:jump 2:kick 37:stance rise=23.9 dx60=25.9
+# ENTRY from=run10(run, vx1.64) input=down+jump+attack first=[duck sp12 c89=15 vx1.60] seq=1:duck 19:stance rise=0.0 dx60=29.2
+# ENTRY from=run10(run, vx1.64) input=down+right+jump+attack first=[duck sp12 c89=15 vx1.60] seq=1:duck 19:stance rise=0.0 dx60=29.2
+# ENTRY from=run10(run, vx1.64) input=down+right+attack first=[kick sp60 c89=38 vx1.71] seq=1:kick 21:stance rise=6.8 dx60=34.8
+# ENTRY from=run10(run, vx1.64) input=down+attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=8.3
+# ENTRY from=run10(run, vx1.64) input=up+attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=8.3
+# ENTRY from=run10(run, vx1.64) input=up+right+jump+attack first=[jump sp8 c89=0 vx0.93] seq=1:jump 2:kick 37:stance rise=23.9 dx60=25.9
+# ENTRY from=run30(run, vx2.41) input=attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=9.0
+# ENTRY from=run30(run, vx2.41) input=right+attack first=[kick sp60 c89=38 vx2.07] seq=1:kick 21:stance rise=6.8 dx60=42.6
+# ENTRY from=run30(run, vx2.41) input=jump+attack first=[jump sp8 c89=0 vx1.09] seq=1:jump 2:kick 37:stance rise=23.9 dx60=30.9
+# ENTRY from=run30(run, vx2.41) input=right+jump+attack first=[jump sp8 c89=0 vx1.26] seq=1:jump 2:kick 37:stance rise=23.3 dx60=35.4
+# ENTRY from=run30(run, vx2.41) input=down+jump+attack first=[duck sp12 c89=15 vx2.35] seq=1:duck 19:stance rise=0.0 dx60=43.0
+# ENTRY from=run30(run, vx2.41) input=down+right+jump+attack first=[duck sp12 c89=15 vx2.35] seq=1:duck 19:stance rise=0.0 dx60=43.0
+# ENTRY from=run30(run, vx2.41) input=down+right+attack first=[kick sp60 c89=38 vx2.07] seq=1:kick 21:stance rise=6.8 dx60=42.6
+# ENTRY from=run30(run, vx2.41) input=down+attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=9.0
+# ENTRY from=run30(run, vx2.41) input=up+attack first=[kick sp36 c89=22 vx3.00] seq=1:kick 23:stance rise=0.0 dx60=9.0
+# ENTRY from=run30(run, vx2.41) input=up+right+jump+attack first=[jump sp8 c89=0 vx1.26] seq=1:jump 2:kick 37:stance rise=23.3 dx60=35.4
+## B chain timing
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# hop kick from stance lands at tick 21
+# CHAIN press down+right+jump+attack   at k=8..30 (digit = tick%10 when a new hop kick starts): .............1234567890
+# CHAIN press attack                   at k=8..30 (digit = tick%10 when a new hop kick starts): .......................
+# CHAIN press jump                     at k=8..30 (digit = tick%10 when a new hop kick starts): .......................
+# CHAIN press jump+attack              at k=8..30 (digit = tick%10 when a new hop kick starts): .......................
+# CHAIN press right+attack             at k=8..30 (digit = tick%10 when a new hop kick starts): .......................
+# CHAIN press down+jump                at k=8..30 (digit = tick%10 when a new hop kick starts): .......................
+## C hop kick vs postures
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# HOPVS front victim=mid   gap 10..60 step2: .......KKKKKKK............
+# HOPVS front victim=up    gap 10..60 step2: ..........................
+# HOPVS front victim=down  gap 10..60 step2: ..KKKKKKKKKKKK............
+# HOPVS front victim=duck  gap 10..60 step2: ..KKKKK...................
+# HOPVS front victim=jumpE gap 10..60 step2: hhKKKKKKK.................
+# HOPVS front victim=jumpL gap 10..60 step2: .......KKKKKK.............
+# HOPVS behind victim=mid   gap 10..60 step2: hhBBBBBBBBBBBB............
+# HOPVS behind victim=up    gap 10..60 step2: hhBBBBBBBBBBBB............
+# HOPVS behind victim=down  gap 10..60 step2: hhBBBBBBBBBBBB............
+# HOPVS behind victim=duck  gap 10..60 step2: hhBBBBB...................
+# HOPVS behind victim=jumpE gap 10..60 step2: hhBBBBBBB.................
+# HOPVS behind victim=jumpL gap 10..60 step2: hhBBBBBBBBBBB.............
+## D chain escapes
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# CHAINESC gap=28 escape=passive    vic hits[8/25,28/25,57/25,78/25,205/-100] dead=79 | att hits[]
+# CHAINESC gap=28 escape=guard_up   vic hits[8/25,28/25,112/12,127/25,148/12,163/25] dead=164 | att hits[]
+# CHAINESC gap=28 escape=guard_down vic hits[8/25,28/25,57/25,78/25,205/-100] dead=79 | att hits[]
+# CHAINESC gap=28 escape=jumpmash   vic hits[8/25,28/25,57/25,125/25] dead=126 | att hits[]
+# CHAINESC gap=28 escape=upjumpmash vic hits[8/25,28/25,57/25,125/25] dead=126 | att hits[]
+# CHAINESC gap=28 escape=backrun    vic hits[8/25,28/25,57/50,184/-100] dead=58 | att hits[]
+# CHAINESC gap=28 escape=duckmash   vic hits[8/25,28/25,57/25,78/25,205/-100] dead=79 | att hits[]
+# CHAINESC gap=28 escape=atkmash    vic hits[8/25,28/25,57/25,78/25,205/-100] dead=79 | att hits[]
+# CHAINESC gap=28 escape=towardatk  vic hits[8/25,28/25,57/25,71/25,198/-100] dead=72 | att hits[]
+# CHAINESC gap=40 escape=passive    vic hits[133/12,169/12,204/12,240/12] dead=nil | att hits[]
+# CHAINESC gap=40 escape=guard_up   vic hits[23/25,48/25,74/25,90/25,217/-100] dead=91 | att hits[]
+# CHAINESC gap=40 escape=guard_down vic hits[23/25,48/25,74/25,90/25,217/-100] dead=91 | att hits[]
+# CHAINESC gap=40 escape=jumpmash   vic hits[] dead=nil | att hits[]
+# CHAINESC gap=40 escape=upjumpmash vic hits[] dead=nil | att hits[]
+# CHAINESC gap=40 escape=backrun    vic hits[106/12,120/50,142/24,156/50] dead=157 | att hits[]
+# CHAINESC gap=40 escape=duckmash   vic hits[23/25,49/25,74/25,90/25,217/-100] dead=91 | att hits[]
+# CHAINESC gap=40 escape=atkmash    vic hits[13/25,25/12,43/25,60/12,76/25,97/12,224/-111] dead=98 | att hits[]
+# CHAINESC gap=40 escape=towardatk  vic hits[13/25,25/12,43/25,60/12,76/25,96/12,223/-111] dead=97 | att hits[]
+## DONE

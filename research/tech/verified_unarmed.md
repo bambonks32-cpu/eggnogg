@@ -1,6 +1,6 @@
 # Verified: unarmed and body combat (EGGNOGG+)
 
-Agent: unarmed (lab instance 2). Status: PARTIAL, updated after every batch.
+Agent: unarmed (lab instance 2). Status: PARTIAL (session stopped). Flat-ground karate results only; see section 8 for what is not tested.
 Scripts: `<scratch>/lab/unarmed/` (`b1.lua`, `b2.lua`, ...; helpers `H.lua`, `H2.lua`; runner `go2.sh <script> [k|s|env:NAME]`,
 k = karate arena `tools/cloud/test_arena`). Outputs: `/home/user/eggnogg/.game/inst/2/out/<script>[@ENV].txt` and copies
 `<scratch>/lab/unarmed/<script>.out`. `<scratch>` = `/tmp/claude-0/-home-user-eggnogg/3ee48153-4d43-5b06-8e6e-24cc9bd4dadc/scratchpad`.
@@ -18,7 +18,14 @@ Tick numbering: "t1" is the tick on which the button is pressed (the strike stat
 | Height block (bare fists) | a standing opponent blocks a strike if its guard hand is within 4 px of the fist height chosen at the press | hold up/none/down | see 3.3 | 3 | 5/1 | confirmed |
 | Strike height locked at press | changing aim after the press never changes the strike | - | - | - | - | confirmed |
 | Blocked punch is punishable | victim counter-attacks at k = 3..17 after the attacker's press and hits | attack after block | 15 ticks | 2 | 5/1 | confirmed |
-| Walk-in kick (toward+attack) | holding toward at the press always gives a kick (run kick), even at 14 px; reach 36 px with a running start | toward+attack | any gap <= 36 (with 8 ticks of run first) | 1 | 4/1 | confirmed |
+| Running kick reach | from RUN, attack gives a kick; with 8 ticks of run first it lands at 36 px (standing kick: 31) | run toward, attack | gap <= 36 | 1 | 4/1 | confirmed |
+| Hop kick (sprite 60) | a hopping kick: rises 6.8 px, lasts 20 ticks, travels 33-43 px, 25 front / 50 behind | in RUN: toward+attack (or down+toward+attack); from stance in one tick: down+toward+jump+attack | any tick in run | 2 | 5/2 | confirmed |
+| Hop-kick chain (stun lock) | re-pressing down+toward+jump+attack on the landing tick starts the next hop at once; 22-tick period < 27-tick stun: victim never acts; kills a mid-guard opponent from 28 px in 78 ticks (4 hits) | down+toward+jump+attack every landing | press on landing tick or later (earlier presses are lost) | 3 | 5/1 | confirmed vs mid/down guard; BLOCKED by up guard |
+| Height mixup reaction window | attacker changing height 2 ticks before the press: defender must copy within 3 ticks (punch) / 7 ticks (kick) | - | see 3.6 | 5 (defence) | 5/1 | confirmed |
+| Duck dodges high | ducking makes up-aimed punches/kicks whiff; mid and down still hit; a ducker cannot block | down+jump in stance | - | 1 | 3/1 | confirmed |
+| Jump dodges strikes | a victim airborne >= 4 ticks before the press is not hit by punch or standing kick (any aim) | jump | jump at press-4 or earlier | 2 | 3/1 | confirmed (front, gaps 14-30) |
+| Simultaneous strikes trade | same-tick presses: both are hit; first striker vs mid-mid loses (blocked then punished) | - | offsets in 3.7 | 2 | 4/1 | confirmed |
+| Fastest kill from behind | from 28 px: 2 hits (run 1 tick + strike, then strike) kill at tick 30; from 12 px: punch 24 then kick 50... dead at tick 45 | see 4 | - | 3 | 5/1 | confirmed (search) |
 
 ## 3. Punch and kick
 
@@ -98,8 +105,89 @@ Tick numbering: "t1" is the tick on which the button is pressed (the strike stat
   (a guessing game), see section 4.
 - Mashing attack while stunned does nothing during the stun (attack presses are discarded) and then trades badly.
 
+### 3.6 Height mixups (b3 §A)
+- Against a static mid guard the attacker must hold up (or down) at least 2 ticks before the press (j = 0, 1 are blocked;
+  j >= 2 hit), punch and kick alike.
+- Reacting defender that copies the attacker's direction after a delay of r ticks (attacker starts holding up j ticks
+  before the press): punch, j=2: blocks for r <= 3; j=3: r <= 4; j=4: r <= 5; j=6: r <= 8; j=10: always blocks.
+  Kick (28 px): j=2: r <= 7; j=3: r <= 8; j=4: r <= 9; j=6: r <= 11; j=10: always. So a late height change before a punch
+  is effectively unreactable (50-80 ms); kicks give 120-180 ms.
+
+### 3.7 Postures and trades (b3 §B, §C)
+- Victim postures vs strikes (aims mid, up, down; H hit, . miss/block; behind all three hit unless noted):
+  - stance mid: `.HH`; guard up: `H.H`; guard down: `HH.` (front). Behind: hit at every guard.
+  - duck / crawl toward: `H.H` front and `B.B` behind: up strikes whiff over a ducker, mid and down hit, no block.
+  - walking in (front): same as stance (a walking unarmed player still blocks). Walking away: escapes the punch at 20 px
+    and the kick at 26-30 px; at 14 px up/down punches still hit.
+  - jump: pressed 4+ ticks before the press -> all strikes miss; on the press tick -> all hit; 2-4 ticks after -> hit
+    unless the strike height matches (mid often misses at 20+ px).
+- Trades (both press, offset -4..+4, both update orders): same tick = both hit (T) in every case tested (gaps 14-31).
+  Mid vs mid, the one who presses 2+ ticks first loses at close range (blocked then counter-punched). With different
+  aims the earlier striker wins. Update order changes single cells (e.g. gap 14 mid/mid offset -1: T with P0 on the
+  left, right player wins with P1 on the left): the frame-perfect outcome depends on player slot.
+
+## 4. Fastest kills (b4 search, predecessor e3/e4/e5)
+- Behind (victim passive, facing away): from 28 px kill at tick 30 (toward 1 tick then strike = kick 50, then a second
+  strike when free). From 12 px: tick 45 (punch 24 at t2, then toward 1 tick + kick 50 at ~t17, then kick). At a wall
+  (victim cornered): tick 57.
+- Front, passive mid guard: hop-kick chain from 28 px kills at tick 79 (hits at 8, 28, 57, 78; predecessor pattern A,
+  b4 trace). Predecessor policy search: 86 (gap 28), 106 (gap 12), 138 at a wall (wall stops knockback so only punches
+  fit). Front searches with the new macro set were running when the session stopped (not finished).
+- Stun-lock: punches at a wall (victim stance 1 tick between hits) and the hop-kick chain (victim never leaves stun)
+  are both locks vs a passive victim; the punch loop is broken by guarding the right height during stun (b2 §D), the hop
+  chain by holding up during stun (b5 §D: after 2 hits the chain is blocked).
+
+## 5. Hop kick details (b5)
+- Entry table (b5 §A): from stance only down+toward+jump+attack gives it (the jump with down+direction puts you in run,
+  the attack runs in the same tick). From run (even 3 ticks of walking): toward+attack or down+toward+attack.
+  Run + attack without a direction = ground kick (sprite 36, vx 3.0). Run + jump+attack = jump then air kick
+  (rises 23.9, lasts 36 ticks). Run + down+jump(+attack) = slide (duck state), the attack is not used.
+- vs victim (front): mid guard hit at 24-36 px (blocked closer), down guard hit 14-36, up guard never hit (blocked),
+  ducker hit 14-22. Behind: 50 damage at 14-36 px at any guard.
+- Chain: new hop starts on the landing tick (t21) or any later press; presses before landing are lost.
+
+## 6. Unarmed vs armed (predecessor e7, flat floor, gaps 16 and 28)
+- Punch into an armed player in stance at the SAME height as its sword: the puncher DIES (mid vs mid). Up vs up / down
+  vs down: the armed player is disarmed (sword knocked loose), no damage. Different heights: 12 damage, no disarm; for
+  up-vs-down the puncher still died at t12 after hitting.
+- Kick vs armed: same height -> disarm, no damage; different height -> 25 damage, no disarm. From behind: damage (24/50)
+  AND disarm at every height.
+- Armed stabs vs unarmed defender (e7 B): duck dodges only the UP stab (gaps 20-40); jumping at press-6/-3 (i.e. airborne
+  early) dodges mid, up and down stabs; a jump on the press tick is killed. Standing guard does nothing (no block for
+  fists vs sword).
+
+## 7. HP (predecessor e6/e6b)
+- No regeneration (50 HP stays 50 for 1200 ticks). Respawned player has 100. Leader entering a new room: +25
+  (50 -> 75), later 75 -> 100 at the next room entry. Visible low-HP sign: not tested yet.
+
+## 8. Not tested yet
+Air attacks/head bounce damage (see verified_crossgame.md 2.1-2.2 for squash), slide as an attack, stun from other
+sources and exit-tick jump, body pushing/ledges/hazards (ENV runs), corpses, karate rule differences, respawn
+invulnerability hits, juggling, ENV walls/ledges/hazards/ceilings coverage. Coverage so far: flat karate arena only,
+plus one wall (room border at x~1048) in predecessor runs.
+
+## 9. Challenge ideas
+- "Read the hand": dummy changes height 2-6 ticks before striking; block 10 in a row (teaches 3.6).
+- "Punish the block": dummy punches mid into your mid guard; counter within the 3..17 window.
+- "Hop lock": kill a mid-guard dummy with the hop-kick chain without letting it act; then a dummy that guards up after
+  2 hits forces a mixup.
+- "Back attack": kill a dummy from behind in under 45 ticks.
+
 ## 10. Predecessor data kept (e1-e7, same instance)
 - e3/e4/e5: kill-time searches vs passive victims; e6/e6b: regen (none in 1200 ticks), leader HP +25 on room entry;
   e7: unarmed vs armed tables (see section 6 when written).
 
 (work in progress)
+
+## 4b. Kill search results (b4 rerun, finished after the stop; beam search, passive victim at mid guard, attacker aim up)
+Macro notation: `bk5.hop@6` = hold away 5 ticks, then hop kick (down+toward+jump+attack) pressed at tick 6; `w0.std` = plain attack at once.
+| start | kill tick | sequence |
+|---|---|---|
+| front 12 px | 80 | bk5.hop@6, hop@29, hop@52, hop |
+| front 28 px | 77 | hop@1, tw1.hop@25, hop@48, std |
+| behind 12 px | 33 | bk4.hop@5, std (step back 4 ticks, hop kick 50, kick 50) |
+| behind 28 px | 30 | tw1.hop@2, std |
+| round start 760 vs 824, front | 111 | tw22.std@23, tw10.hop@58, w2.std@83, hop |
+| front 12 px, victim against the right room border | 93 | bk4.hop@5, hop@28, bk8.hop@59, bk8.hop |
+| behind 12 px at the border | 31 | bk4.hop@5, hop |
+Every fastest front kill uses the hop kick; backing off 4-5 ticks first sets up hop range at close distance.
