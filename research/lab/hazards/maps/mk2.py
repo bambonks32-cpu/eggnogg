@@ -26,15 +26,10 @@ mk("hzE",[S,S,E,E,
              "@@@m@@@@@m@@@@@@@@@@@@@m@@@@@m@@@",S,S])
 mk("hzG",[S,S,E,E,E,E,E,E,E,
              "@@@@@@@XXXXXX@@@@@@@@XXXXXXm@@@@@",S,S])
-# copy of built-in map selector 2, room 2 (spawners at row4 col21 and row6 col10 are spike balls K)
-mk("hzF",[S,S,
-             "_________@@@________@@@__________",
-             "         ___        ___          ",
-             "                     K           ",
-             "                                 ",
-             "@@@@@@@@@@K@@@@@@@@@@ @@@@@@@@@@@",
-             "@@@@@@@@@@ @@@@@@@@@@ @@@@@@@@@@@",
-             "@@@@@@@@@@m@@@@@@@@@@m@@@@@@@@@@@",
-             "_________________________________",
-             "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
-             "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww"])
+# hzF: a room of a built-in map (selector 2, room 2), re-typed for the ball machine test.
+# Its rows are game data, so they are kept out of the repository: hzF.rows lies next to
+# this file on the lab machine only (10 rows of 33 glyphs, rows 2..11 of the room).
+if os.path.exists("hzF.rows"):
+    mk("hzF", [S, S] + open("hzF.rows").read().split("\n")[:10])
+else:
+    print("hzF skipped: hzF.rows is not here")

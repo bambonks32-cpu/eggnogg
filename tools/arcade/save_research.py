@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Copy the research reports and the lab scripts from a session's scratch folder into the
 repository (research/tech and research/lab), leaving out everything that is not ours to
-publish: disassembly, downloaded pages, string dumps of binaries, screenshots, raw audio.
+publish: disassembly, downloaded pages, string dumps of binaries, screenshots, raw audio,
+copies of the game's own rooms.
 
     tools/arcade/save_research.py <scratch folder>
 """
@@ -11,6 +12,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 S = sys.argv[1]
 KEEP_EXT = {".lua", ".py", ".md", ".sh", ".txt", ".json", ".map"}
 SKIP_NAMES = {"dllstrings.txt", "sdl2_strings.txt"}
+SKIP_DIRS = {"hzF"}          # test maps that re-type a room of a built-in map: game data
 MAX_BYTES = 100 * 1024
 
 
@@ -19,6 +21,7 @@ def copy_tree(src, dst, top_only=False, exts=KEEP_EXT):
     for folder, dirs, files in os.walk(src):
         if top_only:
             dirs[:] = []
+        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for name in files:
             path = os.path.join(folder, name)
             if os.path.splitext(name)[1] not in exts or name in SKIP_NAMES:
