@@ -1,0 +1,9 @@
+{
+  "id": "lab",
+  "name": "Lab",
+  "version": "0.1.0",
+  "author": "bambonks32-cpu",
+  "description": "Research tool, not for play: runs scripted experiments on the real game rules and logs every tick.",
+  "api_version": 1,
+  "entry": "main.lua"
+}
