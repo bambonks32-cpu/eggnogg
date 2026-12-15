@@ -56,7 +56,7 @@ end
 | `lab.show(n, in0, in1, opts)` | Same, but one tick per real game tick so the screen shows it (for screenshots). |
 | `lab.shot(name)` | Freeze and take a screenshot of the game right now. |
 | `lab.reset()`, `lab.save()`, `lab.load(blob)` | Base state / save states (Yule's `full_state_blob`). |
-| `lab.place(i, {x, y, vx, vy, facing, sword})` | Move player `i`. With `x` and no `y` they are put on the floor under `x`; `sword=false` disarms. Run a few ticks afterwards to let the game settle. |
+| `lab.place(i, {x, y, vx, vy, facing, sword, from_y})` | Move player `i`. With `x` and no `y` they are put on the first floor below the top of the room at `x` (below `from_y` when given, to choose a floor under a platform); `sword=false` disarms. Run a few ticks afterwards to let the game settle. |
 | `lab.p(i)` | Player `i` now: `x y vx vy state timer anim sprite facing sword unarmed cmd jump_buf attack_buf col grounded room respawn dead ptr`. |
 | `lab.things()` | Loose things: `slot type x y vx vy state sprite room ptr` (type 1 corpse/player, 2 sword, 3 spike ball, 4 mine fuse). |
 | `lab.spawn_sword(x, y, vx, vy, owner)` | A loose rapier. |

@@ -117,11 +117,16 @@ end
 
 function lab.solid(x, y) return game.is_solid(x, y) end
 
--- The y of the first solid pixel row at or below (x, y): where feet rest.
+-- The y of the first solid pixel row at or below (x, y): the top of the floor
+-- there. When (x, y) is itself inside something solid (the ceiling at the top of
+-- a room, when y is left out), that block is skipped first.
 function lab.floor_y(x, y)
   y = math.floor(y or 0)
-  for yy = y, y + 400 do
+  local yy, limit = y, y + 600
+  while yy < limit and game.is_solid(x, yy) do yy = yy + 1 end
+  while yy < limit do
     if game.is_solid(x, yy) then return yy end
+    yy = yy + 1
   end
   return nil
 end
@@ -149,7 +154,10 @@ function lab.place(i, f)
   local ptr = lab.ptr(i)
   local x = f.x or f32(ptr + 0x24)[0]
   local y = f.y
-  if f.x and (y == nil or y == "floor") then y = lab.floor_y(x, f.from_y or 0) end
+  if f.x and (y == nil or y == "floor") then
+    local top = lab.floor_y(x, f.from_y or 0)
+    y = top and top - 0.15 or nil                    -- where the game rests the feet
+  end
   y = y or f32(ptr + 0x28)[0]
   f32(ptr + 0x24)[0], f32(ptr + 0x28)[0] = x, y
   f32(ptr + 0x2C)[0], f32(ptr + 0x30)[0] = x, y
