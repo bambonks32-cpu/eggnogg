@@ -32,13 +32,19 @@ find "$G/mods" -mindepth 1 -maxdepth 1 -type d ! -name online_reports -exec rm -
 rm -rf "$G/maps"/* "$G/mods"/crash*
 cp -r "$ROOT/mods/arcade" "$G/mods/arcade"
 [ -d "$saved" ] && cp -r "$saved/." "$G/mods/arcade/"
-cp -r "$ROOT/maps/arcade" "$G/maps/arcade"
+cp -r "$ROOT/maps"/arcade_* "$G/maps/"
 for m in ${MAPS:-}; do cp -r "$m" "$G/maps/$(basename "$m")"; done
 cp "$script" "$G/mods/arcade/dev_script.lua"
 : > "$G/mods/modframework.log"
 
 rec=""
-if [ -n "${AUDIO:-}" ]; then parec -d cap.monitor --file-format=wav "$AUDIO" & rec=$!; fi
+if [ -n "${AUDIO:-}" ]; then
+  # a sink of this instance's own: other instances' games play into the shared one
+  sink="cap$inst"
+  pactl list short sinks | grep -q "[[:space:]]$sink[[:space:]]" || pactl load-module module-null-sink sink_name="$sink" >/dev/null
+  export PULSE_SINK="$sink"
+  parec -d "$sink.monitor" --file-format=wav "$AUDIO" & rec=$!
+fi
 ( cd "$G" && nohup wine eggnoggplus.exe >"$I/wine-run.log" 2>&1 & )
 deadline=$((SECONDS + timeout)); status="timeout after ${timeout}s"
 while [ "$SECONDS" -lt "$deadline" ]; do

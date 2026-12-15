@@ -1,0 +1,98 @@
+{
+ "format": "eggnogg-map/v2",
+ "id": "arcade_cave",
+ "name": "Arcade: Cave",
+ "author": "bambonks32-cpu",
+ "description": "A wing of the Arcade mod. Start the Arcade from the main menu (ARCADE), not from the map list.",
+ "sort_order": 1000001,
+ "rules": {
+  "mode": "swords",
+  "round_end_rooms": "any",
+  "score_target": null,
+  "armed_respawn_limit": 4
+ },
+ "layout": {
+  "kind": "room_graph",
+  "room_format": "variable_cells",
+  "start": "cave",
+  "connections": [],
+  "nodes": [
+   {
+    "id": "cave",
+    "room": "cave",
+    "x": 0,
+    "y": 0,
+    "mirror_x": false,
+    "appearance": "primary"
+   }
+  ]
+ },
+ "defaults": {
+  "room": {
+   "ambient": "none"
+  }
+ },
+ "rooms": {
+  "cave": {
+   "ambient": "dust",
+   "appearance": {
+    "primary": {
+     "fg1": [
+      0.7,
+      0.85,
+      0.95
+     ],
+     "fg2": [
+      0.35,
+      0.45,
+      0.62
+     ],
+     "bg1": [
+      0.08,
+      0.11,
+      0.2
+     ],
+     "bg2": [
+      0.03,
+      0.05,
+      0.1
+     ],
+     "water": [
+      0.1,
+      0.3,
+      0.7
+     ],
+     "water_hi": [
+      0.6,
+      0.85,
+      1.0
+     ],
+     "special": [
+      0.4,
+      0.9,
+      1.0
+     ],
+     "special2": [
+      0.3,
+      0.5,
+      1.0
+     ]
+    }
+   },
+   "spawn": {
+    "players": {
+     "1": {
+      "x": 6,
+      "y": 5,
+      "facing": "right"
+     },
+     "2": {
+      "x": 3,
+      "y": 5,
+      "facing": "right"
+     }
+    }
+   }
+  }
+ }
+}

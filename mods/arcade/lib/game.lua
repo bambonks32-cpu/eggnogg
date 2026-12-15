@@ -171,7 +171,14 @@ function game.view()
   return view_w, view_h
 end
 
-function game.start_match(selector) G.set_map_selector(selector) return G.start_match(selector) end
+-- The game's maps are numbered ("selectors"): its own first, then the installed ones.
+game.BUILT_IN_MAPS = 5
+-- (Starting a match draws random numbers, for looks only; with a seed they are the same every time.)
+function game.start_match(selector, seed)
+  if seed then G.set_rng_seed(seed) end
+  G.set_map_selector(selector)
+  return G.start_match(selector)
+end
 function game.map_count() return G.map_count() end
 
 -- An entry in the game's main menu; `fn` runs when it is chosen.

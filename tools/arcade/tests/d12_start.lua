@@ -1,7 +1,9 @@
 -- Is a room's first tick the same whatever the player did before? Compares the
 -- saved first-tick state of one room after different ways of getting there.
--- The "PLAY <room> <sum>" lines must also be the same in every session and for
--- every order of visiting: compare them with those of d13_other_way.lua.
+-- The players must be the same, field by field. While the game stays on one map
+-- the whole state is (A against B: IDENTICAL); after a match on another map the
+-- game's particles and the colours a fade started from differ, nothing else:
+-- the "PLAY" sums (the state without particles) show how little.
 return function(dev)
   local A, game = dev.arcade, dev.game
   local sum = dev.sum

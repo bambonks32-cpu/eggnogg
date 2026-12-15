@@ -1,5 +1,5 @@
 # The hall the Arcade starts in. A digit marks a door; "doorN" says where it leads.
-theme: hall
+wing: hall
 door3: t_line
 door4: t_run
 door5: t_eggs

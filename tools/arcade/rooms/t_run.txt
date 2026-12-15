@@ -1,6 +1,6 @@
 # Test: a short sprint with steps to climb.
 name: FIRST STEPS
-theme: cave
+wing: cave
 dev: 200
 ---
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

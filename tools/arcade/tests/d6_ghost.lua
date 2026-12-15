@@ -4,7 +4,6 @@
 return function(dev)
   local A, game, things = dev.arcade, dev.game, dev.things
   local function p0() return game.player(0) end
-  A.look_ticks = nil
   dev.wait_until(function() return A.state == "hub" end)
   A.go("t_line")
   dev.wait_until(function() return A.state == "card" end, 300)

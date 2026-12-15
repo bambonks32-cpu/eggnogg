@@ -5,6 +5,8 @@
 --   settle   the players are in the new room, under the cover; after a few
 --            ticks the room's first tick is saved (every attempt starts there).
 --            It is the same first tick whatever happened before: see "rooms"
+-- The rooms are spread over a few maps ("wings"); for a room of another wing
+-- a match is started on that wing's map first, under the same cover.
 --   card     (first time in) the room's card: name, goal, medals; a press closes it
 --   ready    the game is held still until the player presses something
 --   run      the clock counts game ticks; the room's objects are checked
@@ -31,13 +33,15 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
 
   local FEET = 0.15                       -- a standing player's y is this far above the floor's top edge
   local SEED, SEED_STEP = 20261224, 7919
-  local SETTLE_LOOK, SETTLE_REST = 36, 8  -- ticks: the game takes 32 to fade to a big room's colours; a placed player is at rest after 8
+  local SETTLE_LOOK, SETTLE_REST = 36, 8  -- ticks: a new match fades its colours in for 32; a placed player is at rest after 8
+  local FRESH = 90                        -- the game's start countdown before a match's first tick
   local ACTION = 0x3F                     -- the six play buttons
   local ATTACK, JUMP, UP, MENU = 0x01, 0x02, 0x20, 0x40
 
-  local wanted, selector = false, 5       -- launched from the menu; map selector being tried
+  local wanted = false                    -- launched from the menu: a match on the hall's map has just been started
   local start_blob, pending
-  local pristine, bases = nil, {}         -- the match's first tick; per big room, the game at rest in it (see "rooms")
+  local pristine, current_map             -- the map the game is on, made ready and saved (see "rooms")
+  local selectors = {}                    -- map -> its place in the game's map list, once it had to be searched
   local settle, settling, released = 0, nil, false
   local spots                             -- where the players of the room being entered stand
   local cam = { x = 0, y = 0, zoom = 1 }
@@ -54,15 +58,47 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
 
   local function log(...) if A.log then A.log(...) end end
 
-  -- From the main menu (or the test driver): start a match on the Arcade's map.
-  function A.launch()
-    wanted, selector = true, 5
-    return game.start_match(selector)
+  -- The game has no names for its maps, only places in its list ("selectors"),
+  -- which depend on what else is installed. The Arcade's maps sort last, so a
+  -- map is first looked for where it should be, counted from the end. A map is
+  -- known by its size (no two of the Arcade's are equally wide).
+  local function on_map(index)
+    local size, want = game.map_size(), rooms._maps[index]
+    return size and size.w == want.w and size.h == want.h
   end
 
-  local function is_our_map()
-    local size = game.map_size()
-    return size and size.w == rooms._map.w and size.h == rooms._map.h
+  local function selector_of(index)
+    return selectors[index] or game.map_count() - #rooms._maps + index - 1
+  end
+
+  -- From the main menu (or the test driver): start a match on the hall's map.
+  function A.launch()
+    wanted = true
+    return game.start_match(selector_of(rooms.hub.map), SEED)
+  end
+
+  -- Start a match on a wing's map. Returns false if the map is not in the game's list.
+  local function open_map(index, launched)
+    -- (the match A.launch started is as good as a new one while it has not ticked)
+    local fresh = launched and on_map(index) and game.read() and game.countdown() == FRESH
+    if not fresh then
+      game.start_match(selector_of(index), SEED)
+      if not on_map(index) then
+        -- not where it should be: look at every custom map
+        selectors = {}
+        for s = game.map_count() - 1, game.BUILT_IN_MAPS, -1 do
+          game.start_match(s)
+          for i = 1, #rooms._maps do
+            if on_map(i) then selectors[i] = s end
+          end
+        end
+        if not selectors[index] then return false end
+        game.start_match(selectors[index], SEED)
+      end
+    end
+    game.solo(true)
+    pristine, current_map = nil, index
+    return true
   end
 
   local function spot_of(mark, facing, sword)
@@ -133,45 +169,51 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
   -- is its run from exactly the same start, in every session. So nothing is
   -- carried over. The whole game goes back to a saved state, and the players
   -- are placed from there:
-  --   pristine     the match as it began (saved when the Arcade boots)
-  --   bases[r]     big room r made ready: pristine, both players put in r's
-  --                closets, and the ticks the game takes to fade to r's
-  --                colours. Made on the first visit to r, kept for the session.
-  --   start_blob   the room's first tick: bases[r], the players put on the
+  --   pristine     the room's map made ready: a new match on it, both players
+  --                in the map's closets, and the ticks the game takes to fade
+  --                the map's colours in. Kept while the game stays on the map.
+  --   start_blob   the room's first tick: pristine, the players put on the
   --                room's marks, a few ticks for them to come to rest.
-  -- Every tick on the way has its own fixed random seed, and none of it
-  -- depends on which room was visited first. Loose swords, bodies, a death:
-  -- whatever was left behind is gone with the old state.
+  -- Every tick on the way has its own fixed random seed. Loose swords, bodies,
+  -- a death: whatever was left behind is gone with the old state.
+  -- (What still differs from one time to the next is for the eye only: the
+  -- game's particles, dust and the like, which have random numbers of their
+  -- own and which Yule keeps out of what online players must share, and the
+  -- colours the fade started from.)
   local function closet(feet) return { x = feet[1], y = feet[2] - FEET, facing = 1, sword = false } end
 
-  local function rest(base)
-    game.load(base)
-    local ok, err = game.place(A.room.room, spots)
+  local function rest()
+    game.load(pristine)
+    local ok, err = game.place(0, spots)
     log("enter", A.room_id, ok, err)
     settling, settle = "rest", SETTLE_REST
   end
 
-  function A.enter(id)
+  function A.enter(id, launched)
     local room = assert(rooms[id], "no room " .. tostring(id))
     local marks = room.marks
     local right, left = marks[">"], marks["<"]
     local armed = room.sword ~= "no"
-    local closets = rooms._closets[room.room + 1]
+    local closets = rooms._maps[room.map].closets
     spots = { [0] = right and spot_of(right[1], 1, armed) or spot_of(left[1], -1, armed) }
     spots[1] = marks.d and spot_of(marks.d[1], -1, true) or closet(closets[1])
     A.room, A.room_id, A.state = room, id, "settle"
-    if bases[room.room] then
-      rest(bases[room.room])
+    if room.map == current_map and pristine then
+      rest()
+    elseif open_map(room.map, launched) then
+      game.place(0, { [0] = closet(closets[2]), [1] = closet(closets[1]) })     -- (this also ends the start countdown)
+      settling, settle = "look", SETTLE_LOOK
     else
-      game.load(pristine)
-      game.place(room.room, { [0] = closet(closets[2]), [1] = closet(closets[1]) })
-      settling, settle = "look", A.look_ticks or SETTLE_LOOK
+      mod.warn("the Arcade's maps are not installed (maps/arcade_*)")
+      A.leave()
+      return false
     end
     hold()                                -- the ticks to come are counted from the next one
     actor.posed = false
     cam.zoom = 1
     game.read()
     aim_camera(true)
+    return true
   end
 
   -- The room's first tick (a whole-game state), for the tests and the solver.
@@ -373,27 +415,18 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
   local function boot()
     save_ghost()
     A.state, A.room, A.room_id, pending, start_blob = "boot", nil, nil, nil, nil
-    pristine, bases = nil, {}
+    pristine, current_map = nil, nil
     actor.posed = false
     fx.shut(true)
   end
 
   -- Before the game's own update. Holds the game still when the state calls for it.
   function A.before()
+    local launched = false
     if A.state == "off" then
       if not wanted or not game.read() then return end
-      if is_our_map() then
-        wanted = false
-        boot()
-        log("on the arcade map, selector", selector)
-      elseif selector + 1 < game.map_count() then
-        selector = selector + 1
-        game.start_match(selector)
-      else
-        wanted = false
-        mod.warn("the Arcade map is not installed (maps/arcade)")
-      end
-      return
+      wanted, launched = false, true
+      boot()
     end
     unpose()
     if not game.read() then return end
@@ -435,10 +468,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
 
     local state = A.state
     if state == "boot" then
-      game.solo(true)
-      game.pin_clock(SEED)
-      pristine = game.save()
-      A.enter("hub")                      -- (placing the players also ends the game's start countdown)
+      if not A.enter("hub", launched) then return end
     elseif state == "leaving" then
       hold()
       if fx.covered() then
@@ -452,8 +482,8 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
       elseif settling == "look" then
         hold()
         game.pin_clock(SEED)
-        bases[A.room.room] = game.save()
-        rest(bases[A.room.room])
+        pristine = game.save()
+        rest()
       else
         hold()
         game.pin_clock(SEED)
@@ -559,7 +589,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     save_ghost()
     if game.in_match() then unpose() else actor.posed = false end
     A.state, A.room, A.room_id, A.view, start_blob, pending = "off", nil, nil, nil, nil, nil
-    pristine, bases = nil, {}
+    pristine, current_map = nil, nil
     fx.open(true)
     game.free_camera()
     game.solo(false)

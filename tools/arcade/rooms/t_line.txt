@@ -1,6 +1,6 @@
 # Test: one screen, three eggs and the cup. The engine's own test room.
 name: THE LINE
-theme: cave
+wing: cave
 dev: 150
 ---
 @@@@@@@@@@@@@@@
