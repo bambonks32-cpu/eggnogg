@@ -95,8 +95,12 @@ The thrower faces right unless said. "Press" = the tick attack is pressed.
 - Punch or kick does not deflect (the kicker dies).
 - After a block (predecessor t4): sword reverses at 0.35x speed (4 px/tick in -> 1.40 out), still lethal above 2 px/tick
   in; the blocker is pushed by +0.5 x the sword vx; the deflected sword rests 18..85 px behind the thrower side.
-- Poking the invulnerability byte 0x7C (10 ticks) did NOT stop the kill and removed the block (b3 respawn-inv). Real
-  respawn invulnerability against swords is not tested yet.
+- Poking the invulnerability byte 0x7C (10 ticks) did NOT stop the kill and removed the block (b3 respawn-inv).
+- **Real respawn invulnerability** (c2 R, box): a killed P1 came back on tick 120 in the air (648,128), armed, with
+  0x7C = 15 counting down to 0. A lethal sword reaching it on respawn tick +2..+13 passes straight through (no kill,
+  no block, the sword keeps going); from respawn +14 it kills. A sword that falls on the spawn and keeps bouncing
+  at its feet kills it the moment the 15 ticks run out (from above: safe only when it arrives at +2..+5). So a
+  throw into a fresh spawn is wasted unless it arrives on tick 14 or later or keeps lying lethal at its feet.
 
 ### 2.5 Real throws against real targets (b4_matrix@flat: ceiling 112 px above the floor)
 Cells: K<t> = target killed t ticks after the press, B = blocked, . = survived, - = no throw (fencing range), X = thrower died.
@@ -116,6 +120,105 @@ Short-range K/S under 15 ticks are stabs or blade contact, not throws. Condensed
 - A target running at the thrower usually kills the now-unarmed thrower with its blade (many X cells).
 - Reflect kills happened: jump j18 N at 40 px vs mid (BX41), run N at 70/90 px vs up guard (BX45, BX56).
 - Full tables (8 target states x 13 throws x 12 distances, plus p1 mirrored) in `v2/out/b4_matrix@flat.notes`.
+
+### 2.6 Surfaces: what a flying sword does at each one (c1_surf on `maps/surf`, spawned lethal swords)
+- **Contact point.** The sword collides with tiles at the point (x, y-6) (y = the sword's logged y). It lies at
+  floor top + 6 (150 on a 144 floor), it bounces off a ceiling when y-6 reaches the ceiling, and it passes over a
+  block whose top is at y-6 or below at contact. A neutral throw spawns at feet-1, so its contact point starts
+  7 px above the thrower's feet.
+- **Wall** (any solid side, including the side of a one-way `!` platform): vx x -0.5, vy unchanged. A 4 px/tick
+  sword comes back at 2.0 (still lethal), a 1.5 one at 0.75 (just lethal), slower ones come back harmless.
+- **Floor / spikes / pillar or block top / one-way top**: vy x -0.5 (set to 0 below 0.3), vx x 0.75 on each contact.
+  Spikes behave exactly like floor (same numbers as B2); the sword lies on spikes.
+- **Ceiling / underside of a block / hanging spikes from below / one-way platform from below**: vy x -0.5, vx x 0.75.
+  A `!` platform is solid for swords from every side (it is one-way only for players).
+- **Corner**: no special reflection. The point enters one face and only that component flips: aimed 4 px before the
+  top-left corner -> wall bounce (vx -0.5); 2 px before or later -> lands on top. Same at the bottom-left corner.
+- **Pillar 1 tile wide (3 high)**: horizontal shots with contact point inside the pillar bounce back (vx -0.5);
+  shots 2-4 px above the top are lifted onto the top and skid over (vx x0.75, keep going); shots higher pass.
+- **Water** (`w`): the sword is freed (vanishes) as soon as its y (not y-6) goes below the water surface; a sword
+  skimming the floor at y 143 vanished at the water's edge. A sword lying next to water stays.
+- **Mine** (`m`): any floor bounce on the mine tile with |vy| > 0.3 lights the fuse (a drop from 4 px, a skid over
+  it at y 143, a slow drop); 44 ticks later it explodes. The blast throws the sword itself straight up at vy -3.56
+  (lethal again) and it falls back onto the mine and re-arms it: **a sword dropped on a mine becomes a fountain that
+  re-launches every 141-147 ticks forever**. Lying swords near the blast are thrown away from the mine: 12 px ->
+  (4.47, -1.64), 20 px -> (3.29, -1.00), 30 px -> (2.15, -0.72), 40 px -> untouched; all lethal (timer 0): the 12 and
+  20 px ones flew about 150 px and killed a standing player (mine launcher). A death freezes swords in mid-air (the
+  hit-stop also stops things for about 14 ticks).
+- **Other swords** (c1 H4, c2 H, clean air): two flying swords interact when their centres come within 8 px
+  (dy 8 still touched, dy 10 missed) and at least one of them is fast (speed^2 >= 2, i.e. > 1.41 px/tick).
+  | A vs B (px/tick, same height unless said) | A after | B after |
+  |---|---|---|
+  | 4 vs -4 | -1.99 (back) | +1.99 (back) |
+  | 4 vs -4, B 2 / 4 / 6 px lower | (-1.20,-0.96) / (0,-1.36) / (0.77,-1.21) | (1.20,2.24) / (0,2.64) / (-0.77,2.48) |
+  | 4 vs -3 | -1.50 | +2.00 (swap and halve) |
+  | 4 vs -2 / -1.5 | 2.00 / 2.00 | -1.00 / -0.75 (both halved, keep going) |
+  | 4 vs -1.4 / -1 / -0.5 (slow B) | -0.47 / -0.11 / 0.04 (fast one stops dead) | +1.77 / +0.86 / +0.83 (pushed back) |
+  | 5 behind 2 (overtaking) | 1.0 then 0.5 | 2.5 |
+  | 4 across a sword falling at 3.6 | 0.1..1.8 | deflected sideways 0.2..1.9 |
+  A thrown sword can be shot down by another throw; the slower one is pushed, the faster one loses almost all speed.
+- **Lying sword**: a flying sword passes over or through a lying one at any height (1.5..5 px/tick, y 136..146);
+  neither moves (c2 H1).
+- **Corpse**: passes through, no effect (I1, also b3).
+- **Self-kill at point blank** (b5 W1): a throw with the wall 12 px in front kills the thrower on the release
+  tick (X15) for every aim that hits the wall; full up (U) does not hit it.
+
+### 2.7 Wall rebounds against the thrower (b5 on `maps/box`: walls 1040 / 544, ceiling 112 px above the floor)
+Cell = tick (from the press) the idle thrower dies ("X") or survives ("."), and the first wall (W) or ceiling (C)
+contact. d = distance from the thrower's feet to the wall.
+
+| throw \ d | 12 | 20 | 30 | 50 | 80 | 120 | 160 | 200 | 250 |
+|---|---|---|---|---|---|---|---|---|---|
+| stand N | X15 | X23 | X32 | X47 | X78 | . | . | . | . |
+| stand U1 | X15 | . | . | . | X71 | X110 | . | . | . |
+| stand U2 | X15 | . | . | . | . | X109 | X151 | . | . |
+| stand U3 | X15 | . | . | . | . | . | . | X205 | . |
+| stand U | . (ceiling) | . | . | . | . | . | . | . | . |
+| stand D1 | X15 | X23 | X35 | . | . | . | . | . | . |
+| stand D2 | X15 | X27 | X36 | X61 | . | . | . | . | . |
+| stand D | X15 | . | . | . | X115 | . | . | . | . |
+| run N | . | . | X15 | X19 | X39 | X75 | . | . | . |
+| jump j2 N | . | . | . | . | X72 | X116 | . | . | . |
+| jump j18 N | X20 | X26 | X34 | X60 | . | . | . | . | . |
+
+- Ducking (down + jump at +16) or turning away does not save the thrower at d 30/80 (the rebound is low).
+- **Self-catch of the rebound ("wall return")** (c2 S, 1-tick sweep, standing neutral throw, nothing pressed until
+  a jump at press+k; X = the thrower dies, C = re-armed in the air, otherwise the sword stops short or lands behind):
+
+| d (feet to wall) | jump, no direction | jump + hold toward the wall |
+|---|---|---|
+| 30 | never (dies at +32 whatever you do) | never |
+| 40 | C k33-36 (X k37+) | C k32-36 |
+| 50 | C k46-47 | C k46-47 |
+| 60 | C k53-54 | C k53-54 |
+| 70 | **C k32-39** and k65-66 | C k65-66 |
+| 80 | C k43-47 and k76-78 | C k76-78 |
+| 90 | safe, no catch (stops short) | no catch |
+| 100 | safe | **C k21-36** (walk into the rebound) |
+| 110 | safe | C k45-47 |
+| 120-160 | safe | no catch |
+
+  Two bands again (as for enemy throws): an early jump that comes down onto the sword, and a late jump whose
+  rising feet pass over it. Best: d 70 standing, jump at press+32..39 (8 ticks); d 100 walking at the wall,
+  jump at +21..36 (16 ticks). b5 W2j (coarse) agrees.
+
+### 2.8 Bank shots into a guard's back (c2 W, map box)
+Target at gap g from the right wall, facing the thrower (guard mid / up / down, or unarmed); thrower D px away.
+A lob that passes over the target's head, hits the wall and comes back at half speed kills the target **from
+behind, whatever its guard** (all four target types give the same bank cells). Bank kills (tick from the press):
+
+| D \ g | 6 | 16 | 32 | 48 |
+|---|---|---|---|---|
+| 100 | - | sU (71) | sU4 (80), sD (92), j2N (59) | sU1 (73), sU (125), sD (120), j2N (71), j10U2 (80), j18D (110) |
+| 160 | j2N (59) | sU1 (67), sU4 (80), j2N (61) | sU1 (75), j2N (75), j10U2 (80), j18D (119) | sU1 (91), sU2 (94), sU4 (133), j2N (91), j10U2 (93), j18D (154) |
+| 220 | j18D (110) | sU (125), j10U2 (82) | sU2 (94), sU4 (139), sU (162), j10U2 (97), j18D (154) | sU3 (117), sU4 (184), j10U2 (117), j18D (185) |
+
+(sU1 = standing, up held on the last wind-up tick only; j2N = standing jump, attack pressed on jump tick 2, neutral;
+j10U2 = attack on jump tick 10, up on the last 2 wind-up ticks; j18D = attack on jump tick 18, full down.)
+- The most forgiving bank: **j2N from 160 px** kills a target 6..48 px from the wall (59..91 ticks), and **sU1 from
+  160 px** for 16..48 px. Neither can be blocked.
+- Many neighbouring cells are "X": the rebound reaches the thrower instead (mostly at D 100).
+- Direct (no-wall) cells in the same tables repeat b4: guards block or not by height.
 
 ## 3. Frame data and constants
 | item | value |
