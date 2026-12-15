@@ -1,15 +1,15 @@
 # Thrown swords agent (instance 4) running log
 
 Scripts in v2/: tl.lua (helpers, lab.include("tl") INSIDE the function), run.sh (./run.sh script.lua <ENV | /abs/map/dir> [timeout]);
-outputs copied to v2/out/<script>[@env].notes. Maps in maps/: sky (no ceiling, left wall), box (closed room), surf (all surfaces), flat, open, haz, pick.
+outputs copied to v2/out/<script>[@env].notes. Maps in maps/: sky (open, left wall), box (closed room), surf (all surfaces), lanes (1/2/3 tile ceilings).
 
-## Done (results in research/verified_things.md)
-- b1..b4 (previous session), b5_bounce (box) RUN: wall self-kill table, coarse self-catch; W3 invalid (front/back detection bug); W5 standing invalid (p1 at 560 = fencing range).
-- c1_surf (surf map): wall/floor/ceiling/corner/pillar/platform/water/spikes/mine/corpse rules. H1-H3 spoiled (p1 at 800, floating block in path).
-  Contact point = (x, y-6). Mine fountain. Sword-sword swap+halve.
+## Done (all in research/verified_things.md)
+- b1..b4 (session 1), b5_bounce (box): wall self-kill table.
+- c1_surf: surfaces (contact point x,y-6; wall vx*-0.5; floor/ceiling vy*-0.5 vx*0.75; water frees; mine fountain; corpse passes).
+- c2_box: sword vs sword table, fine self-catch of wall rebound, bank-shot tables, real respawn invuln (immune +2..+13).
+- c3_traj (sky): trajectories h@16px per state x 11 aims -> out/c3_tables.md (in report 2.9).
+- c4_kill (flat, sky, lanes): kill ranges incl. ledges +16/32/48 and ceilings 1/2/3 tiles; time-to-kill table -> out/kill_tables.md (in report 2.9).
 
-## Next (session 2 plan)
-- c2: sword vs sword clean, flyer into lying sword, fine self-catch windows, W3 redo (bank into guard back), room borders (ENV flat), respawn invuln.
-- c3: trajectory table (sky map) for states x 11 aims; c4 lanes map (ceilings 1/2/3 tiles).
-- c5: opponent responses (stab vs sword, guard x aim x distance -> check b4 coverage), throw exchange, buffers out of actions, re-arm loops.
-- tech/ demos + reference shots.
+## Next
+- c5 (box), c6 (flat), c7 (flat) DONE: responses, exchange, blocked sword, stab->throw, re-arm loops, border, cling -> report 2.10-2.14.
+- tech demos DONE (14 PASS), c8_window DONE, report finalized (sections 1-8).
