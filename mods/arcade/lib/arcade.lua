@@ -40,6 +40,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
   local cam = { x = 0, y = 0, zoom = 1 }
   local want_retry, want_back = false, false
   local held = false                      -- this tick's game update is being held still
+  local paused = false                    -- the game stood still in the middle of a run
   local tier_shown = 0
   local mask_now = 0                      -- the buttons handed to the game for this tick
   local masks, poses                      -- this attempt, per tick: the buttons, and what the ghost needs of player 0
@@ -336,8 +337,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
   -- Before the game's own update. Holds the game still when the state calls for it.
   function A.before()
     if A.state == "off" then
-      if not wanted or not game.playing() then return end
-      if not game.read() then return end
+      if not wanted or not game.read() then return end
       if is_our_map() then
         wanted = false
         boot()
@@ -364,6 +364,13 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
 
     -- the match was started over (F5): the game is counting down again
     if A.state ~= "boot" and game.countdown() > 0 then boot() end
+
+    -- a run that was paused starts over: a pause is time to think, and a way
+    -- to put a press on an exact tick
+    if paused then
+      paused = false
+      if A.state == "run" then want_retry = true end
+    end
 
     -- the menu button, in a room: a press starts over, holding it leads back to the hall
     if bit.band(raw, MENU) ~= 0 and A.state ~= "hub" and A.state ~= "boot" then
@@ -488,6 +495,8 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
         end
       end
       aim_camera(false)
+    elseif not held and A.state == "run" then
+      paused = true                         -- (the game's own pause key: it stands still, in play)
     end
     pose_ghost()
   end
@@ -525,7 +534,11 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
   function A.frame()
     if A.state == "off" then return end
     if not game.in_match() then A.leave() return end      -- back in the menus
-    if not A.view or not game.playing() then return end
+    if not game.playing() then                            -- behind the pause menu: what a mod draws would lie over it
+      if A.state == "run" then paused = true end
+      return
+    end
+    if not A.view then return end
     if not draw.begin(A.view) then return end
     local room, state = A.room, A.state
     if room and state ~= "hub" and state ~= "settle" and state ~= "leaving" and state ~= "boot" then

@@ -1,7 +1,7 @@
 # Arcade mod: where the work stands
 
-Hand-off note, written when the session of 2026-12-15 was shut down mid-way. Read this first
-when picking the work up again.
+Hand-off note, kept up to date while the work goes on (last update 2026-12-15, evening).
+Read this first when picking the work up again.
 
 ## The goal
 
@@ -28,12 +28,12 @@ depth protocol, report format): hand it to any agent that continues an area.
 | Cross-game ideas (Smash, Nidhogg, TowerFall, Mario) | `crossgame_hypotheses.md`, `verified_crossgame.md` | 18 confirmed (10 with demo scripts), 6 refuted; open list in `lab/crossgame/NOTES.md` |
 | Unarmed and body combat | `verified_unarmed.md` | partial, flat karate arena only: punch/kick ranges, damage, stun, blocking, hop-kick lock; open: air attacks, slide as attack, pushing, ledges, hazards, corpses; rerun `b4.lua` (fastest front kill) |
 | Movement | `verified_movement.md` | flat ground measured (speeds, jump, coyote 6 ticks, 10-tick landing buffer, slide, turnaround, slide cancel); open: pits, ceilings, falls, everything involving the opponent |
-| Walls and vertical movement | `verified_walls.md` | wall jump rule and launch speeds, cling, single-wall climb heights (3 jumps, 72 px at most); open: `cling.lua`, `resets.lua`, `ledges.lua` written but not run, ceilings, reach grids |
+| Walls and vertical movement | `verified_walls.md` | complete: wall jump rule and its three launch speeds (vx 2.00; vy -2.60, -2.05, -1.68), cling, single-wall and chimney climbs (an armed player climbs a chimney without limit), ledges, ceilings, reach grids, demos; open list in its section 8 |
 | Slide and momentum | `verified_momentum.md` | run curve (75 ticks to full speed), braking and turning, slide rules and distances, speed sources (none lasts; unarmed running is the fastest sustained movement), pit / step / tunnel costs; open: 1000 px leader run (`lead1.lua` output unread), forced run in duel range, pushes, demos |
-| Thrown swords | `verified_things.md` | half: throw rule (release 15 ticks after the press, hold from +6 to +14), 11 aim vectors, flight, kill and block boxes, throw-versus-target matrix; open: bounces (`b5_bounce.lua` not run), room borders, other environments, target-practice table |
+| Thrown swords | `verified_things.md` | complete: throw rule (release 15 ticks after the press), 11 aim vectors, flight, bounces (walls x-0.5), ceilings and windows, kill and block boxes, target tables, 14 passing demos; open list in its section 8 |
 | Pickups and re-arming | `verified_pickups.md` | pickup ranges and timing, catch windows, volley, disarm drops, mine-launched swords; open: races (`p60_race` output unread), player 1, throw-slide loops |
 | Stage hazards | `verified_hazards.md` | mines (fuse 44 ticks, kill 24 px, push 32 px, mine jump window), spikes (kill only on landing or rising into them), spike ball, water, pits, hazards of all five built-in maps; open: thrown sword onto a mine (`h14_throwmine.lua` not run), pushing the opponent into hazards, demos |
-| Spawns and spawn camping | `verified_spawns.md` | respawn rule measured (126 ticks after a real kill, 64 to 96 px ahead of the leader, tile-centred, edge and geometry rules, victim inputs on return); open: camping success table (`s06_camp.lua`), room-entry rules (`s07_room.lua`), armed respawn limit, hazards, map spawn markers |
+| Spawns and spawn camping | `verified_spawns.md` | complete: respawn timer and placement formula, the seed that picks the spot (for the mod's dummy drills), camping tables against 24 victim behaviours, a spawn-camping manual, room-entry rules, armed respawn limit, round start, 12 passing demos, 8 drill designs with medal numbers; open: mines near a spawn, built-in maps, other window sizes |
 | Aerial combat | `verified_aerial.md` | flat ground, player 0 jumping: air stab, air throw, unarmed air kick (disarms), head bounce and pin, anti-air, air against air; open: walls, ledges, ceilings, landing follow-ups, demos |
 | Action cancel matrix | `verified_cancels.md` | done for about 25 actions, armed and unarmed, flat floor, opponent far, player 0: glide stab, landing stab, slide entries, buffer table; open: situation scripts (stun, hitstop, respawn, duel range, player 1) and the other environments need rerunning |
 | Glitch hunt | `verified_glitches.md` | 5 confirmed (end-room death softlock, early revive on the crossing tick, swords vanish at room borders, edge-pinned head start), 1 refuted; open: thing-slot overflow (`g7_slots.lua` not run), same-tick cases, out of bounds |
@@ -79,48 +79,72 @@ trick shots, duel drills against a scripted dummy, disarm, parry, spawn camping,
 mine jumps, bot ladder, full-map speedruns). Medal thresholds from a developer time D found by
 scripted runs: roughly 2.65 D, 1.75 D, 1.29 D, D, and a top tier near the scripted optimum.
 
-## 3. The mod (step 3): skeleton only
+## 3. The mod (step 3): the core loop works, content and polish to come
 
-- `mods/arcade/lib/game.lua`: the only file that calls `mod.game` (official API).
-- `mods/arcade/lib/ghost.lua`: run recordings packed into text chunks that fit `mod.storage`
-  (values are strings of at most 255 bytes; no tables). Test: `luajit tools/arcade/test_ghost.lua`.
-- `mods/arcade/lib/arcade.lua`, `draw.lua`, `dev.lua`, `main.lua`: first flow (menu entry
-  ARCADE, start on the map, enter a room, camera) and a scripted test driver.
-- `tools/arcade/build_map.py`: packs the room files in `tools/arcade/rooms/*.txt` into a few
-  very large rooms (the game allows 17 rooms per map) and writes `maps/arcade/` and
-  `mods/arcade/lib/rooms.lua`. `tools/arcade/run.sh <script> [instance]` runs the mod in the
-  test game under a script from `tools/arcade/tests/`.
+Files (the head of `mods/arcade/main.lua` lists them): `lib/game.lua` is the only file that
+calls `mod.game` (official API, no FFI); `lib/arcade.lua` is the flow; `lib/things.lua` the
+objects of a room (eggs, the cup); `lib/tape.lua`, `lib/store.lua`, `lib/ghost.lua` runs and
+their storage; `lib/fx.lua`, `lib/hud.lua`, `lib/draw.lua` what is drawn; `lib/dev.lua` the
+scripted test driver (inert in a shipped copy). `tools/arcade/build_map.py` packs the room
+files in `tools/arcade/rooms/*.txt` into `maps/arcade/` and `mods/arcade/lib/rooms.lua`.
 
-**Blocker to fix first:** the game rejects the generated map: `invalid room_graph
-(unreachable, node=1)`. Every room of a `room_graph` must be reachable through a connection;
-add connections between the big rooms (see `map_capabilities.md` and
-`research/lab/maps/gen_trainer_test.py` for a package that loads).
+What works, each checked in the game:
 
-Verified building blocks (official API, on the installed Yule 2.1.2):
+- Menu entry ARCADE starts a match on the companion map and boots into the hall. A door (UP)
+  leads into a room behind a cover; first time in, the room's card is shown; the game is held
+  until the first press; the clock counts game ticks; eggs and the cup end the run; the medal
+  (a coloured sword) falls and sticks in the floor; jump = again, attack = next room.
+- A run is its tape: the buttons held on each tick. The mod reads the devices itself (both
+  players' keys and controllers drive the one player), hands the game exactly that mask, and
+  reseeds the game's random numbers before every run tick, so a tape played from the room's
+  first tick is the same run (`tools/arcade/tests/d7_tape.lua`: 0 differences).
+- Best runs persist: time and tape in `mod.storage` (forgotten when the room's layout hash
+  changes), the ghost as a pose file `mods/arcade/ghosts/<room>.txt`. The ghost is drawn by
+  the game itself: the idle second player is posed as the recording around each frame.
+- A run cannot be paused: after the pause menu (Escape), the mods menu, or the game's bare
+  pause key (F10), the room starts over. The menu button (P, or Start on a controller) in a
+  room: tap = start over, held 40 ticks = back to the hall; in the hall it is the game's own
+  pause. F5 restarts the match and lands in the hall again. Quitting to the title (Ctrl+Q or
+  the pause menu's QUIT) switches the Arcade off; it starts cleanly when launched again.
 
-- `apply_snapshot` moves both players anywhere, including another room when the top-level
-  `room_index` and both players' `room_index` are set; `leader_index` sets the leader
-  (`apply_snapshot` clears the leader unless it is passed).
-- `apply_sword_snapshot` arms and disarms players, spawns a loose sword from a copied real
-  record and removes loose swords.
-- `full_state_blob` / `apply_full_state_blob`: instant retry (the map script's state is
-  restored too). `block_next_tick` freezes the game. `simulate_ticks(1, 1)` steps it.
-- `set_render_camera(x, y, zoom, {hide flags})` frames a room; zoom 1, 0.75, 0.5 are crisp.
-- `snapshot().player.sprite_index` is the cell of `sprites.png` (8 columns), enough to draw
-  ghosts with `mod.ui.draw_sprite`.
-- `mod.storage`: 200 separate `set` calls cost about 1.2 s (each rewrites the file); inside
-  `storage.migrate` they cost 0.02 s. Spread writes over frames or batch them.
-- `mod.audio` volume calls do not affect the game's own sounds.
-- `register_menu_mode` adds the main-menu entry; there is no call to find a map's selector by
-  id, so the mod tries selectors from 5 upward and recognises its map by its size.
+Facts about Yule and the game found on the way (not in the docs, or different from them):
+
+- `mod.on_tick` / `on_tick_post` also fire in every menu, the pause menu included (once per
+  menu update), not only during play. The Arcade does nothing unless the UI state is `game`.
+- What a mod draws in `on_frame` lies on top of the pause menu, so nothing is drawn there.
+- Simulating ticks (`simulate_ticks`) plays all their sounds at once and a mod cannot mute
+  the game's own sounds: 300 ticks in one go is a clipped burst. So nothing is simulated
+  during play (ghosts are files, the start countdown is ended through `apply_snapshot` with
+  `start_countdown = 0`). Simulation remains a build-time and test tool.
+- The game plays a loud boom whenever the active big room changes (also at match start).
+- Default keys in this version: player 1 WASD, B attack, V jump, P menu; player 2 cursor
+  keys, period attack, comma jump, no menu key; controllers: button 2 attack, 0 jump, 7 menu.
+  The README's Space, Shift and Ctrl are not bound. Ctrl+Q leaves to the title, F5 restarts
+  the match, F10 is a bare pause.
+- UI state names seen: `game`, `options_paused`, `mods` (reachable from the pause menu),
+  `main`, `main_initial`, `pregame`, `options`, `remap1`, `remap2`, `error`.
+
+How to test: `tools/arcade/run.sh <script> [instance] [timeout]` (builds the map, installs
+mod and map into the test game, runs the script, collects its output and screenshots).
+`KEEP=1` keeps the saved runs of the run before, `AUDIO=file.wav` records the sound. Scripts
+are in `tools/arcade/tests/`: `d4_slice` (the loop), `d6_ghost` (a ghost changes nothing),
+`d7_tape` (tape = run, storage, ghost file; run twice, the second time with `KEEP=1`),
+`d8_noise` (sound), `d9_keys`, `d10_pause`, `d11_quit` (real key presses and mouse clicks
+through xdotool: `dev.real()`, `dev.keys(...)`, `dev.wait_frames(n)`, `dev.snap(name)`).
+Offline: `luajit tools/arcade/test_tape.lua`, `luajit tools/arcade/test_ghost.lua`.
+
+Next, roughly in this order: a hold-to-leave indicator; developer tapes and ghosts made at
+build time; ghost choice on the card (best, developer, none); demonstrations (a tape played
+live with an input display); sounds; the hall with doors per discipline and medals on show;
+real rooms from the reach tables; targets; dummy drills (with the spawn seed); bots;
+full-map speedruns; tutorial boards.
 
 Design decisions taken so far (not yet shown to the user for confirmation): all rooms in one
 companion map; each chamber sealed in rock inside a big room; the unused player parked in a
-sealed closet with its body hidden; a run starts frozen and begins on the first button press;
-timer in ticks; ghosts are pose recordings drawn by the mod; medals drawn as swords (the only
-coloured things in the base game); tutorial boards in the style of the base game's mural
-tiles; hub with arched doors built from the game's own tiles.
+sealed closet; a run starts held and begins on the first button press; timer in ticks;
+medals drawn as swords (the only coloured things in the base game); HUD text white and grey
+only; five medal tiers from a developer time (1.0, 1.1, 1.3, 1.75, 2.6 times it).
 
 Open product questions for the user: the mod's name; whether an online leaderboard is wanted
 for the competition build (`mod.http` is GET-only and a server is needed) or shareable ghost
-codes are enough.
+codes are enough; whether to ask Loaf for a silent `simulate_ticks`.

@@ -2,7 +2,8 @@
 # Run the Arcade mod in the test game under a scripted test (mods/arcade/lib/dev.lua).
 #   tools/arcade/run.sh <dev_script.lua> [instance] [timeout_seconds]
 # Output: .game/inst/<instance>/out/arcade_<script name>.txt; screenshots asked for with
-# dev.shot("name") in .game/inst/<instance>/shots/<name>.png.
+# dev.shot("name") in .game/inst/<instance>/shots/<name>.png. dev.keys(...) sends real key
+# events through xdotool.
 # Environment: KEEP=1 keeps the mod's saved runs (storage.cfg, ghosts/) from the run before;
 # AUDIO=<file.wav> records what the game plays.
 set -euo pipefail
@@ -46,6 +47,13 @@ while [ "$SECONDS" -lt "$deadline" ]; do
     sleep 0.15
     import -window root -crop 960x640+160+40 +repage "$I/shots/${name:-shot}.png"
     rm -f "$G/mods/arcade/shot_request.txt"
+  fi
+  if [ -f "$G/mods/arcade/key_request.txt" ]; then
+    while IFS= read -r line; do
+      line="$(printf '%s' "$line" | tr -cd 'A-Za-z0-9_ ')"
+      [ -n "$line" ] && xdotool $line
+    done < "$G/mods/arcade/key_request.txt"
+    rm -f "$G/mods/arcade/key_request.txt"
   fi
   if [ -f "$G/mods/arcade/dev_done.txt" ]; then status="$(head -1 "$G/mods/arcade/dev_done.txt" | tr -d '\r')"; break; fi
   sleep 0.05

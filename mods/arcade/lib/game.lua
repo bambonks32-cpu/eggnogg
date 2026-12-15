@@ -30,11 +30,11 @@ function game.playing()
   return mod.ui.state_name() == "game"
 end
 
--- True while a match exists at all: being played, or behind its pause menu.
-function game.in_match()
-  local name = mod.ui.state_name()
-  return name == "game" or name == "options_paused" or name == "remap1" or name == "remap2"
-end
+-- True while a match exists at all: being played, or behind something that
+-- returns to it (its pause menu, the key settings, the mods menu, the console).
+-- These are the screens where it is gone.
+local NO_MATCH = { main = true, main_initial = true, pregame = true, options = true, error = true, none = true }
+function game.in_match() return not NO_MATCH[mod.ui.state_name()] end
 
 -- Read the game once; the views stay valid until the next read. Returns false
 -- when the players do not exist yet (the match is still being set up).
@@ -95,10 +95,11 @@ function game.solo(on)
   G.input_clear(1)
 end
 
--- The test driver plays instead of the devices (tools/arcade/run.sh).
-function game.script_input()
-  scripted = true
-  G.block_raw_input(0, true)
+-- The test driver plays instead of the devices (tools/arcade/run.sh), or
+-- hands them back.
+function game.script_input(on)
+  scripted = on
+  G.block_raw_input(0, on)
   G.block_raw_input(1, true)
 end
 

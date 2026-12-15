@@ -2,7 +2,9 @@
 -- never shipped): tools/arcade/run.sh installs one and collects what it prints
 -- and the screenshots it asks for.
 --
--- A script returns function(dev). It runs as a coroutine, one step per game tick.
+-- A script returns function(dev). It runs as a coroutine, one step per game tick
+-- (or per drawn frame while it waits for something outside the game: frames also
+-- pass in the pause menu and in the main menu, where there are no ticks).
 
 local path = mod.get_path("dev_script.lua")
 local probe = io and io.open(path, "r")
@@ -14,7 +16,7 @@ return function(game, arcade, parts)
   for name, part in pairs(parts or {}) do dev[name] = part end
   local out = assert(io.open(mod.get_path("dev_out.txt"), "w"))
   local CMD = game.CMD
-  local held, co, finished = 0, nil, false
+  local held, co, finished, real, by_frame = 0, nil, false, false, false
 
   function dev.log(...)
     local parts = {}
@@ -48,12 +50,63 @@ return function(game, arcade, parts)
     error("wait_until: gave up")
   end
 
+  -- From here on the real keyboard plays, not the script (see dev.keys).
+  function dev.real()
+    real = true
+    game.script_input(false)
+  end
+
+  -- Wait n drawn frames. Unlike ticks these also pass while the game is paused.
+  function dev.wait_frames(n)
+    by_frame = true
+    for _ = 1, n or 1 do coroutine.yield() end
+    by_frame = false
+  end
+
+  -- Ask tools/arcade/run.sh for something (a file it picks up and deletes). The
+  -- file appears complete: written under another name, then renamed.
+  local function ask(file, text)
+    local request = mod.get_path(file)
+    local f = assert(io.open(request .. ".part", "w"))
+    f:write(text, "\n")
+    f:close()
+    assert(os.rename(request .. ".part", request))
+    by_frame = true
+    for _ = 1, 1200 do
+      coroutine.yield()
+      local still = io.open(request, "r")
+      if not still then by_frame = false return end
+      still:close()
+    end
+    error("nobody took " .. file)
+  end
+
+  -- Real key events, sent with xdotool: one action per line, for example
+  -- dev.keys("keydown d", "keyup d", "key F5").
+  function dev.keys(...) ask("key_request.txt", table.concat({ ... }, "\n")) end
+
+  -- A screenshot of whatever is on screen, the pause menu included. The game
+  -- runs on meanwhile: in play use dev.shot, which holds it still.
+  function dev.snap(name) ask("shot_request.txt", name) end
+
+  -- The key events the game window got since the last call ("down 98", "up 98").
+  local events = {}
+  mod.on_event(function(e)
+    if e.type == "keydown" or e.type == "keyup" then events[#events + 1] = e.type:sub(4) .. " " .. tostring(e.sym) end
+  end)
+  function dev.events()
+    local text = table.concat(events, ", ")
+    events = {}
+    return text
+  end
+
   -- A screenshot of the game as it is now (tools/arcade/run.sh takes it).
   function dev.shot(name)
     local request = mod.get_path("shot_request.txt")
-    local f = assert(io.open(request, "w"))
+    local f = assert(io.open(request .. ".part", "w"))
     f:write(name, "\n")
     f:close()
+    assert(os.rename(request .. ".part", request))
     for _ = 1, 600 do
       coroutine.yield("frozen")
       local still = io.open(request, "r")
@@ -70,6 +123,13 @@ return function(game, arcade, parts)
     if f then f:write(message, "\n") f:close() end
   end
 
+  local function resume()
+    local ok, what = coroutine.resume(co)
+    if not ok then finish("## ERROR " .. tostring(what) .. "\n" .. debug.traceback(co)) return end
+    if coroutine.status(co) == "dead" then finish("## DONE") return end
+    return what
+  end
+
   -- Called every tick before the mod's own logic. Returns true when the script
   -- wants the game held still (a screenshot is being taken).
   function dev.tick()
@@ -77,19 +137,18 @@ return function(game, arcade, parts)
     if not co then
       local script = mod.dofile("dev_script.lua")
       co = coroutine.create(function() script(dev) end)
-      game.script_input()
+      game.script_input(true)
     end
-    local ok, what = coroutine.resume(co)
-    if not ok then finish("## ERROR " .. tostring(what) .. "\n" .. debug.traceback(co)) return false end
-    if coroutine.status(co) == "dead" then finish("## DONE") return false end
-    game.press(0, held)
+    local what = not by_frame and resume()
+    if not finished and not real then game.press(0, held) end
     return what == "frozen"
   end
 
-  -- In the menus: start the Arcade once the game has settled.
+  -- Every drawn frame. In the menus: start the Arcade once the game has settled.
   function dev.frame()
     dev.frames = dev.frames + 1
     if dev.frames == 150 then arcade.launch() end
+    if co and by_frame and not finished then resume() end
   end
 
   return dev

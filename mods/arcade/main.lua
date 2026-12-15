@@ -43,25 +43,31 @@ game.menu_entry("arcade", "ARCADE", { 1.0, 0.82, 0.25 }, arcade.launch)
 mod.input.bind("retry", "r", "Arcade: start the room over")
 mod.input.bind("back", "backspace", "Arcade: back to the hall")
 
-local shot = false            -- the test driver is taking a screenshot: nothing may move
+-- Yule calls the tick hooks in the menus as well (once per menu update), the
+-- pause menu included: there the Arcade stands still like the game behind it.
+local idle = true             -- this tick is not the Arcade's: a menu, or a test screenshot being taken
 
 mod.on_tick(function()
-  shot = false
-  if dev and game.playing() and arcade.state ~= "off" then
-    shot = dev.tick()
-    if shot then game.freeze() return end
+  idle = not game.playing()
+  if idle then return end
+  if dev and arcade.state ~= "off" and dev.tick() then
+    idle = true
+    game.freeze()
+    return
   end
   arcade.before()
 end)
 
 mod.on_tick_post(function()
-  if not shot then arcade.after() end
+  if not idle then arcade.after() end
 end)
 
 mod.on_frame(function()
   if dev then dev.frame() end
-  if mod.input.pressed("retry") then arcade.ask_retry() end
-  if mod.input.pressed("back") then arcade.ask_back() end
+  if game.playing() then
+    if mod.input.pressed("retry") then arcade.ask_retry() end
+    if mod.input.pressed("back") then arcade.ask_back() end
+  end
   arcade.frame()
 end)
 
