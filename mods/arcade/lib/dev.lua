@@ -77,8 +77,7 @@ return function(game, arcade, parts)
     if not co then
       local script = mod.dofile("dev_script.lua")
       co = coroutine.create(function() script(dev) end)
-      game.block_controls(0, true)
-      game.block_controls(1, true)
+      game.script_input()
     end
     local ok, what = coroutine.resume(co)
     if not ok then finish("## ERROR " .. tostring(what) .. "\n" .. debug.traceback(co)) return false end

@@ -6,7 +6,9 @@
 --   lib/things.lua   what the mod puts into a room (eggs, the cup)
 --   lib/rooms.lua    generated: where every room and marker is (tools/arcade/build_map.py)
 --   lib/art.lua      generated: the cells of assets/arcade.png (tools/arcade/build_art.py)
---   lib/ghost.lua    recordings of runs, packed into text
+--   lib/tape.lua     a run as the buttons held on each tick, packed into text
+--   lib/store.lua    best runs, kept between sessions
+--   lib/ghost.lua    what a run looked like, as a file (ghosts/<room>.txt)
 --   lib/fx.lua       particles, shake, flashes
 --   lib/hud.lua      the clock, medals, prompts, results
 --   lib/draw.lua     drawing helpers
@@ -15,13 +17,15 @@
 local game = mod.dofile("lib/game.lua")
 local draw = mod.dofile("lib/draw.lua")
 local rooms = mod.dofile("lib/rooms.lua")
+local tape = mod.dofile("lib/tape.lua")
+local store = mod.dofile("lib/store.lua")(tape)
 local ghost = mod.dofile("lib/ghost.lua")
 local art = mod.dofile("lib/art.lua")
 draw.white(art.white)
 local fx = mod.dofile("lib/fx.lua")(draw)
 local things = mod.dofile("lib/things.lua")(draw, fx, art)
 local hud = mod.dofile("lib/hud.lua")(draw, art)
-local arcade = mod.dofile("lib/arcade.lua")(game, draw, rooms, things, fx, hud, ghost, art)
+local arcade = mod.dofile("lib/arcade.lua")(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
 
 -- Our own drawings. At load time this usually reports "waiting for graphics
 -- atlas rebuild": the sheet is registered and can be drawn once the game rebuilds.
@@ -31,7 +35,7 @@ do
 end
 
 local make_dev = mod.dofile("lib/dev.lua")
-local dev = make_dev and make_dev(game, arcade, { things = things, fx = fx, ghost = ghost })
+local dev = make_dev and make_dev(game, arcade, { things = things, fx = fx, tape = tape, store = store, ghost = ghost, rooms = rooms })
 if dev then arcade.log = dev.log end
 
 game.menu_entry("arcade", "ARCADE", { 1.0, 0.82, 0.25 }, arcade.launch)

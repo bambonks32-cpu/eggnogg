@@ -128,7 +128,7 @@ return function(draw, art)
     -- the clock, and under it the best medal still within reach
     draw.gtext(H.time(A.tick), mid, 5, 2, 1, 1, 1, 1, 0.5)
     if medals then
-      local tier, limit = reachable(medals, A.tick)
+      local tier, limit = reachable(medals, A.tick + 1)     -- the next tick is the earliest finish
       if tier > 0 then
         local text = H.time(limit)
         local w = draw.gtext_width(text, 1) + 18

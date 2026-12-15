@@ -3,6 +3,8 @@
 #   tools/arcade/run.sh <dev_script.lua> [instance] [timeout_seconds]
 # Output: .game/inst/<instance>/out/arcade_<script name>.txt; screenshots asked for with
 # dev.shot("name") in .game/inst/<instance>/shots/<name>.png.
+# Environment: KEEP=1 keeps the mod's saved runs (storage.cfg, ghosts/) from the run before;
+# AUDIO=<file.wav> records what the game plays.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 script="$(readlink -f "$1")"; inst="${2:-0}"; timeout="${3:-120}"
@@ -21,14 +23,21 @@ pgrep -f "Xvfb $DISPLAY " >/dev/null || { Xvfb "$DISPLAY" -screen 0 1280x720x24 
 wineserver -k 2>/dev/null || true
 
 python3 "$ROOT/tools/arcade/build_map.py" >/dev/null
+saved="$I/saved.keep"; rm -rf "$saved"
+if [ -n "${KEEP:-}" ] && [ -f "$G/mods/arcade/storage.cfg" ]; then
+  mkdir -p "$saved"; cp "$G/mods/arcade/storage.cfg" "$saved/"; cp -r "$G/mods/arcade/ghosts" "$saved/" 2>/dev/null || true
+fi
 find "$G/mods" -mindepth 1 -maxdepth 1 -type d ! -name online_reports -exec rm -rf {} +
 rm -rf "$G/maps"/* "$G/mods"/crash*
 cp -r "$ROOT/mods/arcade" "$G/mods/arcade"
+[ -d "$saved" ] && cp -r "$saved/." "$G/mods/arcade/"
 cp -r "$ROOT/maps/arcade" "$G/maps/arcade"
 for m in ${MAPS:-}; do cp -r "$m" "$G/maps/$(basename "$m")"; done
 cp "$script" "$G/mods/arcade/dev_script.lua"
 : > "$G/mods/modframework.log"
 
+rec=""
+if [ -n "${AUDIO:-}" ]; then parec -d cap.monitor --file-format=wav "$AUDIO" & rec=$!; fi
 ( cd "$G" && nohup wine eggnoggplus.exe >"$I/wine-run.log" 2>&1 & )
 deadline=$((SECONDS + timeout)); status="timeout after ${timeout}s"
 while [ "$SECONDS" -lt "$deadline" ]; do
@@ -42,6 +51,7 @@ while [ "$SECONDS" -lt "$deadline" ]; do
   sleep 0.05
 done
 wineserver -k 2>/dev/null || true
+[ -n "$rec" ] && kill "$rec" 2>/dev/null || true
 name="$(basename "$script" .lua)"
 cp "$G/mods/arcade/dev_out.txt" "$I/out/arcade_$name.txt" 2>/dev/null || true
 echo "$status"

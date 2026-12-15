@@ -10,28 +10,43 @@
 --   won      the clock has stopped; the medal falls, the result is shown
 --   dead     the player died: a short moment, then the room starts over
 -- The hall ("hub") is a room without a clock, where doors lead to the others.
+--
+-- A run is its tape: the buttons held on each of its ticks (lib/tape.lua).
+-- The mod reads the devices itself, hands the game exactly those buttons, and
+-- gives the game's random numbers a fixed start on every tick of a run, so a
+-- tape played again from the room's first tick is the same run again. A best
+-- run is kept as its time and tape (lib/store.lua) and, for its ghost, as a
+-- file of what the player looked like on every tick (lib/ghost.lua).
 
-return function(game, draw, rooms, things, fx, hud, ghost, art)
+return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
   local bit = require("bit")
   local A = {
     state = "off", room = nil, room_id = nil, tick = 0, clock = 0, since = 0, view = nil,
-    best = {}, result = nil, things = things,
+    best = {}, result = nil, things = things, menu_held = 0,
     PRIZE_FALLS = 16, PRIZE_LANDS = 28,       -- ticks into the result: the medal sword starts to fall, lands
+    GHOST_SAVED = 50,                         -- ... and the new best run's ghost is written to its file
+    HOLD_TO_LEAVE = 40,                       -- ticks the menu button is held to go back to the hall
   }
 
   local FEET = 0.15                       -- a standing player's y is this far above the floor's top edge
-  local SEED = 20261224
+  local SEED, SEED_STEP = 20261224, 7919
   local SETTLE_SAME, SETTLE_NEW_LOOK = 8, 36   -- the game takes 32 ticks to fade to another big room's colours
   local ACTION = 0x3F                     -- the six play buttons
-  local ATTACK, JUMP, UP = 0x01, 0x02, 0x20
+  local ATTACK, JUMP, UP, MENU = 0x01, 0x02, 0x20, 0x40
 
   local wanted, selector = false, 5       -- launched from the menu; map selector being tried
-  local start_blob, rec, pending
-  local settle, released, input_now = 0, false, 0
+  local start_blob, pending
+  local settle, released = 0, false
   local cam = { x = 0, y = 0, zoom = 1 }
   local want_retry, want_back = false, false
   local held = false                      -- this tick's game update is being held still
   local tier_shown = 0
+  local mask_now = 0                      -- the buttons handed to the game for this tick
+  local masks, poses                      -- this attempt, per tick: the buttons, and what the ghost needs of player 0
+  local actor = { posed = false, parked = nil }   -- player 1, lent to the ghost while a frame is drawn
+  local checked = {}                      -- rooms whose saved run was looked up this session
+  local unsaved                           -- the room whose new ghost is not in its file yet
+  local save_ghost                        -- (defined with the tapes, below)
 
   local function log(...) if A.log then A.log(...) end end
 
@@ -48,6 +63,11 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
 
   local function spot_of(mark, facing, sword)
     return { x = mark[1] + 8, y = mark[2] + 16 - FEET, facing = facing, sword = sword }
+  end
+
+  local function hold()
+    held = true
+    game.freeze()
   end
 
   ---------------------------------------------------------------- camera
@@ -97,8 +117,8 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
     things.reset(A.room)
     fx.clear()
     A.tick, A.result, A.since, A.prize = 0, nil, 0, nil
-    rec = ghost.recorder()
-    released, input_now = false, 0
+    masks, poses = {}, {}
+    released = false
     tier_shown = 5
     A.state = A.room_id == "hub" and "hub" or (first and "card" or "ready")
   end
@@ -115,9 +135,7 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
     local new_look = not A.room or A.room.room ~= room.room
     local ok, err = game.place(room.room, spots)
     log("enter", id, ok, err)
-    game.hide_body(1, marks.d == nil)
     A.room, A.room_id = room, id
-    A.ghost = A.best[id] and A.best[id].ghost or nil
     A.state, settle = "settle", A.settle_ticks or (new_look and SETTLE_NEW_LOOK or SETTLE_SAME)
     cam.zoom = 1
     game.read()
@@ -126,15 +144,23 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
 
   -- Go to a room behind the cover.
   function A.go(id)
-    if A.state == "off" or A.state == "boot" or not rooms[id] then return end
+    local state = A.state
+    if state == "off" or state == "boot" or state == "leaving" or not rooms[id] then return end
+    save_ghost()
     pending = id
     A.state = "leaving"
     fx.shut()
   end
 
+  -- Start the room over: back to its first tick, at once.
   function A.retry()
-    if not start_blob or A.state == "off" or A.state == "hub" or A.state == "leaving" or A.state == "settle" then return end
+    local state = A.state
+    if not start_blob or state == "off" or state == "boot" or state == "hub" or state == "leaving" or state == "settle" then return end
+    save_ghost()
     game.load(start_blob)
+    actor.posed = false                   -- the reload put player 1 back as well
+    hold()
+    game.read()
     begin_attempt()
   end
 
@@ -147,15 +173,83 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
     return nil
   end
 
+  ---------------------------------------------------------------- tapes
+
+  local function seed_for(tick) return SEED + tick * SEED_STEP end
+
+  -- What the ghost needs of a player's state on one tick (see "the ghost").
+  local function keep(p)
+    return {
+      x = p.x, y = p.y, prev_x = p.prev_x, prev_y = p.prev_y, sprite_index = p.sprite_index,
+      has_sword = p.has_sword, anim_phase = p.anim_phase, action_blob = p.action_blob,
+      state_blob = p.state_blob:sub(1, 192),                -- the rest is the player's two colours
+    }
+  end
+
+  -- Play a tape from the room's first tick, as fast as the game can, nothing
+  -- drawn. Returns the run's poses, or nil when the tape does not end in a
+  -- finished run exactly on its last tick. The room is left on its first tick.
+  -- Not used while playing: a mod cannot mute the game's own sounds, and a run
+  -- played in an instant is all of its sounds at once. It is how the tests
+  -- prove that a tape is its run, and how the developer's ghosts are made.
+  function A.bake(list, n)
+    local out, finished_at = {}, nil
+    game.load(start_blob)
+    things.reset(A.room)
+    for t = 1, n do
+      game.seed(seed_for(t))
+      game.press(0, list[t])
+      game.step()
+      if not game.read() then break end
+      local p = game.player(0)
+      out[t] = keep(game.pose(0))
+      if things.update(p, true) then finished_at = t break end
+      if p.dead then break end
+    end
+    game.load(start_blob)
+    game.read()
+    things.reset(A.room)
+    actor.posed = false
+    return finished_at == n and out or nil
+  end
+
+  local function ghost_path(id) return game.path(("ghosts/%s.txt"):format(id)) end
+
+  -- The saved best run of a room, looked up once per session: its time and
+  -- tape, and its ghost if the file is that same run's.
+  local function recall(id)
+    if checked[id] then return end
+    checked[id] = true
+    local room = rooms[id]
+    local ticks, text = store.load(id, room.hash)
+    if not ticks then return end
+    local poses, n = ghost.unpack(ghost.load(ghost_path(id)), id, room)
+    A.best[id] = { ticks = ticks, text = text, poses = n == ticks and poses or nil }
+    log("recall", id, ticks, n == ticks and "with its ghost" or ("no ghost: " .. tostring(n)))
+  end
+
+  -- Writing a ghost's file takes a few milliseconds, so it waits for a quiet
+  -- moment of the result screen (or for the player to move on).
+  function save_ghost()
+    local id = unsaved
+    if not id then return end
+    unsaved = nil
+    local best = A.best[id]
+    local ok, err = ghost.save(ghost_path(id), ghost.pack(id, rooms[id], best.ticks, best.poses))
+    if not ok then mod.warn("could not save the ghost of " .. id .. ": " .. tostring(err)) end
+  end
+
   local function win()
     local id, ticks = A.room_id, A.tick
     local before = A.best[id]
     local result = { ticks = ticks, before = before and before.ticks or nil, medal = A.medal_for(A.room, ticks) }
     result.record = not before or ticks < before.ticks
     if result.record then
-      local text = rec:finish()
-      A.best[id] = { ticks = ticks, text = text, ghost = ghost.decode(text) }
-      if A.on_record then A.on_record(id, ticks, text) end
+      local text = tape.pack(masks, ticks)
+      A.best[id] = { ticks = ticks, text = text, poses = poses }
+      local ok, err = store.save(id, A.room.hash, ticks, text)
+      if not ok then mod.warn("could not save the run: " .. tostring(err)) end
+      unsaved = id
     end
     A.result, A.state, A.since, released = result, "won", 0, false
     things.splash()
@@ -174,16 +268,70 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
     log("won", id, ticks, "medal", result.medal, result.record and "record" or "")
   end
 
-  ---------------------------------------------------------------- per tick
+  ---------------------------------------------------------------- the ghost
 
-  local function hold()
-    held = true
-    game.freeze()
+  -- The ghost is drawn by the game itself. Player 1 has nothing to do in a
+  -- solo room (it stands in a sealed closet), so after every tick it is given
+  -- the recorded state of the run being shown, tinted pale and see-through,
+  -- and the game draws it like any player: sword, sword arm, idle bounce and
+  -- all. Before the next tick it gets its own state back, field for field, so
+  -- the game never computes anything with the ghost in the room.
+  local GHOST_SKIN, GHOST_CLOTHES, GHOST_ALPHA = { 1, 1, 1 }, { 0.55, 0.57, 0.66 }, 0.42
+
+  local f32 = ghost.f32
+  local tints = {}                         -- alpha step -> the two colours as the game stores them
+  local function tint(alpha)
+    local key = math.floor(alpha * 32 + 0.5)
+    if not tints[key] then
+      local a = f32(key / 32)
+      tints[key] = f32(GHOST_SKIN[1]) .. f32(GHOST_SKIN[2]) .. f32(GHOST_SKIN[3]) .. a
+        .. f32(GHOST_CLOTHES[1]) .. f32(GHOST_CLOTHES[2]) .. f32(GHOST_CLOTHES[3]) .. a
+    end
+    return tints[key]
   end
+
+  local function unpose()
+    if not actor.posed then return end
+    game.set_pose(1, actor.parked)
+    actor.posed = false
+  end
+
+  local look = {}
+  local function pose_ghost()
+    local best = A.best[A.room_id]
+    local g = best and best.poses
+    local state = A.state
+    if not g or A.room.marks.d or not (state == "ready" or state == "run" or state == "won" or state == "dead") then return end
+    local t = math.max(1, A.tick + ((state == "won" or state == "dead") and A.since or 0))
+    local fade = 1
+    if t > #g then
+      fade = 1 - (t - #g) / 30
+      t = #g
+    end
+    local own = game.pose(1)
+    if fade <= 0 or not own then return end
+    local p = g[t]
+    look.x, look.y, look.prev_x, look.prev_y = p.x, p.y, p.prev_x, p.prev_y
+    look.sprite_index, look.has_sword, look.anim_phase = p.sprite_index, p.has_sword, p.anim_phase
+    look.action_blob = p.action_blob
+    look.state_blob = p.state_blob .. tint(GHOST_ALPHA * fade)
+    actor.parked, actor.posed = own, true
+    game.set_pose(1, look)
+  end
+
+  ---------------------------------------------------------------- per tick
 
   -- Requests from outside (keys bound in main.lua).
   function A.ask_retry() want_retry = true end
   function A.ask_back() want_back = true end
+
+  -- The match has (re)started on our map: everything begins in the hall.
+  local function boot()
+    save_ghost()
+    A.state, A.room, A.room_id, pending, start_blob = "boot", nil, nil, nil, nil
+    actor.posed = false
+    fx.shut(true)
+  end
 
   -- Before the game's own update. Holds the game still when the state calls for it.
   function A.before()
@@ -191,8 +339,8 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
       if not wanted or not game.playing() then return end
       if not game.read() then return end
       if is_our_map() then
-        A.state, wanted = "boot", false
-        fx.shut(true)
+        wanted = false
+        boot()
         log("on the arcade map, selector", selector)
       elseif selector + 1 < game.map_count() then
         selector = selector + 1
@@ -203,15 +351,28 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
       end
       return
     end
-    if not game.playing() then A.leave() return end
+    unpose()
     if not game.read() then return end
     held = false
+    game.mark()
     A.clock = A.clock + 1
     A.player = game.player(0)
     fx.tick()
     things.tick(A.clock)
-    local buttons = bit.band(game.buttons(0), ACTION)
+    local raw = game.buttons()
+    local buttons = bit.band(raw, ACTION)
 
+    -- the match was started over (F5): the game is counting down again
+    if A.state ~= "boot" and game.countdown() > 0 then boot() end
+
+    -- the menu button, in a room: a press starts over, holding it leads back to the hall
+    if bit.band(raw, MENU) ~= 0 and A.state ~= "hub" and A.state ~= "boot" then
+      A.menu_held = A.menu_held + 1
+      if A.menu_held == 1 then want_retry = true
+      elseif A.menu_held == A.HOLD_TO_LEAVE then want_back = true end
+    else
+      A.menu_held = 0
+    end
     if want_back then
       want_back = false
       if A.state ~= "hub" then A.go("hub") end
@@ -223,10 +384,8 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
 
     local state = A.state
     if state == "boot" then
-      -- the game's own start countdown is skipped under the cover
-      local countdown = game.countdown()
-      if countdown > 0 then game.skip(countdown) end
-      A.enter("hub")
+      game.solo(true)
+      A.enter("hub")                      -- (placing the players also ends the game's start countdown)
     elseif state == "leaving" then
       hold()
       if fx.covered() then
@@ -236,8 +395,10 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
     elseif state == "settle" then
       settle = settle - 1
       if settle <= 0 then
+        hold()
         game.pin_clock(SEED)
         start_blob = game.save()
+        recall(A.room_id)
         begin_attempt(true)
         fx.open()
       end
@@ -253,6 +414,7 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
     elseif state == "won" then
       A.since = A.since + 1
       hold()
+      if A.since == A.GHOST_SAVED then save_ghost() end
       if A.prize and A.since == A.PRIZE_LANDS then
         local z = A.prize
         fx.shake(3)
@@ -284,68 +446,63 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
         end
       end
     end
-    if A.state == "run" then
-      A.tick = A.tick + 1
-      input_now = buttons
-      -- a medal whose time has just run out drops off the clock
-      local medals = A.medals(A.room)
-      if medals and A.view then
-        local tier = hud.reachable(medals, A.tick)
-        if tier < tier_shown then
-          local v = A.view
-          fx.chunk("arcade", hud.sword_cell(tier_shown), v.x - 18, v.y - v.vh / 2 + 29, { vx = fx.range(-0.5, 0.5), vy = -1.3, spin = fx.range(-14, 14), life = 46 })
-          tier_shown = tier
-        end
-      end
+
+    -- the buttons the game gets on this tick
+    state = A.state
+    if state == "run" then
+      mask_now = buttons
+      game.seed(seed_for(A.tick + 1))
+    elseif state == "hub" then
+      mask_now = bit.band(raw, ACTION + MENU)        -- in the hall the menu button is the game's own (pause)
+    else
+      mask_now = 0
     end
+    game.press(0, mask_now)
     if held then aim_camera(false) end
   end
 
-  -- After the game's own update (not called for a tick that was held still).
+  -- After the game's own update, or after the moment it would have run.
   function A.after()
-    if held or A.state == "off" or A.state == "boot" then return end
-    if not game.read() then return end
-    if A.state == "run" then
-      local p = game.player(0)
-      rec:add(p.x, p.y, p.sprite, p.facing, p.sword, input_now)
-      if things.update(p, A.tick) then
-        win()
-      elseif p.dead then
-        A.state, A.since, released = "dead", 0, false
-        fx.shake(3)
-        log("dead", A.room_id, A.tick)
+    if A.state == "off" or A.state == "boot" then return end
+    if not held and game.ticked() then      -- (a paused game does not tick either)
+      if not game.read() then return end
+      if A.state == "run" then
+        A.tick = A.tick + 1
+        local p = game.player(0)
+        masks[A.tick], poses[A.tick] = mask_now, keep(game.pose(0))
+        if things.update(p) then
+          win()
+        elseif p.dead then
+          A.state, A.since, released = "dead", 0, false
+          fx.shake(3)
+          log("dead", A.room_id, A.tick)
+        else
+          -- a medal whose time has just run out drops off the clock
+          local medals = A.medals(A.room)
+          local tier = medals and A.view and hud.reachable(medals, A.tick + 1)
+          if tier and tier < tier_shown then
+            local v = A.view
+            fx.chunk("arcade", hud.sword_cell(tier_shown), v.x - 18, v.y - v.vh / 2 + 29, { vx = fx.range(-0.5, 0.5), vy = -1.3, spin = fx.range(-14, 14), life = 46 })
+            tier_shown = tier
+          end
+        end
       end
+      aim_camera(false)
     end
-    aim_camera(false)
+    pose_ghost()
   end
 
   function A.leave()
     if A.state == "off" then return end
-    A.state, A.room, A.view, start_blob, pending = "off", nil, nil, nil, nil
+    save_ghost()
+    if game.in_match() then unpose() else actor.posed = false end
+    A.state, A.room, A.room_id, A.view, start_blob, pending = "off", nil, nil, nil, nil, nil
     fx.open(true)
     game.free_camera()
-    game.hide_body(1, false)
-    game.release(0)
-    game.release(1)
+    game.solo(false)
   end
 
   ---------------------------------------------------------------- per frame
-
-  -- A recorded run's pose on one tick, drawn with the game's own sprites.
-  local function draw_ghost(g, t)
-    if not g or g.n == 0 then return end
-    local fade = 1
-    if t < 1 then t = 1 end
-    if t > g.n then
-      fade = 1 - (t - g.n) / 30
-      t = g.n
-      if fade <= 0 then return end
-    end
-    local x, y = math.floor(g.x[t] + 0.5), math.floor(g.y[t]) - 2
-    local flip = g.facing[t] < 0
-    draw.sprite("sprites", g.sprite[t], x, y, { flip = flip, a = 0.42 * fade })
-    draw.sprite("sprites", g.sprite[t] + 64, x, y, { flip = flip, r = 0.6, g = 0.6, b = 0.6, a = 0.42 * fade })
-  end
 
   -- The medal sword: falls, sticks in the floor point down, quivers.
   local SWORD_DOWN, HALF_BLADE = 90, 5.5
@@ -366,16 +523,17 @@ return function(game, draw, rooms, things, fx, hud, ghost, art)
   end
 
   function A.frame()
-    if A.state == "off" or not A.view or not game.playing() then return end
+    if A.state == "off" then return end
+    if not game.in_match() then A.leave() return end      -- back in the menus
+    if not A.view or not game.playing() then return end
     if not draw.begin(A.view) then return end
     local room, state = A.room, A.state
-    if state ~= "hub" and state ~= "settle" and state ~= "leaving" and state ~= "boot" then
+    if room and state ~= "hub" and state ~= "settle" and state ~= "leaving" and state ~= "boot" then
       things.draw(A.clock)
-      if A.ghost and (state == "run" or state == "won" or state == "dead") then draw_ghost(A.ghost, A.tick) end
       draw_prize()
     end
     fx.draw()
-    if A.debug then
+    if A.debug and room then
       draw.rect(room.x, room.y, room.w, 1, 1, 0, 0, 0.8)
       draw.rect(room.x, room.y + room.h - 1, room.w, 1, 1, 0, 0, 0.8)
       draw.rect(room.x, room.y, 1, room.h, 1, 0, 0, 0.8)

@@ -38,9 +38,10 @@ return function(draw, fx, art)
     return p.x - half, top, p.x + half, p.y + 7
   end
 
-  local function pop(e, tick, p)
+  local function pop(e, p, quiet)
     e.alive = false
     T.left = T.left - 1
+    if quiet then return end
     local away = (p.vx or 0) * 0.35
     fx.ring(e.x, e.y, 3, 13, 10)
     fx.burst(e.x, e.y, 8, { speed_lo = 0.7, speed_hi = 2.2, up = 0.9, life_lo = 12, life_hi = 24 })
@@ -66,13 +67,14 @@ return function(draw, fx, art)
     if T.on_pop then T.on_pop(T.total - T.left, T.total, e) end
   end
 
-  -- One tick. Returns true on the tick the run is complete.
-  function T.update(p, tick)
+  -- One tick. Returns true on the tick the run is complete. `quiet`: count
+  -- only, show nothing (a tape is being played under the cover).
+  function T.update(p, quiet)
     local l, t, r, b = body(p)
     for i = 1, #T.eggs do
       local e = T.eggs[i]
       if e.alive and e.x + EGG_HALF_W >= l and e.x - EGG_HALF_W <= r and e.y + EGG_HALF_H >= t and e.y - EGG_HALF_H <= b then
-        pop(e, tick, p)
+        pop(e, p, quiet)
       end
     end
     local g = T.goal

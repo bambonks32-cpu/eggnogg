@@ -30,6 +30,12 @@ function game.playing()
   return mod.ui.state_name() == "game"
 end
 
+-- True while a match exists at all: being played, or behind its pause menu.
+function game.in_match()
+  local name = mod.ui.state_name()
+  return name == "game" or name == "options_paused" or name == "remap1" or name == "remap2"
+end
+
 -- Read the game once; the views stay valid until the next read. Returns false
 -- when the players do not exist yet (the match is still being set up).
 function game.read()
@@ -41,6 +47,23 @@ function game.read()
 end
 
 function game.player(index) return views[index] end
+
+-- A player's whole state as the game reports it (a fresh table per read, safe
+-- to keep). game.set_pose() can make the other player look exactly like it.
+function game.pose(index)
+  if not snap then return nil end
+  return index == 0 and snap.player or snap.enemy
+end
+
+-- Overwrite a player's state with a pose (any subset of a game.pose table).
+-- Nothing else in the game changes. The Arcade uses it around the drawing of
+-- a frame only: the idle second player is posed as the ghost after a tick and
+-- put back, field for field, before the next one (lib/arcade.lua).
+function game.set_pose(index, pose)
+  local t = { leader_index = snap and snap.leader_index or nil }
+  t[index == 0 and "player" or "enemy"] = pose
+  return G.apply_snapshot(t)
+end
 function game.countdown() return snap and snap.start_countdown or 0 end
 function game.map_size() return G.map_size() end
 
@@ -50,24 +73,47 @@ function game.loose_swords()
   return s and s.swords or {}
 end
 
--- Buttons a player holds right now (the game's own bindings and controllers).
-function game.buttons(index) return G.poll_cmds(index) or 0 end
+-- Buttons held right now, on any device: both players' keys and controllers
+-- count, because the Arcade has one player, who may sit at either half of the
+-- keyboard. (2 = "held"; the API's default asks for fresh presses only.)
+-- Under the test driver the scripted buttons are returned instead.
+local HELD = 2
+local scripted = false
+function game.buttons()
+  if scripted then return G.poll_cmds(0, HELD) or 0 end
+  return bit.bor(G.poll_cmds_raw(0, HELD) or 0, G.poll_cmds_raw(1, HELD) or 0)
+end
 
--- Make a player hold exactly `mask` on the coming tick.
+-- Make a player hold exactly `mask` on the coming tick, whatever the devices say.
 function game.press(index, mask) G.set_input(index, bit.band(mask, 0xFF), 1, true) end
-function game.block_controls(index, blocked) G.block_raw_input(index, blocked) end
-function game.release(index) G.input_clear(index) end
+
+-- One player only: the second one no longer listens to any device (its keys
+-- drive the first, see game.buttons). Off again when the Arcade is left.
+function game.solo(on)
+  G.block_raw_input(1, on or scripted)
+  G.input_clear(0)
+  G.input_clear(1)
+end
+
+-- The test driver plays instead of the devices (tools/arcade/run.sh).
+function game.script_input()
+  scripted = true
+  G.block_raw_input(0, true)
+  G.block_raw_input(1, true)
+end
 
 -- Hold the game still for the coming tick (call every tick while frozen).
 function game.freeze() G.block_next_tick(true) end
 
 -- Put players somewhere, standing still. `spots` is { [0] = spot, [1] = spot },
 -- a spot being { x, y, facing, sword }; `room` is the big room both end up in.
+-- A match's start countdown ("3, 2, 1") ends here as well.
 function game.place(room, spots)
   local s = G.snapshot(0, false)
   if not s or s.error then return false, "no snapshot" end
   s.room_index = room
   s.leader_index = -1
+  s.start_countdown = 0
   for index, key in pairs({ [0] = "player", [1] = "enemy" }) do
     local spot, p = spots[index], s[key]
     if spot then
@@ -100,6 +146,13 @@ function game.pin_clock(seed)
   G.set_rng_seed(seed)
   G.set_native_tick(1000)
 end
+function game.seed(seed) G.set_rng_seed(seed) end
+
+-- Did the game's own update run? game.mark() before it, game.ticked() after.
+-- (It does not while the game is held still or paused.)
+local marked
+function game.mark() marked = G.native_tick() end
+function game.ticked() return G.native_tick() ~= marked end
 
 -- The view: centre in world pixels and zoom (1 = the game's own size).
 function game.set_camera(x, y, zoom)
@@ -117,7 +170,6 @@ function game.view()
   return view_w, view_h
 end
 
-function game.hide_body(index, hidden) G.set_player_body_hidden(index, hidden) end
 function game.start_match(selector) G.set_map_selector(selector) return G.start_match(selector) end
 function game.map_count() return G.map_count() end
 
@@ -127,9 +179,10 @@ function game.menu_entry(id, label, colour, fn)
 end
 function game.solid(x, y) return G.is_solid(x, y) end
 
--- Run the game's own update `n` times right now (skips the start countdown;
--- the test driver also plays scripted runs faster than real time with it).
-function game.skip(n) return G.simulate_ticks(n, 1) end
+-- Run the game's own update once, right now (lib/arcade.lua, A.bake).
 function game.step() return G.simulate_ticks(1, 1) end
+
+-- The full path of a file in the mod's folder.
+function game.path(name) return mod.get_path(name) end
 
 return game
