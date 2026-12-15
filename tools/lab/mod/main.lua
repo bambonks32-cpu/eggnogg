@@ -22,9 +22,10 @@ local function i32(a) return ffi.cast(I32, a) end
 
 -- lab_script.lua returns function(lab), or {run = function(lab), map = selector,
 -- settle_ticks = ticks to simulate after the countdown before the base state is
--- saved, seed = RNG seed set at that moment (false keeps the game's own)}.
+-- saved, seed = RNG seed set at that moment (false keeps the game's own),
+-- mute = false to leave the game's sounds on}.
 local script_ok, script = pcall(mod.dofile, "lab_script.lua")
-local settings = { map = 5, start_frame = 150, wait_ticks = 1, settle_ticks = 30, seed = 12345 }
+local settings = { map = 5, start_frame = 150, wait_ticks = 1, settle_ticks = 30, seed = 12345, mute = true }
 if script_ok and type(script) == "table" then
   for k, v in pairs(script) do settings[k] = v end
   script = script.run
@@ -39,6 +40,28 @@ local function emit(line) out:write(line, "\n") end
 
 local lab = { tick = 0, cmd = CMD, logging = true, bit = bit, ffi = ffi }
 local game = mod.game
+
+-- The environment the runner installed: lab.env.name, and lab.spots when the map
+-- package has a spots.lua (named places in world pixels).
+do
+  local ok, env = pcall(mod.dofile, "lab_env.lua")
+  lab.env = ok and type(env) == "table" and env or { name = "?" }
+  local ok2, spots = pcall(mod.dofile, "lab_spots.lua")
+  lab.spots = ok2 and type(spots) == "table" and spots or {}
+end
+
+-- Load a helper file that sits next to the script (run.sh copies the script's
+-- sibling *.lua files): lab.include("common") runs common.lua once and returns
+-- what it returns.
+local included = {}
+function lab.include(name)
+  if included[name] == nil then
+    local value = mod.dofile("inc/" .. name .. ".lua")
+    included[name] = value == nil and true or value
+  end
+  return included[name]
+end
+
 local budget_until = 0                   -- os.clock() at which a fast run yields to let a frame draw
 
 ------------------------------------------------------------------ reading
@@ -243,6 +266,146 @@ function lab.section(name)
 end
 function lab.note(text) emit("# " .. tostring(text)) end
 
+
+------------------------------------------------------------------ events
+
+-- A compact log: one E row per tick on which something changed. Watched per
+-- player: state id, sword, ground / ceiling / wall contact, facing, room, HP,
+-- invulnerability timer and freeze counter starting or ending, wall-jump count;
+-- loose things appearing and disappearing; leader, active room, scores, the end
+-- countdown starting. lab.last_events holds the same as a list of
+-- { t =, who = "p0" | "p1" | "thing" | "game", what =, from =, to =, ... }.
+local WATCH = {
+  { "st", function(b, p) return b[0x78] end },
+  { "sw", function(b, p) return b[0x11] == 0 and 1 or 0 end },
+  { "gnd", function(b, p) return bit.band(b[0xAD], 1) end },
+  { "ceil", function(b, p) return bit.band(b[0xAD], 2) ~= 0 and 1 or 0 end },
+  { "wall", function(b, p) return bit.rshift(bit.band(b[0xAD], 12), 2) end },   -- 1 right, 2 left
+  { "face", function(b, p) return ffi.cast(I8, p)[0x98] end },
+  { "room", function(b, p) return ffi.cast(I8, p)[0x9B] end },
+  { "hp", function(b, p) return ffi.cast(I8, p)[0x9A] end },
+  { "inv", function(b, p) return b[0x7C] ~= 0 and 1 or 0 end },
+  { "frz", function(b, p) return b[0x0D] ~= 0 and 1 or 0 end },
+  { "wj", function(b, p) return b[0x90] end },
+}
+local ev_prev = { {}, {}, things = {}, game = {} }
+
+local function ev_scan(t, list, first)
+  local parts
+  local function add(who, what, from, to, extra)
+    if first then return end
+    local e = { t = t, who = who, what = what, from = from, to = to }
+    if extra then for k, v in pairs(extra) do e[k] = v end end
+    list[#list + 1] = e
+    parts = parts or {}
+    parts[#parts + 1] = extra and extra.text or ("%s %s %s>%s"):format(who, what, tostring(from), tostring(to))
+  end
+  for i = 0, 1 do
+    local ptr, prev = lab.ptr(i), ev_prev[i + 1]
+    if ptr ~= 0 then
+      local b = u8(ptr)
+      local dead = b[0x78] == 8 or b[0x78] == 9          -- a corpse's contact flags flicker: not news
+      for w = 1, #WATCH do
+        local name, v = WATCH[w][1], WATCH[w][2](b, ptr)
+        if prev[name] ~= v then
+          if not (dead and (name == "gnd" or name == "ceil" or name == "wall")) then add("p" .. i, name, prev[name], v) end
+          prev[name] = v
+        end
+      end
+    end
+  end
+  local seen, p0, p1 = {}, lab.ptr(0), lab.ptr(1)
+  for slot = 0, THING_SLOTS - 1 do
+    local ptr = ADDR_THINGS + slot * THING_SIZE
+    local b = u8(ptr)
+    if b[0] ~= 0 and ptr ~= p0 and ptr ~= p1 then
+      seen[slot] = true
+      local key = b[1] * 256 + b[0x78]
+      local old = ev_prev.things[slot]
+      if old == nil then
+        local x, y, vx, vy = f32(ptr + 0x24)[0], f32(ptr + 0x28)[0], f32(ptr + 0x34)[0], f32(ptr + 0x38)[0]
+        add("thing", "new", nil, slot, { slot = slot, type = b[1], x = x, y = y, vx = vx, vy = vy,
+          text = ("thing+ s%d ty%d %.1f,%.1f v%.2f,%.2f"):format(slot, b[1], x, y, vx, vy) })
+      elseif old ~= key then
+        add("thing", "state", old % 256, b[0x78], { slot = slot, type = b[1],
+          text = ("thing s%d ty%d st %d>%d"):format(slot, b[1], old % 256, b[0x78]) })
+      end
+      ev_prev.things[slot] = key
+    end
+  end
+  for slot, key in pairs(ev_prev.things) do
+    if not seen[slot] then
+      add("thing", "gone", slot, nil, { slot = slot, type = math.floor(key / 256),
+        text = ("thing- s%d ty%d"):format(slot, math.floor(key / 256)) })
+      ev_prev.things[slot] = nil
+    end
+  end
+  local g = ev_prev.game
+  local s0, s1 = lab.scores()
+  local now = { leader = lab.leader() or -1, aroom = lab.active_room(), score0 = s0, score1 = s1,
+    ending = i32(0x542044)[0] ~= 0 and 1 or 0 }
+  for name, v in pairs(now) do
+    if g[name] ~= v then add("game", name, g[name], v) g[name] = v end
+  end
+  return parts
+end
+
+-- Print a table: fn(row, col) -> cell text (or a value). rows / cols are lists.
+-- Lines start with "T " so they are easy to grep; cells that differ from the cell
+-- to their left are what to look at.
+function lab.table(title, rows, cols, fn, opts)
+  opts = opts or {}
+  local width = opts.width or 0
+  local cells = {}
+  for r = 1, #rows do
+    cells[r] = {}
+    for c = 1, #cols do
+      local v = fn(rows[r], cols[c], r, c)
+      v = v == nil and "-" or tostring(v)
+      cells[r][c] = v
+      if #v > width then width = #v end
+    end
+  end
+  for c = 1, #cols do width = math.max(width, #tostring(cols[c])) end
+  local head = 0
+  for r = 1, #rows do head = math.max(head, #tostring(rows[r])) end
+  head = math.max(head, #(opts.corner or ""))
+  local fmt, hfmt = "%-" .. width .. "s", "%-" .. head .. "s"
+  emit("T == " .. title)
+  local line = { hfmt:format(opts.corner or "") }
+  for c = 1, #cols do line[#line + 1] = fmt:format(tostring(cols[c])) end
+  emit("T " .. table.concat(line, " | "))
+  for r = 1, #rows do
+    line = { hfmt:format(tostring(rows[r])) }
+    for c = 1, #cols do line[#line + 1] = fmt:format(cells[r][c]) end
+    emit("T " .. table.concat(line, " | "))
+  end
+  return cells
+end
+
+-- A list of numbers from a to b in steps of `step` (default 1).
+function lab.range(a, b, step)
+  local l = {}
+  for v = a, b, step or 1 do l[#l + 1] = v end
+  return l
+end
+
+-- One short word for a player's situation: "dead", "armed/st1", "unarmed/st0/air".
+function lab.brief(i)
+  local p = lab.p(i)
+  if not p then return "none" end
+  if p.dead then return "dead" end
+  return ("%s/st%d%s"):format(p.sword and "armed" or "unarmed", p.state, p.grounded and "" or "/air")
+end
+
+-- The first event in lab.last_events matching who / what (/ to), or nil.
+function lab.find_event(who, what, to)
+  for _, e in ipairs(lab.last_events or {}) do
+    if (who == nil or e.who == who) and (what == nil or e.what == what) and (to == nil or e.to == to) then return e end
+  end
+  return nil
+end
+
 ------------------------------------------------------------------ running
 
 local realtime = false
@@ -250,6 +413,8 @@ local realtime = false
 -- Advance n ticks. in0 / in1 are input sources for the two players.
 -- opts: log=false (no rows), raw=true (byte changes in the player structs),
 --       things=true (loose things each tick), globals=true (leader, room, scores, camera),
+--       events=true (E rows: only what changed, see above; "quiet" collects them in
+--       lab.last_events without printing),
 --       stop=function(t, lab) -> true to end early,
 --       each=function(t, lab) called after every tick.
 -- Returns the number of ticks run.
@@ -261,6 +426,12 @@ function lab.run(n, in0, in1, opts)
       local ptr = lab.ptr(i)
       if ptr ~= 0 then ffi.copy(prev_bytes[i + 1], u8(ptr), THING_SIZE) end
     end
+  end
+  local events = opts.events and {} or nil
+  if events then
+    ev_prev = { {}, {}, things = {}, game = {} }
+    ev_scan(0, events, true)
+    lab.last_events = events
   end
   for t = 1, n do
     local m0, m1 = resolve(in0, t), resolve(in1, t)
@@ -274,6 +445,10 @@ function lab.run(n, in0, in1, opts)
     end
     lab.tick = lab.tick + 1
     if log then emit(("R %d %s %s"):format(t, player_cells(0, m0), player_cells(1, m1))) end
+    if events then
+      local parts = ev_scan(t, events, false)
+      if parts and opts.events ~= "quiet" and lab.logging then emit(("E %d %s"):format(t, table.concat(parts, " | "))) end
+    end
     if opts.raw then raw_diff(t) end
     if opts.things then log_things(t) end
     if opts.globals then log_globals(t) end
@@ -338,7 +513,7 @@ mod.on_tick(function()
     if lab.ptr(0) == 0 or lab.ptr(1) == 0 or ticks < settings.wait_ticks then return end
     game.block_raw_input(0, true)
     game.block_raw_input(1, true)
-    pcall(function() mod.audio.set_sfx_volume(0) end)
+    if settings.mute then pcall(function() mod.audio.set_sfx_volume(0) end) end
     -- Skip the countdown (inputs are not read during it), let both players land,
     -- then make the starting point the same on every launch.
     local skipped = 0

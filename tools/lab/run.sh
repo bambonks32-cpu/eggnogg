@@ -3,10 +3,12 @@
 #   tools/lab/run.sh <script.lua> [instance] [timeout_seconds]
 # Output: .game/inst/<instance>/out/<script name>.txt, screenshots asked for with
 # lab.shot("name") in .game/inst/<instance>/shots/<name>.png.
-# Instances 0..3 can run at the same time: each has its own copy of the game,
+# Instances (any small number) can run at the same time: each has its own copy of the game,
 # its own Wine prefix and its own virtual screen (created on first use).
 # MAP=<map dir> installs that map as the first custom map (selector 5) instead of
-# the flat test arena; MODS="dir dir" installs extra mods next to the lab.
+# tools/lab/arena; ENV=<name> is short for MAP=tools/lab/envs/<name> and adds
+# "@<name>" to the output file name; MODS="dir dir" installs extra mods next to
+# the lab. The script's sibling *.lua files are installed too (lab.include).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 script="$(readlink -f "$1")"; inst="${2:-0}"; timeout="${3:-120}"
@@ -31,9 +33,15 @@ find "$G/mods" -mindepth 1 -maxdepth 1 -type d ! -name online_reports -exec rm -
 rm -rf "$G/maps"/* "$G/mods"/crash*
 cp -r "$ROOT/tools/lab/mod" "$G/mods/lab"
 cp "$script" "$G/mods/lab/lab_script.lua"
+mkdir -p "$G/mods/lab/inc"
+find "$(dirname "$script")" -maxdepth 1 -name '*.lua' -exec cp {} "$G/mods/lab/inc/" \;
 for m in ${MODS:-}; do cp -r "$m" "$G/mods/$(basename "$m")"; done
-map_dir="${MAP:-$ROOT/tools/cloud/test_arena}"
+map_dir="${MAP:-$ROOT/tools/lab/arena}"
+[ -n "${ENV:-}" ] && map_dir="$ROOT/tools/lab/envs/$ENV"
+[ -f "$map_dir/data.json" ] || { echo "no map package at $map_dir" >&2; exit 1; }
 cp -r "$map_dir" "$G/maps/$(basename "$map_dir")"
+printf 'return { name = "%s" }\n' "$(basename "$map_dir")" > "$G/mods/lab/lab_env.lua"
+[ -f "$map_dir/spots.lua" ] && cp "$map_dir/spots.lua" "$G/mods/lab/lab_spots.lua"
 : > "$G/mods/modframework.log"
 
 ( cd "$G" && nohup wine eggnoggplus.exe >"$I/wine-run.log" 2>&1 & )
@@ -50,7 +58,7 @@ while [ "$SECONDS" -lt "$deadline" ]; do
   sleep 0.05
 done
 wineserver -k 2>/dev/null || true
-out="$I/out/$(basename "$script" .lua).txt"
+out="$I/out/$(basename "$script" .lua)${ENV:+@$ENV}.txt"
 tr -d '\r' < "$G/mods/lab/lab_out.txt" > "$out" 2>/dev/null || : > "$out"
 echo "$status"
 echo "output: $out ($(wc -l < "$out") lines)"

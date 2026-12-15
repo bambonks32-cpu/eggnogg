@@ -1,0 +1,31 @@
+{
+  "format": "eggnogg-map/v1",
+  "id": "lab_shafts",
+  "name": "Lab shafts",
+  "author": "bambonks32-cpu",
+  "description": "Research only: Shafts 1, 2, 3 and 4 tiles wide (s1..s4), walls 6 tiles high, open at the top (two free rows above).",
+  "sort_order": 0,
+  "rules": {
+    "mode": "swords",
+    "round_end_rooms": "inner_only",
+    "score_target": null,
+    "armed_respawn_limit": 4
+  },
+  "layout": {
+    "kind": "mirrored_source_rooms",
+    "room_format": "vanilla_33x12",
+    "order": [
+      "center",
+      "outer"
+    ]
+  },
+  "defaults": {
+    "room": {
+      "ambient": "none"
+    }
+  },
+  "rooms": {
+    "center": {},
+    "outer": {}
+  }
+}

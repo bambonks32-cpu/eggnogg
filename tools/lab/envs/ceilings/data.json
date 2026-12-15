@@ -1,0 +1,31 @@
+{
+  "format": "eggnogg-map/v1",
+  "id": "lab_ceilings",
+  "name": "Lab ceilings",
+  "author": "bambonks32-cpu",
+  "description": "Research only: Tunnels with 1, 2 and 3 free tiles of height (c1..c3) and a single block one tile above the floor (bonk).",
+  "sort_order": 0,
+  "rules": {
+    "mode": "swords",
+    "round_end_rooms": "inner_only",
+    "score_target": null,
+    "armed_respawn_limit": 4
+  },
+  "layout": {
+    "kind": "mirrored_source_rooms",
+    "room_format": "vanilla_33x12",
+    "order": [
+      "center",
+      "outer"
+    ]
+  },
+  "defaults": {
+    "room": {
+      "ambient": "none"
+    }
+  },
+  "rooms": {
+    "center": {},
+    "outer": {}
+  }
+}

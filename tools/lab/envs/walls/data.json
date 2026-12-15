@@ -1,0 +1,31 @@
+{
+  "format": "eggnogg-map/v1",
+  "id": "lab_walls",
+  "name": "Lab walls",
+  "author": "bambonks32-cpu",
+  "description": "Research only: Walls two tiles thick and 1, 2, 3, 4 and 6 tiles high (w1..w6), each with .left / .right / .top.",
+  "sort_order": 0,
+  "rules": {
+    "mode": "swords",
+    "round_end_rooms": "inner_only",
+    "score_target": null,
+    "armed_respawn_limit": 4
+  },
+  "layout": {
+    "kind": "mirrored_source_rooms",
+    "room_format": "vanilla_33x12",
+    "order": [
+      "center",
+      "outer"
+    ]
+  },
+  "defaults": {
+    "room": {
+      "ambient": "none"
+    }
+  },
+  "rooms": {
+    "center": {},
+    "outer": {}
+  }
+}
