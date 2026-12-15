@@ -1,6 +1,6 @@
 # Arcade mod: where the work stands
 
-Hand-off note, kept up to date while the work goes on (last update 2026-12-15, evening).
+Hand-off note, kept up to date while the work goes on (last update 2026-12-15, night).
 Read this first when picking the work up again.
 
 ## The goal
@@ -86,7 +86,8 @@ calls `mod.game` (official API, no FFI); `lib/arcade.lua` is the flow; `lib/thin
 objects of a room (eggs, the cup); `lib/tape.lua`, `lib/store.lua`, `lib/ghost.lua` runs and
 their storage; `lib/fx.lua`, `lib/hud.lua`, `lib/draw.lua` what is drawn; `lib/dev.lua` the
 scripted test driver (inert in a shipped copy). `tools/arcade/build_map.py` packs the room
-files in `tools/arcade/rooms/*.txt` into `maps/arcade/` and `mods/arcade/lib/rooms.lua`.
+files in `tools/arcade/rooms/*.txt` into the maps `maps/arcade_<wing>/` and the room table
+`mods/arcade/lib/rooms.lua`; `tools/arcade/solve.py` finds each room's developer run.
 
 What works, each checked in the game:
 
@@ -98,6 +99,30 @@ What works, each checked in the game:
   players' keys and controllers drive the one player), hands the game exactly that mask, and
   reseeds the game's random numbers before every run tick, so a tape played from the room's
   first tick is the same run (`tools/arcade/tests/d7_tape.lua`: 0 differences).
+- The rooms lie in several small maps ("wings": `hall`, `cave`, ...), each one wide room in
+  which its chambers are sealed in rock at places that never change
+  (`tools/arcade/places.json`). The mod knows a map by its size (128 cells minus the wing's
+  number wide). Entering a room of another wing starts a match on that wing's map under the
+  cover, which the game does within one tick. One huge map was tried first and dropped: the
+  game visits every cell of the map on every tick (about 21 ns a cell: 0.41 ms a tick at
+  256x64 cells against 0.12 ms for a wing).
+- A room's first tick is the same in every session, whatever was played before
+  (`tests/d12_start.lua`): entering a wing saves the map once after its colours have faded
+  in (both players in sealed closets), and every room entry loads that state, places the
+  players on the room's marks and lets 8 ticks pass, each with its own fixed seed. So a tape
+  recorded in one session is the same run in any other (`d7_tape.lua` run twice, the second
+  time with `KEEP=1` after playing other rooms first).
+- Developer runs are found by search, not played by hand (`tools/arcade/solve.py`, the
+  search itself is `solve.lua` running inside the game). A room file carries a rough route
+  (`route:` lines: "right until col 6, right jump for 2, right until land ..."); the solver
+  plays it, then tries thousands of small random changes to the buttons, each played in the
+  game from the last kept moment before the change (about 4500 ticks a second). Until a run
+  finishes the room, a change stays if it gets closer to the next egg; after that, if it is
+  faster, or as fast with fewer button changes. Results: `tools/arcade/dev/<room>.txt`
+  (hash, ticks, tape, the route's own time) and the developer's ghost
+  `mods/arcade/dev/<room>.txt`; `build_map.py` takes the developer medal's time from there
+  (the found time plus 4%). `solve.py --check` replays every developer run in a newly
+  started game against its ghost file.
 - Best runs persist: time and tape in `mod.storage` (forgotten when the room's layout hash
   changes), the ghost as a pose file `mods/arcade/ghosts/<room>.txt`. The ghost is drawn by
   the game itself: the idle second player is posed as the recording around each frame.
@@ -117,10 +142,26 @@ Facts about Yule and the game found on the way (not in the docs, or different fr
   during play (ghosts are files, the start countdown is ended through `apply_snapshot` with
   `start_countdown = 0`). Simulation remains a build-time and test tool.
 - The game plays a loud boom whenever the active big room changes (also at match start).
+- `start_match(selector)` switches to another map within the same tick, from a tick hook, a
+  frame hook or a menu callback. A new match fades its colours in over about 32 ticks. Maps
+  have no names in the API, only places in the game's list (built-in ones first, then the
+  installed ones by `sort_order`, name, folder).
+- Random numbers that only decide looks (particles, tile decoration, some sounds) have seeds
+  of their own that are not part of the saved state and that `set_rng_seed` does not set;
+  Yule keeps them apart for its rollback netcode. Play never reads them. Starting a match
+  draws a few values from the play seed (tile decoration flips), so the mod seeds it first.
 - Default keys in this version: player 1 WASD, B attack, V jump, P menu; player 2 cursor
   keys, period attack, comma jump, no menu key; controllers: button 2 attack, 0 jump, 7 menu.
   The README's Space, Shift and Ctrl are not bound. Ctrl+Q leaves to the title, F5 restarts
   the match, F10 is a bare pause.
+- `mod.ui.draw_sprite` enlarges a sprite by one factor only: its `scale_y` is ignored,
+  because Yule passes both factors to the game's `turtle_set_scale`, which takes a single
+  number (the game has `turtle_set_scalex` / `turtle_set_scaley` for the other case). So
+  the mod builds rectangles from squares and never squashes a sprite (`lib/draw.lua`).
+  Worth reporting to Loaf.
+- A player's picture is centred on its `y`: a standing player's `y` is 0.15 px above the
+  floor's top edge and its feet are drawn 7 px into the black of the floor. The box swords
+  hit (y-9 .. y+7) is the picture's cell, give or take a pixel.
 - UI state names seen: `game`, `options_paused`, `mods` (reachable from the pause menu),
   `main`, `main_initial`, `pregame`, `options`, `remap1`, `remap2`, `error`.
 
@@ -130,17 +171,21 @@ mod and map into the test game, runs the script, collects its output and screens
 are in `tools/arcade/tests/`: `d4_slice` (the loop), `d6_ghost` (a ghost changes nothing),
 `d7_tape` (tape = run, storage, ghost file; run twice, the second time with `KEEP=1`),
 `d8_noise` (sound), `d9_keys`, `d10_pause`, `d11_quit` (real key presses and mouse clicks
-through xdotool: `dev.real()`, `dev.keys(...)`, `dev.wait_frames(n)`, `dev.snap(name)`).
+through xdotool: `dev.real()`, `dev.keys(...)`, `dev.wait_frames(n)`, `dev.snap(name)`),
+`d12_start` (a room's first tick after different ways of getting there), `check_dev` (every
+developer run replays; also `tools/arcade/solve.py --check`).
 Offline: `luajit tools/arcade/test_tape.lua`, `luajit tools/arcade/test_ghost.lua`.
 
-Next, roughly in this order: a hold-to-leave indicator; developer tapes and ghosts made at
-build time; ghost choice on the card (best, developer, none); demonstrations (a tape played
-live with an input display); sounds; the hall with doors per discipline and medals on show;
-real rooms from the reach tables; targets; dummy drills (with the spawn seed); bots;
-full-map speedruns; tutorial boards.
+Next, roughly in this order: the technique catalogue and the challenge list (section 2);
+real rooms, family by family, each with a route so its developer run is found; the
+developer's ghost and a demonstration (the developer tape played live with an input
+display) on the room's card; ghost choice (best, developer, none); a hold-to-leave
+indicator; sounds; the hall with doors per discipline and medals on show; targets a blade
+or a thrown sword can break; dummy drills (with the spawn seed); bots; full-map speedruns;
+tutorial boards.
 
-Design decisions taken so far (not yet shown to the user for confirmation): all rooms in one
-companion map; each chamber sealed in rock inside a big room; the unused player parked in a
+Design decisions taken so far (not yet shown to the user for confirmation): the rooms in a
+few small companion maps (wings), each chamber sealed in rock; the unused player parked in a
 sealed closet; a run starts held and begins on the first button press; timer in ticks;
 medals drawn as swords (the only coloured things in the base game); HUD text white and grey
 only; five medal tiers from a developer time (1.0, 1.1, 1.3, 1.75, 2.6 times it).

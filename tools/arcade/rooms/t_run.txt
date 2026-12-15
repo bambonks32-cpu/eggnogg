@@ -1,7 +1,11 @@
 # Test: a short sprint with steps to climb.
 name: FIRST STEPS
 wing: cave
-dev: 200
+route: right until col 6.3, right jump for 2, right until land
+route: right until col 10.6, right jump for 2, right until land
+route: right until col 13.6, right jump for 2, right for 24, right jump for 2, right for 14, right jump for 2, right until land
+route: right until col 18.6, right jump for 2, right for 24, right jump for 2, right for 14, right jump for 2, right until land
+route: right
 ---
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @                            @

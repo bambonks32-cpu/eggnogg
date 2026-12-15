@@ -35,7 +35,7 @@ do
 end
 
 local make_dev = mod.dofile("lib/dev.lua")
-local dev = make_dev and make_dev(game, arcade, { things = things, fx = fx, tape = tape, store = store, ghost = ghost, rooms = rooms })
+local dev = make_dev and make_dev(game, arcade, { things = things, fx = fx, tape = tape, store = store, ghost = ghost, rooms = rooms, draw = draw })
 if dev then arcade.log = dev.log end
 
 game.menu_entry("arcade", "ARCADE", { 1.0, 0.82, 0.25 }, arcade.launch)

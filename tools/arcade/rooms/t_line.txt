@@ -1,7 +1,8 @@
 # Test: one screen, three eggs and the cup. The engine's own test room.
 name: THE LINE
 wing: cave
-dev: 150
+route: right until col 3.4, right jump for 2, right until land
+route: right until col 7.6, right jump for 2, right
 ---
 @@@@@@@@@@@@@@@
 @             @

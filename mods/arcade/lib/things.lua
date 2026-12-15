@@ -85,6 +85,20 @@ return function(draw, fx, art)
     return T.total > 0 and T.left == 0
   end
 
+  -- What decides play, to keep and to put back (the search for developer runs
+  -- goes back to moments in the middle of a run).
+  function T.save()
+    local s = { left = T.left, open = T.goal and T.goal.open }
+    for i, e in ipairs(T.eggs) do s[i] = e.alive end
+    return s
+  end
+
+  function T.load(s)
+    for i, e in ipairs(T.eggs) do e.alive = s[i] end
+    T.left = s.left
+    if T.goal then T.goal.open = s.open end
+  end
+
   -- The run was won: the cup is emptied in one go.
   function T.splash()
     local g = T.goal
@@ -125,8 +139,7 @@ return function(draw, fx, art)
       elseif share >= 1 then cell = art.cup_full
       elseif share >= 0.5 then cell = art.cup_high
       elseif share > 0 then cell = art.cup_low end
-      local squash = g.bump > 0 and (1 + 0.2 * math.sin(g.bump / 6 * math.pi)) or 1
-      draw.sprite("arcade", cell, g.x, g.y, { sx = squash, sy = 2 - squash })
+      draw.sprite("arcade", cell, g.x, g.y - (g.bump > 3 and 1 or 0))       -- a drop landing makes it hop a pixel
       if cell == art.cup_full then
         local t = (clock % 96)
         if t < 10 then draw.sprite("misc", 36, g.x - 5 + (clock % 192 < 96 and 0 or 9), g.y - 6, { a = math.sin(t / 10 * math.pi) }) end

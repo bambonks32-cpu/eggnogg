@@ -35,7 +35,15 @@ offers nothing else to ask).
 
 The developer's run of a room is found by search (tools/arcade/solve.py) and kept
 in tools/arcade/dev/<room>.txt as "<room hash> <ticks> <tape>". From it come the
-room's developer time and the tape of its demonstration.
+room's developer time and the tape of its demonstration. The search starts from a
+route: `route:` lines in the room's file (steps separated by commas; the lines of
+one route add up; `route2:`, `route3:` ... are other ways to try). A step is
+buttons and how long, for example
+
+    route: right until col 6, right jump for 2, right until land
+    route: right
+
+See tools/arcade/solve.lua for the words a step may use.
 """
 import hashlib, json, math, os, shutil, sys
 
@@ -58,7 +66,7 @@ DEV_MARGIN = 0.04               # the developer medal: this close to the develop
 # Lines of a chamber file that do not change how the room plays. Everything else, the
 # drawing and the room's place go into its hash: a saved best run counts only for the
 # version of the room it was made in.
-NOT_PLAY = {"name", "wing", "next", "dev", "platinum", "gold", "silver", "bronze", "route"}
+NOT_PLAY = {"name", "wing", "next", "dev", "platinum", "gold", "silver", "bronze"}
 
 # Symbols the game itself understands (MAP_FORMAT.md, "Allowed glyphs").
 NATIVE = set(" !#()*+-.12:=?@ACEFGHIKLNOPQSTWXYZ^_`cefilmqstuvwx|~")
@@ -75,7 +83,7 @@ WINGS = {
 
 
 def read_chamber(path):
-    head, grid, in_grid = {}, [], False
+    head, routes, grid, in_grid = {}, {}, [], False
     for line in open(path, encoding="utf-8").read().split("\n"):
         if in_grid:
             grid.append(line)
@@ -83,7 +91,12 @@ def read_chamber(path):
             in_grid = True
         elif line.strip() and not line.startswith("#"):
             key, _, value = line.partition(":")
-            head[key.strip()] = value.strip()
+            key, value = key.strip(), value.strip()
+            if key.startswith("route"):
+                # a way through the room for the solver (solve.py): steps, over as many lines as it takes
+                routes.setdefault(key, []).extend(step.strip() for step in value.split(",") if step.strip())
+            else:
+                head[key] = value
     while grid and not grid[-1].strip():
         grid.pop()
     if not grid:
@@ -99,7 +112,8 @@ def read_chamber(path):
     wing = head.get("wing", "hall")
     if wing not in WINGS:
         sys.exit("%s: unknown wing %r" % (name, wing))
-    return {"id": name, "head": head, "grid": grid, "w": width, "h": len(grid), "wing": wing}
+    return {"id": name, "head": head, "grid": grid, "w": width, "h": len(grid), "wing": wing,
+            "routes": [routes[key] for key in sorted(routes)]}
 
 
 def room_hash(ch, place):

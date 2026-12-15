@@ -263,39 +263,66 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     }
   end
 
-  -- Play buttons from the room's first tick, as fast as the game can, nothing
-  -- drawn. `source` is a tape's list of masks (its last one is held on if the
-  -- list is shorter than `limit`) or a function(tick, player) giving the mask
-  -- for a tick. Returns the tick on which the run was finished (nil if it was
-  -- not within `limit`), then the poses and the masks up to there; `light`
-  -- skips the poses. The room is left on its first tick.
+  -- The room played by the mod itself, as fast as the game can, nothing drawn:
+  --   A.sim_begin()             back to the room's first tick
+  --   A.sim_tick(t, mask)       play tick t of a run with these buttons; returns
+  --                             "won" or "dead" when the run ends on that tick
+  --   A.sim_save(), A.sim_load(moment)   a moment of the run, to go back to
+  --   A.sim_end()               leave the room on its first tick again
   -- Not used while playing: a mod cannot mute the game's own sounds, and a run
   -- played in an instant is all of its sounds at once. It is how the tests
   -- prove that a tape is its run, and how the developer's runs are found and
   -- their ghosts made (tools/arcade/solve.lua).
-  function A.bake(source, limit, light)
-    local out, played, finished_at = {}, {}, nil
-    local list = type(source) == "table" and source or nil
+  function A.sim_begin()
     game.load(start_blob)
     things.reset(A.room)
     game.read()
-    for t = 1, limit do
-      local mask = list and (list[t] or list[#list]) or source(t, game.player(0))
-      if not mask then break end
-      played[t] = mask
-      game.seed(seed_for(t))
-      game.press(0, mask)
-      game.step()
-      if not game.read() then break end
-      local p = game.player(0)
-      if not light then out[t] = keep(game.pose(0)) end
-      if things.update(p, true) then finished_at = t break end
-      if p.dead then break end
-    end
+  end
+
+  function A.sim_tick(t, mask)
+    game.seed(seed_for(t))
+    game.press(0, mask)
+    game.step()
+    if not game.read() then return "dead" end
+    local p = game.player(0)
+    if things.update(p, true) then return "won" end
+    if p.dead then return "dead" end
+  end
+
+  function A.sim_save() return { game.save(), things.save() } end
+
+  function A.sim_load(moment)
+    game.load(moment[1])
+    things.load(moment[2])
+    game.read()
+  end
+
+  function A.sim_end()
     game.load(start_blob)
     game.read()
     things.reset(A.room)
     actor.posed = false
+  end
+
+  -- Play a whole run from the room's first tick. `source` is a tape's list of
+  -- masks (its last one is held on if the list is shorter than `limit`) or a
+  -- function(tick, player) giving the mask for a tick. Returns the tick on
+  -- which the run was finished (nil if it was not within `limit`), then the
+  -- poses and the masks up to there; `light` skips the poses.
+  function A.bake(source, limit, light)
+    local out, played, finished_at = {}, {}, nil
+    local list = type(source) == "table" and source or nil
+    A.sim_begin()
+    for t = 1, limit do
+      local mask = list and (list[t] or list[#list]) or source(t, game.player(0))
+      if not mask then break end
+      played[t] = mask
+      local ended = A.sim_tick(t, mask)
+      if not light and game.pose(0) then out[t] = keep(game.pose(0)) end
+      if ended == "won" then finished_at = t end
+      if ended then break end
+    end
+    A.sim_end()
     return finished_at, out, played
   end
 

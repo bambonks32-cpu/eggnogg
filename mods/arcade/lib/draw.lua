@@ -3,8 +3,13 @@
 --
 -- The game queues sprites and draws them together, while mod.ui.rect draws at
 -- once, so a rectangle would always end up under every sprite of the frame.
--- Everything here is therefore a sprite: rectangles are one white cell of the
--- mod's own sheet, stretched and tinted. What is drawn later is on top.
+-- Everything here is therefore a sprite: rectangles are made of one white cell
+-- of the mod's own sheet, enlarged and tinted. What is drawn later is on top.
+--
+-- A sprite can only be enlarged by the same factor both ways: Yule 2.1.2 hands
+-- scale_x and scale_y to the game's turtle_set_scale, which takes one number
+-- and uses it for both (scale_y is ignored). So a rectangle is laid out of
+-- squares, and nothing here squashes or stretches a sprite.
 
 local draw = {}
 
@@ -16,8 +21,8 @@ local unit = 4                             -- screen pixels per game pixel (the 
 
 local base = {}                            -- sheet name -> first global sprite id
 local SHEETS = { "misc", "sprites", "tiles", "glyphs", "arcade" }
-local OPTS = { scale_x = 1, scale_y = 1, angle = 0, flip = false, r = 1, g = 1, b = 1, a = 1 }
-local QUAD = { scale_x = 1, scale_y = 1, angle = 0, flip = false, r = 1, g = 1, b = 1, a = 1 }
+local OPTS = { scale = 1, angle = 0, flip = false, r = 1, g = 1, b = 1, a = 1 }
+local QUAD = { scale = 1, angle = 0, flip = false, r = 1, g = 1, b = 1, a = 1 }
 local WHITE_CELL, CELL = 0, 16             -- the white cell of the mod's sheet (art.white) and its size
 
 -- Call once per frame with the view the mod set: { x, y, zoom, vw } (centre in
@@ -53,12 +58,29 @@ function draw.w2g(x, y)
   return (x - view.x) * view.zoom + sw / unit / 2, (y - view.y) * view.zoom + sh / unit / 2
 end
 
--- A filled rectangle in screen pixels (top-left corner, size).
+-- A filled rectangle in screen pixels (top-left corner, size; whole pixels).
+-- Laid out of squares that do not overlap, the largest first: a square is one
+-- sprite, a screen-wide bar a few dozen.
 local function quad(sx, sy, w, h, r, g, b, a)
+  w, h = math.floor(w + 0.5), math.floor(h + 0.5)
   if w <= 0 or h <= 0 then return end
-  QUAD.scale_x, QUAD.scale_y = w / CELL, h / CELL
   QUAD.r, QUAD.g, QUAD.b, QUAD.a = r or 1, g or 1, b or 1, a or 1
-  ui.draw_sprite(base.arcade + WHITE_CELL, sx + w / 2, sy + h / 2, QUAD)
+  local cell = base.arcade + WHITE_CELL
+  while w > 0 and h > 0 do
+    local side = math.min(w, h)
+    QUAD.scale = side / CELL
+    if w >= h then
+      for _ = 1, math.floor(w / side) do
+        ui.draw_sprite(cell, sx + side / 2, sy + side / 2, QUAD)
+        sx, w = sx + side, w - side
+      end
+    else
+      for _ = 1, math.floor(h / side) do
+        ui.draw_sprite(cell, sx + side / 2, sy + side / 2, QUAD)
+        sy, h = sy + side, h - side
+      end
+    end
+  end
 end
 
 -- A filled rectangle in world pixels (top-left corner, size).
@@ -78,8 +100,7 @@ function draw.sprite(sheet, index, x, y, o)
   local first = base[sheet]
   if not first then return end
   local sx, sy = draw.w2s(x, y)
-  local k = scale                         -- draw_sprite's scale is screen pixels per sprite pixel
-  OPTS.scale_x, OPTS.scale_y = (o and o.sx or 1) * k, (o and o.sy or 1) * k
+  OPTS.scale = (o and o.scale or 1) * scale       -- draw_sprite's scale is screen pixels per sprite pixel
   OPTS.angle, OPTS.flip = o and o.angle or 0, o and o.flip or false
   OPTS.r, OPTS.g, OPTS.b, OPTS.a = o and o.r or 1, o and o.g or 1, o and o.b or 1, o and o.a or 1
   ui.draw_sprite(first + index, sx, sy, OPTS)
@@ -108,7 +129,7 @@ function draw.gtext_width(text, size) return #text * ADVANCE * (size or 1) end
 -- grid). `size` is game pixels per font pixel. align: 0 left (default), 0.5
 -- centred, 1 right. `outline` (default true) adds a dark edge one game pixel
 -- wide so it reads over anything.
-local GLYPH = { scale_x = 1, scale_y = 1, angle = 0, flip = false, r = 1, g = 1, b = 1, a = 1 }
+local GLYPH = { scale = 1, angle = 0, flip = false, r = 1, g = 1, b = 1, a = 1 }
 local EDGE = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 }, { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } }
 function draw.gtext(text, x, y, size, r, g, b, a, align, outline)
   local first = base.glyphs
@@ -117,7 +138,7 @@ function draw.gtext(text, x, y, size, r, g, b, a, align, outline)
   if align and align ~= 0 then x = x - draw.gtext_width(text, size) * align end
   local k = size * unit
   local sx, sy = math.floor(x * unit + 0.5) + 4 * k, math.floor(y * unit + 0.5) + 4 * k
-  GLYPH.scale_x, GLYPH.scale_y = k, k
+  GLYPH.scale = k
   if outline ~= false then
     GLYPH.r, GLYPH.g, GLYPH.b, GLYPH.a = 0.04, 0.03, 0.07, (a or 1) * 0.92
     for e = 1, 8 do
@@ -139,8 +160,7 @@ end
 function draw.gsprite(sheet, index, x, y, o)
   local first = base[sheet]
   if not first then return end
-  local k = unit
-  OPTS.scale_x, OPTS.scale_y = (o and o.sx or 1) * k, (o and o.sy or 1) * k
+  OPTS.scale = (o and o.scale or 1) * unit
   OPTS.angle, OPTS.flip = o and o.angle or 0, o and o.flip or false
   OPTS.r, OPTS.g, OPTS.b, OPTS.a = o and o.r or 1, o and o.g or 1, o and o.b or 1, o and o.a or 1
   ui.draw_sprite(first + index, math.floor(x * unit + 0.5), math.floor(y * unit + 0.5), OPTS)
