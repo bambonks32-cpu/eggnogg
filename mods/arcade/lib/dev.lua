@@ -9,8 +9,9 @@ local probe = io and io.open(path, "r")
 if not probe then return nil end
 probe:close()
 
-return function(game, arcade)
+return function(game, arcade, parts)
   local dev = { arcade = arcade, game = game, frames = 0 }
+  for name, part in pairs(parts or {}) do dev[name] = part end
   local out = assert(io.open(mod.get_path("dev_out.txt"), "w"))
   local CMD = game.CMD
   local held, co, finished = 0, nil, false
@@ -35,6 +36,9 @@ return function(game, arcade)
     for _ = 1, n or 1 do coroutine.yield() end
     held = 0
   end
+  -- Hold these buttons from now on (until the next set or hold).
+  function dev.set(buttons) held = mask_of(buttons) end
+  function dev.step() coroutine.yield() end
   function dev.wait(n) dev.hold(nil, n) end
   function dev.wait_until(fn, limit)
     for i = 1, limit or 3000 do

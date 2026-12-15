@@ -8,26 +8,16 @@ local sw, sh = 960, 640
 local view = { x = 0, y = 0, zoom = 1 }    -- centre of the screen in world pixels
 local scale = 4                            -- screen pixels per world pixel
 
--- The game draws the world a little lower than its camera position says
--- (measured against a standing player's sprite).
-local NATIVE_SHIFT_Y = 5.5
-
 local base = {}                            -- sheet name -> first global sprite id
 local SHEETS = { "misc", "sprites", "tiles", "arcade" }
 local OPTS = { scale_x = 1, scale_y = 1, angle = 0, flip = false, r = 1, g = 1, b = 1, a = 1 }
 
--- Call once per frame. `cam` is the mod's own camera { x, y, zoom } when it
--- frames the room itself, nil while the game's camera is in charge.
+-- Call once per frame with the view the mod set: { x, y, zoom, vw } (centre in
+-- world pixels, zoom, and the width of the world one screen shows at zoom 1).
 function draw.begin(cam)
   sw, sh = ui.screen_size()
-  if cam then
-    view.x, view.y, view.zoom = cam.x, cam.y - (cam.shift or 0), cam.zoom
-  else
-    local native = mod.game.camera()
-    if not native or not native.w or native.w <= 0 then return false end
-    view.x, view.y, view.zoom = native.x, native.y - NATIVE_SHIFT_Y, 240 / native.w
-  end
-  scale = sw / 240 * view.zoom
+  view.x, view.y, view.zoom = cam.x, cam.y, cam.zoom or 1
+  scale = sw / (cam.vw or 240) * view.zoom
   for i = 1, #SHEETS do
     local id = ui.sheet_base(SHEETS[i])
     base[SHEETS[i]] = (id and id >= 0) and id or false

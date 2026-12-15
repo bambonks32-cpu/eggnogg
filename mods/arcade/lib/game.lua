@@ -108,6 +108,15 @@ end
 function game.free_camera() G.clear_render_camera() end
 function game.native_camera() return G.camera() end
 
+-- How much of the world one screen shows at zoom 1, in world pixels (240 x 160
+-- in the game's default window; other window sizes give other values).
+local view_w, view_h = 240, 160
+function game.view()
+  local c = G.camera()
+  if c and c.w and c.w > 0 and c.h and c.h > 0 then view_w, view_h = c.w, c.h end
+  return view_w, view_h
+end
+
 function game.hide_body(index, hidden) G.set_player_body_hidden(index, hidden) end
 function game.start_match(selector) G.set_map_selector(selector) return G.start_match(selector) end
 function game.map_count() return G.map_count() end

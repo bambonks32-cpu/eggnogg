@@ -1,6 +1,7 @@
 # Test: eggs to pop on one screen.
+name: EGG HUNT
 theme: cave
-camera: fixed
+dev: 400
 ---
 @@@@@@@@@@@@@@@
 @             @
@@ -10,5 +11,5 @@ camera: fixed
 @ o         o @
 @@@         @@@
 @             @
-@ >    d      @
+@ >           @
 @@@@@@@@@@@@@@@

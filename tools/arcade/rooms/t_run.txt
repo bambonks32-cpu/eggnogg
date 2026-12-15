@@ -1,6 +1,7 @@
-# Test: a short sprint with a wall to climb.
+# Test: a short sprint with steps to climb.
+name: FIRST STEPS
 theme: cave
-camera: fixed
+dev: 200
 ---
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @                            @

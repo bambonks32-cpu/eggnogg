@@ -1,0 +1,15 @@
+# Test: one screen, three eggs and the cup. The engine's own test room.
+name: THE LINE
+theme: cave
+dev: 150
+---
+@@@@@@@@@@@@@@@
+@             @
+@             @
+@             @
+@             @
+@             @
+@             @
+@    o   o    @
+@ >    o    g @
+@@@@@@@@@@@@@@@

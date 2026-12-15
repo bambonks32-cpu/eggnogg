@@ -33,7 +33,21 @@
     "appearance": "primary"
    }
   ],
-  "connections": []
+  "connections": [
+   {
+    "id": "hall1_cave1",
+    "from": "hall1",
+    "from_side": "right",
+    "from_offset": 3,
+    "to": "cave1",
+    "to_side": "left",
+    "to_offset": 3,
+    "span": 2,
+    "one_way": false,
+    "players": "both",
+    "focus": "go"
+   }
+  ]
  },
  "defaults": {
   "room": {
