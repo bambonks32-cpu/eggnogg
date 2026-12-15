@@ -1,0 +1,227 @@
+{
+ "format": "eggnogg-map/v2",
+ "id": "bad_lua_pairs",
+ "name": "bad_lua_pairs",
+ "author": "trainer",
+ "description": "Map capability test package: room graph, variable cells, custom tiles, map.lua.",
+ "sort_order": 500,
+ "rules": {
+  "mode": "swords",
+  "round_end_rooms": "any",
+  "score_target": null,
+  "armed_respawn_limit": 4
+ },
+ "layout": {
+  "kind": "room_graph",
+  "room_format": "variable_cells",
+  "start": "big",
+  "nodes": [
+   {
+    "id": "big",
+    "room": "big",
+    "x": 0,
+    "y": 0,
+    "mirror_x": false,
+    "appearance": "primary"
+   },
+   {
+    "id": "small",
+    "room": "small",
+    "x": 96,
+    "y": 8,
+    "mirror_x": false,
+    "appearance": "primary",
+    "overrides": {
+     "opponent_spawn": "never",
+     "ambient": "bubbles"
+    }
+   },
+   {
+    "id": "shaft",
+    "room": "shaft",
+    "x": 96,
+    "y": 18,
+    "mirror_x": false,
+    "appearance": "primary"
+   },
+   {
+    "id": "tiny",
+    "room": "tiny",
+    "x": 116,
+    "y": 22,
+    "mirror_x": false,
+    "appearance": "primary"
+   }
+  ],
+  "connections": [
+   {
+    "id": "big_small",
+    "from": "big",
+    "from_side": "right",
+    "from_offset": 13,
+    "to": "small",
+    "to_side": "left",
+    "to_offset": 5,
+    "span": 4,
+    "one_way": false,
+    "players": "both",
+    "focus": "crossing"
+   },
+   {
+    "id": "small_shaft",
+    "from": "small",
+    "from_side": "bottom",
+    "from_offset": 8,
+    "to": "shaft",
+    "to_side": "top",
+    "to_offset": 8,
+    "span": 3,
+    "one_way": false,
+    "players": "both",
+    "focus": "crossing"
+   },
+   {
+    "id": "shaft_tiny",
+    "from": "shaft",
+    "from_side": "right",
+    "from_offset": 6,
+    "to": "tiny",
+    "to_side": "left",
+    "to_offset": 2,
+    "span": 3,
+    "one_way": false,
+    "players": "both",
+    "focus": "go"
+   }
+  ]
+ },
+ "tileset": {
+  "sprite_sheet": "tiles.png",
+  "cell_w": 16,
+  "cell_h": 16,
+  "padding": 0,
+  "tiles": [
+   {
+    "id": "stone",
+    "symbol": "$",
+    "collision": "solid",
+    "sprite_index": 0
+   },
+   {
+    "id": "target",
+    "symbol": "0",
+    "collision": "pass_through",
+    "sprite_index": 1,
+    "layer": 1
+   },
+   {
+    "id": "spring",
+    "symbol": ">",
+    "collision": "solid",
+    "native_visual": "underlay",
+    "sprite_index": 3
+   },
+   {
+    "id": "glass",
+    "symbol": "%",
+    "collision": "pass_through",
+    "sprite_index": 6
+   }
+  ]
+ },
+ "defaults": {
+  "room": {
+   "ambient": "dust"
+  }
+ },
+ "rooms": {
+  "big": {
+   "ambient": "none",
+   "appearance": {
+    "primary": {
+     "fg1": [
+      0.9,
+      0.85,
+      0.7
+     ],
+     "fg2": [
+      0.6,
+      0.55,
+      0.45
+     ],
+     "bg1": [
+      0.12,
+      0.1,
+      0.16
+     ],
+     "bg2": [
+      0.05,
+      0.04,
+      0.08
+     ],
+     "water": [
+      0.1,
+      0.3,
+      0.8
+     ],
+     "water_hi": [
+      0.6,
+      0.8,
+      1.0
+     ],
+     "special": [
+      1.0,
+      0.3,
+      0.3
+     ],
+     "special2": [
+      0.3,
+      1.0,
+      0.3
+     ]
+    }
+   },
+   "spawn": {
+    "players": {
+     "1": {
+      "x": 6,
+      "y": 17,
+      "facing": "right"
+     },
+     "2": {
+      "x": 40,
+      "y": 17,
+      "facing": "left"
+     }
+    },
+    "markers": [
+     {
+      "x": 6,
+      "y": 17,
+      "kind": "allow_p1"
+     },
+     {
+      "x": 9,
+      "y": 17,
+      "kind": "allow_p1"
+     },
+     {
+      "x": 40,
+      "y": 17,
+      "kind": "allow_p2"
+     },
+     {
+      "x": 55,
+      "y": 17,
+      "kind": "allow_p2"
+     },
+     {
+      "x": 25,
+      "y": 17,
+      "kind": "deny"
+     }
+    ]
+   }
+  }
+ }
+}

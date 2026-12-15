@@ -1,0 +1,52 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A press-attack at t3 (gap 20) then follow-up (rows) vs victim escape (cols); cell = outcome within 100 ticks
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == press attack t3
+T follow\esc | none      | jumpback  | runback   | duck      | jumpfwd   | attack    | upguard   | downguard
+T none       | d1        | d1        | d1        | d1        | d1        | d1        | b         | b        
+T chain      | d1        | d1        | d1        | d1        | d1        | d1        | b         | b        
+T late       | K39d1     | d1        | d1        | K39d1     | K38d1     | K39d1     | K38       | K38      
+T walk       | K41d1     | d1        | d1        | K41d1     | d1        | K40d1     | K39       | K39      
+T walk2      | K44d1     | d1        | d1        | K44d1     | d1        | K43d1     | K42       | K42      
+T fleche     | K39d1     | K80d1     | d1        | K39d1     | X93d1     | K39d1     | K38       | K38      
+## A press-attack at t10 (gap 20) then follow-up (rows) vs victim escape (cols); cell = outcome within 100 ticks
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == press attack t10
+T follow\esc | none      | jumpback  | runback   | duck      | jumpfwd   | attack    | upguard   | downguard
+T none       | u1        | u1        | u1        | u1        | u1        | u1        | b         | b        
+T chain      | u1        | u1        | u1        | u1        | u1        | u1        | b         | b        
+T late       | u1        | u1        | u1        | u1        | u1        | u1        | b         | b        
+T walk       | u1        | u1        | u1        | u1        | u1        | u1        | K45       | K45      
+T walk2      | u1        | u1        | u1        | K48       | u1        | u1        | K45       | K45      
+T fleche     | u1        | u1        | u1        | K85       | u1        | u1        | K45       | K45      
+## B up vs down side test: guards old, only one side attacks at t3; gap 20
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# left=p0(up) right=p1(down) attacker p0 -> u1 (stunned: p1)
+# left=p0(down) right=p1(up) attacker p0 -> u1 (stunned: p1)
+# left=p0(up) right=p1(down) attacker p1 -> b (stunned: -)
+# left=p0(down) right=p1(up) attacker p1 -> b (stunned: -)
+# left=p1(up) right=p0(down) attacker p0 -> b (stunned: -)
+# left=p1(down) right=p0(up) attacker p0 -> b (stunned: -)
+# left=p1(up) right=p0(down) attacker p1 -> u0 (stunned: p0)
+# left=p1(down) right=p0(up) attacker p1 -> u0 (stunned: p0)
+## C walk: p0 in stance holds right/left from gap g (p1 idle facing p0 or away); speed after 30 ticks and state
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# p1 facing -1, p0 holds right: 30:S0.69 40:S0.69 50:S1.39 55:S1.39 56:S1.39 57:S1.39 58:R0.21 59:R0.21 60:R0.21 70:R0.21 100:R0.21
+# p1 facing -1, p0 holds left: 30:R-1.27 40:R-1.23 50:R-1.10 55:R-0.88 56:R-0.81 57:R-0.62 58:R-0.21 59:R-0.21 60:R-0.21 70:R-0.21 100:R-0.21
+# p1 facing 1, p0 holds right: 30:R0.21 40:R0.21 50:R0.21 55:R0.21 56:R0.21 57:R0.21 58:R0.21 59:R0.21 60:R0.21 70:R0.21 100:R0.21
+# p1 facing 1, p0 holds left: 30:R-0.21 40:R-0.21 50:R-0.21 55:R-0.21 56:R-0.21 57:R-0.21 58:R-0.21 59:R-0.21 60:R-0.21 70:R-0.21 100:R-0.21
+## C2 walk speed over time, gap 40, hold right 40 ticks then left 40
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# 4:0.67/39 8:1.02/36 12:1.20/31 16:1.30/26 20:1.35/21 24:1.37/16 28:0.69/11 32:0.70/11 36:0.70/11 40:0.70/11 44:-0.30/13 48:-0.83/16 52:-1.10/20 56:-1.24/25 60:-1.32/30 64:-1.36/36 68:-1.38/41 72:-1.39/47 76:-1.39/53 80:-1.28/58
+## C3 forced run: from stance at gap 40, down+right then jump press; or jump while holding right
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# down+right+jump then right: 1R x gap now 16.4
+# right+jump then right: 1J x gap now 19.9
+# down+right then right: 1S x gap now 21.0
+## D hitstop: kill at gap 20, freeze global and per-player 0x0d per tick
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# t1:g0/0/0 T S x0=760.0 | t2:g6/0/0 T X x0=763.0 | t3:g5/0/0 T X x0=763.0 | t4:g4/0/0 T X x0=763.0 | t5:g3/0/0 T X x0=763.0 | t6:g2/0/0 T X x0=763.0 | t7:g1/0/0 T X x0=763.0 | t8:g0/0/0 T X x0=763.0 | t9:g0/0/0 T X x0=765.6 | t10:g0/0/0 T X x0=767.8 | t11:g0/0/0 T X x0=769.6 | t12:g0/0/0 T X x0=771.2 | t13:g0/0/0 T X x0=772.6 | t14:g0/0/0 T X x0=773.8 | t15:g0/0/0 T X x0=774.8 | t16:g0/0/0 T X x0=775.6 | t17:g0/0/0 T X x0=776.4 | t18:g0/0/0 T X x0=777.0 | t19:g0/0/0 T X x0=777.5 | t20:g0/0/0 T X x0=778.0
+## D2 block freeze: same guard stab at gap 30
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# t1:g0/0/0 tm0 x0=760.0 x1=790.0 vx1=0.00 | t2:g0/0/0 tm1 x0=763.0 x1=790.0 vx1=0.00 | t3:g0/0/0 tm2 x0=765.6 x1=790.0 vx1=0.00 | t4:g0/0/0 tm3 x0=767.8 x1=790.0 vx1=2.19 | t5:g0/0/0 tm4 x0=766.6 x1=792.2 vx1=1.86 | t6:g0/0/0 tm5 x0=765.7 x1=794.1 vx1=1.58 | t7:g0/0/0 tm6 x0=764.8 x1=795.6 vx1=1.35 | t8:g0/0/0 tm7 x0=764.1 x1=797.0 vx1=1.14 | t9:g0/0/0 tm8 x0=763.5 x1=798.1 vx1=0.97 | t10:g0/0/0 tm9 x0=763.0 x1=799.1 vx1=0.83 | t11:g0/0/0 tm10 x0=762.6 x1=799.9 vx1=0.70 | t12:g0/0/0 tm11 x0=762.2 x1=800.6 vx1=0.60 | t13:g0/0/0 tm12 x0=761.9 x1=801.2 vx1=0.51 | t14:g0/0/0 tm13 x0=761.6 x1=801.7 vx1=0.43 | t15:g0/0/0 tm14 x0=761.4 x1=802.2 vx1=0.37 | t16:g0/0/0 tm15 x0=761.2 x1=802.5 vx1=0.31 | t17:g0/0/0 tm16 x0=761.0 x1=802.9 vx1=0.27 | t18:g0/0/0 tm17 x0=760.1 x1=803.1 vx1=0.23 | t19:g0/0/0 tm18 x0=759.3 x1=803.3 vx1=0.19 | t20:g0/0/0 tm19 x0=758.7 x1=803.5 vx1=0.16
+## DONE

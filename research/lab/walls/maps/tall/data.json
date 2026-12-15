@@ -1,0 +1,31 @@
+{
+ "format": "eggnogg-map/v1",
+ "id": "wl_tall",
+ "name": "WL tall",
+ "author": "lab",
+ "description": "tall walls 14 high, shafts 1/2/3",
+ "sort_order": 0,
+ "rules": {
+  "mode": "karate",
+  "round_end_rooms": "inner_only",
+  "score_target": null,
+  "armed_respawn_limit": 4
+ },
+ "layout": {
+  "kind": "mirrored_source_rooms",
+  "room_format": "variable_cells",
+  "order": [
+   "center",
+   "outer"
+  ]
+ },
+ "defaults": {
+  "room": {
+   "ambient": "none"
+  }
+ },
+ "rooms": {
+  "center": {},
+  "outer": {}
+ }
+}

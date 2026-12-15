@@ -1,0 +1,331 @@
+[INFO] [maps] scanning maps/ for custom maps
+[ERROR] [maps][multi] missing or unreadable file: maps\multi\data.map
+[ERROR] [maps][multi] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_ambient] [data.json][rooms.big] error: unknown ambient "rain"
+[ERROR] [maps][bad_ambient] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_colour] [data.json][rooms.big.appearance.primary.fg1] error: colour channel 0 must be in 0.0..1.0
+[ERROR] [maps][bad_colour] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_conn_offset] [data.json][layout] error: invalid room_graph (alignment, node=-1, connection=0)
+[ERROR] [maps][bad_conn_offset] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_conn_players] [data.json][layout.connections.0.players] error: expected both, player1, player2, or go
+[ERROR] [maps][bad_conn_players] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_conn_span] [data.json][layout] error: invalid room_graph (connection_range, node=-1, connection=0)
+[ERROR] [maps][bad_conn_span] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_eggnogg_color] [data.json][rules.eggnogg_color] error: colour must be a 3-number array
+[ERROR] [maps][bad_eggnogg_color] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_entity_field] [entities.json] error: $.types[1].regions[1]: unknown field 'bouncy'
+[ERROR] [maps][bad_entity_field] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_entity_instance] [entities.json] error: $.placements[1]: room_graph room placement must name an instance
+[ERROR] [maps][bad_entity_instance] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_glyph] [data.map][room=small][line=48][col=7] error: invalid glyph "\"
+[ERROR] [maps][bad_glyph] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_id_long] [data.json][id] error: cannot form content namespace: content owner is too long (max 47 characters)
+[ERROR] [maps][bad_id_long] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_k_budget] [data.map][room=big] error: native room-reset spawn budget is 16/13 (K hazards=14, swords=1, mines=1); thing_new has 15 allocatable slots after skipping slot zero and two are reserved for players
+[ERROR] [maps][bad_k_budget] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_layer2] [data.json][tileset.tiles[1].layer] error: expected integer in 0..1
+[ERROR] [maps][bad_layer2] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_big] [map.lua] error: file exceeds its package byte limit
+[ERROR] [maps][bad_lua_big] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_dup_register] [map.lua] error: could not initialize map.lua: ...game\inst\6\yule\maps\multi\bad_lua_dup_register\map.lua:2: duplicate callback registration for this tile and event
+[ERROR] [maps][bad_lua_dup_register] map rejected: 1 errors, 0 warnings
+[INFO] [maps][bad_lua_global_write] registered: name="bad_lua_global_write" author="trainer" source_rooms=4 final_rooms=4 mode=swords K-room reset budget<=3/13 k_markers=1
+[ERROR] [maps][bad_lua_pairs] [map.lua] error: could not initialize map.lua: ...gnogg\.game\inst\6\yule\maps\multi\bad_lua_pairs\map.lua:1: attempt to call global 'pairs' (a nil value)
+[ERROR] [maps][bad_lua_pairs] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_pow] [map.lua] error: map.lua power operator '^' is not rollback-deterministic; use explicit multiplication
+[ERROR] [maps][bad_lua_pow] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_runtime_load] [map.lua] error: could not initialize map.lua: ...game\inst\6\yule\maps\multi\bad_lua_runtime_load\map.lua:1: map.state accepts only nil, boolean, number, or short string
+[ERROR] [maps][bad_lua_runtime_load] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_syntax] [map.lua] error: could not compile map.lua: ...nogg\.game\inst\6\yule\maps\multi\bad_lua_syntax\map.lua:145: '<name>' expected near '('
+[ERROR] [maps][bad_lua_syntax] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_unknown_tile] [map.lua] error: could not initialize map.lua: ...game\inst\6\yule\maps\multi\bad_lua_unknown_tile\map.lua:1: callback references an unknown map tile
+[ERROR] [maps][bad_lua_unknown_tile] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_upvalue] [map.lua] error: could not initialize map.lua: ...ogg\.game\inst\6\yule\maps\multi\bad_lua_upvalue\map.lua:2: callbacks cannot capture upvalues; persist values in map.state
+[ERROR] [maps][bad_lua_upvalue] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_marker_air] [data.json][rooms.big.spawn.markers.5] error: marker must be on a safe @ floor tile with open space above
+[ERROR] [maps][bad_marker_air] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_marker_kind] [data.json][rooms.big.spawn.markers.5] error: invalid coordinate or marker kind
+[ERROR] [maps][bad_marker_kind] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_marker_wall] [data.json][rooms.big.spawn.markers.5] error: marker must be on a safe @ floor tile with open space above
+[ERROR] [maps][bad_marker_wall] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_native_glyph_G] [data.json][tileset.tiles[5]] error: tile native_glyph is not a safe single-cell vanilla glyph
+[ERROR] [maps][bad_native_glyph_G] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_native_glyph_K] [data.json][tileset.tiles[5]] error: tile native_glyph is not a safe single-cell vanilla glyph
+[ERROR] [maps][bad_native_glyph_K] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_nodes_18] [data.json][layout] error: invalid room_graph (unreachable, node=4, connection=-1)
+[ERROR] [maps][bad_nodes_18] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_no_map] missing or unreadable file: maps\multi\bad_no_map\data.map
+[ERROR] [maps][bad_no_map] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_opp_spawn] [data.json][layout.nodes.1.overrides.opponent_spawn] error: expected default, always, or never
+[ERROR] [maps][bad_opp_spawn] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_overlap] [data.json][layout] error: invalid room_graph (overlap, node=1, connection=-1)
+[ERROR] [maps][bad_overlap] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_png_missing] [data.json][tileset.sprite_sheet] error: file is missing, a directory, or a reparse point
+[ERROR] [maps][bad_png_missing] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_room_height65] [data.map][room=big][line=67] error: room has more than 64 rows
+[ERROR] [maps][bad_room_height65] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=3] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=4] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=5] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=6] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=7] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=8] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=9] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=10] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=11] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=12] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=13] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=14] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=15] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=16] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=17] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=18] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=19] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=20] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=21] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=22] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=23] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=24] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=25] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=26] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=27] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=28] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=29] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=30] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=31] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=32] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=33] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=34] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=35] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=36] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=37] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=38] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=39] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=40] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=41] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=42] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=43] error: invalid room height 0
+[ERROR] [maps][bad_room_width129] map rejected: 41 errors, 0 warnings
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=45] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=46] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=47] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=48] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=49] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=50] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=51] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=52] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=53] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=54] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=55] error: invalid room height 0
+[ERROR] [maps][bad_room_width7] map rejected: 11 errors, 0 warnings
+[ERROR] [maps][bad_row_ragged] [data.map][room=small][line=48] error: invalid or inconsistent row width 21
+[ERROR] [maps][bad_row_ragged] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_rules_mode] [data.json][rules.mode] error: expected "swords" or "karate"
+[ERROR] [maps][bad_rules_mode] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_score_target] [data.json][rules.score_target] error: expected null or positive integer
+[ERROR] [maps][bad_score_target] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_sprite_range] [data.json][tileset.tiles[1]] error: sprite_index/frame_count exceeds the external sheet's 8 sprites
+[ERROR] [maps][bad_sprite_range] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_start_air] [data.json][rooms.big.spawn.players.1] error: start must be on a safe @ floor tile with open space above
+[ERROR] [maps][bad_start_air] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_start_node] [data.json][layout.start] error: expected a known node id
+[ERROR] [maps][bad_start_node] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_tiles_65] [data.json][tileset.tiles] error: too many tiles (max 64)
+[ERROR] [maps][bad_tiles_65] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_tile_collision] [data.json][tileset.tiles[1].collision] error: expected native, solid, pass_through, or hazard
+[ERROR] [maps][bad_tile_collision] [data.json][tileset.tiles[1].native_glyph] error: native collision requires a safe native_glyph (builtin overrides default to their symbol)
+[ERROR] [maps][bad_tile_collision] map rejected: 2 errors, 0 warnings
+[ERROR] [maps][bad_tile_symbol_dup] [data.json][tileset.tiles[5].symbol] error: duplicate symbol "$"
+[ERROR] [maps][bad_tile_symbol_dup] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_tile_unknown_key] [data.json][tileset.tiles[1]] error: unknown key "colour"
+[ERROR] [maps][bad_tile_unknown_key] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_unreachable] [data.json][layout] error: invalid room_graph (unreachable, node=1, connection=-1)
+[ERROR] [maps][bad_unreachable] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=14][col=5] error: invalid glyph "%"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=14][col=6] error: invalid glyph "%"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=14][col=7] error: invalid glyph "%"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=16][col=20] error: invalid glyph "0"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=16][col=22] error: invalid glyph "0"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=16][col=52] error: invalid glyph "0"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=17][col=5] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=17][col=6] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=17][col=7] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=19][col=82] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=19][col=83] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=22][col=14] error: invalid glyph ">"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=22][col=47] error: invalid glyph ">"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=small][line=52][col=16] error: invalid glyph "0"
+[ERROR] [maps][bad_v1_tileset] map rejected: 14 errors, 0 warnings
+[INFO] [maps][trainer_test] registered: name="Trainer Test" author="trainer" source_rooms=4 final_rooms=4 mode=swords K-room reset budget<=3/13 k_markers=1
+[WARN] [maps][warn_unknown_rule] [data.json][rules] warning: unknown key "timer"; ignoring
+[INFO] [maps][warn_unknown_rule] registered: name="warn_unknown_rule" author="trainer" source_rooms=4 final_rooms=4 mode=swords K-room reset budget<=3/13 k_markers=1
+[WARN] [maps][warn_unknown_top] [data.json] warning: unknown key "flavour"; ignoring
+[INFO] [maps][warn_unknown_top] registered: name="warn_unknown_top" author="trainer" source_rooms=4 final_rooms=4 mode=swords K-room reset budget<=3/13 k_markers=1
+[INFO] [maps] registry ready: 4 custom maps (was 0)
+[INFO] [maps][trainer_test] applying custom map for selector index 5
+[INFO] [maps][trainer_test] rebuilt variable room tilemap: 126x40 cells across 4 final rooms
+[INFO] [maps] detected maps/ change; rebuilding registry
+[ERROR] [maps][multi] missing or unreadable file: maps\multi\data.map
+[ERROR] [maps][multi] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_ambient] [data.json][rooms.big] error: unknown ambient "rain"
+[ERROR] [maps][bad_ambient] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_colour] [data.json][rooms.big.appearance.primary.fg1] error: colour channel 0 must be in 0.0..1.0
+[ERROR] [maps][bad_colour] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_conn_offset] [data.json][layout] error: invalid room_graph (alignment, node=-1, connection=0)
+[ERROR] [maps][bad_conn_offset] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_conn_players] [data.json][layout.connections.0.players] error: expected both, player1, player2, or go
+[ERROR] [maps][bad_conn_players] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_conn_span] [data.json][layout] error: invalid room_graph (connection_range, node=-1, connection=0)
+[ERROR] [maps][bad_conn_span] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_eggnogg_color] [data.json][rules.eggnogg_color] error: colour must be a 3-number array
+[ERROR] [maps][bad_eggnogg_color] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_entity_field] [entities.json] error: $.types[1].regions[1]: unknown field 'bouncy'
+[ERROR] [maps][bad_entity_field] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_entity_instance] [entities.json] error: $.placements[1]: room_graph room placement must name an instance
+[ERROR] [maps][bad_entity_instance] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_glyph] [data.map][room=small][line=48][col=7] error: invalid glyph "\"
+[ERROR] [maps][bad_glyph] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_id_long] [data.json][id] error: cannot form content namespace: content owner is too long (max 47 characters)
+[ERROR] [maps][bad_id_long] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_k_budget] [data.map][room=big] error: native room-reset spawn budget is 16/13 (K hazards=14, swords=1, mines=1); thing_new has 15 allocatable slots after skipping slot zero and two are reserved for players
+[ERROR] [maps][bad_k_budget] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_layer2] [data.json][tileset.tiles[1].layer] error: expected integer in 0..1
+[ERROR] [maps][bad_layer2] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_big] [map.lua] error: file exceeds its package byte limit
+[ERROR] [maps][bad_lua_big] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_dup_register] [map.lua] error: could not initialize map.lua: ...game\inst\6\yule\maps\multi\bad_lua_dup_register\map.lua:2: duplicate callback registration for this tile and event
+[ERROR] [maps][bad_lua_dup_register] map rejected: 1 errors, 0 warnings
+[INFO] [maps][bad_lua_global_write] registered: name="bad_lua_global_write" author="trainer" source_rooms=4 final_rooms=4 mode=swords K-room reset budget<=3/13 k_markers=1
+[ERROR] [maps][bad_lua_pairs] [map.lua] error: could not initialize map.lua: ...gnogg\.game\inst\6\yule\maps\multi\bad_lua_pairs\map.lua:1: attempt to call global 'pairs' (a nil value)
+[ERROR] [maps][bad_lua_pairs] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_pow] [map.lua] error: map.lua power operator '^' is not rollback-deterministic; use explicit multiplication
+[ERROR] [maps][bad_lua_pow] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_runtime_load] [map.lua] error: could not initialize map.lua: ...game\inst\6\yule\maps\multi\bad_lua_runtime_load\map.lua:1: map.state accepts only nil, boolean, number, or short string
+[ERROR] [maps][bad_lua_runtime_load] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_syntax] [map.lua] error: could not compile map.lua: ...nogg\.game\inst\6\yule\maps\multi\bad_lua_syntax\map.lua:145: '<name>' expected near '('
+[ERROR] [maps][bad_lua_syntax] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_unknown_tile] [map.lua] error: could not initialize map.lua: ...game\inst\6\yule\maps\multi\bad_lua_unknown_tile\map.lua:1: callback references an unknown map tile
+[ERROR] [maps][bad_lua_unknown_tile] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_lua_upvalue] [map.lua] error: could not initialize map.lua: ...ogg\.game\inst\6\yule\maps\multi\bad_lua_upvalue\map.lua:2: callbacks cannot capture upvalues; persist values in map.state
+[ERROR] [maps][bad_lua_upvalue] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_marker_air] [data.json][rooms.big.spawn.markers.5] error: marker must be on a safe @ floor tile with open space above
+[ERROR] [maps][bad_marker_air] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_marker_kind] [data.json][rooms.big.spawn.markers.5] error: invalid coordinate or marker kind
+[ERROR] [maps][bad_marker_kind] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_marker_wall] [data.json][rooms.big.spawn.markers.5] error: marker must be on a safe @ floor tile with open space above
+[ERROR] [maps][bad_marker_wall] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_native_glyph_G] [data.json][tileset.tiles[5]] error: tile native_glyph is not a safe single-cell vanilla glyph
+[ERROR] [maps][bad_native_glyph_G] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_native_glyph_K] [data.json][tileset.tiles[5]] error: tile native_glyph is not a safe single-cell vanilla glyph
+[ERROR] [maps][bad_native_glyph_K] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_nodes_18] [data.json][layout] error: invalid room_graph (unreachable, node=4, connection=-1)
+[ERROR] [maps][bad_nodes_18] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_no_map] missing or unreadable file: maps\multi\bad_no_map\data.map
+[ERROR] [maps][bad_no_map] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_opp_spawn] [data.json][layout.nodes.1.overrides.opponent_spawn] error: expected default, always, or never
+[ERROR] [maps][bad_opp_spawn] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_overlap] [data.json][layout] error: invalid room_graph (overlap, node=1, connection=-1)
+[ERROR] [maps][bad_overlap] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_png_missing] [data.json][tileset.sprite_sheet] error: file is missing, a directory, or a reparse point
+[ERROR] [maps][bad_png_missing] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_room_height65] [data.map][room=big][line=67] error: room has more than 64 rows
+[ERROR] [maps][bad_room_height65] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=3] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=4] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=5] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=6] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=7] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=8] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=9] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=10] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=11] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=12] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=13] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=14] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=15] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=16] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=17] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=18] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=19] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=20] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=21] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=22] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=23] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=24] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=25] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=26] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=27] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=28] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=29] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=30] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=31] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=32] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=33] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=34] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=35] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=36] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=37] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=38] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=39] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=40] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=41] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=42] error: invalid or inconsistent row width 129
+[ERROR] [maps][bad_room_width129] [data.map][room=big][line=43] error: invalid room height 0
+[ERROR] [maps][bad_room_width129] map rejected: 41 errors, 0 warnings
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=45] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=46] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=47] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=48] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=49] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=50] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=51] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=52] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=53] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=54] error: invalid or inconsistent row width 7
+[ERROR] [maps][bad_room_width7] [data.map][room=small][line=55] error: invalid room height 0
+[ERROR] [maps][bad_room_width7] map rejected: 11 errors, 0 warnings
+[ERROR] [maps][bad_row_ragged] [data.map][room=small][line=48] error: invalid or inconsistent row width 21
+[ERROR] [maps][bad_row_ragged] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_rules_mode] [data.json][rules.mode] error: expected "swords" or "karate"
+[ERROR] [maps][bad_rules_mode] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_score_target] [data.json][rules.score_target] error: expected null or positive integer
+[ERROR] [maps][bad_score_target] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_sprite_range] [data.json][tileset.tiles[1]] error: sprite_index/frame_count exceeds the external sheet's 8 sprites
+[ERROR] [maps][bad_sprite_range] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_start_air] [data.json][rooms.big.spawn.players.1] error: start must be on a safe @ floor tile with open space above
+[ERROR] [maps][bad_start_air] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_start_node] [data.json][layout.start] error: expected a known node id
+[ERROR] [maps][bad_start_node] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_tiles_65] [data.json][tileset.tiles] error: too many tiles (max 64)
+[ERROR] [maps][bad_tiles_65] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_tile_collision] [data.json][tileset.tiles[1].collision] error: expected native, solid, pass_through, or hazard
+[ERROR] [maps][bad_tile_collision] [data.json][tileset.tiles[1].native_glyph] error: native collision requires a safe native_glyph (builtin overrides default to their symbol)
+[ERROR] [maps][bad_tile_collision] map rejected: 2 errors, 0 warnings
+[ERROR] [maps][bad_tile_symbol_dup] [data.json][tileset.tiles[5].symbol] error: duplicate symbol "$"
+[ERROR] [maps][bad_tile_symbol_dup] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_tile_unknown_key] [data.json][tileset.tiles[1]] error: unknown key "colour"
+[ERROR] [maps][bad_tile_unknown_key] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_unreachable] [data.json][layout] error: invalid room_graph (unreachable, node=1, connection=-1)
+[ERROR] [maps][bad_unreachable] map rejected: 1 errors, 0 warnings
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=14][col=5] error: invalid glyph "%"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=14][col=6] error: invalid glyph "%"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=14][col=7] error: invalid glyph "%"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=16][col=20] error: invalid glyph "0"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=16][col=22] error: invalid glyph "0"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=16][col=52] error: invalid glyph "0"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=17][col=5] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=17][col=6] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=17][col=7] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=19][col=82] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=19][col=83] error: invalid glyph "$"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=22][col=14] error: invalid glyph ">"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=big][line=22][col=47] error: invalid glyph ">"
+[ERROR] [maps][bad_v1_tileset] [data.map][room=small][line=52][col=16] error: invalid glyph "0"
+[ERROR] [maps][bad_v1_tileset] map rejected: 14 errors, 0 warnings
+[INFO] [maps][trainer_test] registered: name="Trainer Test" author="trainer" source_rooms=4 final_rooms=4 mode=swords K-room reset budget<=3/13 k_markers=1
+[WARN] [maps][warn_unknown_rule] [data.json][rules] warning: unknown key "timer"; ignoring
+[INFO] [maps][warn_unknown_rule] registered: name="warn_unknown_rule" author="trainer" source_rooms=4 final_rooms=4 mode=swords K-room reset budget<=3/13 k_markers=1
+[WARN] [maps][warn_unknown_top] [data.json] warning: unknown key "flavour"; ignoring
+[INFO] [maps][warn_unknown_top] registered: name="warn_unknown_top" author="trainer" source_rooms=4 final_rooms=4 mode=swords K-room reset budget<=3/13 k_markers=1
+[INFO] [maps][rt_install] registered: name="Runtime Install" author="trainer" source_rooms=4 final_rooms=4 mode=swords K-room reset budget<=3/13 k_markers=1
+[INFO] [maps] registry reloaded: 5 custom maps (was 4)

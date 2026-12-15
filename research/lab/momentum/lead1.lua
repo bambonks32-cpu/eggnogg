@@ -1,0 +1,18 @@
+return function(lab)
+  local C = lab.include("common")
+  lab.section("leader probe")
+  C.setup(lab, 560, 1, true, 1040)
+  lab.note(("goal dir p0=%d p1=%d"):format(lab.peek(0, 0x9C, "i8"), lab.peek(1, 0x9C, "i8")))
+  lab.kill(1)
+  lab.run(1, nil, nil, { log = false })
+  lab.note(("after kill leader=%s p1 respawn timer=%d st=%s"):format(tostring(lab.leader()), lab.p(1).respawn, C.sn(lab, 1)))
+  local evs = {}
+  lab.run(200, "right", nil, { log = false, events = "quiet", each = function(t, lab)
+    lab.poke(1, 0x18, "i32", 50)
+  end })
+  local p = lab.p(0)
+  lab.note(("after 200 ticks: x=%.1f room=%d aroom=%d leader=%s p1 dead=%s p1x=%.0f"):format(p.x, p.room, lab.active_room(), tostring(lab.leader()), tostring(lab.p(1).dead), lab.p(1).x))
+  lab.run(300, "right", nil, { log = false, each = function(t, lab) lab.poke(1, 0x18, "i32", 50) end })
+  p = lab.p(0)
+  lab.note(("after 500 ticks: x=%.1f room=%d aroom=%d"):format(p.x, p.room, lab.active_room()))
+end

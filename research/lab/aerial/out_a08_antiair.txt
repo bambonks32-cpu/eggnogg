@@ -1,0 +1,177 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+T == A1 armed stand jump gap50, air fleche k19 vs ARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 2   | K  | K  | K  | K  | K  | K  | K  | K  | b  | b  | b  | b  | b  | b  | b  | b  | b  | X  | T  | K  | K  | K  | K 
+T 3   | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | X  | X  | X  | X  | b  | K  | K  | K 
+T 4   | K  | K  | K  | K  | K  | K  | K  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 5   | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | K  | K  | K  | K  | K  | K 
+T 6   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 7   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K 
+T 8   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K  | K  | K  | K 
+T 9   | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 10  | K  | K  | b  | b  | b  | K  | K  | K  | K  | b  | b  | b  | b  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 11  | K  | b  | b  | b  | X  | X  | X  | X  | X  | X  | X  | s  | K  | K  | K  | K  | K  | K  | T  | K  | K  | K  | K 
+T 12  | K  | K  | b  | X  | X  | X  | X  | X  | K  | b  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+# rows: 1=none, 2=stab mid, 3=stab hi(up from s-5), 4=stab lo(down from s-5), 5=guard hi from s, 6=guard lo from s, 7=duck at s, 8=walk back from s, 9=walk fwd from s, 10=jump at s, 11=jump fwd at s, 12=jump+fleche at s,s+6
+T == A1 armed stand jump gap50, air fleche k19 vs UNARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 2   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | .  | .  | .  | .  | -  | -  | -  | K  | K  | K  | K  | K  | K 
+T 3   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K 
+T 4   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | .  | K  | K  | K 
+T 5   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 6   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 7   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+# rows: 1=none, 2=attack (punch/kick), 3=duck at s, 4=walk back from s, 5=walk fwd from s, 6=jump at s, 7=jump+kick at s,s+6
+T == A2 armed stand jump gap44, air fleche k21 vs ARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 2   | K  | K  | K  | K  | K  | K  | K  | b  | b  | .  | .  | .  | .  | .  | .  | .  | .  | b  | X  | K  | K  | K  | K 
+T 3   | b  | X  | X  | X  | X  | b  | b  | b  | b  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | X  | T  | K  | K 
+T 4   | K  | K  | K  | K  | K  | K  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K 
+T 5   | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | T  | T  | K  | K  | K  | K 
+T 6   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 7   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K 
+T 8   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 9   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | K  | K  | K  | K  | K  | K  | K  | K 
+T 10  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | K  | K  | K  | K  | K  | T  | K  | K  | K  | K 
+T 11  | X  | K  | b  | b  | b  | K  | K  | K  | K  | K  | X  | X  | X  | K  | K  | K  | K  | K  | T  | K  | K  | K  | K 
+T 12  | K  | K  | b  | b  | K  | b  | b  | X  | X  | X  | b  | K  | K  | K  | K  | K  | K  | K  | T  | K  | K  | K  | K 
+# rows: 1=none, 2=stab mid, 3=stab hi(up from s-5), 4=stab lo(down from s-5), 5=guard hi from s, 6=guard lo from s, 7=duck at s, 8=walk back from s, 9=walk fwd from s, 10=jump at s, 11=jump fwd at s, 12=jump+fleche at s,s+6
+T == A2 armed stand jump gap44, air fleche k21 vs UNARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 2   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | -  | -  | -  | -  | K  | K  | K  | K  | K 
+T 3   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K 
+T 4   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | .  | K  | K  | K  | K  | K  | K  | K  | K 
+T 5   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K  | K  | K 
+T 6   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 7   | K  | -D | -D | -D | -D | -D | -D | -D | -D | -D | -D | -D | KD | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+# rows: 1=none, 2=attack (punch/kick), 3=duck at s, 4=walk back from s, 5=walk fwd from s, 6=jump at s, 7=jump+kick at s,s+6
+T == A3 armed stand jump gap50, no attack (passive tip) vs ARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 2   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | .  | .  | S  | S  | S  | S  | S  | T  | K  | K  | K  | K 
+T 3   | X  | X  | X  | X  | X  | X  | X  | S  | S  | S  | S  | .  | .  | S  | S  | S  | S  | S  | X  | X  | X  | K  | K 
+T 4   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | .  | .  | S  | S  | S  | S  | S  | K  | K  | K  | K  | K 
+T 5   | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | T  | K  | K  | K  | K 
+T 6   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 7   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K 
+T 8   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 9   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S  | S  | S  | S  | K  | K  | K  | K  | K  | K 
+T 10  | K  | X  | .  | .  | T  | K  | X  | s  | s  | s  | s  | s  | s  | K  | K  | K  | .  | .  | .  | K  | K  | K  | K 
+T 11  | .  | X  | .  | .  | T  | .  | .  | .  | .  | .  | .  | .  | T  | K  | K  | K  | .  | .  | .  | K  | K  | K  | K 
+T 12  | K  | .  | b  | b  | K  | b  | b  | b  | b  | b  | K  | K  | K  | K  | K  | K  | .  | .  | .  | K  | K  | K  | K 
+# rows: 1=none, 2=stab mid, 3=stab hi(up from s-5), 4=stab lo(down from s-5), 5=guard hi from s, 6=guard lo from s, 7=duck at s, 8=walk back from s, 9=walk fwd from s, 10=jump at s, 11=jump fwd at s, 12=jump+fleche at s,s+6
+T == A3 armed stand jump gap50, no attack (passive tip) vs UNARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 2   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | -  | -  | -  | K  | K  | K  | K 
+T 3   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K 
+T 4   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 5   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S  | S  | S  | S  | S  | .  | K  | K  | K  | K 
+T 6   | K  | K  | K  | K  | K  | K  | K  | s  | s  | s  | K  | K  | K  | K  | K  | K  | K  | K  | .  | K  | K  | K  | K 
+T 7   | K  | K  | K  | -D | -D | -D | -D | -D | -D | -D | -D | -D | KD | K  | K  | K  | K  | K  | .  | K  | K  | K  | K 
+# rows: 1=none, 2=attack (punch/kick), 3=duck at s, 4=walk back from s, 5=walk fwd from s, 6=jump at s, 7=jump+kick at s,s+6
+T == A4 armed run jump gap~47, air fleche k19 vs ARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b 
+T 2   | X  | b  | b  | b  | b  | b  | b  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | X  | b  | b  | b 
+T 3   | X  | b  | X  | b  | b  | b  | b  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | b  | b  | b 
+T 4   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | T  | b 
+T 5   | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | b  | b  | b  | b  | b  | b 
+T 6   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b 
+T 7   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b 
+T 8   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | b  | K  | K  | K  | b  | b  | b  | b  | b  | b 
+T 9   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | K  | b  | b  | b  | b 
+T 10  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | T  | K  | K  | K  | b  | b  | b  | b  | b  | b  | b 
+T 11  | X  | b  | b  | b  | X  | X  | T  | K  | K  | X  | s  | s  | K  | K  | K  | K  | K  | b  | b  | b  | b  | b  | b 
+T 12  | K  | b  | b  | b  | b  | K  | X  | X  | X  | b  | K  | K  | K  | K  | K  | K  | b  | b  | b  | b  | b  | b  | b 
+# rows: 1=none, 2=stab mid, 3=stab hi(up from s-5), 4=stab lo(down from s-5), 5=guard hi from s, 6=guard lo from s, 7=duck at s, 8=walk back from s, 9=walk fwd from s, 10=jump at s, 11=jump fwd at s, 12=jump+fleche at s,s+6
+T == A4 armed run jump gap~47, air fleche k19 vs UNARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 2   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | -  | -  | -  | -  | -  | - 
+T 3   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 4   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | .  | .  | .  | .  | .  | . 
+T 5   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 6   | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | .  | .  | .  | .  | .  | .  | . 
+T 7   | -D | -D | -D | -D | -D | -D | -D | -D | -D | -D | -D | -D | K  | K  | K  | K  | .  | .  | .  | .  | .  | .  | . 
+# rows: 1=none, 2=attack (punch/kick), 3=duck at s, 4=walk back from s, 5=walk fwd from s, 6=jump at s, 7=jump+kick at s,s+6
+T == U1 unarmed stand jump gap44, kick k15 vs ARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 2   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | .  | .  | .  | .  | .  | .  | .  | 2d | 2d | Xd | 2d | 2d | 2d | 2d
+T 3   | X  | X  | X  | X  | X  | X  | bd | bd | bd | .  | .  | .  | .  | .  | .  | .  | 2d | 2d | X  | X  | 2d | 2d | 2d
+T 4   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | .  | .  | .  | .  | .  | .  | .  | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 5   | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | 2d | 2d | 2d | 2d | 2d | 2d
+T 6   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 7   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 8   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 9   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 10  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 11  | X  | X  | X  | X  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 12  | 2d | 2d | X  | X  | X  | X  | X  | X  | Xd | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+# rows: 1=none, 2=stab mid, 3=stab hi(up from s-5), 4=stab lo(down from s-5), 5=guard hi from s, 6=guard lo from s, 7=duck at s, 8=walk back from s, 9=walk fwd from s, 10=jump at s, 11=jump fwd at s, 12=jump+fleche at s,s+6
+T == U1 unarmed stand jump gap44, kick k15 vs UNARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 2   | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | .  | .  | .  | t  | t  | 2  | 2  | 2  | 2  | 2  | 2 
+T 3   | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 4   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 5   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 6   | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 7   | 2  | 2  | 2  | 2  | t  | t  | t  | t  | t  | t  | t  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+# rows: 1=none, 2=attack (punch/kick), 3=duck at s, 4=walk back from s, 5=walk fwd from s, 6=jump at s, 7=jump+kick at s,s+6
+T == U2 unarmed stand jump gap50, kick k21 vs ARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 2   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | .  | .  | .  | .  | .  | .  | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 3   | X  | X  | X  | X  | X  | X  | X  | bd | bd | bd | .  | .  | .  | .  | .  | .  | 2d | 2d | X  | X  | 2d | 2d | 2d
+T 4   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | .  | .  | .  | .  | .  | .  | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 5   | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | 2d | 2d | 2d | 2d | 2d | 2d
+T 6   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 7   | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 8   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 9   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 10  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 11  | X  | X  | X  | X  | X  | X  | X  | X  | X  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 12  | 2d | 2d | 2d | X  | X  | X  | X  | X  | X  | Xd | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+# rows: 1=none, 2=stab mid, 3=stab hi(up from s-5), 4=stab lo(down from s-5), 5=guard hi from s, 6=guard lo from s, 7=duck at s, 8=walk back from s, 9=walk fwd from s, 10=jump at s, 11=jump fwd at s, 12=jump+fleche at s,s+6
+T == U2 unarmed stand jump gap50, kick k21 vs UNARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 2   | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | .  | .  | .  | t  | 2  | 2  | t  | 2  | 2  | 2  | 2 
+T 3   | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 4   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 5   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 6   | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 7   | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | t  | t  | t  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+# rows: 1=none, 2=attack (punch/kick), 3=duck at s, 4=walk back from s, 5=walk fwd from s, 6=jump at s, 7=jump+kick at s,s+6
+T == U3 unarmed stand jump gap40, no attack (head bounce) vs ARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 2   | X  | S  | S  | S  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S  | S  | S 
+T 3   | X  | X  | X  | S  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S  | S  | S 
+T 4   | S  | S  | S  | S  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S  | S  | S 
+T 5   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 6   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 7   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 8   | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | X  | .  | S  | S  | X  | X  | X  | S  | S  | S  | S  | S 
+T 9   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 10  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | .  | X  | X  | .  | X  | .  | S  | S  | S  | S 
+T 11  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | .  | .  | .  | X  | X  | .  | S  | S  | S  | S 
+T 12  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | .  | .  | X  | X  | X  | X  | .  | S  | S  | S  | S 
+# rows: 1=none, 2=stab mid, 3=stab hi(up from s-5), 4=stab lo(down from s-5), 5=guard hi from s, 6=guard lo from s, 7=duck at s, 8=walk back from s, 9=walk fwd from s, 10=jump at s, 11=jump fwd at s, 12=jump+fleche at s,s+6
+T == U3 unarmed stand jump gap40, no attack (head bounce) vs UNARMED defender reacting at tick s (rows: reaction)
+T rea | -4 | -2 | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30 | 32 | 34 | 36 | 38 | 40
+T 1   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 2   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S  | S  | S 
+T 3   | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 4   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 5   | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 6   | .  | .  | .  | .  | .  | .  | .  | .  | s  | s  | s  | s  | s  | .  | .  | .  | .  | .  | .  | S  | S  | S  | S 
+T 7   | -  | -  | -  | -  | -  | -  | -  | -  | -  | -  | -  | -  | -  | .  | -  | -  | -  | -  | .  | S  | S  | S  | S 
+# rows: 1=none, 2=attack (punch/kick), 3=duck at s, 4=walk back from s, 5=walk fwd from s, 6=jump at s, 7=jump+kick at s,s+6
+## DONE

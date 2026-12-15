@@ -1,0 +1,67 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# M jump | baseline: j1-36 s37-82
+# T jump tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T jump 1   b1   b1   b1   b1   .    .    b1   g1   d1   r37  r37  r37  r37  g1   d1   b1   b1   b1   d1   r37  d1   s1   
+# T jump 2   t2   t2   t2   t2   .    .    t2   g2   g2   r37  r37  r37  r37  g2   g2   t2   t2   t2   t2   r37  g2   .    
+# T jump 3   t3   t3   t3   t3   .    .    t3   g3   g3   r37  r37  r37  r37  g3   g3   t3   t3   t3   t3   r37  g3   .    
+# T jump 4   t4   t4   t4   t4   .    .    t4   g4   g4   r37  r37  r37  r37  g4   g4   t4   t4   t4   t4   r37  g4   .    
+# T jump 5   t5   t5   t5   t5   .    .    t5   g5   g5   r37  r37  r37  r37  g5   g5   t5   t5   t5   t5   r37  g5   .    
+# T jump 6   t6   t6   t6   t6   .    .    t6   g6   g6   r37  r37  r37  r37  g6   g6   t6   t6   t6   t6   r37  g6   .    
+# T jump 7   t7   t7   t7   t7   .    .    t7   g7   g7   r37  r37  r37  r37  g7   g7   t7   t7   t7   t7   r37  g7   .    
+# T jump 8   t8   t8   t8   t8   .    .    t8   g8   g8   r37  r37  r37  r37  g8   g8   t8   t8   t8   t8   r37  g8   .    
+# T jump 9   t9   t9   t9   t9   .    .    t9   g9   g9   r37  r37  r37  r37  g9   g9   t9   t9   t9   t9   r37  g9   .    
+# T jump 10  t10  t10  t10  t10  .    .    t10  g10  g10  r37  r37  r37  r37  g10  g10  t10  t10  t10  t10  r37  g10  .    
+# T jump 11  t11  t11  t11  t11  .    .    t11  g11  g11  r37  r37  r37  r37  g11  g11  t11  t11  t11  t11  r37  g11  .    
+# T jump 12  t12  t12  t12  t12  .    .    t12  g12  g12  r37  r37  r37  r37  g12  g12  t12  t12  t12  t12  r37  g12  .    
+# T jump 13  t13  t13  t13  t13  .    .    t13  g13  g13  r37  r37  r37  r37  g13  g13  t13  t13  t13  t13  r37  g13  .    
+# T jump 14  t14  t14  t14  t14  .    .    t14  g14  g14  r37  r37  r37  r37  g14  g14  t14  t14  t14  t14  r37  g14  .    
+# T jump 15  t15  t15  t15  t15  .    .    t15  g15  g15  r37  r37  r37  r37  g15  g15  t15  t15  t15  t15  r37  g15  .    
+# T jump 16  t16  t16  t16  t16  .    .    t16  g16  g16  r37  r37  r37  r37  g16  g16  t16  t16  t16  t16  r37  g16  .    
+# T jump 17  t17  t17  t17  t17  .    .    t17  g17  g17  r37  r37  r37  r37  g17  g17  t17  t17  t17  t17  r37  g17  .    
+# T jump 18  t18  t18  t18  t18  .    .    t18  g18  g18  r37  r37  r37  r37  g18  g18  t18  t18  t18  t18  r37  g18  .    
+# T jump 19  t19  t19  t19  t19  .    .    t19  g19  g19  r37  r37  r37  r37  g19  g19  t19  t19  t19  t19  r37  g19  .    
+# T jump 20  t20  t20  t20  t20  .    .    t20  g20  g20  r37  r37  r37  r37  g20  g20  t20  t20  t20  t20  r37  g20  .    
+# T jump 21  t21  t21  t21  t21  .    .    t21  g21  g21  r37  r37  r37  r37  g21  g21  t21  t21  t21  t21  r37  g21  .    
+# T jump 22  t22  t22  t22  t22  .    .    t22  g22  g22  r37  r37  r37  r37  g22  g22  t22  t22  t22  t22  r37  g22  .    
+# T jump 23  t23  t23  t23  t23  .    .    t23  g23  g23  r37  r37  r37  r37  g23  g23  t23  t23  t23  t23  r37  g23  .    
+# T jump 24  t24  t24  t24  t24  .    .    t24  g24  g24  r37  r37  r37  r37  g24  g24  t24  t24  t24  t24  r37  g24  .    
+# T jump 25  t25  t25  t25  t25  .    .    t25  g25  g25  r37  r37  r37  r37  g25  g25  t25  t25  t25  t25  r37  g25  .    
+# T jump 26  t26  t26  t26  t26  .    .    t26  g26  g26  r37  r37  r37  r37  g26  g26  t26  t26  t26  t26  r37  g26  .    
+# T jump 27  t27  t27  t27  t27  .    .    t27  g27  g27  r37  r37  r37  r37  g27  g27  t27  t27  t27  t27  r37  g27  .    
+# T jump 28  t28  t28  t28  t28  j37  j37  t28  g28  g28  r37  r37  j37  j37  j37  g28  t28  t28  t28  t28  r37  g28  .    
+# T jump 29  t29  t29  t29  t29  j37  j37  t29  g29  g29  r37  r37  j37  j37  j37  g29  t29  t29  t29  t29  r37  g29  .    
+# T jump 30  t30  t30  t30  t30  j37  j37  t30  g30  g30  r37  r37  j37  j37  j37  g30  t30  t30  t30  t30  r37  g30  .    
+# T jump 31  t31  t31  t31  t31  j37  j37  t31  g31  g31  r37  r37  j37  j37  j37  g31  t31  t31  t31  t31  r37  g31  .    
+# T jump 32  t32  t32  t32  t32  j37  j37  t32  g32  g32  r37  r37  j37  j37  j37  g32  t32  t32  t32  t32  r37  g32  .    
+# T jump 33  t33  t33  t33  t33  j37  j37  t33  g33  g33  r37  r37  j37  j37  j37  d42  t33  t33  t33  t33  r37  g33  .    
+# T jump 34  t34  t34  t34  t34  j37  j37  t34  g34  g34  r37  r37  j37  j37  j37  d42  t34  t34  t34  t34  r37  g34  .    
+# T jump 35  t35  t35  t35  t35  j37  j37  t35  g35  g35  r37  r37  j37  j37  j37  d42  t35  t35  t35  t35  r37  g35  .    
+# T jump 36  t36  t36  t36  t36  j37  j37  t36  g36  g36  r37  r37  j37  j37  j37  d42  t36  t36  t36  t36  r37  g36  .    
+# T jump 37  b37  b37  b37  b37  j37  j37  j37  g37  g37  r37  r37  j37  j37  j37  d42  b37  b37  b37  b37  r37  g37  .    
+# T jump 38  b38  b38  b38  b38  j38  j38  b38  g38  g38  r38  r38  j38  j38  j38  d42  b38  b38  b38  b38  r38  g38  .    
+# T jump 39  b39  b39  b39  b39  j39  j39  b39  g39  g39  r39  r39  j39  j39  j39  d42  b39  b39  b39  b39  r39  g39  .    
+# T jump 40  b40  b40  b40  b40  j40  j40  b40  g40  g40  r40  r40  j40  j40  j40  d42  b40  b40  b40  b40  r40  g40  .    
+# K jump a1: 1-1:b@1 2-36:t+0 37-40:b+0
+# K jump a3: 1-1:b@1 2-36:t+0 37-40:b+0
+# K jump a8: 1-1:b@1 2-36:t+0 37-40:b+0
+# K jump a20: 1-1:b@1 2-36:t+0 37-40:b+0
+# K jump j1: 1-27:. 28-37:j@37 38-40:j+0
+# K jump j10: 1-27:. 28-37:j@37 38-40:j+0
+# K jump ja: 1-1:b@1 2-36:t+0 37-37:j@37 38-40:b+0
+# K jump u: 1-40:g+0
+# K jump d: 1-1:d@1 2-40:g+0
+# K jump f: 1-37:r@37 38-40:r+0
+# K jump b: 1-37:r@37 38-40:r+0
+# K jump fj: 1-27:r@37 28-37:j@37 38-40:j+0
+# K jump bj: 1-27:r@37 28-37:j@37 38-40:j+0
+# K jump uj: 1-27:g+0 28-37:j@37 38-40:j+0
+# K jump dj: 1-1:d@1 2-32:g+0 33-40:d@42
+# K jump fa: 1-1:b@1 2-36:t+0 37-40:b+0
+# K jump ba: 1-1:b@1 2-36:t+0 37-40:b+0
+# K jump ua: 1-1:b@1 2-36:t+0 37-40:b+0
+# K jump da: 1-1:d@1 2-36:t+0 37-40:b+0
+# K jump lr: 1-37:r@37 38-40:r+0
+# K jump ud: 1-1:d@1 2-40:g+0
+# K jump rel: 1-1:s@1 2-40:.
+# time 1.84 s
+## DONE

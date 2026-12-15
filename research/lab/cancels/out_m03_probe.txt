@@ -1,0 +1,187 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## kill_p0
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# kill_p0 t1 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=1,0 x0=700.0 y0=142.5 x1=1040.0 y1=127.8
+# kill_p0 t120 j0/s0 frz=0 f0d=0,0 inv=15,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=112.0 x1=1040.0 y1=127.8
+# kill_p0 t121 j0/s0 frz=0 f0d=0,0 inv=14,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=114.0 x1=1040.0 y1=127.8
+# kill_p0 t122 j0/s0 frz=0 f0d=0,0 inv=13,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=116.2 x1=1040.0 y1=127.8
+# kill_p0 t123 j0/s0 frz=0 f0d=0,0 inv=12,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=118.5 x1=1040.0 y1=127.8
+# kill_p0 t124 j0/s0 frz=0 f0d=0,0 inv=11,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=120.9 x1=1040.0 y1=127.8
+# kill_p0 t125 j0/s0 frz=0 f0d=0,0 inv=10,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=123.5 x1=1040.0 y1=127.8
+# kill_p0 t126 j0/s0 frz=0 f0d=0,0 inv=9,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=126.3 x1=1040.0 y1=127.8
+# kill_p0 t127 s0/s0 frz=0 f0d=0,0 inv=8,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=127.8 x1=1040.0 y1=127.8
+# kill_p0 t128 s0/s0 frz=0 f0d=0,0 inv=7,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=127.8 x1=1040.0 y1=127.8
+# kill_p0 t129 s0/s0 frz=0 f0d=0,0 inv=6,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=127.8 x1=1040.0 y1=127.8
+# kill_p0 t130 s0/s0 frz=0 f0d=0,0 inv=5,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=127.8 x1=1040.0 y1=127.8
+# kill_p0 t131 s0/s0 frz=0 f0d=0,0 inv=4,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=127.8 x1=1040.0 y1=127.8
+# kill_p0 t132 s0/s0 frz=0 f0d=0,0 inv=3,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=127.8 x1=1040.0 y1=127.8
+# kill_p0 t133 s0/s0 frz=0 f0d=0,0 inv=2,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=127.8 x1=1040.0 y1=127.8
+# kill_p0 t134 s0/s0 frz=0 f0d=0,0 inv=1,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=127.8 x1=1040.0 y1=127.8
+# kill_p0 t135 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=968.0 y0=127.8 x1=1040.0 y1=127.8
+## stabkill
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# stabkill t1 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=790.0 y1=143.9
+# stabkill t4 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-10 dt=0,0 x0=767.8 y0=143.9 x1=790.0 y1=143.9
+# stabkill t5 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-9,-9 dt=0,0 x0=766.6 y0=143.9 x1=792.2 y1=143.9
+# stabkill t6 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-8,-8 dt=0,0 x0=765.7 y0=143.9 x1=794.1 y1=143.9
+# stabkill t7 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-7,-7 dt=0,0 x0=764.8 y0=143.9 x1=795.6 y1=143.9
+# stabkill t8 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-6,-6 dt=0,0 x0=764.1 y0=143.9 x1=797.0 y1=143.9
+# stabkill t9 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-5,-5 dt=0,0 x0=763.5 y0=143.9 x1=798.1 y1=143.9
+# stabkill t10 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-4,-4 dt=0,0 x0=763.0 y0=143.9 x1=799.1 y1=143.9
+# stabkill t11 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-3,-3 dt=0,0 x0=762.6 y0=143.9 x1=799.9 y1=143.9
+# stabkill t12 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-2,-2 dt=0,0 x0=762.2 y0=143.9 x1=800.6 y1=143.9
+# stabkill t13 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-1,-1 dt=0,0 x0=761.9 y0=143.9 x1=801.2 y1=143.9
+# stabkill t14 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=761.6 y0=143.9 x1=801.7 y1=143.9
+# stabkill t33 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=755.4 y0=143.9 x1=804.5 y1=143.9
+## punch_on_p0
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# punch_on_p0 t1 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=776.0 y1=143.9
+# punch_on_p0 t3 s2/p1 frz=0 f0d=0,1 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=772.2 y1=143.9
+# punch_on_p0 t4 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=772.2 y1=143.9
+# punch_on_p0 t5 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-5 dt=0,0 x0=759.4 y0=143.9 x1=771.1 y1=143.9
+# punch_on_p0 t6 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-9,-4 dt=0,0 x0=758.6 y0=143.9 x1=770.3 y1=143.9
+# punch_on_p0 t7 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-8,-3 dt=0,0 x0=758.0 y0=143.9 x1=769.7 y1=143.9
+# punch_on_p0 t8 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-7,-2 dt=0,0 x0=757.4 y0=143.9 x1=769.1 y1=143.9
+# punch_on_p0 t9 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-6,-1 dt=0,0 x0=756.9 y0=143.9 x1=768.6 y1=143.9
+# punch_on_p0 t10 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-5,0 dt=0,0 x0=756.4 y0=143.9 x1=769.1 y1=143.9
+# punch_on_p0 t11 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-4,0 dt=0,0 x0=756.1 y0=143.9 x1=769.6 y1=143.9
+# punch_on_p0 t12 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-3,0 dt=0,0 x0=755.8 y0=143.9 x1=770.0 y1=143.9
+# punch_on_p0 t13 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-2,0 dt=0,0 x0=755.5 y0=143.9 x1=770.4 y1=143.9
+# punch_on_p0 t14 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-1,0 dt=0,0 x0=755.3 y0=143.9 x1=770.8 y1=143.9
+# punch_on_p0 t15 s2/p1 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=755.1 y0=143.9 x1=771.1 y1=143.9
+# punch_on_p0 t20 s2/s2 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=754.5 y0=143.9 x1=772.3 y1=143.9
+## kick_on_p0
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# kick_on_p0 t1 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=790.0 y1=143.9
+# kick_on_p0 t8 s2/k0 frz=0 f0d=0,2 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=778.2 y1=143.9
+# kick_on_p0 t9 s2/k0 frz=0 f0d=0,1 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=778.2 y1=143.9
+# kick_on_p0 t10 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,0 dt=0,0 x0=758.1 y0=143.9 x1=778.2 y1=143.9
+# kick_on_p0 t11 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-9,-5 dt=0,0 x0=756.6 y0=143.9 x1=777.9 y1=143.9
+# kick_on_p0 t12 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-8,-4 dt=0,0 x0=755.2 y0=143.9 x1=777.6 y1=143.9
+# kick_on_p0 t13 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-7,-3 dt=0,0 x0=754.1 y0=143.9 x1=777.3 y1=143.9
+# kick_on_p0 t14 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-6,-2 dt=0,0 x0=753.1 y0=143.9 x1=777.1 y1=143.9
+# kick_on_p0 t15 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-5,-1 dt=0,0 x0=752.3 y0=143.9 x1=776.9 y1=143.9
+# kick_on_p0 t16 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-4,0 dt=0,0 x0=751.6 y0=143.9 x1=778.8 y1=143.9
+# kick_on_p0 t17 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-3,0 dt=0,0 x0=751.0 y0=143.9 x1=780.5 y1=143.9
+# kick_on_p0 t18 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-2,0 dt=0,0 x0=750.5 y0=143.9 x1=781.9 y1=143.9
+# kick_on_p0 t19 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-1,0 dt=0,0 x0=750.1 y0=143.9 x1=783.1 y1=143.9
+# kick_on_p0 t20 s2/k0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=749.7 y0=143.9 x1=784.1 y1=143.9
+# kick_on_p0 t25 s2/s2 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=748.5 y0=143.9 x1=787.5 y1=143.9
+## block_p0_guards
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# block_p0_guards t1 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=800.0 y1=143.9
+# block_p0_guards t7 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,-10 dt=0,0 x0=760.0 y0=143.9 x1=787.4 y1=143.9
+# block_p0_guards t8 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-9 dt=0,0 x0=758.6 y0=143.9 x1=789.2 y1=143.9
+# block_p0_guards t9 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-9,-8 dt=0,0 x0=757.5 y0=143.9 x1=790.8 y1=143.9
+# block_p0_guards t10 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-8,-7 dt=0,0 x0=756.5 y0=143.9 x1=792.1 y1=143.9
+# block_p0_guards t11 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-7,-6 dt=0,0 x0=755.6 y0=143.9 x1=793.3 y1=143.9
+# block_p0_guards t12 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-6,-5 dt=0,0 x0=754.9 y0=143.9 x1=794.2 y1=143.9
+# block_p0_guards t13 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-5,-4 dt=0,0 x0=754.3 y0=143.9 x1=795.1 y1=143.9
+# block_p0_guards t14 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-4,-3 dt=0,0 x0=753.8 y0=143.9 x1=795.8 y1=143.9
+# block_p0_guards t15 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-3,-2 dt=0,0 x0=753.4 y0=143.9 x1=796.4 y1=143.9
+# block_p0_guards t16 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-2,-1 dt=0,0 x0=753.0 y0=143.9 x1=796.9 y1=143.9
+# block_p0_guards t17 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-1,0 dt=0,0 x0=752.7 y0=143.9 x1=797.4 y1=143.9
+# block_p0_guards t18 s0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=752.4 y0=143.9 x1=798.5 y1=143.9
+# block_p0_guards t33 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=751.0 y0=143.9 x1=804.5 y1=143.9
+## press_g14
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# press_g14 t1 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=774.0 y1=143.9
+# press_g14 t10 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=761.1 y0=143.9 x1=772.9 y1=143.9
+# press_g14 t11 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-10 dt=0,0 x0=762.5 y0=143.9 x1=774.3 y1=143.9
+# press_g14 t12 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-9,-9 dt=0,0 x0=762.2 y0=143.9 x1=776.8 y1=143.9
+# press_g14 t13 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-8,-8 dt=0,0 x0=762.0 y0=143.9 x1=779.0 y1=143.9
+# press_g14 t14 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-7,-7 dt=0,0 x0=761.7 y0=143.9 x1=780.9 y1=143.9
+# press_g14 t15 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-6,-6 dt=0,0 x0=761.5 y0=143.9 x1=782.5 y1=143.9
+# press_g14 t16 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-5,-5 dt=0,0 x0=761.4 y0=143.9 x1=783.8 y1=143.9
+# press_g14 t17 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-4,-4 dt=0,0 x0=761.2 y0=143.9 x1=785.0 y1=143.9
+# press_g14 t18 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-3,-3 dt=0,0 x0=761.1 y0=143.9 x1=786.0 y1=143.9
+# press_g14 t19 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-2,-2 dt=0,0 x0=761.0 y0=143.9 x1=786.8 y1=143.9
+# press_g14 t20 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-1,-1 dt=0,0 x0=761.0 y0=143.9 x1=787.5 y1=143.9
+# press_g14 t21 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=761.0 y0=143.9 x1=788.1 y1=143.9
+# press_g14 t42 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=759.7 y0=143.9 x1=771.0 y1=143.9
+## press_g18
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# press_g18 t1 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=778.0 y1=143.9
+# press_g18 t10 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=763.5 y0=143.9 x1=774.5 y1=143.9
+# press_g18 t11 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-10 dt=0,0 x0=764.9 y0=143.9 x1=775.9 y1=143.9
+# press_g18 t12 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-9,-9 dt=0,0 x0=764.5 y0=143.9 x1=778.5 y1=143.9
+# press_g18 t13 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-8,-8 dt=0,0 x0=764.3 y0=143.9 x1=780.7 y1=143.9
+# press_g18 t14 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-7,-7 dt=0,0 x0=764.1 y0=143.9 x1=782.6 y1=143.9
+# press_g18 t15 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-6,-6 dt=0,0 x0=763.9 y0=143.9 x1=784.2 y1=143.9
+# press_g18 t16 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-5,-5 dt=0,0 x0=763.7 y0=143.9 x1=785.5 y1=143.9
+# press_g18 t17 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-4,-4 dt=0,0 x0=763.6 y0=143.9 x1=786.7 y1=143.9
+# press_g18 t18 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-3,-3 dt=0,0 x0=763.4 y0=143.9 x1=787.6 y1=143.9
+# press_g18 t19 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-2,-2 dt=0,0 x0=763.3 y0=143.9 x1=788.5 y1=143.9
+# press_g18 t20 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-1,-1 dt=0,0 x0=763.3 y0=143.9 x1=789.2 y1=143.9
+# press_g18 t21 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=763.3 y0=143.9 x1=789.8 y1=143.9
+# press_g18 t42 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=761.4 y0=143.9 x1=773.3 y1=143.9
+## press_g22
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# press_g22 t1 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=782.0 y1=143.9
+# press_g22 t9 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-10 dt=0,0 x0=765.4 y0=143.9 x1=776.6 y1=143.9
+# press_g22 t10 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-9 dt=0,0 x0=765.4 y0=143.9 x1=776.6 y1=143.9
+# press_g22 t11 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-10 dt=0,0 x0=766.9 y0=143.9 x1=778.1 y1=143.9
+# press_g22 t12 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-9,-9 dt=0,0 x0=766.7 y0=143.9 x1=780.8 y1=143.9
+# press_g22 t13 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-8,-8 dt=0,0 x0=766.5 y0=143.9 x1=783.2 y1=143.9
+# press_g22 t14 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-7,-7 dt=0,0 x0=766.4 y0=143.9 x1=785.2 y1=143.9
+# press_g22 t15 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-6,-6 dt=0,0 x0=766.2 y0=143.9 x1=786.9 y1=143.9
+# press_g22 t16 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-5,-5 dt=0,0 x0=766.1 y0=143.9 x1=788.4 y1=143.9
+# press_g22 t17 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-4,-4 dt=0,0 x0=766.1 y0=143.9 x1=789.6 y1=143.9
+# press_g22 t18 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-3,-3 dt=0,0 x0=766.1 y0=143.9 x1=790.6 y1=143.9
+# press_g22 t19 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-2,-2 dt=0,0 x0=766.1 y0=143.9 x1=791.5 y1=143.9
+# press_g22 t20 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-1,-1 dt=0,0 x0=766.1 y0=143.9 x1=792.3 y1=143.9
+# press_g22 t21 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=766.1 y0=143.9 x1=792.9 y1=143.9
+# press_g22 t42 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=764.8 y0=143.9 x1=776.1 y1=143.9
+## press_g26
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# press_g26 t1 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=786.0 y1=143.9
+# press_g26 t9 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-10 dt=0,0 x0=765.4 y0=143.9 x1=780.6 y1=143.9
+# press_g26 t10 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-9 dt=0,0 x0=766.3 y0=143.9 x1=779.7 y1=143.9
+# press_g26 t11 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-10 dt=0,0 x0=768.5 y0=143.9 x1=780.5 y1=143.9
+# press_g26 t12 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-9,-9 dt=0,0 x0=770.0 y0=143.9 x1=782.8 y1=143.9
+# press_g26 t13 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-8,-8 dt=0,0 x0=771.3 y0=143.9 x1=784.9 y1=143.9
+# press_g26 t14 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-7,-7 dt=0,0 x0=772.4 y0=143.9 x1=786.6 y1=143.9
+# press_g26 t15 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-6,-6 dt=0,0 x0=773.3 y0=143.9 x1=788.0 y1=143.9
+# press_g26 t16 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-5,-5 dt=0,0 x0=774.1 y0=143.9 x1=789.3 y1=143.9
+# press_g26 t17 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-4,-4 dt=0,0 x0=774.8 y0=143.9 x1=790.3 y1=143.9
+# press_g26 t18 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-3,-3 dt=0,0 x0=775.4 y0=143.9 x1=791.2 y1=143.9
+# press_g26 t19 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-2,-2 dt=0,0 x0=775.9 y0=143.9 x1=792.0 y1=143.9
+# press_g26 t20 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-1,-1 dt=0,0 x0=776.3 y0=143.9 x1=792.6 y1=143.9
+# press_g26 t21 b0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=776.7 y0=143.9 x1=793.2 y1=143.9
+# press_g26 t42 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=770.4 y0=143.9 x1=782.2 y1=143.9
+## punch_armed_p1
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# punch_armed_p1 t1 p1/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-10 dt=0,0 x0=760.0 y0=143.9 x1=776.0 y1=143.9
+# punch_armed_p1 t2 X0/s0 frz=6 f0d=0,0 inv=0,0 hp=0,100 r99=0,-9 dt=1,0 x0=762.0 y0=143.9 x1=776.0 y1=143.9
+# punch_armed_p1 t3 X0/s0 frz=5 f0d=0,0 inv=0,0 hp=0,100 r99=0,-9 dt=1,0 x0=762.0 y0=143.9 x1=776.0 y1=143.9
+# punch_armed_p1 t4 X0/s0 frz=4 f0d=0,0 inv=0,0 hp=0,100 r99=0,-9 dt=1,0 x0=762.0 y0=143.9 x1=776.0 y1=143.9
+# punch_armed_p1 t5 X0/s0 frz=3 f0d=0,0 inv=0,0 hp=0,100 r99=0,-9 dt=1,0 x0=762.0 y0=143.9 x1=776.0 y1=143.9
+# punch_armed_p1 t6 X0/s0 frz=2 f0d=0,0 inv=0,0 hp=0,100 r99=0,-9 dt=1,0 x0=762.0 y0=143.9 x1=776.0 y1=143.9
+# punch_armed_p1 t7 X0/s0 frz=1 f0d=0,0 inv=0,0 hp=0,100 r99=0,-9 dt=1,0 x0=762.0 y0=143.9 x1=776.0 y1=143.9
+# punch_armed_p1 t8 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-9 dt=1,0 x0=762.0 y0=143.9 x1=776.0 y1=143.9
+# punch_armed_p1 t9 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-8 dt=1,0 x0=762.8 y0=142.5 x1=777.0 y1=143.9
+# punch_armed_p1 t10 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-7 dt=1,0 x0=763.5 y0=141.3 x1=777.8 y1=143.9
+# punch_armed_p1 t11 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-6 dt=1,0 x0=764.2 y0=140.3 x1=778.6 y1=143.9
+# punch_armed_p1 t12 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-5 dt=1,0 x0=764.8 y0=139.4 x1=779.2 y1=143.9
+# punch_armed_p1 t13 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-4 dt=1,0 x0=765.4 y0=138.6 x1=779.7 y1=143.9
+# punch_armed_p1 t14 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-3 dt=1,0 x0=766.0 y0=138.0 x1=780.2 y1=143.9
+# punch_armed_p1 t15 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-2 dt=1,0 x0=766.6 y0=137.6 x1=780.5 y1=143.9
+# punch_armed_p1 t16 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,-1 dt=1,0 x0=767.1 y0=137.3 x1=780.9 y1=143.9
+# punch_armed_p1 t17 X0/s0 frz=0 f0d=0,0 inv=0,0 hp=0,100 r99=0,0 dt=1,0 x0=767.6 y0=137.1 x1=781.1 y1=143.9
+## clash
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# clash t1 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=760.0 y0=143.9 x1=800.0 y1=143.9
+# clash t5 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-10 dt=0,0 x0=769.6 y0=143.9 x1=790.4 y1=143.9
+# clash t6 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-10,-9 dt=0,0 x0=767.9 y0=143.9 x1=792.1 y1=143.9
+# clash t7 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-9,-8 dt=0,0 x0=766.3 y0=143.9 x1=793.7 y1=143.9
+# clash t8 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-8,-7 dt=0,0 x0=765.1 y0=143.9 x1=794.9 y1=143.9
+# clash t9 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-7,-6 dt=0,0 x0=763.9 y0=143.9 x1=796.1 y1=143.9
+# clash t10 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-6,-5 dt=0,0 x0=763.0 y0=143.9 x1=797.0 y1=143.9
+# clash t11 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-5,-4 dt=0,0 x0=762.2 y0=143.9 x1=797.8 y1=143.9
+# clash t12 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-4,-3 dt=0,0 x0=761.5 y0=143.9 x1=798.5 y1=143.9
+# clash t13 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-3,-2 dt=0,0 x0=760.9 y0=143.9 x1=799.1 y1=143.9
+# clash t14 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-2,-1 dt=0,0 x0=760.4 y0=143.9 x1=799.6 y1=143.9
+# clash t15 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=-1,0 dt=0,0 x0=760.0 y0=143.9 x1=800.0 y1=143.9
+# clash t16 b0/b0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=759.6 y0=143.9 x1=800.4 y1=143.9
+# clash t33 s0/s0 frz=0 f0d=0,0 inv=0,0 hp=100,100 r99=0,0 dt=0,0 x0=752.9 y0=143.9 x1=807.1 y1=143.9
+## DONE

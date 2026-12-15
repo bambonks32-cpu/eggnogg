@@ -1,0 +1,14 @@
+# Test: eggs to pop on one screen.
+theme: cave
+camera: fixed
+---
+@@@@@@@@@@@@@@@
+@             @
+@   o     o   @
+@             @
+@      o      @
+@ o         o @
+@@@         @@@
+@             @
+@ >    d      @
+@@@@@@@@@@@@@@@

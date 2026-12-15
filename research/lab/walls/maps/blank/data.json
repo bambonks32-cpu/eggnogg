@@ -1,0 +1,31 @@
+{
+ "format": "eggnogg-map/v1",
+ "id": "wl_blank",
+ "name": "WL blank",
+ "author": "lab",
+ "description": "blank 33x24 room for runtime tile drawing",
+ "sort_order": 0,
+ "rules": {
+  "mode": "karate",
+  "round_end_rooms": "inner_only",
+  "score_target": null,
+  "armed_respawn_limit": 4
+ },
+ "layout": {
+  "kind": "mirrored_source_rooms",
+  "room_format": "variable_cells",
+  "order": [
+   "center",
+   "outer"
+  ]
+ },
+ "defaults": {
+  "room": {
+   "ambient": "none"
+  }
+ },
+ "rooms": {
+  "center": {},
+  "outer": {}
+ }
+}

@@ -1,0 +1,16 @@
+return { wait_ticks = 1, run = function(lab)
+  lab.section("simulated: hold right from the first tick")
+  lab.run(260, "right", nil)
+  lab.section("simulated: hold left 100, then jump")
+  lab.run(100, "left", nil)
+  lab.run(60, {{1, 1, "jump"}}, nil)
+  local t0 = os.clock()
+  lab.run(20000, "right", "left", { log = false })
+  lab.note(("20000 unlogged ticks took %.3f s of CPU"):format(os.clock() - t0))
+  t0 = os.clock()
+  lab.run(5000, "left", "right")
+  lab.note(("5000 logged ticks took %.3f s of CPU"):format(os.clock() - t0))
+  t0 = os.clock()
+  for i = 1, 200 do lab.reset() end
+  lab.note(("200 state restores took %.3f s"):format(os.clock() - t0))
+end }

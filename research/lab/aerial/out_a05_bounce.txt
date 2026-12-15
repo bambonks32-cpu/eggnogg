@@ -1,0 +1,171 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+T == drop onto p1 (una), p0 unarmed, no input. rows h = feet height above p1 feet, cols dx = p0.x - p1.x
+T h  | -14 | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10  | 12  | 14 
+T 8  | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .  
+T 12 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 16 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 20 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 24 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 30 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T 40 | .   | .   | .   | .   | .   | .   | S   | S   | S   | .   | .   | .   | .   | .   | .  
+T 60 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T == drop onto p1 (mid), p0 unarmed, no input. rows h = feet height above p1 feet, cols dx = p0.x - p1.x
+T h  | -14 | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10  | 12  | 14 
+T 8  | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .  
+T 12 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 16 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 20 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 24 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 30 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T 40 | .   | .   | .   | .   | .   | .   | S   | S   | S   | .   | .   | .   | .   | .   | .  
+T 60 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T == drop onto p1 (hi), p0 unarmed, no input. rows h = feet height above p1 feet, cols dx = p0.x - p1.x
+T h  | -14 | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10  | 12  | 14 
+T 8  | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .  
+T 12 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 16 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 20 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 24 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 30 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T 40 | .   | .   | .   | .   | .   | .   | S   | S   | S   | .   | .   | .   | .   | .   | .  
+T 60 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T == drop onto p1 (lo), p0 unarmed, no input. rows h = feet height above p1 feet, cols dx = p0.x - p1.x
+T h  | -14 | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10  | 12  | 14 
+T 8  | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .  
+T 12 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 16 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 20 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 24 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 30 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T 40 | .   | .   | .   | .   | .   | .   | S   | S   | S   | .   | .   | .   | .   | .   | .  
+T 60 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T == drop onto p1 (una), p0 armed, no input. rows h = feet height above p1 feet, cols dx = p0.x - p1.x
+T h  | -14 | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10  | 12  | 14 
+T 8  | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .  
+T 12 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 16 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 20 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 24 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 30 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T 40 | .   | .   | .   | .   | .   | .   | S   | S   | S   | .   | .   | .   | .   | .   | .  
+T 60 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T == drop onto p1 (mid), p0 armed, no input. rows h = feet height above p1 feet, cols dx = p0.x - p1.x
+T h  | -14 | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10  | 12  | 14 
+T 8  | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .  
+T 12 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 16 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 20 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 24 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 30 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T 40 | .   | .   | .   | .   | .   | .   | S   | S   | S   | .   | .   | .   | .   | .   | .  
+T 60 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T == drop onto p1 (hi), p0 armed, no input. rows h = feet height above p1 feet, cols dx = p0.x - p1.x
+T h  | -14 | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10  | 12  | 14 
+T 8  | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .  
+T 12 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 16 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 20 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 24 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 30 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T 40 | .   | .   | .   | .   | .   | .   | S   | S   | S   | .   | .   | .   | .   | .   | .  
+T 60 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T == drop onto p1 (lo), p0 armed, no input. rows h = feet height above p1 feet, cols dx = p0.x - p1.x
+T h  | -14 | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10  | 12  | 14 
+T 8  | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .   | .  
+T 12 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 16 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 20 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 24 | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .  
+T 30 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+T 40 | .   | .   | .   | .   | .   | .   | S   | S   | S   | .   | .   | .   | .   | .   | .  
+T 60 | .   | .   | .   | .   | S   | S   | S   | S   | S   | S   | S   | .   | .   | .   | .  
+## trace bounce unarmed on unarmed dx=0 h=30
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# t01 p0 jump y=113.85 vx=0.00 vy=0.15 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t02 p0 jump y=114.00 vx=0.00 vy=0.30 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t03 p0 jump y=114.30 vx=0.00 vy=0.45 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t04 p0 jump y=114.75 vx=0.00 vy=0.60 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t05 p0 jump y=115.35 vx=0.00 vy=0.75 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t06 p0 jump y=116.10 vx=0.00 vy=0.90 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t07 p0 jump y=117.00 vx=0.00 vy=1.05 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t08 p0 jump y=118.05 vx=0.00 vy=1.20 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t09 p0 jump y=119.25 vx=0.00 vy=1.35 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t10 p0 jump y=120.60 vx=0.00 vy=1.50 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t11 p0 jump y=122.10 vx=0.00 vy=1.65 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t12 p0 jump y=123.75 vx=0.00 vy=1.80 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t13 p0 jump y=125.55 vx=0.00 vy=1.95 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t14 p0 jump y=127.50 vx=0.00 vy=2.10 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t15 p0 jump y=129.60 vx=0.00 vy=2.25 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t16 p0 jump y=131.85 vx=0.00 vy=2.40 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=1
+# t17 p0 jump y=134.25 vx=0.00 vy=-1.85 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=81
+# t18 p0 jump y=132.40 vx=0.00 vy=-1.70 | p1 duck x=800.00 y=143.85 c89=15 b88=2 hp=100 ev=1
+# t19 p0 jump y=130.70 vx=0.00 vy=-1.55 | p1 duck x=800.00 y=143.85 c89=14 b88=2 hp=100 ev=0
+# t20 p0 jump y=129.15 vx=0.00 vy=-1.40 | p1 duck x=800.00 y=143.85 c89=13 b88=2 hp=100 ev=0
+# t21 p0 jump y=127.75 vx=0.00 vy=-1.25 | p1 duck x=800.00 y=143.85 c89=12 b88=2 hp=100 ev=0
+# t22 p0 jump y=126.50 vx=0.00 vy=-1.10 | p1 duck x=800.00 y=143.85 c89=11 b88=2 hp=100 ev=0
+# t23 p0 jump y=125.40 vx=0.00 vy=-0.95 | p1 duck x=800.00 y=143.85 c89=10 b88=2 hp=100 ev=0
+# t24 p0 jump y=124.45 vx=0.00 vy=-0.80 | p1 duck x=800.00 y=143.85 c89=9 b88=2 hp=100 ev=0
+# t25 p0 jump y=123.65 vx=0.00 vy=-0.65 | p1 duck x=800.00 y=143.85 c89=8 b88=2 hp=100 ev=0
+# t26 p0 jump y=123.00 vx=0.00 vy=-0.50 | p1 duck x=800.00 y=143.85 c89=7 b88=2 hp=100 ev=0
+# t27 p0 jump y=122.50 vx=0.00 vy=-0.35 | p1 duck x=800.00 y=143.85 c89=6 b88=2 hp=100 ev=0
+# t28 p0 jump y=122.15 vx=0.00 vy=-0.20 | p1 duck x=800.00 y=143.85 c89=5 b88=2 hp=100 ev=0
+# t29 p0 jump y=121.95 vx=0.00 vy=-0.05 | p1 duck x=800.00 y=143.85 c89=4 b88=2 hp=100 ev=0
+# t30 p0 jump y=121.90 vx=0.00 vy=0.10 | p1 duck x=800.00 y=143.85 c89=3 b88=2 hp=100 ev=0
+# t31 p0 jump y=122.00 vx=0.00 vy=0.25 | p1 duck x=800.00 y=143.85 c89=2 b88=2 hp=100 ev=0
+# t32 p0 jump y=122.25 vx=0.00 vy=0.40 | p1 duck x=800.00 y=143.85 c89=1 b88=2 hp=100 ev=0
+# t33 p0 jump y=122.65 vx=0.00 vy=0.55 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t34 p0 jump y=123.20 vx=0.00 vy=0.70 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t35 p0 jump y=123.90 vx=0.00 vy=0.85 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t36 p0 jump y=124.75 vx=0.00 vy=1.00 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t37 p0 jump y=125.75 vx=0.00 vy=1.15 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t38 p0 jump y=126.90 vx=0.00 vy=1.30 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t39 p0 jump y=128.20 vx=0.00 vy=1.45 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t40 p0 jump y=129.65 vx=0.00 vy=1.60 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t41 p0 jump y=131.25 vx=0.00 vy=1.75 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t42 p0 jump y=133.00 vx=0.00 vy=1.90 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=1
+# t43 p0 jump y=134.90 vx=0.00 vy=-1.85 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=81
+# t44 p0 jump y=133.05 vx=0.00 vy=-1.70 | p1 duck x=800.00 y=143.85 c89=15 b88=2 hp=100 ev=1
+# t45 p0 jump y=131.35 vx=0.00 vy=-1.55 | p1 duck x=800.00 y=143.85 c89=14 b88=2 hp=100 ev=0
+# t46 p0 jump y=129.80 vx=0.00 vy=-1.40 | p1 duck x=800.00 y=143.85 c89=13 b88=2 hp=100 ev=0
+# t47 p0 jump y=128.40 vx=0.00 vy=-1.25 | p1 duck x=800.00 y=143.85 c89=12 b88=2 hp=100 ev=0
+# t48 p0 jump y=127.15 vx=0.00 vy=-1.10 | p1 duck x=800.00 y=143.85 c89=11 b88=2 hp=100 ev=0
+# t49 p0 jump y=126.05 vx=0.00 vy=-0.95 | p1 duck x=800.00 y=143.85 c89=10 b88=2 hp=100 ev=0
+# t50 p0 jump y=125.10 vx=0.00 vy=-0.80 | p1 duck x=800.00 y=143.85 c89=9 b88=2 hp=100 ev=0
+# t51 p0 jump y=124.30 vx=0.00 vy=-0.65 | p1 duck x=800.00 y=143.85 c89=8 b88=2 hp=100 ev=0
+# t52 p0 jump y=123.65 vx=0.00 vy=-0.50 | p1 duck x=800.00 y=143.85 c89=7 b88=2 hp=100 ev=0
+# t53 p0 jump y=123.15 vx=0.00 vy=-0.35 | p1 duck x=800.00 y=143.85 c89=6 b88=2 hp=100 ev=0
+# t54 p0 jump y=122.80 vx=0.00 vy=-0.20 | p1 duck x=800.00 y=143.85 c89=5 b88=2 hp=100 ev=0
+# t55 p0 jump y=122.60 vx=0.00 vy=-0.05 | p1 duck x=800.00 y=143.85 c89=4 b88=2 hp=100 ev=0
+# t56 p0 jump y=122.55 vx=0.00 vy=0.10 | p1 duck x=800.00 y=143.85 c89=3 b88=2 hp=100 ev=0
+# t57 p0 jump y=122.65 vx=0.00 vy=0.25 | p1 duck x=800.00 y=143.85 c89=2 b88=2 hp=100 ev=0
+# t58 p0 jump y=122.90 vx=0.00 vy=0.40 | p1 duck x=800.00 y=143.85 c89=1 b88=2 hp=100 ev=0
+# t59 p0 jump y=123.30 vx=0.00 vy=0.55 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t60 p0 jump y=123.85 vx=0.00 vy=0.70 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t61 p0 jump y=124.55 vx=0.00 vy=0.85 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t62 p0 jump y=125.40 vx=0.00 vy=1.00 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t63 p0 jump y=126.40 vx=0.00 vy=1.15 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t64 p0 jump y=127.55 vx=0.00 vy=1.30 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t65 p0 jump y=128.85 vx=0.00 vy=1.45 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t66 p0 jump y=130.30 vx=0.00 vy=1.60 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=0
+# t67 p0 jump y=131.90 vx=0.00 vy=1.75 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=1
+# t68 p0 jump y=133.65 vx=0.00 vy=-1.85 | p1 stance x=800.00 y=143.85 c89=0 b88=2 hp=100 ev=81
+# t69 p0 jump y=131.80 vx=0.00 vy=-1.70 | p1 duck x=800.00 y=143.85 c89=15 b88=2 hp=100 ev=0
+# t70 p0 jump y=130.10 vx=0.00 vy=-1.55 | p1 duck x=800.00 y=143.85 c89=14 b88=2 hp=100 ev=0
+# t71 p0 jump y=128.55 vx=0.00 vy=-1.40 | p1 duck x=800.00 y=143.85 c89=13 b88=2 hp=100 ev=0
+# t72 p0 jump y=127.15 vx=0.00 vy=-1.25 | p1 duck x=800.00 y=143.85 c89=12 b88=2 hp=100 ev=0
+# t73 p0 jump y=125.90 vx=0.00 vy=-1.10 | p1 duck x=800.00 y=143.85 c89=11 b88=2 hp=100 ev=0
+# t74 p0 jump y=124.80 vx=0.00 vy=-0.95 | p1 duck x=800.00 y=143.85 c89=10 b88=2 hp=100 ev=0
+# t75 p0 jump y=123.85 vx=0.00 vy=-0.80 | p1 duck x=800.00 y=143.85 c89=9 b88=2 hp=100 ev=0
+# t76 p0 jump y=123.05 vx=0.00 vy=-0.65 | p1 duck x=800.00 y=143.85 c89=8 b88=2 hp=100 ev=0
+# t77 p0 jump y=122.40 vx=0.00 vy=-0.50 | p1 duck x=800.00 y=143.85 c89=7 b88=2 hp=100 ev=0
+# t78 p0 jump y=121.90 vx=0.00 vy=-0.35 | p1 duck x=800.00 y=143.85 c89=6 b88=2 hp=100 ev=0
+# t79 p0 jump y=121.55 vx=0.00 vy=-0.20 | p1 duck x=800.00 y=143.85 c89=5 b88=2 hp=100 ev=0
+# t80 p0 jump y=121.35 vx=0.00 vy=-0.05 | p1 duck x=800.00 y=143.85 c89=4 b88=2 hp=100 ev=0
+# pogo none: bounces 0 in 300 ticks, p1 squashed 166/300 ticks, p1 hp 100, p0 final jump x=800.0 y=131.9, p0 min y 113.8
+# pogo hold_toward: bounces 0 in 300 ticks, p1 squashed 0/300 ticks, p1 hp 100, p0 final stance x=959.9 y=143.9, p0 min y 113.8
+# pogo kick_each_apex: bounces 0 in 300 ticks, p1 squashed 0/300 ticks, p1 hp 75, p0 final stance x=790.1 y=143.9, p0 min y 113.8
+# squashed p1 presses attack at tick s after squash start -> first non-duck tick+state: 1:15S 2:15S 3:15S 4:15S 5:15S 6:15P 7:15P 8:15P 9:15P 10:15P 11:15P 12:15P 13:15P 14:15P 15:15P 16:15S 17:15S 18:15S 19:15S 20:15S
+# squashed p1 presses jump at tick s after squash start -> first non-duck tick+state: 1:15S 2:15S 3:15S 4:15S 5:15S 6:15J 7:15J 8:15J 9:15J 10:15J 11:15J 12:15J 13:15J 14:15J 15:15J 16:15S 17:15S 18:15S 19:15S 20:15S
+# squashed p1 presses left at tick s after squash start -> first non-duck tick+state: 1:15S 2:15S 3:15S 4:15S 5:15S 6:15S 7:15S 8:15S 9:15S 10:15S 11:15S 12:15S 13:15S 14:15S 15:15S 16:15S 17:15S 18:15S 19:15S 20:15S
+# squashed p1 presses up+attack at tick s after squash start -> first non-duck tick+state: 1:15S 2:15S 3:15S 4:15S 5:15S 6:15P 7:15P 8:15P 9:15P 10:15P 11:15P 12:15P 13:15P 14:15P 15:15P 16:15S 17:15S 18:15S 19:15S 20:15S
+## DONE

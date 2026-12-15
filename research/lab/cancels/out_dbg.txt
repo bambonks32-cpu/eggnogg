@@ -1,0 +1,10 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# t5 r x=601.9 vx=0.86 f=1
+# t10 s x=607.0 vx=1.18 f=1
+# t15 s x=607.5 vx=0.10 f=1
+# t20 s x=607.9 vx=0.17 f=1
+# t25 s x=607.9 vx=0.17 f=1
+# t30 s x=607.9 vx=0.17 f=1
+# t35 s x=607.9 vx=0.17 f=1
+# t40 s x=607.9 vx=0.17 f=1
+## DONE

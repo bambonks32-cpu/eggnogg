@@ -1,0 +1,25 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# A stand_stab               vx_before=0.00 start=1 end=36 maxvx=0.00 tipreach=16.5 travel=-10.7 path=b1 s36
+# A fleche_tap               vx_before=0.17 start=1 end=24 maxvx=3.00 tipreach=21.0 travel=-5.3 path=b1 s24 r25
+# A run_jump_land_stab       vx_before=1.63 start=1 end=24 maxvx=4.44 tipreach=42.6 travel=24.7 path=b1 s24 r25
+# A land_stab_off-2          vx_before=1.62 start=1 end=30 maxvx=2.97 tipreach=64.8 travel=68.2 path=t1 b7 s30 r31
+# A land_stab_off-1          vx_before=1.62 start=1 end=30 maxvx=2.98 tipreach=65.1 travel=68.5 path=t1 b7 s30 r31
+# A land_stab_off0           vx_before=1.63 start=1 end=24 maxvx=4.44 tipreach=42.6 travel=24.7 path=b1 s24 r25
+# A land_stab_off1           vx_before=1.68 start=1 end=30 maxvx=3.03 tipreach=66.5 travel=70.0 path=t1 b7 s30 r31
+# A land_stab_off2           vx_before=1.72 start=1 end=30 maxvx=3.05 tipreach=66.9 travel=70.5 path=t1 b7 s30 r31
+# A glide_stab_t1            vx_before=0.17 start=1 end=24 maxvx=3.00 tipreach=21.0 travel=-22.8 path=b1 s24
+# A glide_stab_t3            vx_before=0.17 start=3 end=26 maxvx=3.00 tipreach=20.9 travel=-22.7 path=s1 b3 s26
+# A turn_stab                vx_before=0.17 start=1 end=24 maxvx=3.00 tipreach=21.0 travel=-41.5 path=b1 s24 r25
+# A slide_stab16             vx_before=0.00 start=1 end=24 maxvx=3.00 tipreach=21.0 travel=-3.7 path=b1 s24
+# A slide_stab_rel           vx_before=0.00 start=1 end=24 maxvx=3.00 tipreach=21.0 travel=-22.8 path=b1 s24
+# A duck_stab                vx_before=0.00 start=1 end=36 maxvx=0.00 tipreach=16.5 travel=-24.9 path=b1 s36
+# A air_fleche_rise          vx_before=0.00 start=1 end=30 maxvx=0.00 tipreach=23.4 travel=0.0 path=t1 b7 j30 s34
+# A run_air_fleche           vx_before=0.15 start=1 end=30 maxvx=0.00 tipreach=23.4 travel=0.0 path=t1 b7 j30
+# A runjump_same_tick        vx_before=0.17 start=1 end=24 maxvx=3.00 tipreach=21.0 travel=-5.3 path=b1 s24 r25
+# A U_stand_kick             vx_before=0.00 start=1 end=26 maxvx=2.56 tipreach=16.5 travel=-1.6 path=k1 s26
+# A U_run_kick               vx_before=0.17 start=1 end=26 maxvx=2.53 tipreach=12.2 travel=0.1 path=k1 s26
+# A U_land_kick              vx_before=1.63 start=1 end=21 maxvx=1.71 tipreach=36.9 travel=63.2 path=k1 s21 r22
+# A U_glide_kick             vx_before=0.17 start=1 end=26 maxvx=2.53 tipreach=12.2 travel=-5.0 path=k1 s26
+# A U_slide_kick16           vx_before=0.00 start=1 end=26 maxvx=2.56 tipreach=12.1 travel=-6.4 path=k1 s26
+# A U_air_kick               vx_before=0.15 start=1 end=37 maxvx=-0.04 tipreach=12.6 travel=-13.4 path=k1 s37 r38 s41
+## DONE

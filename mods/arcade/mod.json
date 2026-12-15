@@ -1,0 +1,9 @@
+{
+  "id": "arcade",
+  "name": "Arcade",
+  "version": "0.1.0",
+  "author": "bambonks32-cpu",
+  "description": "A single-player arcade: short challenge rooms that teach the game's techniques, with ghosts to race and five medals to earn in each.",
+  "api_version": 1,
+  "entry": "main.lua"
+}

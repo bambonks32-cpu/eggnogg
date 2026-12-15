@@ -1,0 +1,21 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## dbg A0 vs unarmed at 30, events
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+E 1 p0 wj 0>1
+# t1 st0=stab 78=1 18=0 st1=stance 78=2 18=0
+E 2 p0 wj 1>2
+# t2 st0=stab 78=1 18=0 st1=stance 78=2 18=0
+E 3 p0 wj 2>3
+# t3 st0=stab 78=1 18=0 st1=stance 78=2 18=0
+E 4 p1 hp 100>0
+# t4 st0=stab 78=1 18=0 st1=stance 78=2 18=0
+E 5 p1 st 2>8 | game leader -1>0
+# t5 st0=stab 78=1 18=0 st1=dead 78=8 18=120
+# t6 st0=stab 78=1 18=0 st1=dead 78=8 18=120
+# t7 st0=stab 78=1 18=0 st1=dead 78=8 18=120
+# t8 st0=stab 78=1 18=0 st1=dead 78=8 18=120
+# t9 st0=stab 78=1 18=0 st1=dead 78=8 18=120
+# t10 st0=stab 78=1 18=0 st1=dead 78=8 18=120
+# t11 st0=stab 78=1 18=0 st1=dead 78=8 18=120
+# t12 st0=stab 78=1 18=0 st1=dead 78=8 18=119
+## DONE

@@ -1,0 +1,6 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## ENV flat: core interactions per placement; attacker = p0 / p1 (A0/A1)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# open             A0: stab-mid-vs-up@20=uA  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=. push=14.6  pressdisarm=K39dD sword=800,148 Dx=837 Dy=144  walkup-into-mid=X23  jumpstab@50=.  vsUnarmed@30=K5
+# open             A1: stab-mid-vs-up@20=uA  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=. push=14.6  pressdisarm=K37dD sword=800,148 Dx=842 Dy=144  walkup-into-mid=X23  jumpstab@50=.  vsUnarmed@30=K5
+## DONE

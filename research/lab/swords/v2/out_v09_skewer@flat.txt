@@ -1,0 +1,67 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A walk skewer: walker W holds toward + guard gw; idle I holds guard gi; 4 configs of (walker index, walker side)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == walker p0 on L
+T walker\idle | up     | mid    | down  
+T up          | .      | W23    | W25I25
+T mid         | I23    | .      | I23   
+T down        | W25I25 | W23    | .     
+T == walker p0 on R
+T walker\idle | up     | mid    | down  
+T up          | .      | W23    | W25I25
+T mid         | I23    | .      | I23   
+T down        | W25I25 | W23    | .     
+T == walker p1 on L
+T walker\idle | up     | mid    | down  
+T up          | .      | W23    | W25I25
+T mid         | I23    | .      | I23   
+T down        | W25I25 | W23    | .     
+T == walker p1 on R
+T walker\idle | up     | mid    | down  
+T up          | .      | W23    | W25I25
+T mid         | I23    | .      | I23   
+T down        | W25I25 | W23    | .     
+## A2 both walk toward each other, guards differ: who dies (p0 left)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == both walk
+T      | up     | mid    | down  
+T up   | .      | X15    | T16/16
+T mid  | K15    | .      | K15   
+T down | T16/16 | X15    | .     
+## A3 idle reacts: p0 walks with up from gap 40; p1 switches to up after p0's guard passes -20 + d ticks
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# 0=. 2=. 4=. 6=. 8=. 10=. 12=. 14=. 16=. 18=. 20=X23
+## B round start (reset positions x=760/824, both armed, p1 passive mid guard): fastest kill strategies
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# walk right+up                            -> X33  seq0 1R,33X
+# walk right+down                          -> X33  seq0 1R,33X
+# walk right (mid)                         -> .  seq0 1R,33S
+# walk right+up, stab at 8                 -> K25  seq0 1R,8W,14T,43S,44R
+# walk right+up, stab at 10                -> K25  seq0 1R,10W,16T,45S,46R
+# walk right+up, stab at 12                -> K26  seq0 1R,12W,18T,47S,48R
+# walk right+up, stab at 14                -> K26  seq0 1R,14W,20T,49S,50R
+# walk right+up, stab at 15                -> K27  seq0 1R,15W,21T,50S,51R
+# walk right+up, stab at 16                -> K27  seq0 1R,16W,22T,51S,52R
+# walk right+up, stab at 18                -> K29  seq0 1R,18W,24T,53S,54R
+# walk right+up, stab at 20                -> K30  seq0 1R,20W,26T,55S,56R
+# down+right+jump t1 run, attack tap t1    -> .  seq0 1R,33S
+# down+right+jump t1 run, attack tap t3    -> .  seq0 1R,3W,9T,32S
+# down+right+jump t1 run, attack tap t5    -> .  seq0 1R,5W,11T,34S
+# down+right+jump t1 run, attack tap t8    -> b  seq0 1R,8W,14T,46S
+# forced run + up held                     -> X33  seq0 1R,33X
+# forced run + down held                   -> X33  seq0 1R,33X
+# jump right t1                            -> .  seq0 1J,37R,53S
+# jump right t1, air attack tap t2         -> .  seq0 1J,2W,8T,31J,37R,63S
+# jump right t1, air attack tap t4         -> .  seq0 1J,4W,10T,33J,37R,63S
+# jump right t1, air attack tap t6         -> .  seq0 1J,6W,12T,35J,37R,65S
+# jump right t1, air attack tap t8         -> .  seq0 1J,8W,14T,37S
+# jump right t1, air attack tap t10        -> .  seq0 1J,10W,16T,39S
+# p0 nothing, p1 walks left+up             -> K33  seq0 1S
+## B2 round start vs a defender who copies the attacker's guard (reacts after d ticks)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# copy delay 1: .
+# copy delay 3: .
+# copy delay 5: .
+# copy delay 8: .
+# copy delay 12: .
+## DONE

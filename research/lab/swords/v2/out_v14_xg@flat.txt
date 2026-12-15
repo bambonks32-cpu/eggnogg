@@ -1,0 +1,76 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A XG-SWD-1 jump-in: p0 jumps toward p1 (guard g1) from gap D, taps attack at jump tick a with aim (up/none/down)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == aim up vs guard up
+T D\a | 1   | 4   | 8   | 12  | 16  | 20 
+T 30  | K4  | .   | .   | X33 | b   | .  
+T 45  | .   | .   | .   | .   | b   | X33
+T 60  | .   | .   | .   | .   | .   | .  
+T 75  | .   | .   | .   | .   | .   | .  
+T == aim up vs guard mid
+T D\a | 1   | 4   | 8   | 12  | 16  | 20 
+T 30  | b   | X41 | .   | .   | .   | .  
+T 45  | .   | .   | .   | .   | X35 | X35
+T 60  | .   | .   | .   | .   | .   | .  
+T 75  | .   | .   | .   | .   | .   | .  
+T == aim up vs guard down
+T D\a | 1   | 4   | 8   | 12  | 16  | 20 
+T 30  | K4  | K44 | .   | .   | .   | .  
+T 45  | .   | .   | .   | .   | .   | .  
+T 60  | .   | .   | .   | .   | .   | .  
+T 75  | .   | .   | .   | .   | .   | .  
+T == aim mid vs guard up
+T D\a | 1   | 4   | 8   | 12  | 16  | 20 
+T 30  | K4  | .   | .   | X33 | b   | .  
+T 45  | .   | .   | .   | .   | b   | X33
+T 60  | .   | .   | .   | .   | .   | b  
+T 75  | .   | .   | .   | .   | .   | .  
+T == aim mid vs guard mid
+T D\a | 1   | 4   | 8   | 12  | 16  | 20 
+T 30  | b   | .   | .   | b   | b   | .  
+T 45  | .   | .   | .   | .   | X35 | K34
+T 60  | .   | .   | .   | .   | .   | K34
+T 75  | .   | .   | .   | .   | .   | .  
+T == aim mid vs guard down
+T D\a | 1   | 4   | 8   | 12  | 16  | 20 
+T 30  | K4  | K41 | .   | .   | .   | .  
+T 45  | .   | .   | .   | .   | .   | K34
+T 60  | .   | .   | .   | .   | .   | K34
+T 75  | .   | .   | .   | .   | .   | .  
+T == aim down vs guard up
+T D\a | 1      | 4      | 8      | 12     | 16     | 20    
+T 30  | K4     | K12    | K15    | X17    | T16/16 | T16/16
+T 45  | .      | K16    | K18    | K21    | K23    | X25   
+T 60  | .      | .      | K23    | K24    | K26    | K29   
+T 75  | .      | K48    | K43    | .      | K31    | K32   
+T == aim down vs guard mid
+T D\a | 1   | 4   | 8   | 12  | 16  | 20 
+T 30  | b   | K12 | K15 | X14 | X14 | X14
+T 45  | .   | b   | b   | b   | K23 | X23
+T 60  | .   | .   | b   | b   | b   | b  
+T 75  | .   | .   | .   | .   | b   | b  
+T == aim down vs guard down
+T D\a | 1   | 4   | 8   | 12  | 16  | 20 
+T 30  | K4  | b   | b   | X16 | b   | b  
+T 45  | .   | b   | b   | b   | b   | X25
+T 60  | .   | b   | b   | b   | b   | b  
+T 75  | .   | .   | .   | b   | b   | b  
+## B XG-SWD-2 parry: p1 stabs mid at t10 from gap G; p0 starts in up and switches to mid at t10+k (k=-10..10)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == parry gap 24
+T switch\k | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10 
+T toMid    | b   | b   | b   | b   | b   | u1  | u1  | u1  | u1  | u1  | u1 
+T toDown   | X12 | X12 | X12 | X12 | u1  | u1  | u1  | u1  | u1  | u1  | u1 
+T == parry gap 30
+T switch\k | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10 
+T toMid    | b   | b   | b   | b   | b   | b   | X13 | X13 | X13 | X13 | X13
+T toDown   | X13 | X13 | X13 | X13 | b   | b   | b   | X13 | X13 | X13 | X13
+T == parry gap 40
+T switch\k | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8   | 10 
+T toMid    | b   | b   | b   | b   | b   | b   | b   | X16 | X16 | X16 | X16
+T toDown   | X16 | X16 | X16 | X16 | X16 | b   | b   | b   | X16 | X16 | X16
+## C XG-SWD-6 attack around landing: p0 jumps (in place / right held), presses attack at tick L relative to landing (-6..+2)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# hold '' (landing at jump tick ~?): -6:1J,30W,36T,59S  -5:1J,31W,37T,60S  -4:1J,32W,38T  -3:1J,33W,39T  -2:1J,34W,40T  -1:1J,35W,41T  0:1J,36T,59S  1:1J,36S,37T,60S  2:1J,36S,38T
+# hold 'right' (landing at jump tick ~?): -6:1J,30W,36T,59S,60R  -5:1J,31W,37T,60S  -4:1J,32W,38T  -3:1J,33W,39T  -2:1J,34W,40T  -1:1J,35W,41T  0:1J,36T,59S,60R  1:1J,36R,37W,43T  2:1J,36R,38W,44T
+## DONE

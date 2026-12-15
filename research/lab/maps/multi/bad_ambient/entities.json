@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "capacity": 8,
+ "types": [
+  {
+   "key": "trainer:door",
+   "regions": [
+    {
+     "id": 1,
+     "name": "block",
+     "role": "solid",
+     "layer": 1,
+     "mask": 1,
+     "x": -8,
+     "y": -32,
+     "width": 16,
+     "height": 64
+    }
+   ],
+   "visual": {
+    "sheet": "tiles.png",
+    "sprite": 5,
+    "scale_y": 4
+   }
+  }
+ ],
+ "placements": [
+  {
+   "name": "door_a",
+   "type": "trainer:door",
+   "room": "big",
+   "instance": "big",
+   "x": 424,
+   "y": 240
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": "eggnogg-map/v1",
+  "id": "xg_flat5",
+  "name": "XG flat 5 rooms",
+  "author": "bambonks32-cpu",
+  "description": "Research only: Flat floor, nothing else.",
+  "sort_order": 0,
+  "rules": {
+    "mode": "swords",
+    "round_end_rooms": "inner_only",
+    "score_target": null,
+    "armed_respawn_limit": 4
+  },
+  "layout": {
+    "kind": "mirrored_source_rooms",
+    "room_format": "vanilla_33x12",
+    "order": [
+      "center",
+      "mid",
+      "outer"
+    ]
+  },
+  "defaults": {
+    "room": {
+      "ambient": "none"
+    }
+  },
+  "rooms": {
+    "center": {},
+    "outer": {},
+    "mid": {}
+  }
+}

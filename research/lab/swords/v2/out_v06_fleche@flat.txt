@@ -1,0 +1,62 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A fleche reach vs idle unarmed / mid guard / up / down: press when gap <= G (running ~2.0), tap; cell outcome
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == fleche vs unarmed
+T hold\G | 30   | 34   | 38   | 42   | 46   | 50   | 54   | 58   | 62   | 66   | 70   | 74   | 78  
+T 1      | K100 | K99  | K98  | K96  | K95  | K94  | K93  | K92  | K92  | K92  | K93  | .    | .   
+T 7      | K101 | K99  | K98  | K97  | K96  | K95  | K94  | K93  | K93  | K93  | K94  | .    | K102
+T 10     | K104 | K102 | K101 | K100 | K99  | K98  | K97  | K96  | K95  | K95  | K99  | .    | K105
+T 14     | K108 | K106 | K104 | K103 | K102 | K101 | K100 | K100 | K99  | K99  | .    | .    | K109
+T == fleche vs none
+T hold\G | 30   | 34   | 38   | 42   | 46   | 50   | 54   | 58   | 62   | 66   | 70   | 74   | 78  
+T 1      | X99  | b    | b    | b    | b    | b    | b    | b    | b    | b    | b    | b    | b   
+T 7      | X99  | b    | b    | b    | b    | b    | b    | b    | b    | b    | b    | b    | b   
+T 10     | X99  | X101 | b    | b    | b    | b    | b    | b    | b    | b    | b    | b    | .   
+T 14     | X99  | X101 | b    | b    | b    | b    | b    | b    | b    | b    | b    | b    | .   
+T == fleche vs up
+T hold\G | 30       | 34       | 38       | 42       | 46       | 50       | 54       | 58       | 62       | 66       | 70       | 74       | 78      
+T 1      | K100     | K98      | K97      | K147     | K146     | K134     | b        | K142     | K141     | K91      | K91      | K92      | .       
+T 7      | K101     | K99      | K98      | K149     | K147     | K137     | K134     | b        | K143     | K92      | K92      | K93      | .       
+T 10     | X102     | K102     | K100     | K99      | K152     | K151     | K150     | K149     | K146     | K145     | K95      | .        | .       
+T 14     | X102     | T106/106 | K104     | K103     | K155     | b        | K145     | K152     | K152     | K149     | K99      | .        | .       
+T == fleche vs down
+T hold\G | 30       | 34       | 38       | 42       | 46       | 50       | 54       | 58       | 62       | 66       | 70       | 74       | 78      
+T 1      | K100     | K98      | K97      | K96      | K95      | K94      | K93      | K92      | K91      | K91      | K91      | K92      | .       
+T 7      | K101     | K99      | K98      | K97      | K96      | K95      | K94      | K93      | K92      | K92      | K92      | K93      | .       
+T 10     | X102     | K102     | K100     | K99      | K98      | K97      | K96      | K95      | K95      | K94      | K95      | .        | .       
+T 14     | X102     | T106/106 | K104     | K103     | K102     | K101     | K100     | K99      | K98      | K98      | K99      | .        | .       
+## A2 fleche with guard held during run: up / down (attacker), target mid guard, press at G
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == attacker holds up
+T   | 30  | 35  | 40  | 45  | 50  | 55  | 60  | 65  | 70  | 75  | 80 
+T 1 | X99 | b   | b   | b   | b   | b   | b   | b   | b   | b   | .  
+T == attacker holds down
+T   | 30  | 35  | 40  | 45  | 50  | 55  | 60  | 65  | 70  | 75  | 80 
+T 1 | X99 | b   | b   | b   | b   | b   | b   | b   | b   | b   | .  
+## A3 when does the running player stop? run toward a facing armed idle opponent, holding right only: state seq & gap
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# run in: p0 seq 1J,7R,98S p1 1J,7S final gap 11.4 d1=nil
+## B fleche vs standing stab: p1 stabs when gap <= S (p1 idle, mid), p0 fleche-taps at G
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == fleche(rows G) vs counter-stab (cols S)
+T G\S | 30  | 38  | 46  | 54  | 62  | 70 
+T 40  | b   | X92 | X90 | X88 | X86 | b  
+T 46  | b   | b   | X90 | X88 | X87 | b  
+T 52  | b   | b   | b   | X88 | b   | b  
+T 58  | b   | b   | b   | b   | b   | b  
+T 64  | b   | b   | b   | b   | b   | b  
+T 70  | b   | b   | b   | b   | b   | b  
+## C running stab vs plain run-in: does the attacker die running into a standing stab? p1 taps attack when gap <= S
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# 30=b 34=b 38=b 42=b 46=b 50=b 54=b 58=b 62=b 66=b 70=b
+## D fleche trace from G=60 vs idle unarmed (positions)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# seq 1J,2R,78W,84T,113S,114R d1 92
+## E fleche air: jump then attack in air (armed) far from opponent: state seq, travel
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# jump, attack 1 ticks later: 1J,2W,8T,31J,37R thrown=0 dx=99.8
+# jump, attack 3 ticks later: 1J,4W,10T,33J,37R thrown=0 dx=100.3
+# jump, attack 8 ticks later: 1J,9W,15T,38S,39R thrown=0 dx=99.9
+# jump, attack 15 ticks later: 1J,16W,22T,45S,46R thrown=0 dx=97.5
+# jump, attack 25 ticks later: 1J,26W,32T,55S,56R thrown=0 dx=88.8
+## DONE

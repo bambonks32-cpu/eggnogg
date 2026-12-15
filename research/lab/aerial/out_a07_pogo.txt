@@ -1,0 +1,119 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# pogo p0 unarmed on p1 una dx=0: 23 bounces in 600 ticks (first 17, period 25), p1 in squash 345/600, end p0 J x=800.00 y=124.90 p1 x=800.00 hp=100
+# pogo p0 unarmed on p1 una dx=4: 1 bounces in 600 ticks (first 18, period -), p1 in squash 15/600, end p0 S x=812.25 y=143.85 p1 x=791.65 hp=100
+# pogo p0 unarmed on p1 una dx=-4: 1 bounces in 600 ticks (first 18, period -), p1 in squash 15/600, end p0 S x=787.75 y=143.85 p1 x=808.35 hp=100
+# pogo p0 unarmed on p1 una dx=8: 0 bounces in 600 ticks (first nil, period -), p1 in squash 0/600, end p0 S x=814.21 y=143.85 p1 x=793.84 hp=100
+# pogo p0 unarmed on p1 mid dx=0: 23 bounces in 600 ticks (first 17, period 25), p1 in squash 345/600, end p0 J x=800.00 y=124.90 p1 x=800.00 hp=100
+# pogo p0 unarmed on p1 mid dx=4: 1 bounces in 600 ticks (first 18, period -), p1 in squash 15/600, end p0 S x=812.25 y=143.85 p1 x=791.65 hp=100
+# pogo p0 unarmed on p1 mid dx=-4: 1 bounces in 600 ticks (first 18, period -), p1 in squash 15/600, end p0 S x=787.75 y=143.85 p1 x=808.35 hp=100
+# pogo p0 unarmed on p1 mid dx=8: 0 bounces in 600 ticks (first nil, period -), p1 in squash 0/600, end p0 S x=814.21 y=143.85 p1 x=793.84 hp=100
+# pogo p0 armed on p1 una dx=0: 23 bounces in 600 ticks (first 17, period 25), p1 in squash 345/600, end p0 J x=800.00 y=124.90 p1 x=800.00 hp=100
+# pogo p0 armed on p1 una dx=4: 1 bounces in 600 ticks (first 18, period -), p1 in squash 15/600, end p0 S x=812.25 y=143.85 p1 x=791.65 hp=100
+# pogo p0 armed on p1 una dx=-4: 1 bounces in 600 ticks (first 18, period -), p1 in squash 15/600, end p0 S x=787.75 y=143.85 p1 x=808.35 hp=100
+# pogo p0 armed on p1 una dx=8: 0 bounces in 600 ticks (first nil, period -), p1 in squash 0/600, end p0 S x=814.21 y=143.85 p1 x=793.84 hp=100
+# pogo p0 armed on p1 mid dx=0: 23 bounces in 600 ticks (first 17, period 25), p1 in squash 345/600, end p0 J x=800.00 y=124.90 p1 x=800.00 hp=100
+# pogo p0 armed on p1 mid dx=4: 1 bounces in 600 ticks (first 18, period -), p1 in squash 15/600, end p0 S x=812.25 y=143.85 p1 x=791.65 hp=100
+# pogo p0 armed on p1 mid dx=-4: 1 bounces in 600 ticks (first 18, period -), p1 in squash 15/600, end p0 S x=787.75 y=143.85 p1 x=808.35 hp=100
+# pogo p0 armed on p1 mid dx=8: 0 bounces in 600 ticks (first nil, period -), p1 in squash 0/600, end p0 S x=814.21 y=143.85 p1 x=793.84 hp=100
+#   bounce ticks: 17,37,51
+# escape jump buffered              p0 unarmed p1 una: bounces 3, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (800.0,143.9) hp0 100 hp1 100
+# escape hold left                  p0 unarmed p1 una: bounces 2, squash 30/300, outcome S, end p0 S (802.3,143.9) p1 S (624.1,143.9) hp0 100 hp1 100
+# escape hold right (under p0)      p0 unarmed p1 una: bounces 2, squash 30/300, outcome S, end p0 S (797.7,143.9) p1 S (959.9,143.9) hp0 100 hp1 100
+# escape attack buffered            p0 unarmed p1 una: bounces 1, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (786.1,143.9) hp0 100 hp1 100
+# escape duck: down + jump buffered p0 unarmed p1 una: bounces 12, squash 166/300, outcome S, end p0 J (800.0,131.9) p1 D (800.0,143.9) hp0 100 hp1 100
+# escape jump on exit +3            p0 unarmed p1 una: bounces 2, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (800.0,143.9) hp0 100 hp1 100
+# escape jump buffered              p0 unarmed p1 mid: bounces 3, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (800.0,143.9) hp0 100 hp1 100
+# escape hold left                  p0 unarmed p1 mid: bounces 2, squash 30/300, outcome S, end p0 S (802.3,143.9) p1 S (624.1,143.9) hp0 100 hp1 100
+# escape hold right (under p0)      p0 unarmed p1 mid: bounces 2, squash 30/300, outcome S, end p0 S (797.7,143.9) p1 S (960.0,143.9) hp0 100 hp1 100
+# escape attack buffered            p0 unarmed p1 mid: bounces 1, squash 15/300, outcome S, end p0 S (805.8,143.9) p1 S (793.5,143.9) hp0 100 hp1 100
+# escape duck: down + jump buffered p0 unarmed p1 mid: bounces 12, squash 166/300, outcome S, end p0 J (800.0,131.9) p1 D (800.0,143.9) hp0 100 hp1 100
+# escape jump on exit +3            p0 unarmed p1 mid: bounces 2, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (800.0,143.9) hp0 100 hp1 100
+#   bounce ticks: 17,37,51
+# escape jump buffered              p0 armed p1 una: bounces 3, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (800.0,143.9) hp0 100 hp1 100
+# escape hold left                  p0 armed p1 una: bounces 2, squash 30/300, outcome S, end p0 S (802.3,143.9) p1 S (624.1,143.9) hp0 100 hp1 100
+# escape hold right (under p0)      p0 armed p1 una: bounces 2, squash 30/300, outcome S, end p0 S (797.7,143.9) p1 S (959.9,143.9) hp0 100 hp1 100
+# escape attack buffered            p0 armed p1 una: bounces 1, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (786.1,143.9) hp0 100 hp1 100
+# escape duck: down + jump buffered p0 armed p1 una: bounces 12, squash 166/300, outcome S, end p0 J (800.0,131.9) p1 D (800.0,143.9) hp0 100 hp1 100
+# escape jump on exit +3            p0 armed p1 una: bounces 2, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (800.0,143.9) hp0 100 hp1 100
+# escape jump buffered              p0 armed p1 mid: bounces 3, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (800.0,143.9) hp0 100 hp1 100
+# escape hold left                  p0 armed p1 mid: bounces 2, squash 30/300, outcome S, end p0 S (802.3,143.9) p1 S (624.1,143.9) hp0 100 hp1 100
+# escape hold right (under p0)      p0 armed p1 mid: bounces 2, squash 30/300, outcome S, end p0 S (797.7,143.9) p1 S (960.0,143.9) hp0 100 hp1 100
+# escape attack buffered            p0 armed p1 mid: bounces 1, squash 15/300, outcome S, end p0 S (805.8,143.9) p1 S (793.5,143.9) hp0 100 hp1 100
+# escape duck: down + jump buffered p0 armed p1 mid: bounces 12, squash 166/300, outcome S, end p0 J (800.0,131.9) p1 D (800.0,143.9) hp0 100 hp1 100
+# escape jump on exit +3            p0 armed p1 mid: bounces 2, squash 15/300, outcome S, end p0 S (800.0,143.9) p1 S (800.0,143.9) hp0 100 hp1 100
+# steer pogo tol 0 start dx 4: 23 bounces / 600, squash 345/600, end dx -1.51 p0 J
+# steer pogo tol 0 start dx 6: 23 bounces / 600, squash 345/600, end dx -1.42 p0 J
+# steer pogo tol 0 start dx 8: 23 bounces / 600, squash 345/600, end dx -2.52 p0 J
+# steer pogo tol 1 start dx 4: 23 bounces / 600, squash 345/600, end dx -0.05 p0 J
+# steer pogo tol 1 start dx 6: 23 bounces / 600, squash 345/600, end dx -1.63 p0 J
+# steer pogo tol 1 start dx 8: 23 bounces / 600, squash 345/600, end dx -1.84 p0 J
+# steer pogo tol 2 start dx 4: 23 bounces / 600, squash 345/600, end dx -1.76 p0 J
+# steer pogo tol 2 start dx 6: 23 bounces / 600, squash 345/600, end dx 1.78 p0 J
+# steer pogo tol 2 start dx 8: 23 bounces / 600, squash 345/600, end dx 1.32 p0 J
+# steer pogo tol 4 start dx 4: 23 bounces / 600, squash 345/600, end dx -1.19 p0 J
+# steer pogo tol 4 start dx 6: 23 bounces / 600, squash 345/600, end dx 0.72 p0 J
+# steer pogo tol 4 start dx 8: 23 bounces / 600, squash 345/600, end dx 1.39 p0 J
+T == armed pogo, air fleche s ticks after first bounce, victim una; rows start dx
+T dx | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26
+T -8 | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T -6 | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T -4 | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 0  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 4  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 6  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 8  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == armed pogo, air fleche s ticks after first bounce, victim mid; rows start dx
+T dx | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26
+T -8 | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b 
+T -6 | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | K  | K  | K  | K  | K  | K  | K  | K  | K  | S  | S  | S  | S  | S 
+T -4 | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | K  | K  | K  | K  | K  | K  | K  | K  | K  | S  | S  | S  | S  | S 
+T 0  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 4  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 6  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 8  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == armed pogo, air fleche s ticks after first bounce, victim hi; rows start dx
+T dx | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26
+T -8 | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b 
+T -6 | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | K  | K  | K  | K 
+T -4 | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | K  | K  | K  | K 
+T 0  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 4  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 6  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 8  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == attack s ticks after bounce, p0 armed (air fleche) holding ''; rows victim
+T victim | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30
+T una    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T mid    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T hi     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T lo     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T == attack s ticks after bounce, p0 armed (air fleche) holding 'right'; rows victim
+T victim | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30
+T una    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T mid    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T hi     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T lo     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T == attack s ticks after bounce, p0 armed (air fleche) holding 'left'; rows victim
+T victim | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30
+T una    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T mid    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T hi     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T lo     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T == attack s ticks after bounce, p0 unarmed (kick) holding ''; rows victim
+T victim | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30
+T una    | S  | S  | S  | S  | S  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | S  | S  | S  | S  | S 
+T mid    | S  | S  | S  | S  | S  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | S  | S  | S  | S  | S 
+T hi     | S  | S  | S  | S  | S  | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | Sd | S  | S  | S  | S  | S 
+T lo     | S  | S  | S  | S  | S  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | S  | S  | S  | S  | S 
+T == attack s ticks after bounce, p0 unarmed (kick) holding 'right'; rows victim
+T victim | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30
+T una    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T mid    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T hi     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T lo     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T == attack s ticks after bounce, p0 unarmed (kick) holding 'left'; rows victim
+T victim | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30
+T una    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T mid    | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T hi     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T lo     | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+## DONE

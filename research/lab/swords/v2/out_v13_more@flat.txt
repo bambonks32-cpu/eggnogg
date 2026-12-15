@@ -1,0 +1,40 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A round start: hold right+G from t1, tap attack at a; p1 passive mid / copies guard (delay 3) / holds up
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# attacker up vs passive: 1=X56 2=. 3=. 4=. 5=. 6=. 7=K27 8=K25 9=K25 10=K25 11=K25 12=K26 13=K26 14=K26
+# attacker up vs copy3: 1=. 2=. 3=. 4=. 5=. 6=b 7=b 8=b 9=b 10=b 11=b 12=b 13=b 14=b
+# attacker up vs up: 1=. 2=. 3=. 4=. 5=. 6=b 7=b 8=b 9=b 10=b 11=b 12=b 13=b 14=b
+# attacker up vs stab50: 1=X61 2=X19 3=T20/20 4=T20/20 5=T21/21 6=T21/21 7=K21 8=T22/22 9=T22/22 10=K22 11=T22/22 12=T23/23 13=X22 14=T23/23
+# attacker down vs passive: 1=X56 2=. 3=. 4=. 5=. 6=. 7=K27 8=K25 9=K25 10=X74 11=X76 12=X75 13=X77 14=X79
+# attacker down vs copy3: 1=. 2=. 3=. 4=. 5=. 6=b 7=b 8=b 9=b 10=b 11=b 12=b 13=b 14=b
+# attacker down vs up: 1=T57/57 2=T40/40 3=T38/38 4=K37 5=. 6=. 7=K27 8=K25 9=K25 10=K25 11=K25 12=K26 13=K26 14=K26
+# attacker down vs stab50: 1=X61 2=X19 3=T20/20 4=T20/20 5=X71 6=X73 7=X76 8=X74 9=X75 10=X79 11=X79 12=X78 13=b 14=b
+## B fresh-press disarm window vs gap: p0 holds up from t1, attack at a; cell D=disarm U=stun-only b=block
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == disarm window
+T gap\a | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12
+T 8     | .  | D  | D  | D  | D  | D  | D  | D  | U  | U  | U  | U 
+T 12    | .  | D  | D  | D  | D  | D  | D  | D  | U  | U  | U  | U 
+T 16    | .  | D  | D  | D  | D  | D  | D  | D  | U  | U  | U  | U 
+T 20    | .  | D  | D  | D  | D  | D  | D  | D  | U  | U  | U  | U 
+T 24    | .  | D  | D  | D  | D  | D  | D  | D  | U  | U  | U  | U 
+T 28    | .  | .  | .  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+## B2 disarm window with p1 as presser (p1 on the right)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == disarm window p1
+T gap\a | 1  | 2  | 3  | 4  | 5  | 6  | 7  | 8  | 9  | 10 | 11 | 12
+T 14    | .  | D  | D  | D  | D  | D  | D  | D  | U  | U  | U  | U 
+T 20    | .  | D  | D  | D  | D  | D  | D  | D  | U  | U  | U  | U 
+T 26    | .  | D  | D  | D  | D  | D  | D  | D  | U  | U  | U  | U 
+## C fleche guard: forced run from gap 80, hold G for the whole run, tap at t2; vs mid guard; vs up; vs down
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# fleche with up: vs up=.  vs mid=X50  vs down=T52/52
+# fleche with mid: vs up=K50  vs mid=.  vs down=K50
+# fleche with down: vs up=T52/52  vs mid=X50  vs down=.
+## D disarmed sword landing over 60 seeds (press disarm gap 20 at t3): final sword x,y after 120 ticks; victim x
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# sword x minus attacker x: 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26 26
+## E unarmed victim of disarm: does the victim reach his own sword first? victim runs toward the sword after stun
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# victim re-armed at 1 (attacker idle), outcome K53d1
+## DONE

@@ -1,0 +1,919 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# M U_idle | baseline: s21-54
+# T U_idle tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_idle 1   k1   k1   k1   k1   j1   j1   k1   g1   g1   r1   r1   j1   j1   j1   d1   k1   k1   k1   k1   r1   g1   .    
+# T U_idle 2   k2   k2   k2   k2   j2   j2   k2   g2   g2   r2   r2   j2   j2   j2   d2   k2   k2   k2   k2   r2   g2   .    
+# T U_idle 3   k3   k3   k3   k3   j3   j3   k3   g3   g3   r3   r3   j3   j3   j3   d3   k3   k3   k3   k3   r3   g3   .    
+# T U_idle 4   k4   k4   k4   k4   j4   j4   k4   g4   g4   r4   r4   j4   j4   j4   d4   k4   k4   k4   k4   r4   g4   .    
+# T U_idle 5   k5   k5   k5   k5   j5   j5   k5   g5   g5   r5   r5   j5   j5   j5   d5   k5   k5   k5   k5   r5   g5   .    
+# T U_idle 6   k6   k6   k6   k6   j6   j6   k6   g6   g6   r6   r6   j6   j6   j6   d6   k6   k6   k6   k6   r6   g6   .    
+# T U_idle 7   k7   k7   k7   k7   j7   j7   k7   g7   g7   r7   r7   j7   j7   j7   d7   k7   k7   k7   k7   r7   g7   .    
+# T U_idle 8   k8   k8   k8   k8   j8   j8   k8   g8   g8   r8   r8   j8   j8   j8   d8   k8   k8   k8   k8   r8   g8   .    
+# T U_idle 9   k9   k9   k9   k9   j9   j9   k9   g9   g9   r9   r9   j9   j9   j9   d9   k9   k9   k9   k9   r9   g9   .    
+# T U_idle 10  k10  k10  k10  k10  j10  j10  k10  g10  g10  r10  r10  j10  j10  j10  d10  k10  k10  k10  k10  r10  g10  .    
+# T U_idle 11  k11  k11  k11  k11  j11  j11  k11  g11  g11  r11  r11  j11  j11  j11  d11  k11  k11  k11  k11  r11  g11  .    
+# T U_idle 12  k12  k12  k12  k12  j12  j12  k12  g12  g12  r12  r12  j12  j12  j12  d12  k12  k12  k12  k12  r12  g12  .    
+# K U_idle a1: 1-12:k+0[k>s]
+# K U_idle a3: 1-12:k+0[k>s]
+# K U_idle a8: 1-12:k+0[k>s]
+# K U_idle a20: 1-12:k+0[k>s]
+# K U_idle j1: 1-12:j+0[j>s]
+# K U_idle j10: 1-12:j+0[j>s]
+# K U_idle ja: 1-12:k+0[k>s]
+# K U_idle u: 1-12:g+0
+# K U_idle d: 1-12:g+0
+# K U_idle f: 1-12:r+0
+# K U_idle b: 1-12:r+0[r>s]
+# K U_idle fj: 1-12:j+0[j>r]
+# K U_idle bj: 1-12:j+0[j>r]
+# K U_idle uj: 1-12:j+0[j>s]
+# K U_idle dj: 1-12:d+0
+# K U_idle fa: 1-12:k+0[k>s>r]
+# K U_idle ba: 1-12:k+0[k>s>r]
+# K U_idle ua: 1-12:k+0[k>s]
+# K U_idle da: 1-12:k+0[k>s]
+# K U_idle lr: 1-12:r+0
+# K U_idle ud: 1-12:g+0
+# K U_idle rel: 1-12:.
+# M U_run_start | baseline: r1-72
+# T U_run_start tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_run_start 1   k1   k1   k1   k1   j1   j1   k1   s1   s1   .    s39  j1   j1   j1   d1   k1   k1   k1   k1   .    s1   s1   
+# T U_run_start 2   k2   k2   k2   k2   j2   j2   j2   s2   s2   .    s41  j2   j2   j2   s2   k2   k2   k2   k2   .    s2   s2   
+# T U_run_start 3   k3   k3   k3   k3   j3   j3   j3   s3   s3   .    v3   j3   j3   j3   s3   k3   k3   k3   k3   .    s3   s3   
+# T U_run_start 4   k4   k4   k4   k4   j4   j4   j4   s4   s4   .    v4   j4   j4   j4   s4   k4   k4   k4   k4   .    s4   s4   
+# T U_run_start 5   k5   k5   k5   k5   j5   j5   j5   s5   s5   .    v5   j5   j5   j5   s5   k5   k5   k5   k5   .    s5   s5   
+# T U_run_start 6   k6   k6   k6   k6   j6   j6   j6   s6   s6   .    v6   j6   j6   j6   d6   k6   k6   k6   k6   .    s6   s6   
+# T U_run_start 7   k7   k7   k7   k7   j7   j7   j7   s7   s7   .    v7   j7   j7   j7   d7   k7   k7   k7   k7   .    s7   s7   
+# T U_run_start 8   k8   k8   k8   k8   j8   j8   j8   s8   s8   .    v8   j8   j8   j8   d8   k8   k8   k8   k8   .    s8   s8   
+# T U_run_start 9   k9   k9   k9   k9   j9   j9   j9   s9   s9   .    v9   j9   j9   j9   d9   k9   k9   k9   k9   .    s9   s9   
+# T U_run_start 10  k10  k10  k10  k10  j10  j10  j10  s10  s10  .    v10  j10  j10  j10  d10  k10  k10  k10  k10  .    s10  s10  
+# T U_run_start 11  k11  k11  k11  k11  j11  j11  j11  s11  s11  .    v11  j11  j11  j11  d11  k11  k11  k11  k11  .    s11  s11  
+# T U_run_start 12  k12  k12  k12  k12  j12  j12  j12  s12  s12  .    v12  j12  j12  j12  d12  k12  k12  k12  k12  .    s12  s12  
+# T U_run_start 13  k13  k13  k13  k13  j13  j13  j13  s13  s13  .    v13  j13  j13  j13  d13  k13  k13  k13  k13  .    s13  s13  
+# T U_run_start 14  k14  k14  k14  k14  j14  j14  j14  s14  s14  .    v14  j14  j14  j14  d14  k14  k14  k14  k14  .    s14  s14  
+# T U_run_start 15  k15  k15  k15  k15  j15  j15  j15  s15  s15  .    v15  j15  j15  j15  d15  k15  k15  k15  k15  .    s15  s15  
+# T U_run_start 16  k16  k16  k16  k16  j16  j16  j16  s16  s16  .    v16  j16  j16  j16  d16  k16  k16  k16  k16  .    s16  s16  
+# T U_run_start 17  k17  k17  k17  k17  j17  j17  j17  s17  s17  .    v17  j17  j17  j17  d17  k17  k17  k17  k17  .    s17  s17  
+# T U_run_start 18  k18  k18  k18  k18  j18  j18  j18  s18  s18  .    v18  j18  j18  j18  d18  k18  k18  k18  k18  .    s18  s18  
+# T U_run_start 19  k19  k19  k19  k19  j19  j19  j19  s19  s19  .    v19  j19  j19  j19  d19  k19  k19  k19  k19  .    s19  s19  
+# T U_run_start 20  k20  k20  k20  k20  j20  j20  j20  s20  s20  .    v20  j20  j20  j20  d20  k20  k20  k20  k20  .    s20  s20  
+# T U_run_start 21  k21  k21  k21  k21  j21  j21  j21  s21  s21  .    v21  j21  j21  j21  d21  k21  k21  k21  k21  .    s21  s21  
+# T U_run_start 22  k22  k22  k22  k22  j22  j22  j22  s22  s22  .    v22  j22  j22  j22  d22  k22  k22  k22  k22  .    s22  s22  
+# T U_run_start 23  k23  k23  k23  k23  j23  j23  j23  s23  s23  .    v23  j23  j23  j23  d23  k23  k23  k23  k23  .    s23  s23  
+# T U_run_start 24  k24  k24  k24  k24  j24  j24  j24  s24  s24  .    v24  j24  j24  j24  d24  k24  k24  k24  k24  .    s24  s24  
+# T U_run_start 25  k25  k25  k25  k25  j25  j25  j25  s25  s25  .    v25  j25  j25  j25  d25  k25  k25  k25  k25  .    s25  s25  
+# T U_run_start 26  k26  k26  k26  k26  j26  j26  j26  s26  s26  .    v26  j26  j26  j26  d26  k26  k26  k26  k26  .    s26  s26  
+# T U_run_start 27  k27  k27  k27  k27  j27  j27  j27  s27  s27  .    v27  j27  j27  j27  d27  k27  k27  k27  k27  .    s27  s27  
+# T U_run_start 28  k28  k28  k28  k28  j28  j28  j28  s28  s28  .    v28  j28  j28  j28  d28  k28  k28  k28  k28  .    s28  s28  
+# T U_run_start 29  k29  k29  k29  k29  j29  j29  j29  s29  s29  .    v29  j29  j29  j29  d29  k29  k29  k29  k29  .    s29  s29  
+# T U_run_start 30  k30  k30  k30  k30  j30  j30  j30  s30  s30  .    v30  j30  j30  j30  d30  k30  k30  k30  k30  .    s30  s30  
+# K U_run_start a1: 1-30:k+0[k>s>r]
+# K U_run_start a3: 1-30:k+0[k>s>r]
+# K U_run_start a8: 1-30:k+0[k>s>r]
+# K U_run_start a20: 1-30:k+0[k>s>r]
+# K U_run_start j1: 1-30:j+0[j>r]
+# K U_run_start j10: 1-30:j+0[j>r]
+# K U_run_start ja: 1-1:k@1[k>s>r] 2-30:j+0[j>k>s>r]
+# K U_run_start u: 1-30:s+0
+# K U_run_start d: 1-30:s+0
+# K U_run_start f: 1-30:.
+# K U_run_start b: 1-1:s@39 2-2:s@41 3-30:v+0
+# K U_run_start fj: 1-30:j+0[j>r]
+# K U_run_start bj: 1-30:j+0[j>r]
+# K U_run_start uj: 1-30:j+0[j>s]
+# K U_run_start dj: 1-1:d@1 2-5:s+0[s>d] 6-30:d+0
+# K U_run_start fa: 1-30:k+0[k>s>r]
+# K U_run_start ba: 1-30:k+0[k>s>r]
+# K U_run_start ua: 1-30:k+0[k>s]
+# K U_run_start da: 1-30:k+0[k>s]
+# K U_run_start lr: 1-30:.
+# K U_run_start ud: 1-30:s+0
+# K U_run_start rel: 1-30:s+0
+# M U_run_turn | baseline: r1-67
+# T U_run_turn tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_run_turn 1   k1   k1   k1   k1   j1   j1   j1   s1   s1   v1   .    j1   j1   j1   d1   k1   k1   k1   k1   v1   s1   s1   
+# T U_run_turn 2   k2   k2   k2   k2   j2   j2   j2   s2   s2   v2   .    j2   j2   j2   d2   k2   k2   k2   k2   v2   s2   s2   
+# T U_run_turn 3   k3   k3   k3   k3   j3   j3   j3   s3   s3   v3   .    j3   j3   j3   d3   k3   k3   k3   k3   v3   s3   s3   
+# T U_run_turn 4   k4   k4   k4   k4   j4   j4   j4   s4   s4   v4   .    j4   j4   j4   d4   k4   k4   k4   k4   v4   s4   s4   
+# T U_run_turn 5   k5   k5   k5   k5   j5   j5   j5   s5   s5   v5   .    j5   j5   j5   d5   k5   k5   k5   k5   v5   s5   s5   
+# T U_run_turn 6   k6   k6   k6   k6   j6   j6   j6   s6   s6   v6   .    j6   j6   j6   d6   k6   k6   k6   k6   v6   s6   s6   
+# T U_run_turn 7   k7   k7   k7   k7   j7   j7   j7   s7   s7   v7   .    j7   j7   j7   d7   k7   k7   k7   k7   v7   s7   s7   
+# T U_run_turn 8   k8   k8   k8   k8   j8   j8   j8   s8   s8   v8   .    j8   j8   j8   d8   k8   k8   k8   k8   v8   s8   s8   
+# T U_run_turn 9   k9   k9   k9   k9   j9   j9   j9   s9   s9   v9   .    j9   j9   j9   d9   k9   k9   k9   k9   v9   s9   s9   
+# T U_run_turn 10  k10  k10  k10  k10  j10  j10  j10  s10  s10  v10  .    j10  j10  j10  d10  k10  k10  k10  k10  v10  s10  s10  
+# T U_run_turn 11  k11  k11  k11  k11  j11  j11  j11  s11  s11  v11  .    j11  j11  j11  d11  k11  k11  k11  k11  v11  s11  s11  
+# T U_run_turn 12  k12  k12  k12  k12  j12  j12  j12  s12  s12  v12  .    j12  j12  j12  d12  k12  k12  k12  k12  v12  s12  s12  
+# T U_run_turn 13  k13  k13  k13  k13  j13  j13  j13  s13  s13  v13  .    j13  j13  j13  d13  k13  k13  k13  k13  v13  s13  s13  
+# T U_run_turn 14  k14  k14  k14  k14  j14  j14  j14  s14  s14  v14  .    j14  j14  j14  d14  k14  k14  k14  k14  v14  s14  s14  
+# T U_run_turn 15  k15  k15  k15  k15  j15  j15  j15  s15  s15  v15  .    j15  j15  j15  d15  k15  k15  k15  k15  v15  s15  s15  
+# T U_run_turn 16  k16  k16  k16  k16  j16  j16  j16  s16  s16  v16  .    j16  j16  j16  d16  k16  k16  k16  k16  v16  s16  s16  
+# T U_run_turn 17  k17  k17  k17  k17  j17  j17  j17  s17  s17  v17  .    j17  j17  j17  d17  k17  k17  k17  k17  v17  s17  s17  
+# T U_run_turn 18  k18  k18  k18  k18  j18  j18  j18  s18  s18  v18  .    j18  j18  j18  d18  k18  k18  k18  k18  v18  s18  s18  
+# T U_run_turn 19  k19  k19  k19  k19  j19  j19  j19  s19  s19  v19  .    j19  j19  j19  d19  k19  k19  k19  k19  v19  s19  s19  
+# T U_run_turn 20  k20  k20  k20  k20  j20  j20  j20  s20  s20  v20  .    j20  j20  j20  d20  k20  k20  k20  k20  v20  s20  s20  
+# T U_run_turn 21  k21  k21  k21  k21  j21  j21  j21  s21  s21  v21  .    j21  j21  j21  d21  k21  k21  k21  k21  v21  s21  s21  
+# T U_run_turn 22  k22  k22  k22  k22  j22  j22  j22  s22  s22  v22  .    j22  j22  j22  d22  k22  k22  k22  k22  v22  s22  s22  
+# T U_run_turn 23  k23  k23  k23  k23  j23  j23  j23  s23  s23  v23  .    j23  j23  j23  d23  k23  k23  k23  k23  v23  s23  s23  
+# T U_run_turn 24  k24  k24  k24  k24  j24  j24  j24  s24  s24  v24  .    j24  j24  j24  d24  k24  k24  k24  k24  v24  s24  s24  
+# T U_run_turn 25  k25  k25  k25  k25  j25  j25  j25  s25  s25  v25  .    j25  j25  j25  d25  k25  k25  k25  k25  v25  s25  s25  
+# K U_run_turn a1: 1-25:k+0[k>s>r]
+# K U_run_turn a3: 1-25:k+0[k>s>r]
+# K U_run_turn a8: 1-25:k+0[k>s>r]
+# K U_run_turn a20: 1-25:k+0[k>s>r]
+# K U_run_turn j1: 1-25:j+0[j>r]
+# K U_run_turn j10: 1-25:j+0[j>r]
+# K U_run_turn ja: 1-25:j+0[j>k>s>r]
+# K U_run_turn u: 1-25:s+0
+# K U_run_turn d: 1-25:s+0
+# K U_run_turn f: 1-25:v+0
+# K U_run_turn b: 1-25:.
+# K U_run_turn fj: 1-25:j+0[j>r]
+# K U_run_turn bj: 1-25:j+0[j>r]
+# K U_run_turn uj: 1-25:j+0[j>s]
+# K U_run_turn dj: 1-25:d+0
+# K U_run_turn fa: 1-25:k+0[k>s>r]
+# K U_run_turn ba: 1-25:k+0[k>s>r]
+# K U_run_turn ua: 1-25:k+0[k>s]
+# K U_run_turn da: 1-25:k+0[k>s]
+# K U_run_turn lr: 1-25:v+0
+# K U_run_turn ud: 1-25:s+0
+# K U_run_turn rel: 1-25:s+0
+# M U_glide | baseline: s21-62
+# T U_glide tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_glide 1   k1   k1   k1   k1   j1   j1   j1   g1   g1   r1   r1   j1   j1   j1   d1   k1   k1   k1   k1   r1   g1   .    
+# T U_glide 2   k2   k2   k2   k2   j2   j2   k2   g2   g2   r2   r2   j2   j2   j2   d6   k2   k2   k2   k2   r2   g2   .    
+# T U_glide 3   k3   k3   k3   k3   j3   j3   k3   g3   g3   r3   r3   j3   j3   j3   d6   k3   k3   k3   k3   r3   g3   .    
+# T U_glide 4   k4   k4   k4   k4   j4   j4   k4   g4   g4   r4   r4   j4   j4   j4   d6   k4   k4   k4   k4   r4   g4   .    
+# T U_glide 5   k5   k5   k5   k5   j5   j5   k5   g5   g5   r5   r5   j5   j5   j5   d6   k5   k5   k5   k5   r5   g5   .    
+# T U_glide 6   k6   k6   k6   k6   j6   j6   k6   g6   g6   r6   r6   j6   j6   j6   d6   k6   k6   k6   k6   r6   g6   .    
+# T U_glide 7   k7   k7   k7   k7   j7   j7   k7   g7   g7   r7   r7   j7   j7   j7   d7   k7   k7   k7   k7   r7   g7   .    
+# T U_glide 8   k8   k8   k8   k8   j8   j8   k8   g8   g8   r8   r8   j8   j8   j8   d8   k8   k8   k8   k8   r8   g8   .    
+# T U_glide 9   k9   k9   k9   k9   j9   j9   k9   g9   g9   r9   r9   j9   j9   j9   d9   k9   k9   k9   k9   r9   g9   .    
+# T U_glide 10  k10  k10  k10  k10  j10  j10  k10  g10  g10  r10  r10  j10  j10  j10  d10  k10  k10  k10  k10  r10  g10  .    
+# T U_glide 11  k11  k11  k11  k11  j11  j11  k11  g11  g11  r11  r11  j11  j11  j11  d11  k11  k11  k11  k11  r11  g11  .    
+# T U_glide 12  k12  k12  k12  k12  j12  j12  k12  g12  g12  r12  r12  j12  j12  j12  d12  k12  k12  k12  k12  r12  g12  .    
+# T U_glide 13  k13  k13  k13  k13  j13  j13  k13  g13  g13  r13  r13  j13  j13  j13  d13  k13  k13  k13  k13  r13  g13  .    
+# T U_glide 14  k14  k14  k14  k14  j14  j14  k14  g14  g14  r14  r14  j14  j14  j14  d14  k14  k14  k14  k14  r14  g14  .    
+# T U_glide 15  k15  k15  k15  k15  j15  j15  k15  g15  g15  r15  r15  j15  j15  j15  d15  k15  k15  k15  k15  r15  g15  .    
+# T U_glide 16  k16  k16  k16  k16  j16  j16  k16  g16  g16  r16  r16  j16  j16  j16  d16  k16  k16  k16  k16  r16  g16  .    
+# T U_glide 17  k17  k17  k17  k17  j17  j17  k17  g17  g17  r17  r17  j17  j17  j17  d17  k17  k17  k17  k17  r17  g17  .    
+# T U_glide 18  k18  k18  k18  k18  j18  j18  k18  g18  g18  r18  r18  j18  j18  j18  d18  k18  k18  k18  k18  r18  g18  .    
+# T U_glide 19  k19  k19  k19  k19  j19  j19  k19  g19  g19  r19  r19  j19  j19  j19  d19  k19  k19  k19  k19  r19  g19  .    
+# T U_glide 20  k20  k20  k20  k20  j20  j20  k20  g20  g20  r20  r20  j20  j20  j20  d20  k20  k20  k20  k20  r20  g20  .    
+# K U_glide a1: 1-20:k+0[k>s]
+# K U_glide a3: 1-20:k+0[k>s]
+# K U_glide a8: 1-20:k+0[k>s]
+# K U_glide a20: 1-20:k+0[k>s]
+# K U_glide j1: 1-20:j+0[j>s]
+# K U_glide j10: 1-20:j+0[j>s]
+# K U_glide ja: 1-1:j@1[j>k>s] 2-20:k+0[k>s]
+# K U_glide u: 1-20:g+0
+# K U_glide d: 1-20:g+0
+# K U_glide f: 1-20:r+0
+# K U_glide b: 1-20:r+0
+# K U_glide fj: 1-20:j+0[j>r]
+# K U_glide bj: 1-20:j+0[j>r]
+# K U_glide uj: 1-20:j+0[j>s]
+# K U_glide dj: 1-1:d@1 2-6:d@6 7-20:d+0
+# K U_glide fa: 1-20:k+0[k>s>r]
+# K U_glide ba: 1-20:k+0[k>s>r]
+# K U_glide ua: 1-20:k+0[k>s]
+# K U_glide da: 1-20:k+0[k>s]
+# K U_glide lr: 1-20:r+0
+# K U_glide ud: 1-20:g+0
+# K U_glide rel: 1-20:.
+# M U_jump_stand | baseline: j1-36 s237-82
+# T U_jump_stand tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_jump_stand 1   k1   k1   k1   k1   .    .    k1   g1   d1   r37  r37  r37  r37  g1   d1   k1   k1   k1   d1   r37  d1   s1   
+# T U_jump_stand 2   k2   k2   k2   k2   .    .    k2   g2   g2   r37  r37  r37  r37  g2   g2   k2   k2   k2   k2   r37  g2   .    
+# T U_jump_stand 3   k3   k3   k3   k3   .    .    k3   g3   g3   r37  r37  r37  r37  g3   g3   k3   k3   k3   k3   r37  g3   .    
+# T U_jump_stand 4   k4   k4   k4   k4   .    .    k4   g4   g4   r37  r37  r37  r37  g4   g4   k4   k4   k4   k4   r37  g4   .    
+# T U_jump_stand 5   k5   k5   k5   k5   .    .    k5   g5   g5   r37  r37  r37  r37  g5   g5   k5   k5   k5   k5   r37  g5   .    
+# T U_jump_stand 6   k6   k6   k6   k6   .    .    k6   g6   g6   r37  r37  r37  r37  g6   g6   k6   k6   k6   k6   r37  g6   .    
+# T U_jump_stand 7   k7   k7   k7   k7   .    .    k7   g7   g7   r37  r37  r37  r37  g7   g7   k7   k7   k7   k7   r37  g7   .    
+# T U_jump_stand 8   k8   k8   k8   k8   .    .    k8   g8   g8   r37  r37  r37  r37  g8   g8   k8   k8   k8   k8   r37  g8   .    
+# T U_jump_stand 9   k9   k9   k9   k9   .    .    k9   g9   g9   r37  r37  r37  r37  g9   g9   k9   k9   k9   k9   r37  g9   .    
+# T U_jump_stand 10  k10  k10  k10  k10  .    .    k10  g10  g10  r37  r37  r37  r37  g10  g10  k10  k10  k10  k10  r37  g10  .    
+# T U_jump_stand 11  k11  k11  k11  k11  .    .    k11  g11  g11  r37  r37  r37  r37  g11  g11  k11  k11  k11  k11  r37  g11  .    
+# T U_jump_stand 12  k12  k12  k12  k12  .    .    k12  g12  g12  r37  r37  r37  r37  g12  g12  k12  k12  k12  k12  r37  g12  .    
+# T U_jump_stand 13  k13  k13  k13  k13  .    .    k13  g13  g13  r37  r37  r37  r37  g13  g13  k13  k13  k13  k13  r37  g13  .    
+# T U_jump_stand 14  k14  k14  k14  k14  .    .    k14  g14  g14  r37  r37  r37  r37  g14  g14  k14  k14  k14  k14  r37  g14  .    
+# T U_jump_stand 15  k15  k15  k15  k15  .    .    k15  g15  g15  r37  r37  r37  r37  g15  g15  k15  k15  k15  k15  r37  g15  .    
+# T U_jump_stand 16  k16  k16  k16  k16  .    .    k16  g16  g16  r37  r37  r37  r37  g16  g16  k16  k16  k16  k16  r37  g16  .    
+# T U_jump_stand 17  k17  k17  k17  k17  .    .    k17  g17  g17  r37  r37  r37  r37  g17  g17  k17  k17  k17  k17  r37  g17  .    
+# T U_jump_stand 18  k18  k18  k18  k18  .    .    k18  g18  g18  r37  r37  r37  r37  g18  g18  k18  k18  k18  k18  r37  g18  .    
+# T U_jump_stand 19  k19  k19  k19  k19  .    .    k19  g19  g19  r37  r37  r37  r37  g19  g19  k19  k19  k19  k19  r37  g19  .    
+# T U_jump_stand 20  k20  k20  k20  k20  .    .    k20  g20  g20  r37  r37  r37  r37  g20  g20  k20  k20  k20  k20  r37  g20  .    
+# T U_jump_stand 21  k21  k21  k21  k21  .    .    k21  g21  g21  r37  r37  r37  r37  g21  g21  k21  k21  k21  k21  r37  g21  .    
+# T U_jump_stand 22  k22  k22  k22  k22  .    .    k22  g22  g22  r37  r37  r37  r37  g22  g22  k22  k22  k22  k22  r37  g22  .    
+# T U_jump_stand 23  k23  k23  k23  k23  .    .    k23  g23  g23  r37  r37  r37  r37  g23  g23  k23  k23  k23  k23  r37  g23  .    
+# T U_jump_stand 24  k24  k24  k24  k24  .    .    k24  g24  g24  r37  r37  r37  r37  g24  g24  k24  k24  k24  k24  r37  g24  .    
+# T U_jump_stand 25  k25  k25  k25  k25  .    .    k25  g25  g25  r37  r37  r37  r37  g25  g25  k25  k25  k25  k25  r37  g25  .    
+# T U_jump_stand 26  k26  k26  k26  k26  .    .    k26  g26  g26  r37  r37  r37  r37  g26  g26  k26  k26  k26  k26  r37  g26  .    
+# T U_jump_stand 27  k27  k27  k27  k27  .    .    k27  g27  g27  r37  r37  r37  r37  g27  g27  k27  k27  k27  k27  r37  g27  .    
+# T U_jump_stand 28  k28  k28  k28  k28  j37  j37  k28  g28  g28  r37  r37  j37  j37  j37  g28  k28  k28  k28  k28  r37  g28  .    
+# T U_jump_stand 29  k29  k29  k29  k29  j37  j37  k29  g29  g29  r37  r37  j37  j37  j37  g29  k29  k29  k29  k29  r37  g29  .    
+# T U_jump_stand 30  k30  k30  k30  k30  j37  j37  k30  g30  g30  r37  r37  j37  j37  j37  g30  k30  k30  k30  k30  r37  g30  .    
+# T U_jump_stand 31  k31  k31  k31  k31  j37  j37  k31  g31  g31  r37  r37  j37  j37  j37  g31  k31  k31  k31  k31  r37  g31  .    
+# T U_jump_stand 32  k32  k32  k32  k32  j37  j37  k32  g32  g32  r37  r37  j37  j37  j37  g32  k32  k32  k32  k32  r37  g32  .    
+# T U_jump_stand 33  k33  k33  k33  k33  j37  j37  k33  g33  g33  r37  r37  j37  j37  j37  d42  k33  k33  k33  k33  r37  g33  .    
+# T U_jump_stand 34  k34  k34  k34  k34  j37  j37  k34  g34  g34  r37  r37  j37  j37  j37  d42  k34  k34  k34  k34  r37  g34  .    
+# T U_jump_stand 35  k35  k35  k35  k35  j37  j37  k35  g35  g35  r37  r37  j37  j37  j37  d42  k35  k35  k35  k35  r37  g35  .    
+# T U_jump_stand 36  k36  k36  k36  k36  j37  j37  k36  g36  g36  r37  r37  j37  j37  j37  d42  k36  k36  k36  k36  r37  g36  .    
+# T U_jump_stand 37  k37  k37  k37  k37  j37  j37  j37  g37  g37  r37  r37  j37  j37  j37  d42  k37  k37  k37  k37  r37  g37  .    
+# T U_jump_stand 38  k38  k38  k38  k38  j38  j38  k38  g38  g38  r38  r38  j38  j38  j38  d42  k38  k38  k38  k38  r38  g38  .    
+# T U_jump_stand 39  k39  k39  k39  k39  j39  j39  k39  g39  g39  r39  r39  j39  j39  j39  d42  k39  k39  k39  k39  r39  g39  .    
+# T U_jump_stand 40  k40  k40  k40  k40  j40  j40  k40  g40  g40  r40  r40  j40  j40  j40  d42  k40  k40  k40  k40  r40  g40  .    
+# K U_jump_stand a1: 1-40:k+0[k>s]
+# K U_jump_stand a3: 1-40:k+0[k>s]
+# K U_jump_stand a8: 1-40:k+0[k>s]
+# K U_jump_stand a20: 1-40:k+0[k>s]
+# K U_jump_stand j1: 1-27:. 28-37:j@37 38-40:j+0[j>s]
+# K U_jump_stand j10: 1-27:. 28-37:j@37 38-40:j+0[j>s]
+# K U_jump_stand ja: 1-36:k+0[k>s] 37-37:j@37[j>k>s] 38-40:k+0[k>s]
+# K U_jump_stand u: 1-40:g+0
+# K U_jump_stand d: 1-1:d@1 2-40:g+0
+# K U_jump_stand f: 1-37:r@37 38-40:r+0
+# K U_jump_stand b: 1-37:r@37 38-40:r+0[r>s]
+# K U_jump_stand fj: 1-27:r@37 28-37:j@37 38-40:j+0[j>r]
+# K U_jump_stand bj: 1-27:r@37 28-37:j@37 38-40:j+0[j>r]
+# K U_jump_stand uj: 1-27:g+0 28-37:j@37 38-40:j+0[j>s]
+# K U_jump_stand dj: 1-1:d@1 2-32:g+0 33-40:d@42
+# K U_jump_stand fa: 1-40:k+0[k>s>r]
+# K U_jump_stand ba: 1-40:k+0[k>s>r]
+# K U_jump_stand ua: 1-40:k+0[k>s]
+# K U_jump_stand da: 1-1:d@1 2-40:k+0[k>s]
+# K U_jump_stand lr: 1-37:r@37 38-40:r+0
+# K U_jump_stand ud: 1-1:d@1 2-40:g+0
+# K U_jump_stand rel: 1-1:s@1 2-40:.
+# M U_jump_run | baseline: j1-36 r37-82
+# T U_jump_run tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_jump_run 1   k2   k2   k2   k2   .    .    k2   s37  d1   .    v1   .    v1   s37  d1   k2   k2   k2   d1   .    d1   s1   
+# T U_jump_run 2   k2   k2   k2   k2   .    .    k2   s37  s37  .    v2   .    v2   s37  s37  k2   k2   k2   k2   .    s37  s37  
+# T U_jump_run 3   k3   k3   k3   k3   .    .    k3   s37  s37  .    v3   .    v3   s37  s37  k3   k3   k3   k3   .    s37  s37  
+# T U_jump_run 4   k4   k4   k4   k4   .    .    k4   s37  s37  .    v4   .    v4   s37  s37  k4   k4   k4   k4   .    s37  s37  
+# T U_jump_run 5   k5   k5   k5   k5   .    .    k5   s37  s37  .    v5   .    v5   s37  s37  k5   k5   k5   k5   .    s37  s37  
+# T U_jump_run 6   k6   k6   k6   k6   .    .    k6   s37  s37  .    v6   .    v6   s37  s37  k6   k6   k6   k6   .    s37  s37  
+# T U_jump_run 7   k7   k7   k7   k7   .    .    k7   s37  s37  .    v7   .    v7   s37  s37  k7   k7   k7   k7   .    s37  s37  
+# T U_jump_run 8   k8   k8   k8   k8   .    .    k8   s37  s37  .    v8   .    v8   s37  s37  k8   k8   k8   k8   .    s37  s37  
+# T U_jump_run 9   k9   k9   k9   k9   .    .    k9   s37  s37  .    v9   .    v9   s37  s37  k9   k9   k9   k9   .    s37  s37  
+# T U_jump_run 10  k10  k10  k10  k10  .    .    k10  s37  s37  .    v10  .    v10  s37  s37  k10  k10  k10  k10  .    s37  s37  
+# T U_jump_run 11  k11  k11  k11  k11  .    .    k11  s37  s37  .    v11  .    v11  s37  s37  k11  k11  k11  k11  .    s37  s37  
+# T U_jump_run 12  k12  k12  k12  k12  .    .    k12  s37  s37  .    v12  .    v12  s37  s37  k12  k12  k12  k12  .    s37  s37  
+# T U_jump_run 13  k13  k13  k13  k13  .    .    k13  s37  s37  .    v13  .    v13  s37  s37  k13  k13  k13  k13  .    s37  s37  
+# T U_jump_run 14  k14  k14  k14  k14  .    .    k14  s37  s37  .    v14  .    v14  s37  s37  k14  k14  k14  k14  .    s37  s37  
+# T U_jump_run 15  k15  k15  k15  k15  .    .    k15  s37  s37  .    v15  .    v15  s37  s37  k15  k15  k15  k15  .    s37  s37  
+# T U_jump_run 16  k16  k16  k16  k16  .    .    k16  s37  s37  .    v16  .    v16  s37  s37  k16  k16  k16  k16  .    s37  s37  
+# T U_jump_run 17  k17  k17  k17  k17  .    .    k17  s37  s37  .    v17  .    v17  s37  s37  k17  k17  k17  k17  .    s37  s37  
+# T U_jump_run 18  k18  k18  k18  k18  .    .    k18  s37  s37  .    v18  .    v18  s37  s37  k18  k18  k18  k18  .    s37  s37  
+# T U_jump_run 19  k19  k19  k19  k19  .    .    k19  s37  s37  .    v19  .    v19  s37  s37  k19  k19  k19  k19  .    s37  s37  
+# T U_jump_run 20  k20  k20  k20  k20  .    .    k20  s37  s37  .    v20  .    v20  s37  s37  k20  k20  k20  k20  .    s37  s37  
+# T U_jump_run 21  k21  k21  k21  k21  .    .    k21  s37  s37  .    v21  .    v21  s37  s37  k21  k21  k21  k21  .    s37  s37  
+# T U_jump_run 22  k22  k22  k22  k22  .    .    k22  s37  s37  .    v22  .    v22  s37  s37  k22  k22  k22  k22  .    s37  s37  
+# T U_jump_run 23  k23  k23  k23  k23  .    .    k23  s37  s37  .    v23  .    v23  s37  s37  k23  k23  k23  k23  .    s37  s37  
+# T U_jump_run 24  k24  k24  k24  k24  .    .    k24  s37  s37  .    v24  .    v24  s37  s37  k24  k24  k24  k24  .    s37  s37  
+# T U_jump_run 25  k25  k25  k25  k25  .    .    k25  s37  s37  .    v25  .    v25  s37  s37  k25  k25  k25  k25  .    s37  s37  
+# T U_jump_run 26  k26  k26  k26  k26  .    .    k26  s37  s37  .    v26  .    v26  s37  s37  k26  k26  k26  k26  .    s37  s37  
+# T U_jump_run 27  k27  k27  k27  k27  .    .    k27  s37  s37  .    v27  .    v27  s37  s37  k27  k27  k27  k27  .    s37  s37  
+# T U_jump_run 28  k28  k28  k28  k28  j37  j37  k28  s37  s37  .    v28  j37  j37  j37  s37  k28  k28  k28  k28  .    s37  s37  
+# T U_jump_run 29  k29  k29  k29  k29  j37  j37  k29  s37  s37  .    v29  j37  j37  j37  s37  k29  k29  k29  k29  .    s37  s37  
+# T U_jump_run 30  k30  k30  k30  k30  j37  j37  k30  s37  s37  .    v30  j37  j37  j37  s37  k30  k30  k30  k30  .    s37  s37  
+# T U_jump_run 31  k31  k31  k31  k31  j37  j37  k31  s37  s37  .    v31  j37  j37  j37  s37  k31  k31  k31  k31  .    s37  s37  
+# T U_jump_run 32  k32  k32  k32  k32  j37  j37  k32  s37  s37  .    v32  j37  j37  j37  s37  k32  k32  k32  k32  .    s37  s37  
+# T U_jump_run 33  k33  k33  k33  k33  j37  j37  k33  s37  s37  .    v33  j37  j37  j37  s37  k33  k33  k33  k33  .    s37  s37  
+# T U_jump_run 34  k34  k34  k34  k34  j37  j37  k34  s37  s37  .    v34  j37  j37  j37  s37  k34  k34  k34  k34  .    s37  s37  
+# T U_jump_run 35  k35  k35  k35  k35  j37  j37  k35  s37  s37  .    v35  j37  j37  j37  s37  k35  k35  k35  k35  .    s37  s37  
+# T U_jump_run 36  k36  k36  k36  k36  j37  j37  k36  s37  s37  .    v36  j37  j37  j37  s37  k36  k36  k36  k36  .    s37  s37  
+# T U_jump_run 37  k37  k37  k37  k37  j37  j37  j37  s37  s37  .    v37  j37  j37  j37  s37  k37  k37  k37  k37  .    s37  s37  
+# T U_jump_run 38  k38  k38  k38  k38  j38  j38  j38  s38  s38  .    v38  j38  j38  j38  s38  k38  k38  k38  k38  .    s38  s38  
+# T U_jump_run 39  k39  k39  k39  k39  j39  j39  j39  s39  s39  .    v39  j39  j39  j39  s39  k39  k39  k39  k39  .    s39  s39  
+# T U_jump_run 40  k40  k40  k40  k40  j40  j40  j40  s40  s40  .    v40  j40  j40  j40  s40  k40  k40  k40  k40  .    s40  s40  
+# K U_jump_run a1: 1-2:k@2[k>s>r] 3-40:k+0[k>s>r]
+# K U_jump_run a3: 1-2:k@2[k>s>r] 3-40:k+0[k>s>r]
+# K U_jump_run a8: 1-2:k@2[k>s>r] 3-40:k+0[k>s>r]
+# K U_jump_run a20: 1-2:k@2[k>s>r] 3-40:k+0[k>s>r]
+# K U_jump_run j1: 1-27:. 28-37:j@37 38-40:j+0[j>r]
+# K U_jump_run j10: 1-27:. 28-37:j@37 38-40:j+0[j>r]
+# K U_jump_run ja: 1-2:k@2[k>s>r] 3-36:k+0[k>s>r] 37-40:j+0[j>k>s>r]
+# K U_jump_run u: 1-37:s@37 38-40:s+0
+# K U_jump_run d: 1-1:d@1 2-37:s@37 38-40:s+0
+# K U_jump_run f: 1-40:.
+# K U_jump_run b: 1-40:v+0
+# K U_jump_run fj: 1-27:. 28-37:j@37 38-40:j+0[j>r]
+# K U_jump_run bj: 1-27:v+0 28-37:j@37 38-40:j+0[j>r]
+# K U_jump_run uj: 1-27:s@37 28-37:j@37 38-40:j+0[j>s]
+# K U_jump_run dj: 1-1:d@1 2-37:s@37 38-40:s+0[s>d]
+# K U_jump_run fa: 1-2:k@2[k>s>r] 3-40:k+0[k>s>r]
+# K U_jump_run ba: 1-2:k@2[k>s>r] 3-40:k+0[k>s>r]
+# K U_jump_run ua: 1-2:k@2[k>s] 3-40:k+0[k>s]
+# K U_jump_run da: 1-1:d@1 2-40:k+0[k>s]
+# K U_jump_run lr: 1-40:.
+# K U_jump_run ud: 1-1:d@1 2-37:s@37 38-40:s+0
+# K U_jump_run rel: 1-1:s@1 2-37:s@37 38-40:s+0
+# M U_duck | baseline: d1-67
+# T U_duck tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_duck 1   .    .    .    .    .    .    .    j1   .    j1   j1   j1   j1   j1   .    k1   k1   k1   .    j1   .    s1   
+# T U_duck 2   .    .    .    .    .    .    .    s16  .    s16  s16  s16  s16  s16  .    s16  s16  s16  .    s16  .    s16  
+# T U_duck 3   .    .    .    .    .    .    .    s16  .    s16  s16  s16  s16  s16  .    s16  s16  s16  .    s16  .    s16  
+# T U_duck 4   .    .    .    .    .    .    .    s16  .    s16  s16  s16  s16  s16  .    s16  s16  s16  .    s16  .    s16  
+# T U_duck 5   .    .    .    .    .    .    .    s16  .    s16  s16  s16  s16  s16  .    s16  s16  s16  .    s16  .    s16  
+# T U_duck 6   .    .    .    .    .    .    .    s16  .    s16  s16  s16  s16  s16  .    s16  s16  s16  .    s16  .    s16  
+# T U_duck 7   k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 8   k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 9   k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 10  k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 11  k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 12  k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 13  k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 14  k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 15  k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 16  k16  k16  k16  k16  s16  s16  k16  s16  .    s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  .    s16  
+# T U_duck 17  k17  k17  k17  k17  s17  s17  k17  s17  .    s17  s17  j17  j17  j17  s17  k17  k17  k17  k17  s17  .    s17  
+# T U_duck 18  k18  k18  k18  k18  s18  s18  k18  s18  .    s18  s18  j18  j18  j18  s18  k18  k18  k18  k18  s18  .    s18  
+# T U_duck 19  k19  k19  k19  k19  s19  s19  k19  s19  .    s19  s19  j19  j19  j19  s19  k19  k19  k19  k19  s19  .    s19  
+# T U_duck 20  k20  k20  k20  k20  s20  s20  k20  s20  .    s20  s20  j20  j20  j20  s20  k20  k20  k20  k20  s20  .    s20  
+# T U_duck 21  k21  k21  k21  k21  s21  s21  k21  s21  .    s21  s21  j21  j21  j21  s21  k21  k21  k21  k21  s21  .    s21  
+# T U_duck 22  k22  k22  k22  k22  s22  s22  k22  s22  .    s22  s22  j22  j22  j22  s22  k22  k22  k22  k22  s22  .    s22  
+# T U_duck 23  k23  k23  k23  k23  s23  s23  k23  s23  .    s23  s23  j23  j23  j23  s23  k23  k23  k23  k23  s23  .    s23  
+# T U_duck 24  k24  k24  k24  k24  s24  s24  k24  s24  .    s24  s24  j24  j24  j24  s24  k24  k24  k24  k24  s24  .    s24  
+# T U_duck 25  k25  k25  k25  k25  s25  s25  k25  s25  .    s25  s25  j25  j25  j25  s25  k25  k25  k25  k25  s25  .    s25  
+# K U_duck a1: 1-6:. 7-16:k@16[k>s] 17-25:k+0[k>s]
+# K U_duck a3: 1-6:. 7-16:k@16[k>s] 17-25:k+0[k>s]
+# K U_duck a8: 1-6:. 7-16:k@16[k>s] 17-25:k+0[k>s]
+# K U_duck a20: 1-6:. 7-16:k@16[k>s] 17-25:k+0[k>s]
+# K U_duck j1: 1-6:. 7-16:s@16 17-25:s+0
+# K U_duck j10: 1-6:. 7-16:s@16 17-25:s+0
+# K U_duck ja: 1-6:. 7-16:k@16[k>s] 17-25:k+0[k>s]
+# K U_duck u: 1-1:j@1[j>s] 2-16:s@16 17-25:s+0
+# K U_duck d: 1-25:.
+# K U_duck f: 1-1:j@1[j>r] 2-16:s@16[s>r] 17-25:s+0[s>r]
+# K U_duck b: 1-1:j@1[j>r] 2-16:s@16[s>r] 17-25:s+0[s>r>s]
+# K U_duck fj: 1-1:j@1[j>r] 2-6:s@16[s>r] 7-16:j@16 17-25:j+0[j>r]
+# K U_duck bj: 1-1:j@1[j>r] 2-6:s@16[s>r] 7-16:j@16 17-25:j+0[j>r]
+# K U_duck uj: 1-1:j@1[j>s] 2-6:s@16 7-16:j@16 17-25:j+0[j>s]
+# K U_duck dj: 1-6:. 7-16:s@16 17-25:s+0
+# K U_duck fa: 1-1:k@1[k>s>r] 2-6:s@16[s>r] 7-16:k@16[k>s>r] 17-25:k+0[k>s>r]
+# K U_duck ba: 1-1:k@1[k>s>r] 2-6:s@16[s>r] 7-16:k@16[k>s>r] 17-25:k+0[k>s>r]
+# K U_duck ua: 1-1:k@1[k>s] 2-6:s@16 7-16:k@16[k>s] 17-25:k+0[k>s]
+# K U_duck da: 1-6:. 7-16:k@16[k>s] 17-25:k+0[k>s]
+# K U_duck lr: 1-1:j@1[j>r] 2-16:s@16[s>r] 17-25:s+0[s>r]
+# K U_duck ud: 1-25:.
+# K U_duck rel: 1-1:s@1 2-16:s@16 17-25:s+0
+# M U_crawl | baseline: d1-62
+# T U_crawl tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_crawl 1   k1   k1   k1   k1   s1   s1   k1   s1   v1   s1   s1   j1   j1   j1   s1   k1   k1   k1   k1   s1   v1   s1   
+# T U_crawl 2   k2   k2   k2   k2   s2   s2   k2   s2   v2   s2   s2   j2   j2   j2   s2   k2   k2   k2   k2   s2   v2   s2   
+# T U_crawl 3   k3   k3   k3   k3   s3   s3   k3   s3   v3   s3   s3   j3   j3   j3   s3   k3   k3   k3   k3   s3   v3   s3   
+# T U_crawl 4   k4   k4   k4   k4   s4   s4   k4   s4   v4   s4   s4   j4   j4   j4   s4   k4   k4   k4   k4   s4   v4   s4   
+# T U_crawl 5   k5   k5   k5   k5   s5   s5   k5   s5   v5   s5   s5   j5   j5   j5   s5   k5   k5   k5   k5   s5   v5   s5   
+# T U_crawl 6   k6   k6   k6   k6   s6   s6   k6   s6   v6   s6   s6   j6   j6   j6   s6   k6   k6   k6   k6   s6   v6   s6   
+# T U_crawl 7   k7   k7   k7   k7   s7   s7   k7   s7   v7   s7   s7   j7   j7   j7   s7   k7   k7   k7   k7   s7   v7   s7   
+# T U_crawl 8   k8   k8   k8   k8   s8   s8   k8   s8   v8   s8   s8   j8   j8   j8   s8   k8   k8   k8   k8   s8   v8   s8   
+# T U_crawl 9   k9   k9   k9   k9   s9   s9   k9   s9   v9   s9   s9   j9   j9   j9   s9   k9   k9   k9   k9   s9   v9   s9   
+# T U_crawl 10  k10  k10  k10  k10  s10  s10  k10  s10  v10  s10  s10  j10  j10  j10  s10  k10  k10  k10  k10  s10  v10  s10  
+# T U_crawl 11  k11  k11  k11  k11  s11  s11  k11  s11  v11  s11  s11  j11  j11  j11  s11  k11  k11  k11  k11  s11  v11  s11  
+# T U_crawl 12  k12  k12  k12  k12  s12  s12  k12  s12  v12  s12  s12  j12  j12  j12  s12  k12  k12  k12  k12  s12  v12  s12  
+# T U_crawl 13  k13  k13  k13  k13  s13  s13  k13  s13  v13  s13  s13  j13  j13  j13  s13  k13  k13  k13  k13  s13  v13  s13  
+# T U_crawl 14  k14  k14  k14  k14  s14  s14  k14  s14  v14  s14  s14  j14  j14  j14  s14  k14  k14  k14  k14  s14  v14  s14  
+# T U_crawl 15  k15  k15  k15  k15  s15  s15  k15  s15  v15  s15  s15  j15  j15  j15  s15  k15  k15  k15  k15  s15  v15  s15  
+# T U_crawl 16  k16  k16  k16  k16  s16  s16  k16  s16  v16  s16  s16  j16  j16  j16  s16  k16  k16  k16  k16  s16  v16  s16  
+# T U_crawl 17  k17  k17  k17  k17  s17  s17  k17  s17  v17  s17  s17  j17  j17  j17  s17  k17  k17  k17  k17  s17  v17  s17  
+# T U_crawl 18  k18  k18  k18  k18  s18  s18  k18  s18  v18  s18  s18  j18  j18  j18  s18  k18  k18  k18  k18  s18  v18  s18  
+# T U_crawl 19  k19  k19  k19  k19  s19  s19  k19  s19  v19  s19  s19  j19  j19  j19  s19  k19  k19  k19  k19  s19  v19  s19  
+# T U_crawl 20  k20  k20  k20  k20  s20  s20  k20  s20  v20  s20  s20  j20  j20  j20  s20  k20  k20  k20  k20  s20  v20  s20  
+# K U_crawl a1: 1-20:k+0[k>s>r]
+# K U_crawl a3: 1-20:k+0[k>s>r]
+# K U_crawl a8: 1-20:k+0[k>s>r]
+# K U_crawl a20: 1-20:k+0[k>s>r]
+# K U_crawl j1: 1-20:s+0[s>r]
+# K U_crawl j10: 1-20:s+0[s>r]
+# K U_crawl ja: 1-20:k+0[k>s>r]
+# K U_crawl u: 1-20:s+0
+# K U_crawl d: 1-20:v+0
+# K U_crawl f: 1-20:s+0[s>r]
+# K U_crawl b: 1-20:s+0[s>r>s]
+# K U_crawl fj: 1-20:j+0[j>r]
+# K U_crawl bj: 1-20:j+0[j>r]
+# K U_crawl uj: 1-20:j+0[j>s]
+# K U_crawl dj: 1-20:s+0
+# K U_crawl fa: 1-20:k+0[k>s>r]
+# K U_crawl ba: 1-20:k+0[k>s>r]
+# K U_crawl ua: 1-20:k+0[k>s]
+# K U_crawl da: 1-20:k+0[k>s]
+# K U_crawl lr: 1-20:s+0[s>r]
+# K U_crawl ud: 1-20:v+0
+# K U_crawl rel: 1-20:s+0
+# M U_slide | baseline: d11-87
+# T U_slide tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_slide 1   .    .    .    .    .    .    .    j1   .    j1   j1   j1   j1   j1   .    j1   j1   j1   .    j1   .    s1   
+# T U_slide 2   .    .    .    .    .    .    .    c16  .    c16  c16  c16  c16  c16  .    c16  c16  c16  .    c16  .    c16  
+# T U_slide 3   .    .    .    .    .    .    .    c16  .    c16  c16  c16  c16  c16  .    c16  c16  c16  .    c16  .    c16  
+# T U_slide 4   .    .    .    .    .    .    .    c16  .    c16  c16  c16  c16  c16  .    c16  c16  c16  .    c16  .    c16  
+# T U_slide 5   .    .    .    .    .    .    .    c16  .    c16  c16  c16  c16  c16  .    c16  c16  c16  .    c16  .    c16  
+# T U_slide 6   .    .    .    .    .    .    .    c16  .    c16  c16  c16  c16  c16  .    c16  c16  c16  .    c16  .    c16  
+# T U_slide 7   k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 8   k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 9   k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 10  k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 11  k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 12  k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 13  k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 14  k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 15  k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 16  k16  k16  k16  k16  D16  D16  D16  c16  .    c16  c16  s16  s16  s16  D16  k16  k16  k16  k16  c16  .    c16  
+# T U_slide 17  k17  k17  k17  k17  D17  D17  D17  c17  .    c17  c17  s17  s17  s17  D17  k17  k17  k17  k17  c17  .    c17  
+# T U_slide 18  k18  k18  k18  k18  D18  D18  D18  c18  .    c18  c18  s18  s18  s18  D18  k18  k18  k18  k18  c18  .    c18  
+# T U_slide 19  k19  k19  k19  k19  D19  D19  D19  c19  .    c19  c19  s19  s19  s19  D19  k19  k19  k19  k19  c19  .    c19  
+# T U_slide 20  k20  k20  k20  k20  D20  D20  D20  c20  .    c20  c20  s20  s20  s20  D20  k20  k20  k20  k20  c20  .    c20  
+# T U_slide 21  k21  k21  k21  k21  D21  D21  D21  c21  .    c21  c21  s21  s21  s21  D21  k21  k21  k21  k21  c21  .    c21  
+# T U_slide 22  k22  k22  k22  k22  D22  D22  D22  c22  .    c22  c22  s22  s22  s22  D22  k22  k22  k22  k22  c22  .    c22  
+# T U_slide 23  k23  k23  k23  k23  D23  D23  D23  c23  .    c23  c23  s23  s23  s23  D23  k23  k23  k23  k23  c23  .    c23  
+# T U_slide 24  k24  k24  k24  k24  D24  D24  D24  c24  .    c24  c24  s24  s24  s24  D24  k24  k24  k24  k24  c24  .    c24  
+# T U_slide 25  k25  k25  k25  k25  D25  D25  D25  c25  .    c25  c25  s25  s25  s25  D25  k25  k25  k25  k25  c25  .    c25  
+# T U_slide 26  k26  k26  k26  k26  D26  D26  D26  c26  .    c26  c26  s26  s26  s26  D26  k26  k26  k26  k26  c26  .    c26  
+# T U_slide 27  k27  k27  k27  k27  D27  D27  D27  c27  .    c27  c27  s27  s27  s27  D27  k27  k27  k27  k27  c27  .    c27  
+# T U_slide 28  k28  k28  k28  k28  D28  D28  D28  c28  .    c28  c28  s28  s28  s28  D28  k28  k28  k28  k28  c28  .    c28  
+# T U_slide 29  k29  k29  k29  k29  D29  D29  D29  c29  .    c29  c29  s29  s29  s29  D29  k29  k29  k29  k29  c29  .    c29  
+# T U_slide 30  k30  k30  k30  k30  D30  D30  D30  c30  .    c30  c30  s30  s30  s30  D30  k30  k30  k30  k30  c30  .    c30  
+# T U_slide 31  k31  k31  k31  k31  D31  D31  D31  c31  .    c31  c31  s31  s31  s31  D31  k31  k31  k31  k31  c31  .    c31  
+# T U_slide 32  k32  k32  k32  k32  D32  D32  D32  c32  .    c32  c32  s32  s32  s32  D32  k32  k32  k32  k32  c32  .    c32  
+# T U_slide 33  k33  k33  k33  k33  D33  D33  D33  c33  .    c33  c33  s33  s33  s33  D33  k33  k33  k33  k33  c33  .    c33  
+# T U_slide 34  k34  k34  k34  k34  D34  D34  D34  c34  .    c34  c34  s34  s34  s34  D34  k34  k34  k34  k34  c34  .    c34  
+# T U_slide 35  k35  k35  k35  k35  D35  D35  D35  c35  .    c35  c35  s35  s35  s35  D35  k35  k35  k35  k35  c35  .    c35  
+# T U_slide 36  k36  k36  k36  k36  D36  D36  D36  c36  .    c36  c36  s36  s36  s36  D36  k36  k36  k36  k36  c36  .    c36  
+# T U_slide 37  k37  k37  k37  k37  D37  D37  D37  c37  .    c37  c37  s37  s37  s37  D37  k37  k37  k37  k37  c37  .    c37  
+# T U_slide 38  k38  k38  k38  k38  D38  D38  D38  c38  .    c38  c38  s38  s38  s38  D38  k38  k38  k38  k38  c38  .    c38  
+# T U_slide 39  k39  k39  k39  k39  D39  D39  D39  c39  .    c39  c39  s39  s39  s39  D39  k39  k39  k39  k39  c39  .    c39  
+# T U_slide 40  k40  k40  k40  k40  D40  D40  D40  c40  .    c40  c40  s40  s40  s40  D40  k40  k40  k40  k40  c40  .    c40  
+# T U_slide 41  k41  k41  k41  k41  D41  D41  D41  c41  .    c41  c41  s41  s41  s41  D41  k41  k41  k41  k41  c41  .    c41  
+# T U_slide 42  k42  k42  k42  k42  D42  D42  D42  c42  .    c42  c42  s42  s42  s42  D42  k42  k42  k42  k42  c42  .    c42  
+# T U_slide 43  k43  k43  k43  k43  D43  D43  D43  c43  .    c43  c43  s43  s43  s43  D43  k43  k43  k43  k43  c43  .    c43  
+# T U_slide 44  k44  k44  k44  k44  D44  D44  D44  c44  .    c44  c44  s44  s44  s44  D44  k44  k44  k44  k44  c44  .    c44  
+# T U_slide 45  k45  k45  k45  k45  D45  D45  D45  c45  .    c45  c45  s45  s45  s45  D45  k45  k45  k45  k45  c45  .    c45  
+# K U_slide a1: 1-6:. 7-16:k@16[k>s] 17-45:k+0[k>s]
+# K U_slide a3: 1-6:. 7-16:k@16[k>s] 17-45:k+0[k>s]
+# K U_slide a8: 1-6:. 7-16:k@16[k>s] 17-45:k+0[k>s]
+# K U_slide a20: 1-6:. 7-16:k@16[k>s] 17-45:k+0[k>s]
+# K U_slide j1: 1-6:. 7-16:D@16 17-45:D+0
+# K U_slide j10: 1-6:. 7-16:D@16 17-45:D+0
+# K U_slide ja: 1-6:. 7-16:D@16 17-45:D+0
+# K U_slide u: 1-1:j@1[j>s] 2-16:c@16[d>s] 17-45:c+0[d>s]
+# K U_slide d: 1-45:.
+# K U_slide f: 1-1:j@1[j>r] 2-16:c@16[d>s>r] 17-45:c+0[d>s>r]
+# K U_slide b: 1-1:j@1[j>r] 2-16:c@16[d>s>r] 17-45:c+0[d>s>r]
+# K U_slide fj: 1-1:j@1[j>r] 2-6:c@16[d>s>r] 7-16:s@16[s>r] 17-45:s+0[s>r]
+# K U_slide bj: 1-1:j@1[j>r] 2-6:c@16[d>s>r] 7-16:s@16[s>r] 17-45:s+0[s>r]
+# K U_slide uj: 1-1:j@1[j>s] 2-6:c@16[d>s] 7-16:s@16 17-45:s+0
+# K U_slide dj: 1-6:. 7-16:D@16 17-45:D+0
+# K U_slide fa: 1-1:j@1[j>k>s>r] 2-6:c@16[d>s>r] 7-16:k@16[k>s>r] 17-45:k+0[k>s>r]
+# K U_slide ba: 1-1:j@1[j>k>s>r] 2-6:c@16[d>s>r] 7-16:k@16[k>s>r] 17-45:k+0[k>s>r]
+# K U_slide ua: 1-1:j@1[j>k>s] 2-6:c@16[d>s] 7-16:k@16[k>s] 17-45:k+0[k>s]
+# K U_slide da: 1-6:. 7-16:k@16[k>s] 17-45:k+0[k>s]
+# K U_slide lr: 1-1:j@1[j>r] 2-16:c@16[d>s>r] 17-45:c+0[d>s>r]
+# K U_slide ud: 1-45:.
+# K U_slide rel: 1-1:s@1 2-16:c@16[d>s] 17-45:c+0[d>s]
+# M U_attack_mid | baseline: k1-22 s223-70
+# T U_attack_mid tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_attack_mid 1   .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  d1   r24  r24  g12  g12  r24  g12  s1   
+# T U_attack_mid 2   .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 3   .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 4   .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 5   .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 6   .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 7   .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 8   .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 9   .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 10  .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 11  .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 12  .    .    .    .    .    .    .    g12  g12  r24  r24  r24  r24  g12  g12  r24  r24  g12  g12  r24  g12  .    
+# T U_attack_mid 13  .    .    .    .    .    .    .    g13  g13  r24  r24  r24  r24  g13  g13  r24  r24  g13  g13  r24  g13  .    
+# T U_attack_mid 14  k23  k23  k23  k23  j23  j23  k23  g14  g14  r24  r24  j23  j23  j23  g14  k23  k23  k23  k23  r24  g14  .    
+# T U_attack_mid 15  k23  k23  k23  k23  j23  j23  k23  g15  g15  r24  r24  j23  j23  j23  g15  k23  k23  k23  k23  r24  g15  .    
+# T U_attack_mid 16  k23  k23  k23  k23  j23  j23  k23  g16  g16  r24  r24  j23  j23  j23  g16  k23  k23  k23  k23  r24  g16  .    
+# T U_attack_mid 17  k23  k23  k23  k23  j23  j23  k23  g17  g17  r24  r24  j23  j23  j23  g17  k23  k23  k23  k23  r24  g17  .    
+# T U_attack_mid 18  k23  k23  k23  k23  j23  j23  k23  g18  g18  r24  r24  j23  j23  j23  g18  k23  k23  k23  k23  r24  g18  .    
+# T U_attack_mid 19  k23  k23  k23  k23  j23  j23  k23  g19  g19  r24  r24  j23  j23  j23  d28  k23  k23  k23  k23  r24  g19  .    
+# T U_attack_mid 20  k23  k23  k23  k23  j23  j23  k23  g20  g20  r24  r24  j23  j23  j23  d28  k23  k23  k23  k23  r24  g20  .    
+# T U_attack_mid 21  k23  k23  k23  k23  j23  j23  k23  g21  g21  r24  r24  j23  j23  j23  d28  k23  k23  k23  k23  r24  g21  .    
+# T U_attack_mid 22  k23  k23  k23  k23  j23  j23  k23  g22  g22  r24  r24  j23  j23  j23  d28  k23  k23  k23  k23  r24  g22  .    
+# T U_attack_mid 23  k23  k23  k23  k23  j23  j23  k23  g23  g23  r24  r24  j23  j23  j23  d28  k23  k23  k23  k23  r24  g23  .    
+# T U_attack_mid 24  k24  k24  k24  k24  j24  j24  k24  g24  g24  r24  r24  j24  j24  j24  d28  k24  k24  k24  k24  r24  g24  .    
+# T U_attack_mid 25  k25  k25  k25  k25  j25  j25  k25  g25  g25  r25  r25  j25  j25  j25  d28  k25  k25  k25  k25  r25  g25  .    
+# T U_attack_mid 26  k26  k26  k26  k26  j26  j26  k26  g26  g26  r26  r26  j26  j26  j26  d28  k26  k26  k26  k26  r26  g26  .    
+# T U_attack_mid 27  k27  k27  k27  k27  j27  j27  k27  g27  g27  r27  r27  j27  j27  j27  d28  k27  k27  k27  k27  r27  g27  .    
+# T U_attack_mid 28  k28  k28  k28  k28  j28  j28  k28  g28  g28  r28  r28  j28  j28  j28  d28  k28  k28  k28  k28  r28  g28  .    
+# K U_attack_mid a1: 1-13:. 14-23:k@23[k>s] 24-28:k+0[k>s]
+# K U_attack_mid a3: 1-13:. 14-23:k@23[k>s] 24-28:k+0[k>s]
+# K U_attack_mid a8: 1-13:. 14-23:k@23[k>s] 24-28:k+0[k>s]
+# K U_attack_mid a20: 1-13:. 14-23:k@23[k>s] 24-28:k+0[k>s]
+# K U_attack_mid j1: 1-13:. 14-23:j@23 24-28:j+0[j>s]
+# K U_attack_mid j10: 1-13:. 14-23:j@23 24-28:j+0[j>s]
+# K U_attack_mid ja: 1-13:. 14-23:k@23[k>s] 24-28:k+0[k>s]
+# K U_attack_mid u: 1-12:g@12 13-28:g+0
+# K U_attack_mid d: 1-12:g@12 13-28:g+0
+# K U_attack_mid f: 1-24:r@24 25-28:r+0
+# K U_attack_mid b: 1-24:r@24 25-28:r+0[r>s]
+# K U_attack_mid fj: 1-13:r@24 14-23:j@23 24-28:j+0[j>r]
+# K U_attack_mid bj: 1-13:r@24 14-23:j@23 24-28:j+0[j>r]
+# K U_attack_mid uj: 1-12:g@12 13-13:g@13 14-23:j@23 24-28:j+0[j>s]
+# K U_attack_mid dj: 1-1:d@1 2-12:g@12 13-18:g+0 19-28:d@28
+# K U_attack_mid fa: 1-13:r@24 14-23:k@23[k>s>r] 24-28:k+0[k>s>r]
+# K U_attack_mid ba: 1-13:r@24 14-23:k@23[k>s>r] 24-28:k+0[k>s>r]
+# K U_attack_mid ua: 1-12:g@12 13-13:g@13 14-23:k@23[k>s] 24-28:k+0[k>s]
+# K U_attack_mid da: 1-12:g@12 13-13:g@13 14-23:k@23[k>s] 24-28:k+0[k>s]
+# K U_attack_mid lr: 1-24:r@24 25-28:r+0
+# K U_attack_mid ud: 1-12:g@12 13-28:g+0
+# K U_attack_mid rel: 1-1:s@1 2-28:.
+# M U_run_attack_tap | baseline: k1-20 s221-21 r22-77
+# T U_run_attack_tap tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_run_attack_tap 1   .    .    .    .    j1   j1   j1   k21  k21  .    v1   j1   j1   j1   d1   .    v1   k21  k21  .    k21  s1   
+# T U_run_attack_tap 2   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 3   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 4   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 5   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 6   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 7   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 8   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 9   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 10  .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 11  .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_tap 12  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 13  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 14  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 15  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 16  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 17  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 18  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 19  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 20  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 21  k21  k21  k21  k21  j21  j21  k21  s22  s22  .    v21  j21  j21  j21  s22  k21  k21  k21  k21  .    s22  s22  
+# T U_run_attack_tap 22  k22  k22  k22  k22  j22  j22  k22  s22  s22  .    v22  j22  j22  j22  s22  k22  k22  k22  k22  .    s22  s22  
+# T U_run_attack_tap 23  k23  k23  k23  k23  j23  j23  j23  s23  s23  .    v23  j23  j23  j23  s23  k23  k23  k23  k23  .    s23  s23  
+# T U_run_attack_tap 24  k24  k24  k24  k24  j24  j24  j24  s24  s24  .    v24  j24  j24  j24  s24  k24  k24  k24  k24  .    s24  s24  
+# T U_run_attack_tap 25  k25  k25  k25  k25  j25  j25  j25  s25  s25  .    v25  j25  j25  j25  s25  k25  k25  k25  k25  .    s25  s25  
+# T U_run_attack_tap 26  k26  k26  k26  k26  j26  j26  j26  s26  s26  .    v26  j26  j26  j26  s26  k26  k26  k26  k26  .    s26  s26  
+# T U_run_attack_tap 27  k27  k27  k27  k27  j27  j27  j27  s27  s27  .    v27  j27  j27  j27  d27  k27  k27  k27  k27  .    s27  s27  
+# T U_run_attack_tap 28  k28  k28  k28  k28  j28  j28  j28  s28  s28  .    v28  j28  j28  j28  d28  k28  k28  k28  k28  .    s28  s28  
+# T U_run_attack_tap 29  k29  k29  k29  k29  j29  j29  j29  s29  s29  .    v29  j29  j29  j29  d29  k29  k29  k29  k29  .    s29  s29  
+# T U_run_attack_tap 30  k30  k30  k30  k30  j30  j30  j30  s30  s30  .    v30  j30  j30  j30  d30  k30  k30  k30  k30  .    s30  s30  
+# T U_run_attack_tap 31  k31  k31  k31  k31  j31  j31  j31  s31  s31  .    v31  j31  j31  j31  d31  k31  k31  k31  k31  .    s31  s31  
+# T U_run_attack_tap 32  k32  k32  k32  k32  j32  j32  j32  s32  s32  .    v32  j32  j32  j32  d32  k32  k32  k32  k32  .    s32  s32  
+# T U_run_attack_tap 33  k33  k33  k33  k33  j33  j33  j33  s33  s33  .    v33  j33  j33  j33  d33  k33  k33  k33  k33  .    s33  s33  
+# T U_run_attack_tap 34  k34  k34  k34  k34  j34  j34  j34  s34  s34  .    v34  j34  j34  j34  d34  k34  k34  k34  k34  .    s34  s34  
+# T U_run_attack_tap 35  k35  k35  k35  k35  j35  j35  j35  s35  s35  .    v35  j35  j35  j35  d35  k35  k35  k35  k35  .    s35  s35  
+# K U_run_attack_tap a1: 1-11:. 12-21:k@21[k>s>r] 22-35:k+0[k>s>r]
+# K U_run_attack_tap a3: 1-11:. 12-21:k@21[k>s>r] 22-35:k+0[k>s>r]
+# K U_run_attack_tap a8: 1-11:. 12-21:k@21[k>s>r] 22-35:k+0[k>s>r]
+# K U_run_attack_tap a20: 1-11:. 12-21:k@21[k>s>r] 22-35:k+0[k>s>r]
+# K U_run_attack_tap j1: 1-1:j@1[j>k>s>r] 2-11:. 12-21:j@21 22-35:j+0[j>r]
+# K U_run_attack_tap j10: 1-1:j@1[j>k>s>r] 2-11:. 12-21:j@21 22-35:j+0[j>r]
+# K U_run_attack_tap ja: 1-1:j@1[j>k>s>r] 2-11:. 12-21:k@21[k>s>r] 22-22:k@22[k>s>r] 23-35:j+0[j>k>s>r]
+# K U_run_attack_tap u: 1-1:k@21[k>s] 2-22:s@22 23-35:s+0
+# K U_run_attack_tap d: 1-1:k@21[k>s] 2-22:s@22 23-35:s+0
+# K U_run_attack_tap f: 1-35:.
+# K U_run_attack_tap b: 1-1:v@1 2-21:v@21 22-35:v+0
+# K U_run_attack_tap fj: 1-1:j@1[j>k>s>r] 2-11:. 12-21:j@21 22-35:j+0[j>r]
+# K U_run_attack_tap bj: 1-1:j@1[j>k>s>r] 2-11:v@21 12-21:j@21 22-35:j+0[j>r]
+# K U_run_attack_tap uj: 1-1:j@1[j>k>s] 2-11:s@22 12-21:j@21 22-35:j+0[j>s]
+# K U_run_attack_tap dj: 1-1:d@1 2-22:s@22 23-26:s+0[s>d] 27-35:d+0
+# K U_run_attack_tap fa: 1-11:. 12-21:k@21[k>s>r] 22-35:k+0[k>s>r]
+# K U_run_attack_tap ba: 1-1:v@1 2-11:v@21 12-21:k@21[k>s>r] 22-35:k+0[k>s>r]
+# K U_run_attack_tap ua: 1-1:k@21[k>s] 2-11:s@22 12-21:k@21[k>s] 22-35:k+0[k>s]
+# K U_run_attack_tap da: 1-1:k@21[k>s] 2-11:s@22 12-21:k@21[k>s] 22-35:k+0[k>s]
+# K U_run_attack_tap lr: 1-35:.
+# K U_run_attack_tap ud: 1-1:k@21[k>s] 2-22:s@22 23-35:s+0
+# K U_run_attack_tap rel: 1-1:s@1 2-22:s@22 23-35:s+0
+# M U_run_attack_hold | baseline: k1-20 s221-21 r22-77
+# T U_run_attack_hold tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_run_attack_hold 1   .    .    .    .    j1   j1   j1   k21  k21  .    v1   j1   j1   j1   d1   .    v1   k21  k21  .    k21  s1   
+# T U_run_attack_hold 2   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 3   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 4   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 5   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 6   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 7   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 8   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 9   .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 10  .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 11  .    .    .    .    .    .    .    s22  s22  .    v21  .    v21  s22  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 12  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 13  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 14  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 15  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 16  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 17  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 18  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 19  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 20  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 21  .    .    .    .    j21  j21  j21  s22  s22  .    v21  j21  j21  j21  s22  .    v21  s22  s22  .    s22  s22  
+# T U_run_attack_hold 22  k22  k22  k22  k22  j22  j22  k22  s22  s22  .    v22  j22  j22  j22  s22  k22  k22  k22  k22  .    s22  s22  
+# T U_run_attack_hold 23  k23  k23  k23  k23  j23  j23  j23  s23  s23  .    v23  j23  j23  j23  s23  k23  k23  k23  k23  .    s23  s23  
+# T U_run_attack_hold 24  k24  k24  k24  k24  j24  j24  j24  s24  s24  .    v24  j24  j24  j24  s24  k24  k24  k24  k24  .    s24  s24  
+# T U_run_attack_hold 25  k25  k25  k25  k25  j25  j25  j25  s25  s25  .    v25  j25  j25  j25  s25  k25  k25  k25  k25  .    s25  s25  
+# T U_run_attack_hold 26  k26  k26  k26  k26  j26  j26  j26  s26  s26  .    v26  j26  j26  j26  s26  k26  k26  k26  k26  .    s26  s26  
+# T U_run_attack_hold 27  k27  k27  k27  k27  j27  j27  j27  s27  s27  .    v27  j27  j27  j27  d27  k27  k27  k27  k27  .    s27  s27  
+# T U_run_attack_hold 28  k28  k28  k28  k28  j28  j28  j28  s28  s28  .    v28  j28  j28  j28  d28  k28  k28  k28  k28  .    s28  s28  
+# T U_run_attack_hold 29  k29  k29  k29  k29  j29  j29  j29  s29  s29  .    v29  j29  j29  j29  d29  k29  k29  k29  k29  .    s29  s29  
+# T U_run_attack_hold 30  k30  k30  k30  k30  j30  j30  j30  s30  s30  .    v30  j30  j30  j30  d30  k30  k30  k30  k30  .    s30  s30  
+# T U_run_attack_hold 31  k31  k31  k31  k31  j31  j31  j31  s31  s31  .    v31  j31  j31  j31  d31  k31  k31  k31  k31  .    s31  s31  
+# T U_run_attack_hold 32  k32  k32  k32  k32  j32  j32  j32  s32  s32  .    v32  j32  j32  j32  d32  k32  k32  k32  k32  .    s32  s32  
+# T U_run_attack_hold 33  k33  k33  k33  k33  j33  j33  j33  s33  s33  .    v33  j33  j33  j33  d33  k33  k33  k33  k33  .    s33  s33  
+# T U_run_attack_hold 34  k34  k34  k34  k34  j34  j34  j34  s34  s34  .    v34  j34  j34  j34  d34  k34  k34  k34  k34  .    s34  s34  
+# T U_run_attack_hold 35  k35  k35  k35  k35  j35  j35  j35  s35  s35  .    v35  j35  j35  j35  d35  k35  k35  k35  k35  .    s35  s35  
+# K U_run_attack_hold a1: 1-21:. 22-35:k+0[k>s>r]
+# K U_run_attack_hold a3: 1-21:. 22-35:k+0[k>s>r]
+# K U_run_attack_hold a8: 1-21:. 22-35:k+0[k>s>r]
+# K U_run_attack_hold a20: 1-21:. 22-35:k+0[k>s>r]
+# K U_run_attack_hold j1: 1-1:j@1[j>k>s>r] 2-11:. 12-21:j@21 22-35:j+0[j>r]
+# K U_run_attack_hold j10: 1-1:j@1[j>k>s>r] 2-11:. 12-21:j@21 22-35:j+0[j>r]
+# K U_run_attack_hold ja: 1-1:j@1[j>k>s>r] 2-11:. 12-21:j@21 22-22:k@22[k>s>r] 23-35:j+0[j>k>s>r]
+# K U_run_attack_hold u: 1-1:k@21[k>s] 2-22:s@22 23-35:s+0
+# K U_run_attack_hold d: 1-1:k@21[k>s] 2-22:s@22 23-35:s+0
+# K U_run_attack_hold f: 1-35:.
+# K U_run_attack_hold b: 1-1:v@1 2-21:v@21 22-35:v+0
+# K U_run_attack_hold fj: 1-1:j@1[j>k>s>r] 2-11:. 12-21:j@21 22-35:j+0[j>r]
+# K U_run_attack_hold bj: 1-1:j@1[j>k>s>r] 2-11:v@21 12-21:j@21 22-35:j+0[j>r]
+# K U_run_attack_hold uj: 1-1:j@1[j>k>s] 2-11:s@22 12-21:j@21 22-35:j+0[j>s]
+# K U_run_attack_hold dj: 1-1:d@1 2-22:s@22 23-26:s+0[s>d] 27-35:d+0
+# K U_run_attack_hold fa: 1-21:. 22-35:k+0[k>s>r]
+# K U_run_attack_hold ba: 1-1:v@1 2-21:v@21 22-35:k+0[k>s>r]
+# K U_run_attack_hold ua: 1-1:k@21[k>s] 2-21:s@22 22-35:k+0[k>s]
+# K U_run_attack_hold da: 1-1:k@21[k>s] 2-21:s@22 22-35:k+0[k>s]
+# K U_run_attack_hold lr: 1-35:.
+# K U_run_attack_hold ud: 1-1:k@21[k>s] 2-22:s@22 23-35:s+0
+# K U_run_attack_hold rel: 1-1:s@1 2-22:s@22 23-35:s+0
+# M U_air_attack_tap | baseline: k1-30 s231-82
+# T U_air_attack_tap tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_air_attack_tap 1   .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  j1   
+# T U_air_attack_tap 2   .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 3   .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 4   .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 5   .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 6   .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 7   .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 8   .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 9   .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 10  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 11  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 12  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 13  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 14  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 15  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 16  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 17  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 18  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 19  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 20  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 21  .    .    .    .    .    .    .    g22  g22  r32  r32  r32  r32  g22  g22  r32  r32  g22  g22  r32  g22  .    
+# T U_air_attack_tap 22  k31  k31  k31  k31  j31  j31  k31  g22  g22  r32  r32  j31  j31  j31  g22  k31  k31  k31  k31  r32  g22  .    
+# T U_air_attack_tap 23  k31  k31  k31  k31  j31  j31  k31  g23  g23  r32  r32  j31  j31  j31  g23  k31  k31  k31  k31  r32  g23  .    
+# T U_air_attack_tap 24  k31  k31  k31  k31  j31  j31  k31  g24  g24  r32  r32  j31  j31  j31  g24  k31  k31  k31  k31  r32  g24  .    
+# T U_air_attack_tap 25  k31  k31  k31  k31  j31  j31  k31  g25  g25  r32  r32  j31  j31  j31  g25  k31  k31  k31  k31  r32  g25  .    
+# T U_air_attack_tap 26  k31  k31  k31  k31  j31  j31  k31  g26  g26  r32  r32  j31  j31  j31  g26  k31  k31  k31  k31  r32  g26  .    
+# T U_air_attack_tap 27  k31  k31  k31  k31  j31  j31  k31  g27  g27  r32  r32  j31  j31  j31  d36  k31  k31  k31  k31  r32  g27  .    
+# T U_air_attack_tap 28  k31  k31  k31  k31  j31  j31  k31  g28  g28  r32  r32  j31  j31  j31  d36  k31  k31  k31  k31  r32  g28  .    
+# T U_air_attack_tap 29  k31  k31  k31  k31  j31  j31  k31  g29  g29  r32  r32  j31  j31  j31  d36  k31  k31  k31  k31  r32  g29  .    
+# T U_air_attack_tap 30  k31  k31  k31  k31  j31  j31  k31  g30  g30  r32  r32  j31  j31  j31  d36  k31  k31  k31  k31  r32  g30  .    
+# T U_air_attack_tap 31  k31  k31  k31  k31  j31  j31  k31  g31  g31  r32  r32  j31  j31  j31  d36  k31  k31  k31  k31  r32  g31  .    
+# T U_air_attack_tap 32  k32  k32  k32  k32  j32  j32  k32  g32  g32  r32  r32  j32  j32  j32  d36  k32  k32  k32  k32  r32  g32  .    
+# T U_air_attack_tap 33  k33  k33  k33  k33  j33  j33  k33  g33  g33  r33  r33  j33  j33  j33  d36  k33  k33  k33  k33  r33  g33  .    
+# T U_air_attack_tap 34  k34  k34  k34  k34  j34  j34  k34  g34  g34  r34  r34  j34  j34  j34  d36  k34  k34  k34  k34  r34  g34  .    
+# T U_air_attack_tap 35  k35  k35  k35  k35  j35  j35  k35  g35  g35  r35  r35  j35  j35  j35  d36  k35  k35  k35  k35  r35  g35  .    
+# T U_air_attack_tap 36  k36  k36  k36  k36  j36  j36  k36  g36  g36  r36  r36  j36  j36  j36  d36  k36  k36  k36  k36  r36  g36  .    
+# T U_air_attack_tap 37  k37  k37  k37  k37  j37  j37  k37  g37  g37  r37  r37  j37  j37  j37  d37  k37  k37  k37  k37  r37  g37  .    
+# T U_air_attack_tap 38  k38  k38  k38  k38  j38  j38  k38  g38  g38  r38  r38  j38  j38  j38  d38  k38  k38  k38  k38  r38  g38  .    
+# T U_air_attack_tap 39  k39  k39  k39  k39  j39  j39  k39  g39  g39  r39  r39  j39  j39  j39  d39  k39  k39  k39  k39  r39  g39  .    
+# T U_air_attack_tap 40  k40  k40  k40  k40  j40  j40  k40  g40  g40  r40  r40  j40  j40  j40  d40  k40  k40  k40  k40  r40  g40  .    
+# K U_air_attack_tap a1: 1-21:. 22-31:k@31[k>s] 32-40:k+0[k>s]
+# K U_air_attack_tap a3: 1-21:. 22-31:k@31[k>s] 32-40:k+0[k>s]
+# K U_air_attack_tap a8: 1-21:. 22-31:k@31[k>s] 32-40:k+0[k>s]
+# K U_air_attack_tap a20: 1-21:. 22-31:k@31[k>s] 32-40:k+0[k>s]
+# K U_air_attack_tap j1: 1-21:. 22-31:j@31 32-40:j+0[j>s]
+# K U_air_attack_tap j10: 1-21:. 22-31:j@31 32-40:j+0[j>s]
+# K U_air_attack_tap ja: 1-21:. 22-31:k@31[k>s] 32-40:k+0[k>s]
+# K U_air_attack_tap u: 1-22:g@22 23-40:g+0
+# K U_air_attack_tap d: 1-22:g@22 23-40:g+0
+# K U_air_attack_tap f: 1-32:r@32 33-40:r+0
+# K U_air_attack_tap b: 1-32:r@32 33-40:r+0[r>s]
+# K U_air_attack_tap fj: 1-21:r@32 22-31:j@31 32-40:j+0[j>r]
+# K U_air_attack_tap bj: 1-21:r@32 22-31:j@31 32-40:j+0[j>r]
+# K U_air_attack_tap uj: 1-21:g@22 22-31:j@31 32-40:j+0[j>s]
+# K U_air_attack_tap dj: 1-22:g@22 23-26:g+0 27-36:d@36 37-40:d+0
+# K U_air_attack_tap fa: 1-21:r@32 22-31:k@31[k>s>r] 32-40:k+0[k>s>r]
+# K U_air_attack_tap ba: 1-21:r@32 22-31:k@31[k>s>r] 32-40:k+0[k>s>r]
+# K U_air_attack_tap ua: 1-21:g@22 22-31:k@31[k>s] 32-40:k+0[k>s]
+# K U_air_attack_tap da: 1-21:g@22 22-31:k@31[k>s] 32-40:k+0[k>s]
+# K U_air_attack_tap lr: 1-32:r@32 33-40:r+0
+# K U_air_attack_tap ud: 1-22:g@22 23-40:g+0
+# K U_air_attack_tap rel: 1-1:j@1[j>s] 2-40:.
+# M U_run_jump_attack | baseline: k1-31 s232-32 r33-82
+# T U_run_jump_attack tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_run_jump_attack 1   .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  j1   
+# T U_run_jump_attack 2   .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 3   .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 4   .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 5   .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 6   .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 7   .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 8   .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 9   .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 10  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 11  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 12  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 13  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 14  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 15  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 16  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 17  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 18  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 19  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 20  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 21  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 22  .    .    .    .    .    .    .    s33  s33  .    v32  .    v32  s33  s33  .    v32  s33  s33  .    s33  s33  
+# T U_run_jump_attack 23  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 24  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 25  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 26  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 27  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 28  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 29  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 30  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 31  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 32  k32  k32  k32  k32  j32  j32  k32  s33  s33  .    v32  j32  j32  j32  s33  k32  k32  k32  k32  .    s33  s33  
+# T U_run_jump_attack 33  k33  k33  k33  k33  j33  j33  k33  s33  s33  .    v33  j33  j33  j33  s33  k33  k33  k33  k33  .    s33  s33  
+# T U_run_jump_attack 34  k34  k34  k34  k34  j34  j34  j34  s34  s34  .    v34  j34  j34  j34  s34  k34  k34  k34  k34  .    s34  s34  
+# T U_run_jump_attack 35  k35  k35  k35  k35  j35  j35  j35  s35  s35  .    v35  j35  j35  j35  s35  k35  k35  k35  k35  .    s35  s35  
+# T U_run_jump_attack 36  k36  k36  k36  k36  j36  j36  j36  s36  s36  .    v36  j36  j36  j36  s36  k36  k36  k36  k36  .    s36  s36  
+# T U_run_jump_attack 37  k37  k37  k37  k37  j37  j37  j37  s37  s37  .    v37  j37  j37  j37  s37  k37  k37  k37  k37  .    s37  s37  
+# T U_run_jump_attack 38  k38  k38  k38  k38  j38  j38  j38  s38  s38  .    v38  j38  j38  j38  d38  k38  k38  k38  k38  .    s38  s38  
+# T U_run_jump_attack 39  k39  k39  k39  k39  j39  j39  j39  s39  s39  .    v39  j39  j39  j39  d39  k39  k39  k39  k39  .    s39  s39  
+# T U_run_jump_attack 40  k40  k40  k40  k40  j40  j40  j40  s40  s40  .    v40  j40  j40  j40  d40  k40  k40  k40  k40  .    s40  s40  
+# K U_run_jump_attack a1: 1-22:. 23-32:k@32[k>s>r] 33-40:k+0[k>s>r]
+# K U_run_jump_attack a3: 1-22:. 23-32:k@32[k>s>r] 33-40:k+0[k>s>r]
+# K U_run_jump_attack a8: 1-22:. 23-32:k@32[k>s>r] 33-40:k+0[k>s>r]
+# K U_run_jump_attack a20: 1-22:. 23-32:k@32[k>s>r] 33-40:k+0[k>s>r]
+# K U_run_jump_attack j1: 1-22:. 23-32:j@32 33-40:j+0[j>r]
+# K U_run_jump_attack j10: 1-22:. 23-32:j@32 33-40:j+0[j>r]
+# K U_run_jump_attack ja: 1-22:. 23-32:k@32[k>s>r] 33-33:k@33[k>s>r] 34-40:j+0[j>k>s>r]
+# K U_run_jump_attack u: 1-33:s@33 34-40:s+0
+# K U_run_jump_attack d: 1-33:s@33 34-40:s+0
+# K U_run_jump_attack f: 1-40:.
+# K U_run_jump_attack b: 1-32:v@32 33-40:v+0
+# K U_run_jump_attack fj: 1-22:. 23-32:j@32 33-40:j+0[j>r]
+# K U_run_jump_attack bj: 1-22:v@32 23-32:j@32 33-40:j+0[j>r]
+# K U_run_jump_attack uj: 1-22:s@33 23-32:j@32 33-40:j+0[j>s]
+# K U_run_jump_attack dj: 1-33:s@33 34-37:s+0[s>d] 38-40:d+0
+# K U_run_jump_attack fa: 1-22:. 23-32:k@32[k>s>r] 33-40:k+0[k>s>r]
+# K U_run_jump_attack ba: 1-22:v@32 23-32:k@32[k>s>r] 33-40:k+0[k>s>r]
+# K U_run_jump_attack ua: 1-22:s@33 23-32:k@32[k>s] 33-40:k+0[k>s]
+# K U_run_jump_attack da: 1-22:s@33 23-32:k@32[k>s] 33-40:k+0[k>s]
+# K U_run_jump_attack lr: 1-40:.
+# K U_run_jump_attack ud: 1-33:s@33 34-40:s+0
+# K U_run_jump_attack rel: 1-1:j@1[j>s] 2-33:s@33 34-40:s+0
+# M U_frozen | baseline: s21-76
+# T U_frozen tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_frozen 1   k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 2   k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 3   k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 4   k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 5   k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 6   k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 7   k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 8   k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 9   k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 10  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 11  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 12  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 13  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 14  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 15  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 16  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 17  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 18  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 19  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 20  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 21  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 22  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 23  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 24  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 25  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 26  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 27  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 28  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 29  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 30  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 31  k31  k31  k31  k31  j31  j31  k31  g31  g31  r31  r31  j31  j31  j31  d31  k31  k31  k31  k31  r31  g31  .    
+# T U_frozen 32  k32  k32  k32  k32  j32  j32  k32  g32  g32  r32  r32  j32  j32  j32  d32  k32  k32  k32  k32  r32  g32  .    
+# T U_frozen 33  k33  k33  k33  k33  j33  j33  k33  g33  g33  r33  r33  j33  j33  j33  d33  k33  k33  k33  k33  r33  g33  .    
+# T U_frozen 34  k34  k34  k34  k34  j34  j34  k34  g34  g34  r34  r34  j34  j34  j34  d34  k34  k34  k34  k34  r34  g34  .    
+# K U_frozen a1: 1-31:k@31 32-34:k+0[k>s]
+# K U_frozen a3: 1-31:k@31 32-34:k+0[k>s]
+# K U_frozen a8: 1-31:k@31 32-34:k+0[k>s]
+# K U_frozen a20: 1-31:k@31 32-34:k+0[k>s]
+# K U_frozen j1: 1-31:j@31 32-34:j+0[j>s]
+# K U_frozen j10: 1-31:j@31 32-34:j+0[j>s]
+# K U_frozen ja: 1-31:k@31 32-34:k+0[k>s]
+# K U_frozen u: 1-31:g@31 32-34:g+0
+# K U_frozen d: 1-31:g@31 32-34:g+0
+# K U_frozen f: 1-31:r@31 32-34:r+0
+# K U_frozen b: 1-31:r@31 32-34:r+0[r>s]
+# K U_frozen fj: 1-31:j@31 32-34:j+0[j>r]
+# K U_frozen bj: 1-31:j@31 32-34:j+0[j>r]
+# K U_frozen uj: 1-31:j@31 32-34:j+0[j>s]
+# K U_frozen dj: 1-31:d@31 32-34:d+0
+# K U_frozen fa: 1-31:k@31 32-34:k+0[k>s>r]
+# K U_frozen ba: 1-31:k@31 32-34:k+0[k>s>r]
+# K U_frozen ua: 1-31:k@31 32-34:k+0[k>s]
+# K U_frozen da: 1-31:k@31 32-34:k+0[k>s]
+# K U_frozen lr: 1-31:r@31 32-34:r+0
+# K U_frozen ud: 1-31:g@31 32-34:g+0
+# K U_frozen rel: 1-34:.
+# M U_punch | baseline: p11-19 s220-70
+# T U_punch tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_punch 1   .    .    .    .    .    .    .    g9   g9   v20  v20  v20  v20  g9   d1   v20  v20  g9   g9   v20  g9   s1   
+# T U_punch 2   .    .    .    .    .    .    .    g9   g9   v20  v20  v20  v20  g9   g9   v20  v20  g9   g9   v20  g9   .    
+# T U_punch 3   .    .    .    .    .    .    .    g9   g9   v20  v20  v20  v20  g9   g9   v20  v20  g9   g9   v20  g9   .    
+# T U_punch 4   .    .    .    .    .    .    .    g9   g9   v20  v20  v20  v20  g9   g9   v20  v20  g9   g9   v20  g9   .    
+# T U_punch 5   .    .    .    .    .    .    .    g9   g9   v20  v20  v20  v20  g9   g9   v20  v20  g9   g9   v20  g9   .    
+# T U_punch 6   .    .    .    .    .    .    .    g9   g9   v20  v20  v20  v20  g9   g9   v20  v20  g9   g9   v20  g9   .    
+# T U_punch 7   .    .    .    .    .    .    .    g9   g9   v20  v20  v20  v20  g9   g9   v20  v20  g9   g9   v20  g9   .    
+# T U_punch 8   .    .    .    .    .    .    .    g9   g9   v20  v20  v20  v20  g9   g9   v20  v20  g9   g9   v20  g9   .    
+# T U_punch 9   .    .    .    .    .    .    .    g9   g9   v20  v20  v20  v20  g9   g9   v20  v20  g9   g9   v20  g9   .    
+# T U_punch 10  .    .    .    .    .    .    .    g10  g10  v20  v20  v20  v20  g10  g10  v20  v20  g10  g10  v20  g10  .    
+# T U_punch 11  p20  p20  p20  p20  j20  j20  p20  g11  g11  v20  v20  j20  j20  j20  g11  p20  p20  p20  p20  v20  g11  .    
+# T U_punch 12  p20  p20  p20  p20  j20  j20  p20  g12  g12  v20  v20  j20  j20  j20  g12  p20  p20  p20  p20  v20  g12  .    
+# T U_punch 13  p20  p20  p20  p20  j20  j20  p20  g13  g13  v20  v20  j20  j20  j20  g13  p20  p20  p20  p20  v20  g13  .    
+# T U_punch 14  p20  p20  p20  p20  j20  j20  p20  g14  g14  v20  v20  j20  j20  j20  g14  p20  p20  p20  p20  v20  g14  .    
+# T U_punch 15  p20  p20  p20  p20  j20  j20  p20  g15  g15  v20  r54  j20  j20  j20  g15  p20  p20  p20  p20  v20  g15  .    
+# T U_punch 16  p20  p20  p20  p20  j20  j20  p20  g16  g16  v20  r54  j20  j20  j20  d25  p20  p20  p20  p20  v20  g16  .    
+# T U_punch 17  p20  p20  p20  p20  j20  j20  p20  g17  g17  v20  r54  j20  j20  j20  d25  p20  p20  p20  p20  v20  g17  .    
+# T U_punch 18  p20  p20  p20  p20  j20  j20  p20  g18  g18  v20  r54  j20  j20  j20  d25  p20  p20  p20  p20  v20  g18  .    
+# T U_punch 19  p20  p20  p20  p20  j20  j20  p20  g19  g19  v20  r54  j20  j20  j20  d25  p20  p20  p20  p20  v20  g19  .    
+# T U_punch 20  p20  p20  p20  p20  j20  j20  p20  g20  g20  v20  r54  j20  j20  j20  d25  p20  p20  p20  p20  v20  g20  .    
+# T U_punch 21  p21  p21  p21  p21  j21  j21  p21  g21  g21  v21  r55  j21  j21  j21  d25  p21  p21  p21  p21  v21  g21  .    
+# T U_punch 22  p22  p22  p22  p22  j22  j22  p22  g22  g22  v22  r56  j22  j22  j22  d25  p22  p22  p22  p22  v22  g22  .    
+# T U_punch 23  p23  p23  p23  p23  j23  j23  p23  g23  g23  v23  r57  j23  j23  j23  d25  p23  p23  p23  p23  v23  g23  .    
+# T U_punch 24  p24  p24  p24  p24  j24  j24  p24  g24  g24  v24  r58  j24  j24  j24  d25  p24  p24  p24  p24  v24  g24  .    
+# T U_punch 25  p25  p25  p25  p25  j25  j25  p25  g25  g25  v25  r59  j25  j25  j25  d25  p25  p25  p25  p25  v25  g25  .    
+# T U_punch 26  p26  p26  p26  p26  j26  j26  p26  g26  g26  v26  r60  j26  j26  j26  d26  p26  p26  p26  p26  v26  g26  .    
+# T U_punch 27  p27  p27  p27  p27  j27  j27  p27  g27  g27  v27  r61  j27  j27  j27  d27  p27  p27  p27  p27  v27  g27  .    
+# T U_punch 28  p28  p28  p28  p28  j28  j28  p28  g28  g28  v28  r62  j28  j28  j28  d28  p28  p28  p28  p28  v28  g28  .    
+# K U_punch a1: 1-10:. 11-20:p@20[p>s] 21-28:p+0[p>s]
+# K U_punch a3: 1-10:. 11-20:p@20[p>s] 21-28:p+0[p>s]
+# K U_punch a8: 1-10:. 11-20:p@20[p>s] 21-28:p+0[p>s]
+# K U_punch a20: 1-10:. 11-20:p@20[p>s] 21-28:p+0[p>s]
+# K U_punch j1: 1-10:. 11-20:j@20 21-28:j+0[j>s]
+# K U_punch j10: 1-10:. 11-20:j@20 21-28:j+0[j>s]
+# K U_punch ja: 1-10:. 11-20:p@20[p>s] 21-28:p+0[p>s]
+# K U_punch u: 1-9:g@9 10-28:g+0
+# K U_punch d: 1-9:g@9 10-28:g+0
+# K U_punch f: 1-20:v@20 21-28:v+0
+# K U_punch b: 1-14:v@20 15-20:r@54 21-28:r+34
+# K U_punch fj: 1-10:v@20 11-20:j@20 21-28:j+0[j>r]
+# K U_punch bj: 1-10:v@20 11-20:j@20 21-28:j+0[j>r]
+# K U_punch uj: 1-9:g@9 10-10:g@10 11-20:j@20 21-28:j+0[j>s]
+# K U_punch dj: 1-1:d@1 2-9:g@9 10-15:g+0 16-25:d@25 26-28:d+0
+# K U_punch fa: 1-10:v@20 11-20:p@20[p>s] 21-28:p+0[p>s]
+# K U_punch ba: 1-10:v@20 11-20:p@20[p>s] 21-28:p+0[p>s]
+# K U_punch ua: 1-9:g@9 10-10:g@10 11-20:p@20[p>s] 21-28:p+0[p>s]
+# K U_punch da: 1-9:g@9 10-10:g@10 11-20:p@20[p>s] 21-28:p+0[p>s]
+# K U_punch lr: 1-20:v@20 21-28:v+0
+# K U_punch ud: 1-9:g@9 10-28:g+0
+# K U_punch rel: 1-1:s@1 2-28:.
+# M U_idle_near18 | baseline: s21-54
+# T U_idle_near18 tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   lr   ud   rel  
+# T U_idle_near18 1   p1   p1   p1   p1   j1   j1   p1   g1   g1   v1   r36  j1   j1   j1   d1   p1   p1   p1   p1   v1   g1   .    
+# T U_idle_near18 2   p2   p2   p2   p2   j2   j2   p2   g2   g2   v2   r37  j2   j2   j2   d2   p2   p2   p2   p2   v2   g2   .    
+# T U_idle_near18 3   p3   p3   p3   p3   j3   j3   p3   g3   g3   v3   r38  j3   j3   j3   d3   p3   p3   p3   p3   v3   g3   .    
+# T U_idle_near18 4   p4   p4   p4   p4   j4   j4   p4   g4   g4   v4   r39  j4   j4   j4   d4   p4   p4   p4   p4   v4   g4   .    
+# T U_idle_near18 5   p5   p5   p5   p5   j5   j5   p5   g5   g5   v5   r40  j5   j5   j5   d5   p5   p5   p5   p5   v5   g5   .    
+# T U_idle_near18 6   p6   p6   p6   p6   j6   j6   p6   g6   g6   v6   r41  j6   j6   j6   d6   p6   p6   p6   p6   v6   g6   .    
+# T U_idle_near18 7   p7   p7   p7   p7   j7   j7   p7   g7   g7   v7   r42  j7   j7   j7   d7   p7   p7   p7   p7   v7   g7   .    
+# T U_idle_near18 8   p8   p8   p8   p8   j8   j8   p8   g8   g8   v8   r43  j8   j8   j8   d8   p8   p8   p8   p8   v8   g8   .    
+# T U_idle_near18 9   p9   p9   p9   p9   j9   j9   p9   g9   g9   v9   r44  j9   j9   j9   d9   p9   p9   p9   p9   v9   g9   .    
+# T U_idle_near18 10  p10  p10  p10  p10  j10  j10  p10  g10  g10  v10  r45  j10  j10  j10  d10  p10  p10  p10  p10  v10  g10  .    
+# T U_idle_near18 11  p11  p11  p11  p11  j11  j11  p11  g11  g11  v11  r46  j11  j11  j11  d11  p11  p11  p11  p11  v11  g11  .    
+# T U_idle_near18 12  p12  p12  p12  p12  j12  j12  p12  g12  g12  v12  r47  j12  j12  j12  d12  p12  p12  p12  p12  v12  g12  .    
+# K U_idle_near18 a1: 1-12:p+0[p>s]
+# K U_idle_near18 a3: 1-12:p+0[p>s]
+# K U_idle_near18 a8: 1-12:p+0[p>s]
+# K U_idle_near18 a20: 1-12:p+0[p>s]
+# K U_idle_near18 j1: 1-12:j+0[j>s]
+# K U_idle_near18 j10: 1-12:j+0[j>s]
+# K U_idle_near18 ja: 1-12:p+0[p>s]
+# K U_idle_near18 u: 1-12:g+0
+# K U_idle_near18 d: 1-12:g+0
+# K U_idle_near18 f: 1-12:v+0
+# K U_idle_near18 b: 1-12:r+35
+# K U_idle_near18 fj: 1-12:j+0[j>r]
+# K U_idle_near18 bj: 1-12:j+0[j>r]
+# K U_idle_near18 uj: 1-12:j+0[j>s]
+# K U_idle_near18 dj: 1-12:d+0
+# K U_idle_near18 fa: 1-12:p+0[p>s]
+# K U_idle_near18 ba: 1-12:p+0[p>s]
+# K U_idle_near18 ua: 1-12:p+0[p>s]
+# K U_idle_near18 da: 1-12:p+0[p>s]
+# K U_idle_near18 lr: 1-12:v+0
+# K U_idle_near18 ud: 1-12:g+0
+# K U_idle_near18 rel: 1-12:.
+## DONE

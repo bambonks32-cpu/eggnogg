@@ -1,0 +1,57 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A whiff punish: p1 (guard up) whiffs a stab at gap W; p0 (mid) stabs k ticks after p1's press; cell outcome
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == whiff punish
+T gap\k | 0      | 2      | 4      | 6      | 8      | 10     | 12     | 14     | 16     | 18     | 20     | 22     | 24     | 26     | 28     | 30    
+T 46    | T10/10 | T11/11 | X12    | X13    | X15    | T18/18 | K20    | K22    | K25    | K29    | K32    | K35    | .      | .      | .      | .     
+T 50    | T11/11 | T12/12 | X13    | T15/15 | K17    | K19    | K21    | K22    | .      | .      | .      | .      | .      | .      | .      | .     
+T 54    | T12/12 | T13/13 | T15/15 | K16    | K18    | K20    | K22    | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 58    | T14/14 | K15    | K16    | K18    | K19    | K21    | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+## A2 whiff punish same guard (both mid): p0 stabs k after p1's whiff
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == whiff punish same guard
+T gap\k | 0  | 2  | 4  | 6  | 8  | 10 | 12 | 14 | 16 | 18 | 20 | 22 | 24 | 26 | 28 | 30
+T 46    | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | .  | .  | .  | . 
+T 50    | b  | b  | b  | b  | b  | b  | b  | b  | .  | .  | .  | .  | .  | .  | .  | . 
+T 54    | b  | b  | b  | b  | b  | b  | b  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+## B retreat stab: p0 holds left (away) and taps attack at t (fencing backpedal), p1 at gap 40 (guard up); facing after, kill?
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# hold left, attack t1: K7 seq 1T,30S,31R facing -1
+# hold left, attack t5: . seq 1S,5T,28S facing 1
+# hold left, attack t10: . seq 1S,10T,33S facing 1
+# hold left, attack t20: . seq 1S,20T facing 1
+## B2 turned away: p0 faces away from p1 (facing left), taps attack with/without right held
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# facing away, hold '' + attack: . facing -1
+# facing away, hold 'right' + attack: K4 facing 1
+# facing away, hold 'left' + attack: . facing -1
+## C point-blank fleche / throw-cancel: p0 runs (forced) from gap G; tap attack at once; vs mid/up guard
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# mid: 14=X5/1R,2W,5X 20=X7/1R,2W,7X 26=b/1R,2W,8T,40S 32=b/1R,2W,8T,40S 40=b/1R,2W,8T,40S 50=b/1R,2W,8T,40S 58=./1R,2W,8T,31S
+# up: 14=X5/1R,2W,5X 20=b/1R,2W,8T,40S 26=K54/1R,2W,8T,40S 32=K11/1R,2W,8T,37S,38R 40=K54/1R,2W,8T,40S 50=K17/1R,2W,8T,37S,38R 58=./1R,2W,8T,31S
+## D stun details: self-offbalance (p0 mid attacks p1 up at gap 20 t1); p0 inputs during stun
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# none: p0 seq 1T,2U,32S stun 30 ticks from 2, p0 x=750.4 guard=-1.9
+# jumpbuf: p0 seq 1T,2U,32J stun 30 ticks from 2, p0 x=750.4 guard=-1.9
+# jumpback: p0 seq 1T,2U,32J stun 30 ticks from 2, p0 x=735.7 guard=-1.9
+# attackbuf: p0 seq 1T,2U,32S stun 30 ticks from 2, p0 x=750.4 guard=-1.9
+# guardup: p0 seq 1T,2U,32S stun 30 ticks from 2, p0 x=750.4 guard=-40.0
+## D2 punish a self-offbalanced opponent: p0 offbalances itself at t1 (gap 20, p1 up); p1 then holds G and stabs at t s
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == punish
+T p1g\s | 2   | 6   | 10  | 14  | 18  | 22  | 26  | 30  | 34 
+T up    | u0  | u0  | u0  | u0  | u0  | u0  | u0  | u0  | u0 
+T mid   | u0  | u0  | X13 | X17 | X22 | X26 | X30 | u0  | u0 
+T down  | u0  | X10 | X13 | X17 | X22 | X26 | X30 | X34 | X38
+T == punish by walking in with guard G (no attack)
+T      | 1  
+T up   | u0 
+T mid  | X30
+T down | X32
+## E press then walk: p0 holds up+right (press + push) vs idle mid p1 gap 20: does pressing push p1? positions
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# t5 762.1/780.0 g-40/-32 SS | t10 767.9/780.0 g-40/-36 SS | t15 771.8/783.5 g-40/-38 SS | t20 775.9/787.6 g-40/-36 SS | t25 780.1/791.8 g-40/-37 SS | t30 784.4/796.2 g-40/-37 SS | t35 788.8/800.5 g-40/-36 SS | t40 793.1/804.9 g-40/-37 SS | t45 797.5/809.2 g-40/-36 SS | t50 801.9/813.6 g-40/-36 SS | t55 806.2/818.0 g-40/-38 SS | t60 810.6/822.4 g-40/-36 SS
+## F hitstop buffering: p0 kills p1 at gap 20 (t1); presses attack at t k during the freeze; next stab start
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# 2:1 3:1 4:1 5:1 6:1 7:1 8:1 9:1 10:1 11:1 12:1
+## DONE

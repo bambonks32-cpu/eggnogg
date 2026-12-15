@@ -1,0 +1,53 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## state timelines: press attack k=3 and k=10 (p1 presses up, attacks)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# k=3 d0=nil d1=nil stun0=5..34 stun1=nil..nil lost0=3 lost1=nil | p0 1stance,5stun,35stance | p1 1stance,3stab,30stance
+# k=10 d0=nil d1=nil stun0=12..41 stun1=nil..nil lost0=nil lost1=nil | p0 1stance,12stun,42stance | p1 1stance,10stab,35stance
+## press attack disarm window: p1 holds up from 1, attack at k (gap 20, 14, 26)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# gap 14: k2:SD k3:SD k4:SD k5:SD k6:SD k7:SD k8:SD k9:S k10:S k11:S k12:S k13:S k14:S k15:S k16:S
+# gap 20: k2:SD k3:SD k4:SD k5:SD k6:SD k7:SD k8:SD k9:S k10:S k11:S k12:S k13:S k14:S k15:S k16:S
+# gap 26: k2:SD k3:SD k4:SD k5:SD k6:SD k7:SD k8:SD k9:S k10:S k11:S k12:S k13:S k14:S k15:S k16:S
+## self-offbalance punish: p1 presses up; p0 attacks at 3 (gets stunned); p1 switches to guard G at 4 and stabs at 4+d
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# guard 'up': d0:- d2:- d4:- d6:- d8:- d10:- d12:- d14:- d16:- d18:- d20:- d22:- d24:- d26:- d28:- d30:-
+# guard '': d0:- d2:- d4:- d6:- d8:- d10:- d12:- d14:- d16:- d18:- d20:- d22:- d24:- d26:- d28:- d30:-
+# guard 'down': d0:- d2:- d4:- d6:- d8:- d10:K17 d12:K19 d14:K22 d16:K24 d18:K26 d20:K28 d22:K30 d24:K32 d26:K34 d28:K36 d30:K38
+## press attack k=10 (stun, no disarm): presser follow-up stab at tick 10+d, guard G
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# guard 'up': d1:- d4:- d7:- d10:- d13:- d16:- d19:- d22:- d25:- d28:- d31:- d34:- d37:- d40:-
+# guard '': d1:- d4:- d7:- d10:- d13:- d16:- d19:- d22:- d25:- d28:- d31:- d34:- d37:- d40:-
+# guard 'down': d1:- d4:- d7:- d10:- d13:- d16:- d19:- d22:- d25:- d28:- d31:- d34:- d37:- d40:-
+## where the disarmed sword goes: press attack k=3 gap 20, things every 5 ticks
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# t1 p0 stance x=760.0 sw=1 | p1 stance x=780.0 | 
+# t2 p0 stance x=760.0 sw=1 | p1 stance x=780.0 | 
+# t3 p0 stance x=760.0 sw=0 | p1 stab x=780.0 | sword x=760.0 y=143.9 vx=-0.25 vy=-1.96
+# t4 p0 stance x=760.0 sw=0 | p1 stab x=780.0 | sword x=759.8 y=142.0 vx=-0.25 vy=-1.89
+# t5 p0 stun x=757.0 sw=0 | p1 stab x=780.0 | sword x=759.5 y=140.2 vx=-0.25 vy=-1.81
+# t6 p0 stun x=754.4 sw=0 | p1 stab x=777.5 | sword x=759.3 y=138.4 vx=-0.25 vy=-1.74
+# t7 p0 stun x=752.1 sw=0 | p1 stab x=775.4 | sword x=759.0 y=136.8 vx=-0.25 vy=-1.66
+# t10 p0 stun x=746.0 sw=0 | p1 stab x=770.6 | sword x=758.3 y=132.2 vx=-0.25 vy=-1.44
+# t15 p0 stun x=738.5 sw=0 | p1 stab x=766.4 | sword x=757.0 y=126.2 vx=-0.25 vy=-1.06
+# t20 p0 stun x=733.4 sw=0 | p1 stab x=764.4 | sword x=755.8 y=122.0 vx=-0.25 vy=-0.69
+# t25 p0 stun x=730.0 sw=0 | p1 stab x=763.5 | sword x=754.5 y=119.7 vx=-0.25 vy=-0.31
+# t30 p0 stun x=727.6 sw=0 | p1 stance x=763.4 | sword x=753.3 y=119.2 vx=-0.25 vy=0.06
+# t35 p0 stance x=726.1 sw=0 | p1 stance x=763.4 | sword x=752.0 y=120.7 vx=-0.25 vy=0.44
+# t40 p0 stance x=725.3 sw=0 | p1 stance x=763.4 | sword x=750.8 y=124.0 vx=-0.25 vy=0.81
+# t45 p0 stance x=725.0 sw=0 | p1 stance x=763.4 | sword x=749.5 y=129.2 vx=-0.25 vy=1.19
+# t50 p0 stance x=724.8 sw=0 | p1 stance x=763.4 | sword x=748.3 y=136.2 vx=-0.25 vy=1.56
+# t55 p0 stance x=724.8 sw=0 | p1 stance x=763.4 | sword x=747.0 y=145.2 vx=-0.25 vy=1.94
+# t60 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=745.9 y=147.3 vx=-0.19 vy=-0.93
+# t65 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=744.9 y=143.8 vx=-0.19 vy=-0.56
+# t70 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=744.0 y=142.1 vx=-0.19 vy=-0.18
+# t75 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=743.1 y=142.3 vx=-0.19 vy=0.19
+# t80 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=742.1 y=144.4 vx=-0.19 vy=0.57
+# t85 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=741.2 y=148.4 vx=-0.19 vy=0.94
+# t90 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=740.4 y=148.2 vx=-0.14 vy=-0.32
+# t95 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=739.7 y=147.8 vx=-0.14 vy=0.05
+# t100 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=739.0 y=149.1 vx=-0.14 vy=0.43
+# t105 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=738.4 y=149.2 vx=-0.11 vy=-0.06
+# t110 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=737.9 y=149.7 vx=-0.08 vy=-0.16
+# t115 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=737.5 y=149.8 vx=-0.06 vy=0.00
+# t120 p0 stance x=724.7 sw=0 | p1 stance x=763.4 | sword x=737.2 y=150.0 vx=-0.03 vy=0.00
+## DONE

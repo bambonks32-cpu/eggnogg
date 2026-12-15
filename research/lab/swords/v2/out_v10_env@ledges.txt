@@ -1,0 +1,14 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## ENV ledges: core interactions per placement; attacker = p0 / p1 (A0/A1)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# atk_back_to_pit  A0: stab-mid-vs-up@20=X34  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=. push=14.6  pressdisarm=K39dD sword=764,148 Dx=801 Dy=144  walkup-into-mid=X23  jumpstab@50=.  vsUnarmed@30=K5
+# atk_back_to_pit  A1: stab-mid-vs-up@20=X34  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=. push=14.6  pressdisarm=K37dD sword=764,148 Dx=806 Dy=144  walkup-into-mid=X23  jumpstab@50=.  vsUnarmed@30=K5
+# def_back_to_pit  A0: stab-mid-vs-up@20=K37  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=K31 push=-18.1  pressdisarm=K30X59dD sword=- Dx=689 Dy=200  walkup-into-mid=K60X23  jumpstab@50=.  vsUnarmed@30=K5
+# def_back_to_pit  A1: stab-mid-vs-up@20=K37  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=K31 push=-18.1  pressdisarm=K30X59dD sword=- Dx=692 Dy=200  walkup-into-mid=K60X23  jumpstab@50=.  vsUnarmed@30=K5
+# def_on_island    A0: stab-mid-vs-up@20=X7  stab-mid-vs-up@30=X7  stab-mid-vs-up@40=X7  block@30=X7 push=0.0  pressdisarm=X7 sword=- Dx=624 Dy=144  walkup-into-mid=X7  jumpstab@50=X7  vsUnarmed@30=X7
+# def_on_island    A1: stab-mid-vs-up@20=X7  stab-mid-vs-up@30=X7  stab-mid-vs-up@40=X7  block@30=X7 push=0.0  pressdisarm=X7 sword=- Dx=624 Dy=144  walkup-into-mid=X7  jumpstab@50=X7  vsUnarmed@30=X7
+# on_plat3         A0: stab-mid-vs-up@20=uA  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=. push=14.6  pressdisarm=dD sword=940,117 Dx=957 Dy=144  walkup-into-mid=X23  jumpstab@50=.  vsUnarmed@30=K5
+# on_plat3         A1: stab-mid-vs-up@20=uA  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=. push=14.6  pressdisarm=dD sword=940,117 Dx=955 Dy=144  walkup-into-mid=X23  jumpstab@50=.  vsUnarmed@30=K5
+# open             A0: stab-mid-vs-up@20=uA  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=. push=14.6  pressdisarm=K39dD sword=800,148 Dx=837 Dy=144  walkup-into-mid=X23  jumpstab@50=.  vsUnarmed@30=K5
+# open             A1: stab-mid-vs-up@20=uA  stab-mid-vs-up@30=K4  stab-mid-vs-up@40=K7  block@30=. push=14.6  pressdisarm=K37dD sword=800,148 Dx=842 Dy=144  walkup-into-mid=X23  jumpstab@50=.  vsUnarmed@30=K5
+## DONE

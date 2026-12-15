@@ -1,0 +1,80 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A stab height vs ducking target (p1 ducks: down + jump press; unarmed and armed); cols gap
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == vs duck, p1 armed=true
+T atk\gap | 10   | 14   | 18   | 22   | 26   | 30   | 34   | 38   | 42  
+T up      | D:.  | D:.  | D:.  | D:.  | D:.  | D:.  | D:.  | D:.  | D:. 
+T mid     | D:K2 | D:K2 | D:K2 | D:K2 | D:K3 | D:K4 | D:K5 | D:K7 | D:K9
+T down    | D:K2 | D:K2 | D:K2 | D:K2 | D:K3 | D:K4 | D:K5 | D:K7 | D:K9
+T == vs duck, p1 armed=false
+T atk\gap | 10   | 14   | 18   | 22   | 26   | 30   | 34   | 38   | 42  
+T up      | D:.  | D:.  | D:.  | D:.  | D:.  | D:.  | D:.  | D:.  | D:. 
+T mid     | D:K2 | D:K2 | D:K2 | D:K3 | D:K4 | D:K5 | D:K6 | D:K7 | D:. 
+T down    | D:K2 | D:K2 | D:K2 | D:K3 | D:K4 | D:K5 | D:K6 | D:K7 | D:. 
+## B stab vs jumping target: p1 jumps at tick j relative to p0's stab at tick 10, gap 30; height of p1 at hit
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == vs jump p1 armed=true
+T atk\j | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8  
+T up    | K13 | K13 | .   | .   | .   | K13 | b   | K13 | K13 | K13 | K13
+T mid   | b   | b   | .   | .   | .   | .   | K13 | b   | b   | b   | b  
+T down  | K13 | K13 | .   | .   | .   | .   | .   | K13 | K13 | K13 | K13
+T == vs jump p1 armed=false
+T atk\j | -12 | -10 | -8  | -6  | -4  | -2  | 0   | 2   | 4   | 6   | 8  
+T up    | K14 | K14 | .   | .   | .   | K14 | K14 | K14 | K14 | K14 | K14
+T mid   | K14 | K14 | .   | .   | .   | .   | .   | K14 | K14 | K14 | K14
+T down  | K14 | K14 | .   | .   | .   | .   | .   | .   | K14 | K14 | K14
+## C stab vs slider: p1 runs left from x=900 toward p0, slides (down+jump) when gap <= S; p0 stabs when gap <= 40
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# up: 30=./1R,91D 40=./1R,88D 50=./1R,83D 60=./1R,78D 70=./1R,73D 80=./1R,69D noslide=K92/1R,92X
+# mid: 30=./1R,91D 40=./1R,88D 50=./1R,83D 60=./1R,78D 70=./1R,73D 80=./1R,69D noslide=b/1R,92S
+# down: 30=K92/1R,91D,92X 40=K92/1R,88D,92X 50=K92/1R,83D,92X 60=K93/1R,78D,93X 70=K95/1R,73D,95X 80=K98/1R,69D,98X noslide=K92/1R,92X
+## D armed vs unarmed close: p0 armed stance (guard g), p1 unarmed attacks (punch/kick) at gap; who dies
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == unarmed p1 attacks at t1
+T g0\gap | 8    | 12   | 16   | 20   | 24   | 28   | 32   | 36   | 40  
+T up     | u0   | K2   | u0   | u0   | u0   | u0   | u0   | .    | .   
+T mid    | d0   | K2   | K2   | K4   | K6d0 | d0   | d0   | .    | .   
+T down   | u0   | K2   | u0   | u0   | u0   | u0   | u0   | .    | .   
+T == both attack t1 (p0 stab, p1 punch/kick)
+T g0\gap | 8  | 12 | 16 | 20 | 24 | 28 | 32 | 36 | 40
+T up     | K2 | K2 | K2 | K2 | K3 | K4 | K4 | K5 | K6
+T mid    | K2 | K2 | K2 | K2 | K3 | K4 | K4 | K5 | K6
+T down   | K2 | K2 | K2 | K2 | K3 | K4 | K4 | K5 | K6
+T == unarmed p1 walks into armed idle p0 (holds left), armed guard g
+T      | 30        
+T up   | K19/1S,19X
+T mid  | K17/1S,17X
+T down | K19/1S,19X
+## E static blade: p1 armed idle (guard g1); p0 approaches by WALK / RUN-IN / THROW WINDUP / JUMP-IN / DUCK-WALK; who dies
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == approach walk
+T p1guard\gap | 30  | 45  | 60 
+T unarmed0    | X17 | X28 | X28
+T up          | K15 | K27 | K31
+T mid         | .   | .   | .  
+T down        | K15 | K27 | K31
+T == approach forcedrun
+T p1guard\gap | 30  | 45  | 60 
+T unarmed0    | X14 | X21 | X28
+T up          | K14 | K23 | K31
+T mid         | .   | .   | .  
+T down        | K14 | K23 | K31
+T == approach windup
+T p1guard\gap | 30    | 45    | 60   
+T unarmed0    | X40   | X25   | X37  
+T up          | X29d0 | X43d0 | X65d0
+T mid         | X29d0 | X43d0 | X64d0
+T down        | K21d0 | K25d0 | K29d0
+T == approach jumpin
+T p1guard\gap | 30     | 45     | 60    
+T unarmed0    | .      | .      | X36   
+T up          | .      | X33    | .     
+T mid         | .      | .      | T35/35
+T down        | .      | .      | K35   
+T == approach duckwalk
+T p1guard\gap | 30  | 45  | 60 
+T unarmed0    | X42 | .   | .  
+T up          | .   | .   | .  
+T mid         | X34 | .   | .  
+T down        | X47 | .   | .  
+## DONE
