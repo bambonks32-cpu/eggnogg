@@ -34,5 +34,4 @@ def copy_tree(src, dst, top_only=False, exts=KEEP_EXT):
 
 n_tech = copy_tree(os.path.join(S, "research"), os.path.join(ROOT, "research", "tech"), top_only=True, exts={".md", ".sh", ".py"})
 n_lab = copy_tree(os.path.join(S, "lab"), os.path.join(ROOT, "research", "lab"))
-n_tests = copy_tree(os.path.join(S, "arcade"), os.path.join(ROOT, "tools", "arcade", "tests"), top_only=True, exts={".lua"}) if os.path.isdir(os.path.join(S, "arcade")) else 0
-print("research/tech: %d files, research/lab: %d files, tools/arcade/tests: %d files" % (n_tech, n_lab, n_tests))
+print("research/tech: %d files, research/lab: %d files" % (n_tech, n_lab))
