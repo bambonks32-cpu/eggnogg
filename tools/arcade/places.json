@@ -1,9 +1,18 @@
 {
- "wings": ["hall", "cave"],
+ "wings": ["hall", "foot", "walls"],
  "places": {
-  "hub": ["hall", 9, 9, 46, 11],
-  "t_eggs": ["cave", 9, 9, 15, 10],
-  "t_line": ["cave", 29, 9, 15, 10],
-  "t_run": ["cave", 49, 9, 30, 11]
+  "f1_hurdles": ["foot", 9, 9, 32, 10],
+  "f1_line": ["foot", 46, 9, 15, 10],
+  "f1_steps": ["foot", 66, 9, 26, 11],
+  "f2_downhill": ["foot", 9, 24, 28, 12],
+  "f2_leap": ["foot", 42, 25, 37, 8],
+  "f2_shuttle": ["foot", 97, 9, 19, 10],
+  "hub": ["hall", 9, 9, 59, 11],
+  "w1_101": ["walls", 9, 9, 15, 10],
+  "w1_tower": ["walls", 29, 9, 15, 16],
+  "w1_well": ["walls", 49, 9, 34, 11],
+  "w2_drop": ["walls", 88, 9, 15, 16],
+  "w2_four": ["walls", 9, 24, 15, 10],
+  "w2_over": ["walls", 49, 25, 21, 15]
  }
 }

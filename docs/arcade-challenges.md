@@ -7,8 +7,9 @@ solver (`tools/arcade/solve.py`) is the judge of whether a room's intended techn
 is its fastest line.
 
 Built today: eggs (popped by the body, the held sword and thrown swords), the cup, the
-clock, the five medals, ghosts, runs stored as their buttons, the solver, and three test
-rooms. Everything else in this document is design.
+clock, the five medals, ghosts, runs stored as their buttons, the solver, the hall with its
+doors, and the twelve rooms of FOOTWORK and WALLS, each with a developer run found by the
+solver (section 4 gives their times). Everything else in this document is design.
 
 ## 1. The rules, all of them
 
@@ -59,26 +60,36 @@ perfect one (developer).
 
 ## 3. The hall
 
-A place you walk through, as in Duck Game: doors in a wall, each door a **set of three
-rooms** about one skill. The first room of a set is the skill alone ("101"), the second
-puts it under pressure, the third mixes it with what came before. Above each door hang
-the medals won behind it.
+A place you walk through, as in Duck Game: a wall of doors, **one door for every room**,
+in bays of three under a hanging sign with the set's name. The first room of a set is the
+skill alone ("101"), the second puts it under pressure, the third mixes it with what came
+before. Over each door a plate holds the medal won behind it (a grey sword until then).
 
-- A set opens its rooms in order: room 2 when room 1 has any medal.
-- The first two doors are open. Each further door opens at a number of medals of any
-  colour (1, 3, 5, 8, 11 and so on: about two rooms in three of what came before). Wings
-  further in also ask for a number of golds.
-- Most sets have a **dare**: a fourth room behind the same door, a harder twist on one of
-  the three, offered when all three have silver. (Duck Game's Chancy challenges.)
+- UP at a door goes in. Standing at a door shows the room's name and your best time.
+- Leaving a room brings you back out of its door. A new medal is thrown up onto its plate
+  in front of you; a better one knocks the old one off.
+- All three rooms of an open set are open: nobody is stuck behind one room. (The first
+  plan opened them in order; with the doors side by side that only got in the way.)
+- The first two sets are open. Each further set is chained and padlocked until a number
+  of medals of any colour is won: 3, 6, and so on (about two rooms in three of what came
+  before). A door of a shut set says how many are missing. The chains break in front of
+  you the first time you walk up with enough. Wings further in also ask for golds.
+- Most sets have a **dare**: a fourth room, a harder twist on one of the three, offered
+  when all three have silver. (Duck Game's Chancy challenges.)
 - Every set has a **hat-trick**: its three rooms in a row on one clock, no retry in
   between. One medal for the three together.
 - The **cellar** (stairs down at the end of the hall) holds the rooms that need a window
   of one or two ticks. It opens with ten golds.
 
+Built: the doors, plates, signs and chains of sets 1 to 4; dares, hat-tricks and the
+cellar are design. The doors, plates and signs are tiles of the hall's own map with a
+sheet of their own (`tools/arcade/build_art.py`), so the game draws them behind the
+player; the mod draws only what changes (medals, chains, writing).
+
 | Wing | Sets | What it trains |
 | --- | --- | --- |
 | FOOTWORK | First steps, Edges | running, jumping, buffers, turning |
-| WALLS | Wall jump, High places | wall jumps, climbs, kicks off ledges and walls |
+| WALLS | Wall jump, High places | wall jumps, climbs, hangs, kicks off walls |
 | THE RANGE | Throw 101, Trick shots, Rapid fire | throwing, aiming, catching, re-arming |
 | DANGER | Spikes, Mines | what kills and what does not, mine jumps |
 | THE SALLE | Guard, The bind, Timing | sword against sword, against a scripted dummy |
@@ -95,43 +106,54 @@ Names are working titles. "Tight part" is the window that separates gold from th
 above it. Sketches use the room files' letters: `@` rock, `o` egg, `g` cup, `>` start,
 `X` spikes, `m` mine, `w` water, `*` a sword lying there, `d` the dummy.
 
-### FOOTWORK (no sword)
+### FOOTWORK (no sword): built
+
+"Best" is the fastest run the solver found, in ticks (60 a second); the developer medal
+is that plus 4%.
 
 **Set 1: FIRST STEPS** (open from the start)
 
-| Room | The idea | The room | Tight part |
-| --- | --- | --- | --- |
-| THE LINE | eggs and the cup; a jump is always the same height | one screen: two eggs overhead, one on the floor, the cup | each jump costs about 9 ticks, so the best line jumps exactly twice |
-| FIRST STEPS | steps up; a wall can be jumped off | a low block, two tall steps, the cup on top | the wall jump up each step's face instead of a second jump |
-| HURDLES | the landing buffer: a jump pressed up to 9 ticks before landing fires on the landing tick | a flat sprint with six low blocks and an egg over every gap | every jump on its landing tick, six times |
+| Room | The idea | The room | Tight part | Best |
+| --- | --- | --- | --- | --- |
+| THE LINE | eggs and the cup; a jump is always the same height | one screen: two eggs overhead, one on the floor between them, the cup | each jump costs 9 to 16 ticks against running, so the best line jumps exactly twice | 91 |
+| HURDLES | the landing buffer: a jump pressed just before landing comes out on the landing tick | a flat sprint with six low blocks, an egg over each | hopping from block to block without ever running on one | 252 |
+| FIRST STEPS | steps up; a wall can be jumped off | a low block, then two steps too tall for a jump, the cup on top | the wall jump up each step's face, pressed as late as it still clears the top | 202 |
 
-**Set 2: EDGES**
+**Set 2: EDGES** (open from the start)
 
-| Room | The idea | The room | Tight part |
-| --- | --- | --- | --- |
-| LEAP OF FAITH | the coyote jump: you can still jump for 6 ticks after running off | pits of 2, 3 and 4 tiles, an arc of eggs over each; the 4-tile pit has a low road around it | the 4-tile pit only falls to a jump made 6 to 10 px past the edge (3 ticks) |
-| DOWNHILL | falling is free, jumping is not | a staircase down, eggs at the lip of every step | never jumping: running off each step and buffering the one hop that is needed |
-| THERE AND BACK | turning: the jump turn, the one-tick neutral turn, the kick off a wall | a corridor, an egg at each end, the cup in the middle where you start | the level kick off the end wall (down held on the jump press) instead of stopping and turning |
+| Room | The idea | The room | Tight part | Best |
+| --- | --- | --- | --- | --- |
+| LEAP OF FAITH | the coyote jump: you can still jump for a few ticks after running off | pits of 2, 3 and 4 tiles, two deep (a fall costs time, not the run), eggs in an arc over each | the 4-tile pit is wider than a jump: it only falls to a jump made 6 to 10 px past the edge (3 ticks) | 258 |
+| DOWNHILL | falling is free, jumping is not | stairs down, an egg under every lip where a run off the edge passes and a jump does not | never jumping but for the one hop at the bottom | 190 |
+| THERE AND BACK | turning at a wall | a corridor, an egg high on each end wall, the cup in the middle where you start | the level kick off the end wall (down held on the jump press) instead of landing and turning | 224 |
+
+The eggs over the widest pit of LEAP OF FAITH leave its first tile free: an egg there would
+have to be touched before the jump and would cut the window from 3 ticks to 2.
 
 Dare: **ALL BACKWARDS** (FIRST STEPS from the cup down to the start, facing left).
 
-### WALLS (no sword)
+### WALLS (no sword): built
 
-**Set 3: WALL JUMP**
+**Set 3: WALL JUMP** (3 medals)
 
-| Room | The idea | The room | Tight part |
-| --- | --- | --- | --- |
-| WALL JUMP 101 | up a wall: hold toward it, jump, then jump again against it | a wall 3 tiles high, eggs up its face at the height of each kick, the cup on top | the two wall jumps on ticks 6 and 22 (41 ticks from the floor to the top) |
-| THE WELL | falling in is not the end: wall jumps bring you back | two dry wells with eggs on their walls, one bottomless pit with an egg one tile below the rim | the first jump within 38 px below the rim, or you are gone |
-| THE TOWER | reading a climb | ledges left and right, three tiles apart; one step of four tiles skips a whole ledge | the 4-tile wall: a climb of 64 ticks with little room for error |
+| Room | The idea | The room | Tight part | Best |
+| --- | --- | --- | --- | --- |
+| WALL JUMP 101 | up a wall: jump at it, then jump again against it | a wall 3 tiles high, an egg at the height of each kick, the cup on top | the two wall jumps as late as each can be | 111 |
+| THE WELL | falling in is not the end: wall jumps bring you back | two dry wells, then a pit with spikes at the bottom; an egg low on a wall of each | dropping to the egg and kicking out without touching the floor; in the last one there is no floor to touch | 307 |
+| THE TOWER | a climb with turns | a shaft two tiles wide, ledges left and right in turn, six stages | every stage: across to the next wall and one kick up it, started from the right spot on the ledge | 367 |
 
-**Set 4: HIGH PLACES**
+**Set 4: HIGH PLACES** (6 medals)
 
-| Room | The idea | The room | Tight part |
-| --- | --- | --- | --- |
-| LEDGE KICK | a wall jump off the side of the ledge you just left: forward and up | a gap one tile wider than any jump | jump 6 ticks or more after leaving, feet still within 6 px of the edge |
-| LOW ROAD | the level wall kick: a wall jump with no height | a spike ceiling over a pit: a normal wall jump rises into the spikes | down on the very tick of the jump press |
-| THE LIP | a one-tile lip on top of a wall stops every climb: find the wall without one | a cliff with three ways up, two of them lipped | the route, then a 3-tile climb and a ledge kick at full speed |
+| Room | The idea | The room | Tight part | Best |
+| --- | --- | --- | --- | --- |
+| THE DROP | down a wall: falling along it is free, and a kick off it saves you | a wall with four eggs down its face and spikes at its foot, the cup beside the spikes | leaving the wall with a level kick at the last egg, low enough to land at the cup | 131 |
+| FOUR TILES | the highest wall there is a way up | a wall 4 tiles high, an egg at every tile, the cup on top | three wall jumps, each as late as it can be (72.3 px is all a wall gives) | 131 |
+| UP AND OVER | everything so far on one clock | up a 3-tile wall, across the top, over a shaft to the far wall, down it and off before the spikes | the jump from the top's edge that reaches the far wall high enough for its first egg | 216 |
+
+Dropped: **LEDGE KICK** (measured: a kick off the ledge just left does not reach further
+than a jump from its edge) and with it **THE LIP**, which ended on one; **LOW ROAD** (the
+level kick became the tight part of THERE AND BACK, THE DROP and UP AND OVER instead).
+Candidate for a dare: **UPSTAIRS** (DOWNHILL from the bottom up).
 
 Dare: **THE TOWER, DOWNWARD** (start on top, eggs on the way down, the cup at the
 bottom: hangs and drops instead of climbs). Cellar: **THE CHIMNEY** (armed; a shaft one
@@ -306,10 +328,9 @@ it really finishes the room. An online board needs a server and a way for the mo
 | --- | --- |
 | landing buffer | HURDLES |
 | coyote jump, coyote pit jump | LEAP OF FAITH, DEEP WATER |
-| jump turn, neutral-tick turn, flat wall kick | THERE AND BACK, LOW ROAD |
-| wall jump, wall climb (3 and 4 tiles) | WALL JUMP 101, THE TOWER |
-| pit recovery, wall hang | THE WELL, THE TOWER DOWNWARD |
-| ledge kick | LEDGE KICK, THE LIP |
+| flat wall kick | THERE AND BACK, THE DROP, UP AND OVER |
+| wall jump, wall climb (3 and 4 tiles) | WALL JUMP 101, FIRST STEPS, THE TOWER, FOUR TILES |
+| pit recovery, falling along a wall | THE WELL, THE DROP, THE TOWER DOWNWARD |
 | chimney climb | THE CHIMNEY (cellar) |
 | throw, aim, far lob | SKEWER, HIGH AND LOW, OVER THE WALL |
 | window shot, bank shot | THE WINDOW, THE BANK |
@@ -337,7 +358,9 @@ it really finishes the room. An online board needs a server and a way for the mo
 
 Not given a room: the reversal and the height block and mixup of unarmed play (they need
 an opponent that reacts, which is the bots' business), the glide stab and the landing
-stab (they will show up as the developer's line in sword rooms wherever they win time).
+stab (they will show up as the developer's line in sword rooms wherever they win time),
+the jump turn and the neutral-tick turn (THERE AND BACK turned out to be about the kick
+off the wall; they wait for a room with a turn on open floor).
 
 ## 7. Feel
 
@@ -354,8 +377,10 @@ medals' swords the only colour, one art pixel per game pixel. What is felt, per 
   medal sword falling from above and sticking in the floor with dust.
 - **Dying**: the game's own death, one beat, and the start again: no words.
 - **A better time**: the old medal sword is knocked out of the floor by the new one.
-- **A door opens**: the camera goes to it once; its lamp comes on; the wall above it is
-  where its medals hang from then on.
+- **A new medal**: back in the hall the sword is thrown from your hand up onto the plate
+  over the room's door, with a ring and sparks; a better one knocks the old one off.
+- **A set opens**: the first time you walk up to it with medals enough, its chains and
+  padlocks break, one door after the other, and its sign lights up.
 - The teacher and the ghosts are drawn by the game itself, as a second player.
 
 ## 8. Order of building

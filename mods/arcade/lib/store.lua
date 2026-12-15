@@ -8,6 +8,9 @@
 -- that is cut off half way leaves the previous run intact.
 --
 -- What the run looked like, for its ghost, is a file of its own (lib/ghost.lua).
+--
+-- The hall's notes ("hall.<what>": which medals it has shown the player, which
+-- sets it has opened) live in the same file; no room may be called "hall".
 
 return function(tape)
   local storage = mod.storage
@@ -45,6 +48,16 @@ return function(tape)
     end
     return ticks, table.concat(parts)
   end
+
+  -- The saved run's time alone (the hall shows what was won behind every door).
+  function S.ticks(id, hash)
+    local was, ticks = parse(storage.get(id))
+    if was == hash then return ticks end
+  end
+
+  -- The hall's notes: small numbers under a name.
+  function S.note(name) return storage.get("hall." .. name) end
+  function S.set_note(name, value) return storage.set("hall." .. name, value) end
 
   function S.save(id, hash, ticks, text)
     local _, old_ticks, old_pieces = parse(storage.get(id))

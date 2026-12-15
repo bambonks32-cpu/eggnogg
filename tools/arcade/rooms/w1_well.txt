@@ -1,0 +1,22 @@
+# WALLS, wall jump 2: falling in is not the end. Two dry wells, then a pit with spikes
+# at the bottom: an egg in each, low on the wall.
+name: THE WELL
+wing: walls
+next: w1_tower
+sword: no
+route: right until below 5.8, right jump for 2, right for 14, right jump for 2, right until land
+route: right until col 16, right until land, left until col 15.4, right until col 17.1, right jump for 4, right for 4, right jump for 4, right for 7, right jump for 4, right until land
+route: right until below 5.8, right jump for 2, right for 14, right jump for 2, right until land
+route: right
+---
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@                                @
+@                                @
+@                                @
+@ >                            g @
+@@@@@@@  @@@@@@   @@@@@@@  @@@@@@@
+@@@@@@@ o@@@@@@   @@@@@@@ o@@@@@@@
+@@@@@@@  @@@@@@o  @@@@@@@  @@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@  @@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@XX@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

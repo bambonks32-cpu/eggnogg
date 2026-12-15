@@ -21,7 +21,7 @@
 -- run is kept as its time and tape (lib/store.lua) and, for its ghost, as a
 -- file of what the player looked like on every tick (lib/ghost.lua).
 
-return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
+return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hall)
   local bit = require("bit")
   local A = {
     state = "off", room = nil, room_id = nil, tick = 0, clock = 0, since = 0, view = nil,
@@ -40,6 +40,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
 
   local wanted = false                    -- launched from the menu: a match on the hall's map has just been started
   local start_blob, pending
+  local back_from                         -- the room the hall is entered from: the player comes out of its door
   local pristine, current_map             -- the map the game is on, made ready and saved (see "rooms")
   local selectors = {}                    -- map -> its place in the game's map list, once it had to be searched
   local settle, settling, released = 0, nil, false
@@ -155,6 +156,12 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     return (hud.reachable(m, ticks))
   end
 
+  -- A room's best time: this session's, or the saved run's.
+  local function time_of(id)
+    local best = A.best[id]
+    return best and best.ticks or store.ticks(id, rooms[id].hash)
+  end
+
   local function begin_attempt(first)
     things.reset(A.room)
     fx.clear()
@@ -163,6 +170,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     released = false
     tier_shown = 5
     A.state = A.room_id == "hub" and "hub" or (first and "card" or "ready")
+    if A.state == "hub" then hall.read(time_of, A.medal_for) end
   end
 
   -- Put the players into a room at once (no cover). Use A.go from play.
@@ -197,7 +205,9 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     local right, left = marks[">"], marks["<"]
     local armed = room.sword ~= "no"
     local closets = rooms._maps[room.map].closets
-    spots = { [0] = right and spot_of(right[1], 1, armed) or spot_of(left[1], -1, armed) }
+    local door = id == "hub" and hall.door(back_from)
+    spots = { [0] = door and { x = door.mid, y = door.floor - FEET, facing = 1, sword = armed }
+      or right and spot_of(right[1], 1, armed) or spot_of(left[1], -1, armed) }
     spots[1] = marks.d and spot_of(marks.d[1], -1, true) or closet(closets[1])
     A.room, A.room_id, A.state = room, id, "settle"
     if room.map == current_map and pristine then
@@ -227,6 +237,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     if state == "off" or state == "boot" or state == "leaving" or not rooms[id] then return end
     save_ghost()
     pending = id
+    if id == "hub" then back_from = A.room_id end
     A.state = "leaving"
     fx.shut()
   end
@@ -443,7 +454,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
   -- The match has (re)started on our map: everything begins in the hall.
   local function boot()
     save_ghost()
-    A.state, A.room, A.room_id, pending, start_blob = "boot", nil, nil, nil, nil
+    A.state, A.room, A.room_id, pending, start_blob, back_from = "boot", nil, nil, nil, nil, nil
     pristine, current_map = nil, nil
     actor.posed = false
     fx.shut(true)
@@ -550,19 +561,11 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
       if buttons == 0 then released = true end
       if A.since > 45 or (released and A.since > 12 and buttons ~= 0) then A.retry() end
     elseif state == "hub" then
-      if buttons == 0 then released = true
-      elseif released and bit.band(buttons, UP) ~= 0 then
-        local p, room = game.player(0), A.room
-        for sym, list in pairs(room.marks) do
-          local target = room["door" .. sym]
-          if target and rooms[target] then
-            local m = list[1]
-            if p.grounded and p.x >= m[1] - 2 and p.x <= m[1] + 18 and math.abs(p.y - (m[2] + 16)) < 6 then
-              A.go(target)
-              break
-            end
-          end
-        end
+      local door = hall.update(game.player(0), A.clock, A.view)
+      if bit.band(buttons, UP) == 0 then released = true
+      elseif released and door then
+        released = false
+        if door.set.open then A.go(door.id) else hall.refuse(door, A.clock) end
       end
     end
 
@@ -654,7 +657,9 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art)
     if not A.view then return end
     if not draw.begin(A.view) then return end
     local room, state = A.room, A.state
-    if room and state ~= "hub" and state ~= "settle" and state ~= "leaving" and state ~= "boot" then
+    if state == "hub" then
+      hall.draw(A)
+    elseif room and state ~= "settle" and state ~= "leaving" and state ~= "boot" then
       things.draw(A.clock)
       draw_prize()
     end

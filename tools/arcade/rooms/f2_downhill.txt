@@ -1,0 +1,20 @@
+# FOOTWORK, edges: stairs down. An egg hangs under every lip, where a run off the
+# edge passes and a jump does not. One hop at the bottom.
+name: DOWNHILL
+wing: foot
+next: f2_shuttle
+sword: no
+route: right until col 18.4, right jump for 2, right
+---
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@                          @
+@ >                        @
+@@@@@@@ o                  @
+@@@@@@@                    @
+@@@@@@@@@@ o               @
+@@@@@@@@@@                 @
+@@@@@@@@@@@@@ o            @
+@@@@@@@@@@@@@              @
+@@@@@@@@@@@@@@@@ o  o      @
+@@@@@@@@@@@@@@@@    @   g  @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@

@@ -1,0 +1,23 @@
+# WALLS, high places 3: everything so far on one clock. Up the wall, across the top,
+# over to the far wall, down it and off before the spikes.
+name: UP AND OVER
+wing: walls
+sword: no
+route: right until col 7.1, right jump for 4, right for 4, right jump for 4, right for 7, right jump for 4, right until land
+route: right until col 15.9, right jump for 2, right until col 19.4, wait until below 10.9, left down jump for 2, left until land, left
+---
+@@@@@@@@@@@@@@@@@@@@@
+@                   @
+@                   @
+@                   @
+@                   @
+@      o            @
+@      o@@@@@@@@    @
+@      o@@@@@@@@   o@
+@ >     @@@@@@@@    @
+@@@@@@@@@@@@@@@@   o@
+@@@@@@@@@@@@@@@@    @
+@@@@@@@@@@@@@@@@   o@
+@@@@@@@@@@@@@@@@g   @
+@@@@@@@@@@@@@@@@@@XX@
+@@@@@@@@@@@@@@@@@@@@@

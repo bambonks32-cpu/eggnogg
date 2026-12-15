@@ -8,7 +8,8 @@ Every challenge room ("chamber") is a text file in tools/arcade/rooms/: a few
 symbols. Symbols the game does not know are markers for the mod (where the player
 starts, where an egg hangs...; the list is in mods/arcade/lib/things.lua and
 arcade.lua): they are taken out of the map and listed in rooms.lua with their
-positions.
+positions. A wing may also have tiles of its own, drawn in tools/arcade/build_art.py
+(the hall's doors, for one): the game draws those as part of the map.
 
 The chambers are grouped in wings. A wing is one map with a single wide room in
 which its chambers lie side by side, each sealed in solid rock. The mod puts the
@@ -45,7 +46,10 @@ buttons and how long, for example
 
 See tools/arcade/solve.lua for the words a step may use.
 """
-import hashlib, json, math, os, shutil, sys
+import hashlib, io, json, math, os, shutil, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_art
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(ROOT, "tools", "arcade", "rooms")
@@ -77,9 +81,12 @@ WINGS = {
     "hall": {"title": "Hall", "ambient": "dust", "appearance": {"primary": {
         "fg1": [0.93, 0.86, 0.72], "fg2": [0.55, 0.46, 0.40], "bg1": [0.16, 0.11, 0.16], "bg2": [0.07, 0.05, 0.09],
         "water": [0.15, 0.30, 0.60], "water_hi": [0.60, 0.80, 1.00], "special": [1.00, 0.80, 0.30], "special2": [0.90, 0.40, 0.30]}}},
-    "cave": {"title": "Cave", "ambient": "dust", "appearance": {"primary": {
-        "fg1": [0.70, 0.85, 0.95], "fg2": [0.35, 0.45, 0.62], "bg1": [0.08, 0.11, 0.20], "bg2": [0.03, 0.05, 0.10],
-        "water": [0.10, 0.30, 0.70], "water_hi": [0.60, 0.85, 1.00], "special": [0.40, 0.90, 1.00], "special2": [0.30, 0.50, 1.00]}}},
+    "foot": {"title": "Footwork", "ambient": "dust", "appearance": {"primary": {
+        "fg1": [0.98, 0.78, 0.45], "fg2": [0.70, 0.38, 0.30], "bg1": [0.22, 0.10, 0.20], "bg2": [0.10, 0.04, 0.12],
+        "water": [0.10, 0.35, 0.55], "water_hi": [0.70, 0.95, 1.00], "special": [1.00, 0.85, 0.40], "special2": [0.95, 0.45, 0.30]}}},
+    "walls": {"title": "Walls", "ambient": "dust", "appearance": {"primary": {
+        "fg1": [0.55, 0.85, 0.75], "fg2": [0.20, 0.45, 0.50], "bg1": [0.08, 0.16, 0.24], "bg2": [0.03, 0.07, 0.13],
+        "water": [0.10, 0.30, 0.70], "water_hi": [0.60, 0.85, 1.00], "special": [0.80, 1.00, 0.90], "special2": [0.30, 0.70, 0.80]}}},
 }
 
 
@@ -113,12 +120,19 @@ def read_chamber(path):
     wing = head.get("wing", "hall")
     if wing not in WINGS:
         sys.exit("%s: unknown wing %r" % (name, wing))
-    return {"id": name, "head": head, "grid": grid, "w": width, "h": len(grid), "wing": wing,
+    # the hall's sets of doors: "setN: NAME = room room room" and, for a set that is not open
+    # from the start, "| medals it takes"
+    sets = []
+    for key in sorted((k for k in head if k.startswith("set")), key=lambda k: int(k[3:])):
+        title, _, rest = head[key].partition("=")
+        ids, _, needs = rest.partition("|")
+        sets.append({"name": title.strip(), "rooms": ids.split(), "needs": int(needs or 0)})
+    return {"id": name, "head": head, "grid": grid, "w": width, "h": len(grid), "wing": wing, "sets": sets,
             "routes": [routes[key] for key in sorted(routes)]}
 
 
 def room_hash(ch, place):
-    play = ["%s:%s" % (k, v) for k, v in sorted(ch["head"].items()) if k not in NOT_PLAY and not k.startswith("door")]
+    play = ["%s:%s" % (k, v) for k, v in sorted(ch["head"].items()) if k not in NOT_PLAY and not k.startswith("set")]
     text = "\n".join(play + ["".join(row) for row in ch["grid"]] + ["@%s,%d,%d" % tuple(place[:3])] + ["rules %d" % RULES])
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
 
@@ -196,6 +210,15 @@ def main():
     if not any(ch["id"] == "hub" for ch in chambers):
         sys.exit("no hub.txt: the Arcade needs a room to start in")
     wings, places = find_places(chambers)
+    known = {ch["id"] for ch in chambers}
+    for ch in chambers:
+        wanted = [cid for st in ch["sets"] for cid in st["rooms"]]
+        for cid in wanted:
+            if cid not in known:
+                sys.exit("%s: a set names the room %s, which does not exist" % (ch["id"], cid))
+        doors = sum(row.count("D") for row in ch["grid"])
+        if wanted and doors != len(wanted):
+            sys.exit("%s: %d doors (D) for %d rooms in its sets" % (ch["id"], doors, len(wanted)))
 
     table, maps, folders = {}, [], set()
     for n, wing in enumerate(wings):
@@ -203,6 +226,9 @@ def main():
         mine = [ch for ch in chambers if ch["wing"] == wing]
         height = max([places[ch["id"]][2] + ch["h"] for ch in mine] + [MARGIN]) + EDGE
         grid = [["@"] * width for _ in range(height)]
+        # tiles of the wing's own (build_art.py): the game draws them, the mod is told where some are
+        sheet, tileset, marked = build_art.wing_tiles(wing) or (None, None, set())
+        own = {t["symbol"] for t in tileset["tiles"]} if tileset else set()
         for c in CLOSETS:
             grid[3][c] = grid[4][c] = " "
         for ch in mine:
@@ -211,23 +237,23 @@ def main():
             marks = {}
             for r, row in enumerate(ch["grid"]):
                 for c, sym in enumerate(row):
-                    if sym in NATIVE:
-                        grid[oy + r][ox + c] = sym
-                    else:
-                        grid[oy + r][ox + c] = " "
+                    grid[oy + r][ox + c] = sym if sym in NATIVE or sym in own else " "
+                    if sym in marked or not (sym in NATIVE or sym in own):
                         marks.setdefault(sym, []).append([(ox + c) * CELL, (oy + r) * CELL])
             entry = {"map": n + 1, "x": ox * CELL, "y": oy * CELL, "w": ch["w"] * CELL, "h": ch["h"] * CELL,
                      "hash": room_hash(ch, place), "marks": marks}
             for key, value in ch["head"].items():
-                if key != "wing":
+                if key != "wing" and not key.startswith("set"):
                     try: entry[key] = float(value) if "." in value else int(value)
                     except ValueError: entry[key] = value
+            if ch["sets"]:
+                entry["sets"] = ch["sets"]
             run = developer_run(ch["id"], entry["hash"])
             if run:
                 entry["solved"], entry["tape"] = run
                 entry.setdefault("dev", math.ceil(run[0] * (1 + DEV_MARGIN)))
             table[ch["id"]] = entry
-        look = {k: v for k, v in WINGS[wing].items() if k != "title"}
+        look = {k: v for k, v in WINGS[wing].items() if k not in ("title", "tileset")}
         # both players start a match in the closets; the mod puts them where a room wants them
         look["spawn"] = {"players": {"1": {"x": CLOSETS[1], "y": 5, "facing": "right"}, "2": {"x": CLOSETS[0], "y": 5, "facing": "right"}}}
         data = {
@@ -240,6 +266,8 @@ def main():
             "defaults": {"room": {"ambient": "none"}},
             "rooms": {wing: look},
         }
+        if tileset:
+            data["tileset"] = tileset
         lines = ["; eggnogg-map/v2", "; A wing of the Arcade: generated by tools/arcade/build_map.py, do not edit", "", "[%s]" % wing]
         lines += ['"%s"' % "".join(row) for row in grid] + [""]
         folder = os.path.join(MAPS_OUT, "arcade_" + wing)
@@ -249,11 +277,20 @@ def main():
             path = os.path.join(folder, name)
             if not os.path.exists(path) or open(path).read() != text:
                 open(path, "w").write(text)
+        png = os.path.join(folder, build_art.SHEET_NAME)
+        if sheet:
+            data_png = io.BytesIO()
+            sheet.save(data_png, "PNG")
+            if not os.path.exists(png) or open(png, "rb").read() != data_png.getvalue():
+                open(png, "wb").write(data_png.getvalue())
+        for name in os.listdir(folder):
+            if name.endswith(".png") and not (sheet and name == build_art.SHEET_NAME):
+                os.remove(os.path.join(folder, name))
         maps.append({"id": wing, "w": width * CELL, "h": height * CELL, "closets": [[c * CELL + 8, 5 * CELL] for c in CLOSETS]})
     # maps of wings that no longer exist
     for name in os.listdir(MAPS_OUT):
         folder = os.path.join(MAPS_OUT, name)
-        if (name == "arcade" or name.startswith("arcade_")) and folder not in folders and set(os.listdir(folder)) <= {"data.json", "data.map"}:
+        if (name == "arcade" or name.startswith("arcade_")) and folder not in folders and all(f in ("data.json", "data.map") or f.endswith(".png") for f in os.listdir(folder)):
             shutil.rmtree(folder)
 
     with open(LUA_OUT, "w") as f:

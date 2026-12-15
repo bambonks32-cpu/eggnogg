@@ -78,10 +78,15 @@ return function(game, arcade, parts)
     error("wait_until: gave up")
   end
 
-  -- From here on the real keyboard plays, not the script (see dev.keys).
+  -- From here on the real keyboard plays, not the script (see dev.keys);
+  -- dev.script() hands the buttons back to the script.
   function dev.real()
     real = true
     game.script_input(false)
+  end
+  function dev.script()
+    real, held = false, 0
+    game.script_input(true)
   end
 
   -- Wait n drawn frames. Unlike ticks these also pass while the game is paused.

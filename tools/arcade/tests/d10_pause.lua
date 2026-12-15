@@ -21,7 +21,7 @@ return function(dev)
     dev.wait_frames(3)
   end
   local function into_room()
-    A.go("t_line")
+    A.go("f1_line")
     frames_until("card", function() return A.state == "card" end)
     dev.wait_frames(40)
     tap("v")

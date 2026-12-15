@@ -8,14 +8,14 @@
 --                            still be the saved run, pose for pose
 return function(dev)
   local A, game, things, tape, store, ghost = dev.arcade, dev.game, dev.things, dev.tape, dev.store, dev.ghost
-  local ID = "t_line"
+  local ID = "f1_line"
   local room = dev.rooms[ID]
   local function p0() return game.player(0) end
   dev.wait_until(function() return A.state == "hub" end)
   local saved = store.load(ID, room.hash)
   dev.log("saved run at start:", tostring(saved))
   if saved then
-    for _, other in ipairs({ "t_eggs", "t_run" }) do
+    for _, other in ipairs({ "f1_hurdles", "f1_steps" }) do
       A.go(other)
       dev.wait_until(function() return A.room_id == other and A.state == "card" end, 300)
       dev.hold("jump", 3) dev.wait(5)

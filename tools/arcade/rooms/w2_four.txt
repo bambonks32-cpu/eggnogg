@@ -1,0 +1,19 @@
+# WALLS, high places 2: four tiles, the highest wall there is a way up. Three wall
+# jumps, each as late as it can be.
+name: FOUR TILES
+wing: walls
+next: w2_over
+sword: no
+route: right until col 8.6, right jump for 2, right for 9, right jump for 2, right for 14, right jump for 2, right for 14, right jump for 2, right until land
+route: right
+---
+@@@@@@@@@@@@@@@
+@             @
+@             @
+@             @
+@       o   g @
+@       o@@@@@@
+@       o@@@@@@
+@       o@@@@@@
+@ >      @@@@@@
+@@@@@@@@@@@@@@@

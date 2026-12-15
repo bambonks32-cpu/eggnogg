@@ -1,0 +1,98 @@
+{
+ "format": "eggnogg-map/v2",
+ "id": "arcade_foot",
+ "name": "Arcade: Footwork",
+ "author": "bambonks32-cpu",
+ "description": "A wing of the Arcade mod. Start the Arcade from the main menu (ARCADE), not from the map list.",
+ "sort_order": 1000001,
+ "rules": {
+  "mode": "swords",
+  "round_end_rooms": "any",
+  "score_target": null,
+  "armed_respawn_limit": 4
+ },
+ "layout": {
+  "kind": "room_graph",
+  "room_format": "variable_cells",
+  "start": "foot",
+  "connections": [],
+  "nodes": [
+   {
+    "id": "foot",
+    "room": "foot",
+    "x": 0,
+    "y": 0,
+    "mirror_x": false,
+    "appearance": "primary"
+   }
+  ]
+ },
+ "defaults": {
+  "room": {
+   "ambient": "none"
+  }
+ },
+ "rooms": {
+  "foot": {
+   "ambient": "dust",
+   "appearance": {
+    "primary": {
+     "fg1": [
+      0.98,
+      0.78,
+      0.45
+     ],
+     "fg2": [
+      0.7,
+      0.38,
+      0.3
+     ],
+     "bg1": [
+      0.22,
+      0.1,
+      0.2
+     ],
+     "bg2": [
+      0.1,
+      0.04,
+      0.12
+     ],
+     "water": [
+      0.1,
+      0.35,
+      0.55
+     ],
+     "water_hi": [
+      0.7,
+      0.95,
+      1.0
+     ],
+     "special": [
+      1.0,
+      0.85,
+      0.4
+     ],
+     "special2": [
+      0.95,
+      0.45,
+      0.3
+     ]
+    }
+   },
+   "spawn": {
+    "players": {
+     "1": {
+      "x": 6,
+      "y": 5,
+      "facing": "right"
+     },
+     "2": {
+      "x": 3,
+      "y": 5,
+      "facing": "right"
+     }
+    }
+   }
+  }
+ }
+}

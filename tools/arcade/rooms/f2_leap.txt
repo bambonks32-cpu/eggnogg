@@ -1,0 +1,19 @@
+# FOOTWORK, edges: pits of two, three and four tiles. The last one is wider than a
+# jump: it only falls to a jump made 6 to 10 px after the edge (3 ticks). No egg hangs
+# over its first tile: one there would cut that window down to 2 ticks.
+name: LEAP OF FAITH
+wing: foot
+next: f2_downhill
+sword: no
+route: right until col 6.8, right jump for 2, right until land
+route: right until col 14.8, right jump for 2, right until land
+route: right until col 25.4, right jump for 2, right until land, right
+---
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@                                   @
+@                                   @
+@      oo      ooo        ooo       @
+@ >                               g @
+@@@@@@@  @@@@@@   @@@@@@@    @@@@@@@@
+@@@@@@@  @@@@@@   @@@@@@@    @@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

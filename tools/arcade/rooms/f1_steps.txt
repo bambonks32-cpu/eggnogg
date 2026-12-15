@@ -1,0 +1,22 @@
+# FOOTWORK, first steps: a low block, then two steps too tall for a jump. A wall can
+# be jumped off.
+name: FIRST STEPS
+wing: foot
+next: f2_leap
+sword: no
+route: right until col 6.9, right jump for 2, right until land
+route: right until col 12.9, right jump for 2, right for 8, right jump for 2, right until land
+route: right until col 17.9, right jump for 2, right for 8, right jump for 2, right until land
+route: right
+---
+@@@@@@@@@@@@@@@@@@@@@@@@@@
+@                        @
+@                        @
+@                        @
+@                        @
+@                 o   g  @
+@                  @@@@@@@
+@            o     @@@@@@@
+@       o     @@@@@@@@@@@@
+@ >     @     @@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@

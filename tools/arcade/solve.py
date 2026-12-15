@@ -15,7 +15,8 @@ this wrapper hands it the rooms and their routes, and files what it finds:
     mods/arcade/dev/<room>.txt      what the run looked like: the developer's ghost
 
 A search starts from the run found last time, so running it again never makes a room
-slower. --check plays every developer run in a newly started game and compares it
+slower. A room that was changed or moved starts from the run of its last version too,
+where those buttons still finish it. --check plays every developer run in a newly started game and compares it
 with its ghost file (tools/arcade/tests/check_dev.lua): do that after any change to
 the rooms or to how the mod sets a room up.
 
@@ -66,12 +67,19 @@ def main():
         if cid not in chambers:
             sys.exit("no room %s" % cid)
     todo = args.rooms or [cid for cid, ch in sorted(chambers.items()) if ch["routes"] and not current(cid)]
-    todo = [cid for cid in todo if chambers[cid]["routes"] or current(cid)]
+    todo = [cid for cid in todo if chambers[cid]["routes"] or os.path.exists(os.path.join(DEV, cid + ".txt"))]
     if not todo:
         sys.exit("nothing to search: every room with a route has a run of its current version")
 
-    jobs = ", ".join("{ id = %s, routes = { %s } }" % (json.dumps(cid), ", ".join(
-        "{ %s }" % ", ".join(json.dumps(step) for step in route) for route in chambers[cid]["routes"])) for cid in todo)
+    def earlier(cid):
+        # the tape of a run made for another version of the room: one more place to start from
+        path = os.path.join(DEV, cid + ".txt")
+        if current(cid) or not os.path.exists(path):
+            return ""
+        return ", old = %s" % json.dumps(open(path).read().split()[2])
+
+    jobs = ", ".join("{ id = %s, routes = { %s }%s }" % (json.dumps(cid), ", ".join(
+        "{ %s }" % ", ".join(json.dumps(step) for step in route) for route in chambers[cid]["routes"]), earlier(cid)) for cid in todo)
     work = os.path.join(ROOT, ".game", "inst", str(args.instance))
     os.makedirs(work, exist_ok=True)
     script = os.path.join(work, "solve_job.lua")

@@ -5,8 +5,9 @@
 --
 -- For every room:
 --   1. First runs: each of the room's routes, played by a small interpreter,
---      and the run found last time (lib/rooms.lua has its tape). The best of
---      them is where the search starts.
+--      the run found last time (lib/rooms.lua has its tape) and, after a change
+--      to the room, the run of its last version. The best of them is where the
+--      search starts.
 --   2. Search: small random changes to the run's buttons (a press moved,
 --      shortened, added, taken out; ticks cut), each tried in the game. While
 --      no run has finished the room, a change stays if it gets the player
@@ -20,6 +21,13 @@
 -- Trying a change means playing the run again from the change on. Moments of
 -- the best run are kept every few ticks (whole-game states), so a try starts
 -- from the last one before its first changed tick.
+--
+-- Half of the tries are "anchored": after the changed ticks, the rest of the
+-- best run is not played tick for tick but place for place. Each later change
+-- of buttons comes when the player is where it was at that change in the best
+-- run (a press of a few ticks keeps its length instead). So a jump made three
+-- ticks earlier, or a jump left out, does not throw off every jump after it:
+-- without this the search cannot get rid of a wasted move in the middle of a run.
 --
 -- A route is a list of steps, each "buttons, how long":
 --   right jump for 2          these buttons for 2 ticks
@@ -45,6 +53,7 @@ return function(dev)
   local LIMIT = 3600                      -- ticks: no room takes a developer a minute
   local SLACK, STUCK = 120, 600           -- ticks a route is followed in its last step, and in any other, before it is given up
   local K = 16                            -- ticks between two kept moments of the best run
+  local SHORT = 4                         -- a stretch of buttons up to this long is a press: an anchored try keeps its length
   local FAR = 10000                       -- an egg still to pop counts as this many pixels to go
   local rnd = math.random
 
@@ -131,7 +140,8 @@ return function(dev)
   end
   local BITS = { CMD.attack, CMD.jump, CMD.right, CMD.left, CMD.down, CMD.up }
 
-  -- One random change to list[1..n]. Returns the new list and its length, or nil.
+  -- One random change to list[1..n]. Returns the new list and its length, or
+  -- nil; and true if the change moves everything after it in time.
   local function change(list, n)
     local out = {}
     for t = 1, n do out[t] = list[t] end
@@ -159,24 +169,24 @@ return function(dev)
         for t = math.max(1, a - s), b - 1 do out[t] = t < b - s and list[a] or list[b] end
       end
       return out, n
-    elseif kind <= 60 then
+    elseif kind <= 57 then
       -- a few ticks cut out (everything after comes sooner)
       local k, at = rnd(3), rnd(n)
       if n - k < 2 then return nil end
       for t = at, n - k do out[t] = list[t + k] end
       for t = n - k + 1, n do out[t] = nil end
-      return out, n - k
-    elseif kind <= 67 then
+      return out, n - k, true
+    elseif kind <= 63 then
       -- a tick or two played twice (everything after comes later)
       local k, at = rnd(2), rnd(n)
       for t = n, at, -1 do out[t + k] = list[t] end
-      return out, n + k
-    elseif kind <= 82 then
+      return out, n + k, true
+    elseif kind <= 78 then
       -- other buttons for a short while
       local at, len, mask = rnd(n), rnd(12), TRY[rnd(#TRY)]
       for t = at, math.min(n, at + len - 1) do out[t] = mask end
       return out, n
-    elseif kind <= 95 then
+    elseif kind <= 90 then
       -- one button more or less for a short while
       local at, len, b, on = rnd(n), rnd(10), BITS[rnd(#BITS)], rnd(2) == 1
       for t = at, math.min(n, at + len - 1) do
@@ -223,6 +233,9 @@ return function(dev)
     local best, n, won, low, c
     local moments, valid = {}, 0          -- moments[k]: the best run after tick k * K; right up to k = valid
     local played = 0                      -- ticks simulated, for the report
+    local bx, by = {}, {}                 -- where the best run's player is after each tick ([0]: before the first)
+    local tx, ty = {}, {}                 -- the same for the run being tried, from its first played tick on
+    local borders                         -- the ticks on which the best run's buttons change
 
     -- A whole run from the room's first tick: the tick it finishes on, or nil and how close it came.
     local function whole(list, len)
@@ -261,6 +274,11 @@ return function(dev)
       if at and (not route_ticks or at < route_ticks) then route_ticks = at end
     end
     if room.tape then offer(tape.unpack(room.tape), room.solved, "the run found last time") end
+    -- a run of the room as it was before a change: often still a run, or nearly one
+    if job.old then
+      local list, len = tape.unpack(job.old)
+      offer(list, len, "the run of the room's last version")
+    end
     if not best then dev.log(id .. ": NOTHING TO START FROM (give the room a route)") return end
     c = changes(best, n)
 
@@ -283,38 +301,107 @@ return function(dev)
       return lowest
     end
 
+    -- Is the player, at (x, y), where the best run changed its buttons on tick
+    -- b? `a` is the tick of the change before it, `since` the tick the buttons
+    -- held now came on, `t` the tick about to be played.
+    local function arrived(a, b, since, t, x, y)
+      local len = b - a
+      if len <= SHORT then return t - since >= len end
+      local ax, ay = bx[b - 1], by[b - 1]
+      local dx, dy = ax - bx[a - 1], ay - by[a - 1]
+      local along_x = math.abs(dx) >= math.abs(dy)
+      local way = (along_x and dx or dy) > 0 and 1 or -1
+      local at = along_x and ax or ay
+      if math.abs(dx) < 1 and math.abs(dy) < 1 then return t - since >= len end
+      -- a place only counts if the best run came to it once: on the tick of the change
+      for u = a - 1, b - 2 do
+        if ((along_x and bx[u] or by[u]) - at) * way >= 0 then return t - since >= len end
+      end
+      return ((along_x and x or y) - at) * way >= 0 or t - since >= len * 2 + 30
+    end
+
     -- Play a changed run from its first changed tick. Returns the tick it
-    -- finishes on (within the best run's time) or nil, how close it came, and
-    -- the kept moment it started from; nothing if it changes nothing.
-    local function try(cand, len)
-      local d
+    -- finishes on (within the best run's time) or nil, how close it came, the
+    -- kept moment it started from, and the buttons played (the changed run
+    -- itself, unless `anchored`: then everything after the last changed tick is
+    -- the rest of the best run, each change of buttons made in its place rather
+    -- than on its tick); nothing if it changes nothing.
+    local function try(cand, len, anchored)
+      local d, e
       for t = 1, n do
-        if (cand[t] or cand[len]) ~= best[t] then d = t break end
+        if (cand[t] or cand[len]) ~= best[t] then d, e = d or t, t end
       end
       if not d then return end
       local k = math.floor((d - 1) / K)
       local lowest = reach(k)
-      for t = k * K + 1, n do
-        local ended = A.sim_tick(t, cand[t] or cand[len])
-        played = played + 1
-        if ended == "won" then return t, lowest, k end
-        if ended then break end
-        if not won then lowest = math.min(lowest, to_go(game.player(0))) end
+      local out, j, cur, since = cand, nil, nil, nil
+      if anchored then
+        out = {}
+        for t = 1, e do out[t] = cand[t] or cand[len] end
+        j = 1
+        while borders[j] and borders[j] <= e + 1 do j = j + 1 end
+        cur, since = best[e + 1], borders[j - 1] or 1
       end
-      return nil, lowest, k
+      local p = game.player(0)
+      for t = k * K + 1, n do
+        local mask = cand[t] or cand[len]
+        if anchored and t > e then
+          local b = borders[j]
+          if b and arrived(borders[j - 1] or 1, b, since, t, p.x, p.y) then cur, since, j = best[b], t, j + 1 end
+          mask = cur
+          out[t] = mask
+        end
+        local ended = A.sim_tick(t, mask)
+        played = played + 1
+        if ended == "won" then return t, lowest, k, out end
+        if ended then break end
+        p = game.player(0)
+        tx[t], ty[t] = p.x, p.y
+        if not won then lowest = math.min(lowest, to_go(p)) end
+      end
+      return nil, lowest, k, out
     end
 
+    -- The best run is new from kept moment k on: its places (as just played by
+    -- try, up to tick m) and the ticks its buttons change on.
+    local function settle(k, m)
+      for t = k * K + 1, m do bx[t], by[t] = tx[t] or bx[t], ty[t] or by[t] end
+      borders = {}
+      for t = 2, n do if best[t] ~= best[t - 1] then borders[#borders + 1] = t end end
+    end
+
+    -- where the run to start from goes, tick by tick
     A.sim_begin()
     moments[0] = { moment = A.sim_save(), low = math.huge }
+    do
+      local p = game.player(0)
+      bx[0], by[0] = p.x, p.y
+      for t = 1, n do
+        if A.sim_tick(t, best[t]) then break end
+        p = game.player(0)
+        tx[t], ty[t] = p.x, p.y
+      end
+      settle(0, n)
+      A.sim_load(moments[0].moment)
+    end
     local first, first_won = n, won
     local started, slice = os.clock(), os.clock()
     local tried, kept, last_gain, solved_after = 0, 0, 0, won and 0 or nil
+    local anchored_tries, anchored_kept = 0, 0
     while os.clock() - started < BUDGET do
-      local cand, len = change(best, n)
-      if cand and rnd(4) == 1 then cand, len = change(cand, len) end       -- now and then two changes at once
+      local cand, len, shifts = change(best, n)
+      if cand and rnd(4) == 1 then                                         -- now and then two changes at once
+        local shifts2
+        cand, len, shifts2 = change(cand, len)
+        shifts = shifts or shifts2
+      end
       if cand then
         tried = tried + 1
-        local at, lowest, k = try(cand, len)
+        local anchored = not shifts and rnd(2) == 1
+        if anchored then anchored_tries = anchored_tries + 1 end
+        local at, lowest, k
+        at, lowest, k, cand = try(cand, len, anchored)
+        if anchored and cand then len = #cand end
         local better = false
         if at then
           local cc = changes(cand, math.min(at, len))
@@ -323,6 +410,7 @@ return function(dev)
           better = lowest < low or (lowest == low and rnd(3) == 1)
         end
         if better then
+          if anchored then anchored_kept = anchored_kept + 1 end
           local faster = at and (not won or at < n)
           local m = at or n
           for t = len + 1, m do cand[t] = cand[len] end
@@ -336,6 +424,7 @@ return function(dev)
           best, n, low, kept = cand, m, lowest, kept + 1
           if at then won, c = true, changes(best, n) end
           valid = math.min(valid, k)
+          settle(k, m)
         end
       end
       if os.clock() - slice > 0.2 then
@@ -345,7 +434,8 @@ return function(dev)
       end
     end
     local took = os.clock() - started
-    dev.log(("%s: searched %.0f s: %d tries, %d kept, %d ticks played (%.0f a second)"):format(id, took, tried, kept, played, played / math.max(took, 0.001)))
+    dev.log(("%s: searched %.0f s: %d tries, %d kept (anchored: %d, %d kept), %d ticks played (%.0f a second)"):format(
+      id, took, tried, kept, anchored_tries, anchored_kept, played, played / math.max(took, 0.001)))
     if not won then
       A.sim_end()
       dev.log(("%s: NOT SOLVED: %d eggs left, %.0f px to go"):format(id, math.floor(low / FAR), low % FAR))

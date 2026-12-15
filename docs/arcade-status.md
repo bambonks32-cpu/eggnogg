@@ -84,17 +84,29 @@ measurements; never put a hazard in an end room (softlock).
   categories, a table of which room holds which technique, the feel of every moment, and
   the order of building. Races only: no score attacks.
 - A room is only accepted when the solver's run uses the technique the room is about
-  (look at its trace picture). Rooms that fail that are redrawn or dropped.
+  (look at its trace picture). Rooms that fail that are redrawn or dropped. So far the
+  twelve rooms of FOOTWORK and WALLS went through this: nine came out as designed, three
+  were replaced (LEDGE KICK measured as no gain over a plain jump, and THE LIP and LOW ROAD
+  went with it; THE DROP, FOUR TILES and UP AND OVER took their places), and two were
+  corrected because the solver's line showed a flaw (an egg that made LEAP OF FAITH's
+  3-tick jump a 2-tick one; a route in UP AND OVER that missed the far wall's top egg).
 
 ## 3. The mod (step 3): the core loop works, content and polish to come
 
 Files (the head of `mods/arcade/main.lua` lists them): `lib/game.lua` is the only file that
-calls `mod.game` (official API, no FFI); `lib/arcade.lua` is the flow; `lib/things.lua` the
-objects of a room (eggs, the cup); `lib/tape.lua`, `lib/store.lua`, `lib/ghost.lua` runs and
-their storage; `lib/fx.lua`, `lib/hud.lua`, `lib/draw.lua` what is drawn; `lib/dev.lua` the
-scripted test driver (inert in a shipped copy). `tools/arcade/build_map.py` packs the room
-files in `tools/arcade/rooms/*.txt` into the maps `maps/arcade_<wing>/` and the room table
-`mods/arcade/lib/rooms.lua`; `tools/arcade/solve.py` finds each room's developer run.
+calls `mod.game` (official API, no FFI); `lib/arcade.lua` is the flow; `lib/hall.lua` the
+hall; `lib/things.lua` the objects of a room (eggs, the cup); `lib/tape.lua`,
+`lib/store.lua`, `lib/ghost.lua` runs and their storage; `lib/fx.lua`, `lib/hud.lua`,
+`lib/draw.lua` what is drawn; `lib/dev.lua` the scripted test driver (inert in a shipped
+copy). `tools/arcade/build_map.py` packs the room files in `tools/arcade/rooms/*.txt` into
+the maps `maps/arcade_<wing>/` and the room table `mods/arcade/lib/rooms.lua`;
+`tools/arcade/build_art.py` draws the mod's sheet and the maps' own tiles from text;
+`tools/arcade/solve.py` finds each room's developer run.
+
+Rooms built (developer run in ticks, found by the solver; all twelve replay in a newly
+started game): FIRST STEPS: THE LINE 91, HURDLES 252, FIRST STEPS 202. EDGES: LEAP OF
+FAITH 258, DOWNHILL 190, THERE AND BACK 224. WALL JUMP: WALL JUMP 101 111, THE WELL 307,
+THE TOWER 367. HIGH PLACES: THE DROP 131, FOUR TILES 131, UP AND OVER 216.
 
 What works, each checked in the game:
 
@@ -102,11 +114,27 @@ What works, each checked in the game:
   leads into a room behind a cover; first time in, the room's card is shown; the game is held
   until the first press; the clock counts game ticks; eggs and the cup end the run; the medal
   (a coloured sword) falls and sticks in the floor; jump = again, attack = next room.
+- The hall (`lib/hall.lua`, room file `tools/arcade/rooms/hub.txt`): one door for every
+  room, in bays of three under a hanging sign with the set's name; a plate over each door
+  shows the medal won behind it; standing at a door shows the room's name and best time. A
+  set that is still shut has chains and padlocks across its doors and says how many medals
+  are missing (set 3 opens at 3, set 4 at 6). Leaving a room brings the player back out of
+  its door; a new medal is thrown up onto its plate there (a better one knocks the old one
+  off); a set's chains break when the player first walks up to it with medals enough. What
+  the hall has shown is kept in the mod's storage, so neither happens twice and neither is
+  missed if the game was closed in between.
+- The hall's doors, plates, signs and chains are not drawn by the mod: they are tiles of the
+  hall's map with a sheet of their own (a v2 map's `tileset`, see MAP_FORMAT.md), so the
+  game draws them behind the players. The mod draws only what changes (medal swords, chains
+  and padlocks, writing), kept clear of where a player on the floor can be. Measured in the
+  test game: such tiles are multiplied by the room's first colour (so they are drawn in
+  greys), a sprite larger than its cell is centred on the cell, `offset_y` counts upwards,
+  and both tile layers lie behind the players.
 - A run is its tape: the buttons held on each tick. The mod reads the devices itself (both
   players' keys and controllers drive the one player), hands the game exactly that mask, and
   reseeds the game's random numbers before every run tick, so a tape played from the room's
   first tick is the same run (`tools/arcade/tests/d7_tape.lua`: 0 differences).
-- The rooms lie in several small maps ("wings": `hall`, `cave`, ...), each one wide room in
+- The rooms lie in several small maps ("wings": `hall`, `foot`, `walls`), each one wide room in
   which its chambers are sealed in rock at places that never change
   (`tools/arcade/places.json`). The mod knows a map by its size (128 cells minus the wing's
   number wide). Entering a room of another wing starts a match on that wing's map under the
@@ -135,7 +163,10 @@ What works, each checked in the game:
   (hash, ticks, tape, the route's own time) and the developer's ghost
   `mods/arcade/dev/<room>.txt`; `build_map.py` takes the developer medal's time from there
   (the found time plus 4%). `solve.py --check` replays every developer run in a newly
-  started game against its ghost file.
+  started game against its ghost file. The search also starts from the run it found last
+  time and, after a room was changed or moved, from its last version's run. It does not
+  leave a wrong idea by itself: a route must carry the right one (UP AND OVER stayed 37
+  ticks slow until its route jumped from the ledge's edge).
 - Best runs persist: time and tape in `mod.storage` (forgotten when the room's layout hash
   changes), the ghost as a pose file `mods/arcade/ghosts/<room>.txt`. The ghost is drawn by
   the game itself: the idle second player is posed as the recording around each frame.
@@ -181,7 +212,7 @@ Facts about Yule and the game found on the way (not in the docs, or different fr
 How to test: `tools/arcade/run.sh <script> [instance] [timeout]` (builds the map, installs
 mod and map into the test game, runs the script, collects its output and screenshots).
 `KEEP=1` keeps the saved runs of the run before, `AUDIO=file.wav` records the sound. Scripts
-are in `tools/arcade/tests/`: `d4_slice` (the loop), `d6_ghost` (a ghost changes nothing),
+are in `tools/arcade/tests/`: `d4_slice` (the loop: hall, door, runs, back, the medal going up), `d6_ghost` (a ghost changes nothing),
 `d7_tape` (tape = run, storage, ghost file; run twice, the second time with `KEEP=1`),
 `d8_noise` (sound), `d9_keys`, `d10_pause`, `d11_quit` (real key presses and mouse clicks
 through xdotool: `dev.real()`, `dev.keys(...)`, `dev.wait_frames(n)`, `dev.snap(name)`),
@@ -191,18 +222,22 @@ every solved room, whole, with the developer run's path, its button presses and 
 popped each egg: `.game/inst/0/shots/trace_<room>.png`).
 Offline: `luajit tools/arcade/test_tape.lua`, `luajit tools/arcade/test_ghost.lua`.
 
-Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan):
-real rooms, family by family, each with a route so its developer run is found; the
-developer's ghost and a demonstration (the developer tape played live with an input
-display) on the room's card; ghost choice (best, developer, none); a hold-to-leave
-indicator; sounds; the hall with doors per discipline and medals on show; dummy drills
-(with the spawn seed); bots; full-map speedruns; tutorial boards.
+Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): the
+teacher on the room's card (the room's route played as a ghost with its buttons shown, the
+whole room in view behind the card); ghost choice (best, developer, none); a hold-to-leave
+indicator; sounds; THE RANGE and DANGER (swords lying in rooms, blasts pop eggs); dummy
+drills (with the spawn seed); bots; full-map speedruns; dares, hat-tricks, the cellar.
+For the hall: more of a room than a wall of doors (its walls are bare), and map particles
+(v2 maps can define their own, drawn by the game; the test game has the feature, not yet
+tried).
 
 Design decisions taken so far (not yet shown to the user for confirmation): the rooms in a
 few small companion maps (wings), each chamber sealed in rock; the unused player parked in a
 sealed closet; a run starts held and begins on the first button press; timer in ticks;
 medals drawn as swords (the only coloured things in the base game); HUD text white and grey
-only; five medal tiers from a developer time (1.0, 1.1, 1.3, 1.75, 2.6 times it).
+only; five medal tiers from a developer time (1.0, 1.1, 1.3, 1.75, 2.6 times it); one door
+per room instead of one per set, every room of an open set open at once, sets 3 and 4 at 3
+and 6 medals; the rooms that replaced the dropped ones.
 
 Open product questions for the user: the mod's name; whether an online leaderboard is wanted
 for the competition build (`mod.http` is GET-only and a server is needed) or shareable ghost

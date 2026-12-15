@@ -1,0 +1,30 @@
+# WALLS, wall jump 3: a shaft two tiles wide, a ledge on one side, then the other.
+# Every stage: jump across to the next wall and kick up it.
+name: THE TOWER
+wing: walls
+next: w2_drop
+sword: no
+route: right until col 8.6, right jump for 2, right for 8, right jump for 2, right until land
+route: left until col 9.3, left jump for 2, left for 22, left jump for 2, left until land
+route: right until col 6.7, right jump for 2, right for 22, right jump for 2, right until land
+route: left until col 9.3, left jump for 2, left for 22, left jump for 2, left until land
+route: right until col 6.7, right jump for 2, right for 22, right jump for 2, right until land
+route: left until col 9.3, left jump for 2, left for 22, left jump for 2, left until land
+route: left
+---
+@@@@@@@@@@@@@@@
+@             @
+@  g          @
+@@@@@@@o      @
+@@@@@@@       @
+@       o@@@@@@
+@        @@@@@@
+@@@@@@@o      @
+@@@@@@@       @
+@       o@@@@@@
+@        @@@@@@
+@@@@@@@o      @
+@@@@@@@       @
+@       o@@@@@@
+@ >      @@@@@@
+@@@@@@@@@@@@@@@

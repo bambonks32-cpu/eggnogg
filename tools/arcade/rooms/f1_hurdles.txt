@@ -1,0 +1,24 @@
+# FOOTWORK, first steps 2: six low blocks, an egg over each. A jump pressed just before
+# landing comes out on the landing tick: hop from block to block without touching down.
+name: HURDLES
+wing: foot
+next: f1_steps
+sword: no
+route: right until col 6.95, right jump for 2, right until land
+route: right until col 9.95, right jump for 2, right until land
+route: right until col 12.95, right jump for 2, right until land
+route: right until col 15.95, right jump for 2, right until land
+route: right until col 18.95, right jump for 2, right until land
+route: right until col 21.95, right jump for 2, right until land
+route: right
+---
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@                              @
+@                              @
+@                              @
+@                              @
+@                              @
+@                              @
+@       o  o  o  o  o  o       @
+@ >     @  @  @  @  @  @    g  @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

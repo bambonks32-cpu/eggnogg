@@ -1,17 +1,22 @@
-# The hall the Arcade starts in. A digit marks a door; "doorN" says where it leads.
+# The hall the Arcade starts in: a door for every room, in sets of three under a sign.
+#   D   a door (its lower left cell; two cells wide, four high with the plate over it)
+#   B   a set's sign (its left end; six cells wide), h the chains it hangs on
+# The doors lead, from left to right, to the rooms of the sets below, in their order.
+# "| 3" after a set: its doors open once three medals are won, of any colour.
 wing: hall
-door3: t_line
-door4: t_run
-door5: t_eggs
+set1: FIRST STEPS = f1_line f1_hurdles f1_steps
+set2: EDGES = f2_leap f2_downhill f2_shuttle
+set3: WALL JUMP = w1_101 w1_well w1_tower | 3
+set4: HIGH PLACES = w2_drop w2_four w2_over | 6
 ---
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@                                            @
-@                                            @
-@     c                c               c     @
-@                                            @
-@                                            @
-@                                            @
-@      (u)      (u)      (u)      (u)        @
-@      : :      : :      : :      : :        @
-@ >    :3:      :4:   p  :5:      :6:        @
-@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@       h  h         h  h         h  h         h  h       @
+@       h  h         h  h         h  h         h  h       @
+@      B        c   B        c   B        c   B           @
+@                                                         @
+@                                                         @
+@                                                         @
+@                                                         @
+@                                                         @
+@ >  D   D   D    D   D   D    D   D   D    D   D   D     @
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

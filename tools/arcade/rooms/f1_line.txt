@@ -1,6 +1,8 @@
-# Test: one screen, three eggs and the cup. The engine's own test room.
+# FOOTWORK, first steps 1: one screen, three eggs and the cup.
 name: THE LINE
-wing: cave
+wing: foot
+next: f1_hurdles
+sword: no
 route: right until col 3.4, right jump for 2, right until land
 route: right until col 7.6, right jump for 2, right
 ---

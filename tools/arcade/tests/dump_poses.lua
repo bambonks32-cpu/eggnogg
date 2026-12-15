@@ -2,7 +2,7 @@
 return function(dev)
   local A, game = dev.arcade, dev.game
   dev.wait_until(function() return A.state == "hub" end)
-  A.go("t_run")
+  A.go("f1_steps")
   dev.wait_until(function() return A.state == "card" end, 300)
   dev.wait(20)
   dev.hold("jump", 2)

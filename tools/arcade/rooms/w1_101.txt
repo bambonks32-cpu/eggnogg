@@ -1,0 +1,18 @@
+# WALLS, wall jump 1: one wall, three tiles high. Jump, then jump twice more against it.
+name: WALL JUMP 101
+wing: walls
+next: w1_well
+sword: no
+route: right until col 8.1, right jump for 4, right for 4, right jump for 4, right for 7, right jump for 4, right until land
+route: right
+---
+@@@@@@@@@@@@@@@
+@             @
+@             @
+@             @
+@             @
+@       o   g @
+@       o@@@@@@
+@       o@@@@@@
+@ >      @@@@@@
+@@@@@@@@@@@@@@@
