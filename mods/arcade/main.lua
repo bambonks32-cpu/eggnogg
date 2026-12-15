@@ -5,6 +5,7 @@
 --   lib/arcade.lua   the flow: hall, rooms, runs, results
 --   lib/things.lua   what the mod puts into a room (eggs, the cup)
 --   lib/rooms.lua    generated: where every room and marker is (tools/arcade/build_map.py)
+--   lib/art.lua      generated: the cells of assets/arcade.png (tools/arcade/build_art.py)
 --   lib/ghost.lua    recordings of runs, packed into text
 --   lib/fx.lua       particles, shake, flashes
 --   lib/hud.lua      the clock, medals, prompts, results
@@ -15,19 +16,25 @@ local game = mod.dofile("lib/game.lua")
 local draw = mod.dofile("lib/draw.lua")
 local rooms = mod.dofile("lib/rooms.lua")
 local ghost = mod.dofile("lib/ghost.lua")
+local art = mod.dofile("lib/art.lua")
+draw.white(art.white)
 local fx = mod.dofile("lib/fx.lua")(draw)
-local things = mod.dofile("lib/things.lua")(draw, fx)
-local hud = mod.dofile("lib/hud.lua")(draw)
-local arcade = mod.dofile("lib/arcade.lua")(game, draw, rooms, things, fx, hud, ghost)
+local things = mod.dofile("lib/things.lua")(draw, fx, art)
+local hud = mod.dofile("lib/hud.lua")(draw, art)
+local arcade = mod.dofile("lib/arcade.lua")(game, draw, rooms, things, fx, hud, ghost, art)
+
+-- Our own drawings. At load time this usually reports "waiting for graphics
+-- atlas rebuild": the sheet is registered and can be drawn once the game rebuilds.
+do
+  local sheet, err = mod.assets.load_spritesheet("arcade", "assets/arcade.png", { cell_w = 16, cell_h = 16 })
+  if not sheet and not tostring(err):find("waiting", 1, true) then mod.warn("could not load assets/arcade.png: " .. tostring(err)) end
+end
 
 local make_dev = mod.dofile("lib/dev.lua")
 local dev = make_dev and make_dev(game, arcade, { things = things, fx = fx, ghost = ghost })
 if dev then arcade.log = dev.log end
 
-mod.game.register_menu_mode({
-  id = "arcade", label = "ARCADE", color = { 1.0, 0.82, 0.25 },
-  on_activate = function() arcade.launch() return false end,
-})
+game.menu_entry("arcade", "ARCADE", { 1.0, 0.82, 0.25 }, arcade.launch)
 
 mod.input.bind("retry", "r", "Arcade: start the room over")
 mod.input.bind("back", "backspace", "Arcade: back to the hall")

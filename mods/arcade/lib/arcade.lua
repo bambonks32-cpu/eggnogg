@@ -1,30 +1,37 @@
 -- The Arcade's flow: the hall, entering a room, the run, the result.
 --
 -- A run in a room:
---   settle   a few ticks after the players are put in place, then the room's
---            first tick is saved (the state every attempt starts from)
+--   leaving  the cover closes over the place being left
+--   settle   the players are in the new room, under the cover; after a few
+--            ticks the room's first tick is saved (every attempt starts there)
+--   card     (first time in) the room's card: name, goal, medals; a press closes it
 --   ready    the game is held still until the player presses something
 --   run      the clock counts game ticks; the room's objects are checked
---   won      the clock has stopped; the result is shown
+--   won      the clock has stopped; the medal falls, the result is shown
 --   dead     the player died: a short moment, then the room starts over
 -- The hall ("hub") is a room without a clock, where doors lead to the others.
 
-return function(game, draw, rooms, things, fx, hud, ghost)
+return function(game, draw, rooms, things, fx, hud, ghost, art)
   local bit = require("bit")
-  local A = { state = "off", room = nil, room_id = nil, tick = 0, clock = 0, view = nil, best = {}, result = nil }
+  local A = {
+    state = "off", room = nil, room_id = nil, tick = 0, clock = 0, since = 0, view = nil,
+    best = {}, result = nil, things = things,
+    PRIZE_FALLS = 16, PRIZE_LANDS = 28,       -- ticks into the result: the medal sword starts to fall, lands
+  }
 
   local FEET = 0.15                       -- a standing player's y is this far above the floor's top edge
   local SEED = 20261224
-  local SETTLE_TICKS = 6
+  local SETTLE_SAME, SETTLE_NEW_LOOK = 8, 36   -- the game takes 32 ticks to fade to another big room's colours
   local ACTION = 0x3F                     -- the six play buttons
-  local JUMP, ATTACK, UP = 0x02, 0x01, 0x20
+  local ATTACK, JUMP, UP = 0x01, 0x02, 0x20
 
   local wanted, selector = false, 5       -- launched from the menu; map selector being tried
-  local start_blob, rec
-  local settle, released, input_now, since = 0, false, 0, 0
+  local start_blob, rec, pending
+  local settle, released, input_now = 0, false, 0
   local cam = { x = 0, y = 0, zoom = 1 }
   local want_retry, want_back = false, false
   local held = false                      -- this tick's game update is being held still
+  local tier_shown = 0
 
   local function log(...) if A.log then A.log(...) end end
 
@@ -61,50 +68,17 @@ return function(game, draw, rooms, things, fx, hud, ghost)
     if snap then cam.x, cam.y = tx, ty
     else cam.x, cam.y = cam.x + (tx - cam.x) * 0.1, cam.y + (ty - cam.y) * 0.1 end
     -- whole screen pixels, so the mod's drawings never shimmer against the game's
-    local scale = 960 / vw * cam.zoom
+    local scale = draw.unit() * cam.zoom
     local x = math.floor((cam.x + fx.shake_x) * scale + 0.5) / scale
     local y = math.floor((cam.y + fx.shake_y) * scale + 0.5) / scale
-    A.view = { x = x, y = y, zoom = cam.zoom, vw = vw }
+    A.view = { x = x, y = y, zoom = cam.zoom, vw = vw, vh = vh }
     game.set_camera(x, y, cam.zoom)
   end
 
   ---------------------------------------------------------------- rooms
 
-  local function begin_attempt()
-    things.reset(A.room)
-    fx.clear()
-    A.tick, A.result, since = 0, nil, 0
-    rec = ghost.recorder()
-    released, input_now = false, 0
-    A.state = A.room_id == "hub" and "hub" or "ready"
-  end
-
-  function A.enter(id)
-    local room = assert(rooms[id], "no room " .. tostring(id))
-    local marks = room.marks
-    local right, left = marks[">"], marks["<"]
-    local armed = room.sword ~= "no"
-    local spots = { [0] = right and spot_of(right[1], 1, armed) or spot_of(left[1], -1, armed) }
-    local park = rooms._park[room.room + 1]
-    spots[1] = marks.d and spot_of(marks.d[1], -1, true) or { x = park[1], y = park[2] - FEET, facing = 1, sword = false }
-    local ok, err = game.place(room.room, spots)
-    log("enter", id, ok, err)
-    game.hide_body(1, marks.d == nil)
-    A.room, A.room_id = room, id
-    A.ghost = A.best[id] and A.best[id].ghost or nil
-    A.state, settle = "settle", SETTLE_TICKS
-    cam.zoom = 1
-    game.read()
-    aim_camera(true)
-  end
-
-  function A.retry()
-    if not start_blob or A.state == "off" or A.state == "hub" then return end
-    game.load(start_blob)
-    begin_attempt()
-  end
-
-  -- Time limits of the five medals, in ticks, from the room's developer time.
+  -- Time limits of the five medals in ticks, best first, from the room's
+  -- developer time (a room file may name any of them itself).
   function A.medals(room)
     local dev = room and room.dev
     if not dev then return nil end
@@ -116,8 +90,61 @@ return function(game, draw, rooms, things, fx, hud, ghost)
   function A.medal_for(room, ticks)
     local m = A.medals(room)
     if not m then return 0 end
-    for i = 1, 5 do if ticks <= m[i] then return 6 - i end end
-    return 0
+    return (hud.reachable(m, ticks))
+  end
+
+  local function begin_attempt(first)
+    things.reset(A.room)
+    fx.clear()
+    A.tick, A.result, A.since, A.prize = 0, nil, 0, nil
+    rec = ghost.recorder()
+    released, input_now = false, 0
+    tier_shown = 5
+    A.state = A.room_id == "hub" and "hub" or (first and "card" or "ready")
+  end
+
+  -- Put the players into a room at once (no cover). Use A.go from play.
+  function A.enter(id)
+    local room = assert(rooms[id], "no room " .. tostring(id))
+    local marks = room.marks
+    local right, left = marks[">"], marks["<"]
+    local armed = room.sword ~= "no"
+    local spots = { [0] = right and spot_of(right[1], 1, armed) or spot_of(left[1], -1, armed) }
+    local park = rooms._park[room.room + 1]
+    spots[1] = marks.d and spot_of(marks.d[1], -1, true) or { x = park[1], y = park[2] - FEET, facing = 1, sword = false }
+    local new_look = not A.room or A.room.room ~= room.room
+    local ok, err = game.place(room.room, spots)
+    log("enter", id, ok, err)
+    game.hide_body(1, marks.d == nil)
+    A.room, A.room_id = room, id
+    A.ghost = A.best[id] and A.best[id].ghost or nil
+    A.state, settle = "settle", A.settle_ticks or (new_look and SETTLE_NEW_LOOK or SETTLE_SAME)
+    cam.zoom = 1
+    game.read()
+    aim_camera(true)
+  end
+
+  -- Go to a room behind the cover.
+  function A.go(id)
+    if A.state == "off" or A.state == "boot" or not rooms[id] then return end
+    pending = id
+    A.state = "leaving"
+    fx.shut()
+  end
+
+  function A.retry()
+    if not start_blob or A.state == "off" or A.state == "hub" or A.state == "leaving" or A.state == "settle" then return end
+    game.load(start_blob)
+    begin_attempt()
+  end
+
+  -- The floor under a spot, if the spot itself is free.
+  local function floor_under(x, y)
+    if game.solid(x, y - 6) then return nil end
+    for fy = math.floor(y) - 5, math.floor(y) + 48 do
+      if game.solid(x, fy) then return fy end
+    end
+    return nil
   end
 
   local function win()
@@ -130,9 +157,20 @@ return function(game, draw, rooms, things, fx, hud, ghost)
       A.best[id] = { ticks = ticks, text = text, ghost = ghost.decode(text) }
       if A.on_record then A.on_record(id, ticks, text) end
     end
-    A.result, A.state, since = result, "won", 0
-    fx.flash(0.5, 10)
+    A.result, A.state, A.since, released = result, "won", 0, false
+    things.splash()
+    fx.flash(0.4, 8)
     fx.shake(2)
+    if result.medal > 0 then
+      -- the medal is a sword that falls from above and sticks in the floor beside the player
+      local p = game.player(0)
+      local side = -(p.facing or 1)
+      for _, dx in ipairs({ side * 13, -side * 13, 0 }) do
+        local x = math.floor(p.x + dx) + 0.5
+        local fy = floor_under(x, p.y)
+        if fy then A.prize = { x = x, floor = fy, tier = result.medal } break end
+      end
+    end
     log("won", id, ticks, "medal", result.medal, result.record and "record" or "")
   end
 
@@ -147,14 +185,14 @@ return function(game, draw, rooms, things, fx, hud, ghost)
   function A.ask_retry() want_retry = true end
   function A.ask_back() want_back = true end
 
-  -- Before the game's own update. Returns nothing; holds the game still when
-  -- the state calls for it.
+  -- Before the game's own update. Holds the game still when the state calls for it.
   function A.before()
     if A.state == "off" then
       if not wanted or not game.playing() then return end
       if not game.read() then return end
       if is_our_map() then
         A.state, wanted = "boot", false
+        fx.shut(true)
         log("on the arcade map, selector", selector)
       elseif selector + 1 < game.map_count() then
         selector = selector + 1
@@ -169,12 +207,14 @@ return function(game, draw, rooms, things, fx, hud, ghost)
     if not game.read() then return end
     held = false
     A.clock = A.clock + 1
+    A.player = game.player(0)
     fx.tick()
+    things.tick(A.clock)
     local buttons = bit.band(game.buttons(0), ACTION)
 
     if want_back then
       want_back = false
-      if A.state ~= "hub" and A.state ~= "boot" then A.enter("hub") return end
+      if A.state ~= "hub" then A.go("hub") end
     end
     if want_retry then
       want_retry = false
@@ -183,28 +223,51 @@ return function(game, draw, rooms, things, fx, hud, ghost)
 
     local state = A.state
     if state == "boot" then
-      if game.countdown() == 0 then A.enter("hub") end
+      -- the game's own start countdown is skipped under the cover
+      local countdown = game.countdown()
+      if countdown > 0 then game.skip(countdown) end
+      A.enter("hub")
+    elseif state == "leaving" then
+      hold()
+      if fx.covered() then
+        A.enter(pending)
+        pending = nil
+      end
     elseif state == "settle" then
       settle = settle - 1
       if settle <= 0 then
         game.pin_clock(SEED)
         start_blob = game.save()
-        begin_attempt()
+        begin_attempt(true)
+        fx.open()
       end
+    elseif state == "card" then
+      hold()
+      if buttons == 0 then released = true
+      elseif released and fx.uncovered() then A.state, released = "ready", false end
     elseif state == "ready" then
       -- the run starts on the first press after every button was let go
       if buttons == 0 then released = true
       elseif released then A.state = "run" end
       if A.state == "ready" then hold() end
     elseif state == "won" then
-      since = since + 1
+      A.since = A.since + 1
       hold()
+      if A.prize and A.since == A.PRIZE_LANDS then
+        local z = A.prize
+        fx.shake(3)
+        fx.ring(z.x, z.floor, 2, 14, 12)
+        fx.burst(z.x, z.floor - 1, 12, { speed_lo = 0.6, speed_hi = 2.2, up = 0.7, life_lo = 12, life_hi = 24, arc_from = math.pi, arc_to = math.pi * 2 })
+      end
       if buttons == 0 then released = true
-      elseif released and since > 20 and bit.band(buttons, JUMP + ATTACK) ~= 0 then A.retry() end
+      elseif released and A.since > 14 then
+        if bit.band(buttons, JUMP) ~= 0 then A.retry()
+        elseif bit.band(buttons, ATTACK) ~= 0 then A.go(A.room.next or "hub") end
+      end
     elseif state == "dead" then
-      since = since + 1
+      A.since = A.since + 1
       if buttons == 0 then released = true end
-      if since > 45 or (released and since > 12 and buttons ~= 0) then A.retry() end
+      if A.since > 45 or (released and A.since > 12 and buttons ~= 0) then A.retry() end
     elseif state == "hub" then
       if buttons == 0 then released = true
       elseif released and bit.band(buttons, UP) ~= 0 then
@@ -214,8 +277,8 @@ return function(game, draw, rooms, things, fx, hud, ghost)
           if target and rooms[target] then
             local m = list[1]
             if p.grounded and p.x >= m[1] - 2 and p.x <= m[1] + 18 and math.abs(p.y - (m[2] + 16)) < 6 then
-              A.enter(target)
-              return
+              A.go(target)
+              break
             end
           end
         end
@@ -224,6 +287,16 @@ return function(game, draw, rooms, things, fx, hud, ghost)
     if A.state == "run" then
       A.tick = A.tick + 1
       input_now = buttons
+      -- a medal whose time has just run out drops off the clock
+      local medals = A.medals(A.room)
+      if medals and A.view then
+        local tier = hud.reachable(medals, A.tick)
+        if tier < tier_shown then
+          local v = A.view
+          fx.chunk("arcade", hud.sword_cell(tier_shown), v.x - 18, v.y - v.vh / 2 + 29, { vx = fx.range(-0.5, 0.5), vy = -1.3, spin = fx.range(-14, 14), life = 46 })
+          tier_shown = tier
+        end
+      end
     end
     if held then aim_camera(false) end
   end
@@ -238,7 +311,7 @@ return function(game, draw, rooms, things, fx, hud, ghost)
       if things.update(p, A.tick) then
         win()
       elseif p.dead then
-        A.state, since, released = "dead", 0, false
+        A.state, A.since, released = "dead", 0, false
         fx.shake(3)
         log("dead", A.room_id, A.tick)
       end
@@ -248,7 +321,8 @@ return function(game, draw, rooms, things, fx, hud, ghost)
 
   function A.leave()
     if A.state == "off" then return end
-    A.state, A.room, A.view, start_blob = "off", nil, nil, nil
+    A.state, A.room, A.view, start_blob, pending = "off", nil, nil, nil, nil
+    fx.open(true)
     game.free_camera()
     game.hide_body(1, false)
     game.release(0)
@@ -273,14 +347,32 @@ return function(game, draw, rooms, things, fx, hud, ghost)
     draw.sprite("sprites", g.sprite[t] + 64, x, y, { flip = flip, r = 0.6, g = 0.6, b = 0.6, a = 0.42 * fade })
   end
 
+  -- The medal sword: falls, sticks in the floor point down, quivers.
+  local SWORD_DOWN, HALF_BLADE = 90, 5.5
+  local function draw_prize()
+    local z = A.prize
+    if not z or A.state ~= "won" or A.since < A.PRIZE_FALLS then return end
+    local tip_y, lean = z.floor + 4, 0
+    if A.since < A.PRIZE_LANDS then
+      local k = (A.since - A.PRIZE_FALLS) / (A.PRIZE_LANDS - A.PRIZE_FALLS)
+      tip_y = tip_y - 150 * (1 - k * k)
+    else
+      local q = A.since - A.PRIZE_LANDS
+      lean = 15 * math.exp(-q / 10) * math.sin(q * 0.85)
+    end
+    local a = math.rad(lean)
+    draw.sprite("arcade", hud.sword_cell(z.tier), z.x - math.sin(a) * HALF_BLADE, tip_y - math.cos(a) * HALF_BLADE, { angle = SWORD_DOWN + lean })
+    if A.since >= A.PRIZE_LANDS and (A.clock % 50) < 8 then draw.sprite("misc", 36, z.x + 1, z.floor - 9) end
+  end
+
   function A.frame()
     if A.state == "off" or not A.view or not game.playing() then return end
     if not draw.begin(A.view) then return end
-    mod.ui.begin_overlay()
-    local room = A.room
-    if A.state ~= "hub" and A.state ~= "settle" then
+    local room, state = A.room, A.state
+    if state ~= "hub" and state ~= "settle" and state ~= "leaving" and state ~= "boot" then
       things.draw(A.clock)
-      if A.ghost and (A.state == "run" or A.state == "won" or A.state == "dead") then draw_ghost(A.ghost, A.tick) end
+      if A.ghost and (state == "run" or state == "won" or state == "dead") then draw_ghost(A.ghost, A.tick) end
+      draw_prize()
     end
     fx.draw()
     if A.debug then
@@ -291,7 +383,7 @@ return function(game, draw, rooms, things, fx, hud, ghost)
     end
     if A.hud ~= false then hud.draw(A) end
     fx.draw_screen()
-    mod.ui.end_overlay()
+    draw.finish()
   end
 
   return A

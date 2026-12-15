@@ -103,7 +103,7 @@ end
 
 -- The view: centre in world pixels and zoom (1 = the game's own size).
 function game.set_camera(x, y, zoom)
-  return G.set_render_camera(x, y, zoom, { hide_head_indicators = true, hide_go_arrow = true })
+  return G.set_render_camera(x, y, zoom, { hide_head_indicators = true, hide_go_arrow = true, hide_pause_button = true })
 end
 function game.free_camera() G.clear_render_camera() end
 function game.native_camera() return G.camera() end
@@ -120,10 +120,16 @@ end
 function game.hide_body(index, hidden) G.set_player_body_hidden(index, hidden) end
 function game.start_match(selector) G.set_map_selector(selector) return G.start_match(selector) end
 function game.map_count() return G.map_count() end
+
+-- An entry in the game's main menu; `fn` runs when it is chosen.
+function game.menu_entry(id, label, colour, fn)
+  G.register_menu_mode({ id = id, label = label, color = colour, on_activate = function() fn() return false end })
+end
 function game.solid(x, y) return G.is_solid(x, y) end
 
--- Development only: run the game's own update right now (the test driver uses
--- it to play a scripted run faster than real time).
+-- Run the game's own update `n` times right now (skips the start countdown;
+-- the test driver also plays scripted runs faster than real time with it).
+function game.skip(n) return G.simulate_ticks(n, 1) end
 function game.step() return G.simulate_ticks(1, 1) end
 
 return game

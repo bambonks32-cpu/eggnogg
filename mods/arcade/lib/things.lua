@@ -4,22 +4,30 @@
 --
 --   o   an egg: pops when the player's body touches it
 --   g   the cup: touching it ends the run, once every egg is popped
+--
+-- Every popped egg sends a few drops flying to the cup, which fills up as they
+-- land. That is only the picture: the cup counts as full from the tick the
+-- last egg pops, so the clock never waits for a drop.
 
-return function(draw, fx)
+return function(draw, fx, art)
   local T = { eggs = {}, left = 0, total = 0, goal = nil }
 
   local EGG_HALF_W, EGG_HALF_H = 4, 5
+  local DROPS_PER_EGG = 3
 
   function T.reset(room)
     T.eggs, T.goal = {}, nil
     local marks = room.marks
     for i, m in ipairs(marks.o or {}) do
-      T.eggs[i] = { x = m[1] + 8, y = m[2] + 8, alive = true, phase = (i * 37) % 60, popped_at = nil }
+      T.eggs[i] = { x = m[1] + 8, y = m[2] + 8, alive = true, phase = (i * 37) % 60 }
     end
     T.total = #T.eggs
     T.left = T.total
     local g = marks.g and marks.g[1]
-    if g then T.goal = { x = g[1] + 8, y = g[2] + 8, open = T.total == 0, opened_at = nil } end
+    if g then
+      -- the cup stands in its cell, its foot sunk into the floor like a player's
+      T.goal = { x = g[1] + 8, y = g[2] + 12, open = T.total == 0, landed = 0, wanted = T.total * DROPS_PER_EGG, bump = 0, full_at = nil }
+    end
   end
 
   -- The player's body as a box (measured: research/tech/verified_iframes.md).
@@ -30,44 +38,97 @@ return function(draw, fx)
     return p.x - half, top, p.x + half, p.y + 7
   end
 
+  local function pop(e, tick, p)
+    e.alive = false
+    T.left = T.left - 1
+    local away = (p.vx or 0) * 0.35
+    fx.ring(e.x, e.y, 3, 13, 10)
+    fx.burst(e.x, e.y, 8, { speed_lo = 0.7, speed_hi = 2.2, up = 0.9, life_lo = 12, life_hi = 24 })
+    fx.chunk("arcade", art.shell_top, e.x, e.y - 2, { vx = away - 0.7, vy = -2.2, spin = -9, life = 34 })
+    fx.chunk("arcade", art.shell_bottom, e.x, e.y + 2, { vx = away + 0.8, vy = -1.4, spin = 7, life = 34 })
+    fx.shake(1)
+    local g = T.goal
+    if g then
+      for i = 1, DROPS_PER_EGG do
+        fx.drop(e.x, e.y, g.x, g.y - 3, 18 + i * 5, function()
+          g.landed = g.landed + 1
+          g.bump = 6
+          fx.burst(g.x, g.y - 4, 2, { speed_lo = 0.4, speed_hi = 1.0, up = 0.9, life_lo = 8, life_hi = 14, size = 1 })
+          if g.landed >= g.wanted then
+            g.full_at = T.clock
+            fx.ring(g.x, g.y, 4, 18, 14)
+            fx.burst(g.x, g.y - 5, 10, { speed_lo = 0.5, speed_hi = 1.6, up = 1.2, life_lo = 14, life_hi = 26, arc_from = math.pi, arc_to = math.pi * 2 })
+            if T.on_full then T.on_full(g) end
+          end
+        end)
+      end
+    end
+    if T.on_pop then T.on_pop(T.total - T.left, T.total, e) end
+  end
+
   -- One tick. Returns true on the tick the run is complete.
   function T.update(p, tick)
     local l, t, r, b = body(p)
     for i = 1, #T.eggs do
       local e = T.eggs[i]
       if e.alive and e.x + EGG_HALF_W >= l and e.x - EGG_HALF_W <= r and e.y + EGG_HALF_H >= t and e.y - EGG_HALF_H <= b then
-        e.alive, e.popped_at = false, tick
-        T.left = T.left - 1
-        fx.ring(e.x, e.y, 3, 12, 10)
-        fx.burst(e.x, e.y, 9, { speed_lo = 0.8, speed_hi = 2.4, up = 0.8, life_lo = 14, life_hi = 26 })
-        fx.shake(1)
-        if T.on_pop then T.on_pop(T.total - T.left, T.total, e) end
+        pop(e, tick, p)
       end
     end
     local g = T.goal
     if g then
-      if T.left == 0 and not g.open then
-        g.open, g.opened_at = true, tick
-        fx.ring(g.x, g.y, 4, 20, 16)
-      end
-      if g.open and g.x + 6 >= l and g.x - 6 <= r and g.y + 8 >= t and g.y - 6 <= b then return true end
-      return false
+      if T.left == 0 then g.open = true end
+      return g.open and g.x + 6 >= l and g.x - 6 <= r and g.y + 4 >= t and g.y - 8 <= b
     end
     return T.total > 0 and T.left == 0
+  end
+
+  -- The run was won: the cup is emptied in one go.
+  function T.splash()
+    local g = T.goal
+    if not g then return end
+    g.drunk = true
+    fx.burst(g.x, g.y - 5, 22, { speed_lo = 0.8, speed_hi = 3.0, up = 1.6, life_lo = 18, life_hi = 36, arc_from = math.pi * 1.1, arc_to = math.pi * 1.9 })
+    fx.ring(g.x, g.y - 2, 4, 24, 16)
+  end
+
+  -- Once per tick, also while the game is held still.
+  function T.tick(clock)
+    T.clock = clock
+    local g = T.goal
+    if not g then return end
+    if g.bump > 0 then g.bump = g.bump - 1 end
+    local full = not g.drunk and (g.wanted == 0 or g.landed >= g.wanted)
+    if full and clock % 9 == 0 then
+      -- bubbles rise from a full cup
+      fx.spark(g.x + fx.range(-4, 4), g.y - 5, { vx = fx.range(-0.1, 0.1), vy = fx.range(-0.5, -0.25), life = math.floor(fx.range(16, 30)), size = 1, gravity = -0.004, drag = 1 })
+    end
   end
 
   function T.draw(clock)
     for i = 1, #T.eggs do
       local e = T.eggs[i]
       if e.alive then
-        local bob = math.floor(math.sin((clock + e.phase) / 60 * math.pi * 2) * 1.5 + 0.5)
-        draw.sprite("misc", 26, e.x, e.y + bob)
+        local bob = math.floor(math.sin((clock + e.phase) / 64 * math.pi * 2) * 1.6 + 0.5)
+        draw.sprite("arcade", art.egg, e.x, e.y + bob)
+        local twinkle = (clock + e.phase * 3) % 140
+        if twinkle < 8 then draw.pixel(e.x - 2 + (twinkle < 4 and 0 or 1), e.y + bob - 3, 1, 1, 1, 1, 1) end
       end
     end
     local g = T.goal
     if g then
-      local lit = g.open and 1 or 0.35
-      draw.sprite("misc", 32, g.x, g.y, { r = lit, g = lit, b = lit })
+      local share = g.wanted == 0 and 1 or g.landed / g.wanted
+      local cell = art.cup_empty
+      if g.drunk then cell = art.cup_empty
+      elseif share >= 1 then cell = art.cup_full
+      elseif share >= 0.5 then cell = art.cup_high
+      elseif share > 0 then cell = art.cup_low end
+      local squash = g.bump > 0 and (1 + 0.2 * math.sin(g.bump / 6 * math.pi)) or 1
+      draw.sprite("arcade", cell, g.x, g.y, { sx = squash, sy = 2 - squash })
+      if cell == art.cup_full then
+        local t = (clock % 96)
+        if t < 10 then draw.sprite("misc", 36, g.x - 5 + (clock % 192 < 96 and 0 or 9), g.y - 6, { a = math.sin(t / 10 * math.pi) }) end
+      end
     end
   end
 
