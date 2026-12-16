@@ -154,7 +154,7 @@ is that plus 4%.
 
 | Room | The idea | The room | Tight part | Best |
 | --- | --- | --- | --- | --- |
-| LEAP OF FAITH | the coyote jump: you can still jump for a few ticks after running off | pits of 2, 3 and 4 tiles, two deep (a fall costs time, not the run), eggs in an arc over each | the 4-tile pit is wider than a jump: it only falls to a jump made 6 to 10 px past the edge (3 ticks) | 258 |
+| LEAP OF FAITH | the coyote jump: you can still jump for a few ticks after running off | pits of 2, 3 and 4 tiles, two deep (a fall costs time, not the run), eggs in an arc over each | the 4-tile pit is wider than a jump: only a jump made 6 to 10 px past the edge lands on the far side (3 ticks) | 258 |
 | DOWNHILL | falling is free, jumping is not | stairs down, an egg under every lip where a run off the edge passes and a jump does not | never jumping but for the one hop at the bottom | 190 |
 | THERE AND BACK | turning at a wall | a corridor, an egg high on each end wall, the cup in the middle where you start | the level kick off the end wall (down held on the jump press) instead of landing and turning | 224 |
 
@@ -190,6 +190,28 @@ Dare: **THE TOWER, DOWNWARD** (start on top, eggs on the way down, the cup at th
 bottom: hangs and drops instead of climbs). Cellar: **THE CHIMNEY** (armed; a shaft one
 tile wide, 8 tiles up: wall jump, attack one tick later, buffered jump at the other wall,
 again and again).
+
+Measured room designs from the second movement session (`research/tech/verified_movement.md`,
+section 8 has the geometry, the recipe and the times of each; section 9 what every
+technique needs from a room). Candidates for the sets above or for a set of their own.
+The times are ticks in the research lab's test room, slowest working way / a good one /
+the best found:
+
+| Room | The idea | The room | Tight part | Measured |
+| --- | --- | --- | --- | --- |
+| THE FAR WALL | a pit wider than any jump: reach the far wall below its lip and kick up it | a dry pit of 5 tiles | the takeoff, in coyote time or within 4 px before the edge (6 ticks); 6 tiles is impossible | 215 / 181 / 180 |
+| LOOK BEFORE YOU LEAP | the coyote turn-back: run off an edge and come back | an egg hanging out over nothing | back and jump 1 to 5 ticks after leaving, back held 16 ticks or more | 124 / 121 / 121 |
+| THE PERCH | the same on a platform one tile wide | perches with an egg off the side of each | back held 4 to 12 ticks and then let go, or you fly over your own perch | not run as a room |
+| EXPRESS | the kick dive, the only fast fall | a drop of 6 tiles or more against the clock | the kick in the first 20 ticks of the fall: 5 ticks gained over 6 tiles, 15 over 10 | 51 / 48 / 46 |
+| STEP SPRINT | steps at full speed | four steps of one tile, three tiles deep | every jump 16 to 42 px before its face | 293 / 251 / 251 |
+| TWO-TILE STEP | a step too tall for a jump, taken at speed | one step of two tiles | the jump 10 to 14 px before the face and the wall jump at first touch | 232 / 216 / 212 |
+| LOW DOOR | jump too early before a tunnel and you hang on its roof | a hurdle, then a tunnel one tile high | the hurdle taken 16 to 30 px before it | 211 / 201 / 201 |
+| SHOVE (dummy) | a body can be walked off a ledge | a dummy standing 10 px from an edge | letting go 3 to 16 ticks after contact: later, you go down with it | 71 / 59 / 58 |
+| HURDLE THE DUMMY (dummy) | over a body without moving it, or off its head | a dummy on a flat floor | the jump 20 to 44 px before it; from 48 to 60 px you bounce off its head and land 90 to 105 px out | 168 / 161 / 160 |
+
+Smaller drills, measured: the fleche leap (armed: a landing 50 to 62 px beyond a drop of
+one tile, which a run-off never reaches), the kick edge cancel (7 ticks), the hang step
+(a hang lowered to marked heights without touching the floor).
 
 ### THE RANGE (sword in hand): first rooms built
 
@@ -419,6 +441,11 @@ it really finishes the room. An online board needs a server and a way for the mo
 | --- | --- |
 | landing buffer | HURDLES |
 | coyote jump, coyote pit jump | LEAP OF FAITH, DEEP WATER |
+| coyote turn-back, platform save | LOOK BEFORE YOU LEAP, THE PERCH (candidates) |
+| far-wall jump | THE FAR WALL (candidate) |
+| kick dive | EXPRESS (candidate) |
+| step hop, step kick | FIRST STEPS; STEP SPRINT, TWO-TILE STEP (candidates) |
+| shove, bounce jump | SHOVE, HURDLE THE DUMMY (candidates, with the dummy) |
 | flat wall kick | THERE AND BACK, THE DROP, UP AND OVER |
 | wall jump, wall climb (3 and 4 tiles) | WALL JUMP 101, FIRST STEPS, THE TOWER, FOUR TILES |
 | pit recovery, falling along a wall | THE WELL, THE DROP, THE TOWER DOWNWARD |

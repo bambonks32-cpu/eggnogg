@@ -15,7 +15,7 @@ demo inputs are in `research/tech/` (one report per area, named in each heading)
 | --- | --- |
 | Run speed | 2.52 px/tick unarmed, 2.10 armed (90% of it after 22 ticks) |
 | Jump | fixed height: apex 23.85 px (1.5 tiles) after 19 ticks, 36 ticks in the air; holding the button longer changes nothing |
-| Running jump | 58 to 60 px long; the takeoff halves your speed, so every jump costs about 9 ticks against running |
+| Running jump | 60 px from the press (57 px from the last step to the landing, 35 ticks); the takeoff halves your speed, so every jump costs about 14 ticks against running |
 | Standing stab | hits from tick 1, kills up to a gap of 43 px, 23 ticks long |
 | Throw | the sword leaves 15 ticks after the press |
 | Punch or kick | punch at a gap of 22 px or less, kick beyond |
@@ -23,16 +23,29 @@ demo inputs are in `research/tech/` (one report per area, named in each heading)
 | Fresh spawn | cannot be hurt for 15 ticks (44 after the leader enters a new room) |
 | Fencing range | within 58 px of a facing opponent you walk (1.4 px/tick) instead of running |
 | Press buffer | a jump pressed up to 9 ticks before landing fires on the landing tick |
+| Fall | 16 ticks for one tile, 22 for two, then 5 more per tile; no landing lag from any height |
 
 ## 2. Movement (`verified_movement.md`, `verified_momentum.md`, `verified_cancels.md`)
 
 | Technique | What it does | How | Window | Diff. |
 | --- | --- | --- | --- | --- |
-| Coyote jump | jump after running off a ledge | jump | the leave tick and 5 more | 2 |
+| Coyote jump | jump after leaving a ledge | jump | the leave tick and 5 more after a run, a walk, a glide or a backward fencing step; 5 ticks after sliding off; 2 ticks in a running kick; none after a stab or a fleche | 2 |
 | Landing buffer | the next jump fires on the landing tick | press jump before landing | 10 ticks | 1 |
+| Buffered hop | a hop out of the landing buffer is always the same: 54.4 px in 36 ticks, whatever the run-up; a chain of them moves at 1.5 px/tick | jump again before you land | 10 ticks | 1 |
+| Air control | the direction steers the whole jump: a full-run jump lands anywhere from 31 px behind its takeoff to 57 px ahead | let go to land short (at takeoff: 12 px; after 8 ticks: 26; after 16: 39; after 24: 50); hold back to stop or turn | - | 2 |
+| Coyote turn-back | undoes a run off a ledge: back on top 37 to 40 ticks after leaving | back + jump in coyote time, keep holding back | press 1 to 5 ticks after leaving, hold back 16 ticks or more | 2 |
+| Platform save | walk off a platform one tile wide and land on it again | back + jump in coyote time, hold back 4 to 12 ticks, let go | 5 ticks | 3 |
+| Far-wall jump | a dry pit of 5 tiles: the jump meets the far wall 19 px below its lip and one wall jump lifts you out | jump in coyote time or within 4 px before the edge, hold toward, press jump again at the wall (mashing works) | 6 ticks for the takeoff; 6 tiles never (0 of 700 tries) | 2 |
+| Run off | the fastest way down any drop or stairs: a jump down costs 14 ticks | hold the direction | - | 1 |
+| Kick dive | the only fast fall: an unarmed kick in the air lifts the cap on falling speed (6 tiles in 46 ticks instead of 51, 10 tiles in 47 instead of 62) | attack while falling | the first 20 ticks of the fall | 1 |
+| Kick edge cancel | a running kick that goes off a drop ends on landing: the next jump is 7 ticks earlier | unarmed, attack about 6 px before the edge | - | 2 |
+| Fleche leap | a fleche off a drop keeps its 3.2 px/tick in the air: 62 px out after a drop of one tile (running off: 29), 107 px after eight (80) | armed, tap attack about 12 px before the edge | onto lower ground only: it never rises | 2 |
+| Step hop | a step one tile high at full speed costs 14 ticks and its face is never touched | jump 16 to 48 px before it | a band of 33 px (29 armed) | 1 |
+| Step kick | a step two tiles high: 27 ticks at best | jump 2 to 24 px before the face and wall jump as you touch it | the wall jump while still rising | 2 |
+| Shove | walking into a standing body pushes it along at 0.7 px/tick; at a ledge it falls and you stay | hold toward it, let go 3 to 16 ticks after contact | 14 ticks (later, you follow it down) | 2 |
 | Slide | low and fast: passes under mid and high guards and through bodies; 61 px long unarmed, 45 armed | from a run, hold down and press jump | from run tick 6 (8 armed) | 2 |
 | Slide cancel | out of the slide straight into a run, keeping 1.67 px/tick | release down and press jump | from slide tick 15 | 2 |
-| Landing slide | slide 5 ticks after landing with the speed of the jump | hold toward + down, press jump around the landing | 8 to 10 ticks | 2 |
+| Landing slide | slide 5 ticks after landing with the speed of the jump | hold toward + down, press jump around the landing | from 4 ticks before the landing to 3 after | 2 |
 | Neutral-tick turn | turning around is 2 ticks faster with one tick of no direction in between | direction, nothing for one tick, other direction | exactly 1 tick | 3 |
 | Jump turn | the fastest way back to where you turned: 14 ticks (12 armed) | jump and hold back | - | 1 |
 | Forced run | run although an opponent is in fencing range | down + direction + jump from a stance | same tick | 2 |
@@ -43,7 +56,13 @@ demo inputs are in `research/tech/` (one report per area, named in each heading)
 | Throw-away sprint | throwing the sword makes you 20% faster; it pays off beyond about 400 px | hold attack 17 ticks while running | - | 2 |
 
 Not worth doing (measured, and slower than running): bunny hopping (1.5 px/tick on
-average), air kicks for distance, any chain of attacks over a long stretch.
+average), air kicks for distance, any chain of attacks over a long stretch, jumping down
+a drop, hops under a low ceiling, stutter steps of any kind.
+
+There are no pivots: a jump, slide or attack pressed together with the other direction
+still goes the old way (the turn takes 6 to 7 ticks). An attack in the air never shortens
+a jump. A ceiling one tile above the floor stops a jump at 15.7 px, halves its speed and
+ends it after 23 ticks and about 35 px. Corpses are not solid.
 
 ## 3. Walls (`verified_walls.md`)
 
@@ -57,7 +76,8 @@ average), air kicks for distance, any chain of attacks over a long stretch.
 | Wall hang | hang on a wall for as long as you like; catches any fall | hold toward the wall while falling against it | the first contact tick | 1 |
 | Hang attack | unarmed: a kick that lands 33 px out; armed: tap = stab, hold = the fastest and highest throw in the game | attack while hanging | - | 2 |
 | Wall jump over a guard | passes over an armed opponent 24 to 64 px from the wall, whatever its guard | wall jump and hold toward | - | 2 |
-| Pit recovery | wall jumps off the pit's wall bring you back up | hold toward the wall and jump | the first jump up to 38 px below the edge | 2 |
+| Pit recovery | wall jumps off the pit's wall bring you back up; falling into a pit 1 or 2 tiles wide with the direction held you hang 13 to 18 px below the lip by yourself | hold toward the wall and jump | by mashing: the first jump up to 38 px below the edge; with the best timing 56 px (pits 1 or 2 tiles wide) or 32 px (3 or 4 wide) | 2 |
+| Hang step | lowers a hang as far as the wall goes; the three wall jumps stay unused | hold down to slide, let go: you hang again 3 to 7 ticks later | - | 1 |
 
 A player hanging 24 px up cannot be reached by any standing stab, and only swords flying
 9 to 27 px above its feet hit it. A one-tile lip on top of a wall stops every climb.
@@ -175,6 +195,7 @@ infinite in the corner either: mashing jump gets out of every loop tried.
 | Air fleche | a stab from the air | tap attack in the air | comes out 6 ticks after the press; at least 7 ticks before landing | 2 |
 | Blade jump-in | a sword held out kills on contact with no press at all | jump at the opponent | gap 50 to 56 against a mid guard | 2 |
 | Head bounce | landing on a head squashes the victim (15 ticks in which it cannot block) and bounces you 11 px up | fall onto it, within 8 px | - | 2 |
+| Bounce jump | a running jump that comes down on a standing head gets a second arc: it lands 90 to 105 px out in 62 ticks (a plain jump: 58 px) | jump 48 to 60 px before the body and hold the direction | 13 px | 2 |
 | Bounce stab | kills an armed, guarding opponent | head bounce, drift 2 to 6 px past, attack | tap 12 to 14 ticks after the bounce | 3 |
 | Pogo lock | standing on a head squashes it again and again (60% of the time) | stay over it | 4 px of tolerance | 3 |
 | Pogo escape | the victim gets out by mashing attack (28 ticks) | attack | - | 1 |
@@ -207,10 +228,12 @@ infinite in the corner either: mashing jump gets out of every loop tried.
 | Mine wall climb | with a mine at its foot a wall of 5 tiles can be climbed (4 is the limit without) | mine jump, then three early wall jumps | 5 tiles: wide; 6 tiles: one exact timing | 4 |
 | Mine push | standing 24 to 30 px from a blast throws you 15 to 20 px, alive | stand there | 6 px | 1 |
 | Coyote pit jump | a pit of 4 tiles by a plain jump | jump 6 to 10 px past the edge | 3 ticks | 4 |
-| Boosted coyote jump | a pit of 5 tiles | run over a lit mine at the edge; coyote jump 5 or 6 ticks before the blast | 1 or 2 ticks | 5 |
+| Boosted coyote jump | a pit of 5 tiles with no far wall to kick (with one, the far-wall jump of section 2 does it without a mine) | run over a lit mine at the edge; coyote jump 5 or 6 ticks before the blast | 1 or 2 ticks | 5 |
 | Water | kills when the feet enter it, and there is no coyote time over water: a running jump crosses 3 tiles, no more | - | - | - |
 | Spikes | kill only landings (any fall of more than 0.6 px) and feet rising into them; walking, running, sliding and being knocked across them is safe; safe ticks do not protect | - | - | - |
-| Spike ceiling | only the feet count, so running under it is always safe; 1 tile of room: no jump at all; 2 tiles: plain jumps; 3 tiles: a mine jump dies; 4 tiles: only wall-jump chains die | - | - | - |
+| Spike take-off | a jump may start on spikes: only where it comes down counts. One stone tile in a field of spikes is hit from 7 takeoff ticks in a row; a buffered hop on from it clears 3 more tiles of spikes only from the stone's last 6 px | - | - | 2 |
+| Spike sides | the side of a spike tile, standing or hanging, is an ordinary wall: you hang on it, wall jump off it and kick off it | - | - | 1 |
+| Spike ceiling | only the feet count, so running under it is always safe; 1 tile of room: no jump at all (it dies 15.7 px up; so does a jump taken 6 px before the mouth; one from 11 px or more before it bumps the side of the first tooth and hangs there; the last 3 px under the teeth are safe to leave from); 2 tiles: plain jumps; 3 tiles: a mine jump dies; 4 tiles: only wall-jump chains die | - | - | - |
 | Thrown fuse | a thrown sword lights a far mine when one of its bounces lands on the mine's tile | throw from the right distance (bands 10 to 20 px wide, 140 to 320 px away) | blast 76 ticks or more after the release | 4 |
 | Mine chase | a chaser 90 to 120 px behind you (40 to 80 if it is armed) dies in the blast of the mine you ran over | run over the mine | a band of 30 to 40 px | 2 |
 | Blast ring-out | a body 23 to 30 px from the blast is thrown into water or a pit that begins 40 px from the mine | light the mine and step back | 8 px | 2 |
@@ -267,3 +290,9 @@ boost, holding a direction during a mine jump (it lowers the jump to 40 to 45 px
 - A throw in the air with a wall 1 to 8 px in front of your feet: the sword starts inside
   the wall and kills you on the tick it leaves (from 12 px on it flies).
 - Standing still after a respawn next to a drop: one punch pushes you in, safe or not.
+- A full-run jump taken 16 to 40 px before the mouth of a tunnel one tile high (44 px
+  armed): the feet meet the face of its roof and you hang there until you press down.
+- Down and jump pressed 5 to 12 ticks before a landing: nothing happens when you land,
+  not the slide and not the jump either (4 ticks or less before it: the slide).
+- A hit that knocks you off a ledge leaves you stunned in the air for 27 ticks: no
+  coyote jump saves you from that.

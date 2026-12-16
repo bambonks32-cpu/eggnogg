@@ -52,7 +52,7 @@ function C.setup(o)
     C.park_x = ((o.x or 792) < 792) and 1000 or 580
     L.place(C.O, { x = C.park_x, y = 12, facing = 1 })
   end
-  L.place(C.W, { x = o.x or 792, y = o.y, facing = o.facing or 1, sword = o.sword ~= false })
+  L.place(C.W, { x = o.x or 792, y = o.y, vx = o.vx, vy = o.vy, facing = o.facing or 1, sword = o.sword ~= false })
   L.run(o.settle or 20, nil, nil, { log = false, each = keep_parked })
 end
 -- performer input fn(t, prevrow) -> buttons ; opponent input oin (lab input source) ; returns rows
@@ -98,4 +98,13 @@ function C.reach(rows, x0, dir)
   for _, D in ipairs(C.DISTS) do s[#s+1] = D .. ":" .. tostring(got[D] or "-") end
   return got, table.concat(s, " ")
 end
+-- s2 helpers
+function C.land(rows, from) -- first grounded tick after having been airborne (from tick 'from')
+  local air = false
+  for t = from or 1, #rows do local g = rows[t].col % 2 == 1
+    if not g then air = true elseif air then return t end end
+end
+function C.leave(rows, from) for t = from or 1, #rows do if rows[t].col % 2 == 0 then return t end end end
+function C.g(r) return r.col % 2 == 1 end
+function C.run_to(rows, x, dir) dir = dir or 1; for t = 1, #rows do if (rows[t].x - x) * dir >= 0 then return t end end end
 return C
