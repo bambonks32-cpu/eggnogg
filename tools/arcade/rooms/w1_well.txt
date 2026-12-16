@@ -1,6 +1,7 @@
 # WALLS, wall jump 2: falling in is not the end. Two dry wells, then a pit with spikes
 # at the bottom: an egg in each, low on the wall.
 name: THE WELL
+tip: FELL IN? WALL JUMP OUT
 wing: walls
 next: w1_tower
 sword: no

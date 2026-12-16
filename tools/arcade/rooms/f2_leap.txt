@@ -2,6 +2,7 @@
 # jump: it only falls to a jump made 6 to 10 px after the edge (3 ticks). No egg hangs
 # over its first tile: one there would cut that window down to 2 ticks.
 name: LEAP OF FAITH
+tip: RUN OFF THE EDGE, THEN JUMP
 wing: foot
 next: f2_downhill
 sword: no

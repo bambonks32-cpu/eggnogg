@@ -1,6 +1,7 @@
 # WALLS, high places 3: everything so far on one clock. Up the wall, across the top,
 # over to the far wall, down it and off before the spikes.
 name: UP AND OVER
+tip: ALL OF IT, ON ONE CLOCK
 wing: walls
 sword: no
 route: right until col 7.1, right jump for 4, right for 4, right jump for 4, right for 7, right jump for 4, right until land

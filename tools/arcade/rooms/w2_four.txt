@@ -1,6 +1,7 @@
 # WALLS, high places 2: four tiles, the highest wall there is a way up. Three wall
 # jumps, each as late as it can be.
 name: FOUR TILES
+tip: WALL JUMP AS LATE AS YOU CAN
 wing: walls
 next: w2_over
 sword: no

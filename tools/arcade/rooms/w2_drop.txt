@@ -1,6 +1,7 @@
 # WALLS, high places 1: down a wall with spikes at its foot. Hold toward the wall to
 # hang, down to slide, and leave it before the bottom.
 name: THE DROP
+tip: KICK OFF BEFORE THE SPIKES
 wing: walls
 next: w2_four
 sword: no

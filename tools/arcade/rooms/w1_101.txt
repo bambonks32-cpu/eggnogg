@@ -1,5 +1,6 @@
 # WALLS, wall jump 1: one wall, three tiles high. Jump, then jump twice more against it.
 name: WALL JUMP 101
+tip: {jump} AGAIN ON THE WALL
 wing: walls
 next: w1_well
 sword: no

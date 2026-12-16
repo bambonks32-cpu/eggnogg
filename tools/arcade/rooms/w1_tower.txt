@@ -1,6 +1,7 @@
 # WALLS, wall jump 3: a shaft two tiles wide, a ledge on one side, then the other.
 # Every stage: jump across to the next wall and kick up it.
 name: THE TOWER
+tip: ACROSS, THEN UP THE WALL
 wing: walls
 next: w2_drop
 sword: no

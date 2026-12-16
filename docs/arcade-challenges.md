@@ -44,19 +44,30 @@ one kind of medal. And there is no pause inside a run.
 
 Show, try, test, in the room itself and without a menu.
 
-1. **The card.** First time in, the room is shown behind its card: the name, one line of
-   words, the three visible medal times. Behind the card the **teacher** plays the room:
-   a ghost doing the intended technique at an unhurried pace, with the buttons it holds
-   drawn next to it (the same small pad the game's own key hints use). It loops until you
-   press.
-2. **Your run.** The teacher stays as a ghost on the first attempts and steps aside once
-   you have finished the room once (your own best takes its place).
-3. **The medal.** The sword falls and sticks in the floor. Under it: your time, and how far
+1. **The card.** On entering, the room's card comes in over the cover: a bar above with the
+   room's name (its letters drop in one by one) and the goal as pictures (the eggs, then
+   the cup), a panel below with the five medal swords and their times (the ones already won
+   are lit, with your best time under them). Between the two the room is seen, the view
+   moved so that your character stands in the open band, at the start.
+2. **The teacher.** After a moment the card draws back to two thin strips, as in a film, so
+   that nothing of the room is hidden, and your own character plays the room: live, with
+   every egg, sound and particle of a real run. Over its head are the buttons it holds: a
+   cross for the directions and the game's own pictures for jump and attack. A pressed
+   button jumps a pixel outward and glows on for a moment after it is let go (a jump is
+   often held for two ticks only). Where the teacher pressed jump or attack, the buttons of
+   that moment stay hanging in the air: at the end of its run the way through the room can
+   be read off the marks. The upper strip holds the room's tip, a few words with the
+   buttons as pictures ("RUN OFF THE EDGE, THEN JUMP"); the lower one says how to begin.
+   Card and teacher take turns until you press.
+3. **Your run.** Any button and the room is yours, from its first tick. Your best run runs
+   along as a ghost.
+4. **The medal.** The sword falls and sticks in the floor. Under it: your time, and how far
    the next medal is ("GOLD IN 0.42").
 
-The teacher's run is the route written in the room's file, the same one the solver starts
-from. So every room has two demonstrations for free: the readable one (teacher) and the
-perfect one (developer).
+The teacher's run is the first route in the room's file that finishes the room (so the
+intended technique is written first there), the same route the solver starts from. So
+every room has two demonstrations for free: the readable one (the teacher) and the perfect
+one (the developer's run, found by the solver from that route).
 
 ## 3. The hall
 
@@ -381,7 +392,10 @@ medals' swords the only colour, one art pixel per game pixel. What is felt, per 
   over the room's door, with a ring and sparks; a better one knocks the old one off.
 - **A set opens**: the first time you walk up to it with medals enough, its chains and
   padlocks break, one door after the other, and its sign lights up.
-- The teacher and the ghosts are drawn by the game itself, as a second player.
+- **The card**: its bars slide, its letters and medal swords drop into place with a small
+  bounce; taking a room over is a short white flash and the bars leaving.
+- The ghosts are drawn by the game itself, as a second player; the teacher is the player's
+  own character.
 
 ## 8. Order of building
 

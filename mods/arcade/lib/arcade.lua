@@ -7,7 +7,10 @@
 --            It is the same first tick whatever happened before: see "rooms"
 -- The rooms are spread over a few maps ("wings"); for a room of another wing
 -- a match is started on that wing's map first, under the same cover.
---   card     (first time in) the room's card: name, goal, medals; a press closes it
+--   card     (on entering) the room's card: name, goal, medals. Then the card
+--            draws back and the teacher shows the room: its route played
+--            through, with the buttons it holds; card and teacher take turns
+--            until a press, which makes the room the player's
 --   ready    the game is held still until the player presses something
 --   run      the clock counts game ticks; the room's objects are checked
 --   won      the clock has stopped; the medal falls, the result is shown
@@ -26,6 +29,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
   local A = {
     state = "off", room = nil, room_id = nil, tick = 0, clock = 0, since = 0, view = nil,
     best = {}, result = nil, things = things, menu_held = 0,
+    card = { whole = 0, thin = 0, age = 0, wanted = false },    -- a room's card: how far all of it and its strips are in (0..1), ...
     PRIZE_FALLS = 16, PRIZE_LANDS = 28,       -- ticks into the result: the medal sword starts to fall, lands
     GHOST_SAVED = 50,                         -- ... and the new best run's ghost is written to its file
     HOLD_TO_LEAVE = 40,                       -- ticks the menu button is held to go back to the hall
@@ -36,11 +40,17 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
   local SETTLE_LOOK, SETTLE_REST = 36, 8  -- ticks: a new match fades its colours in for 32; a placed player is at rest after 8
   local FRESH = 90                        -- the game's start countdown before a match's first tick
   local ACTION = 0x3F                     -- the six play buttons
+  local CARD_READ, CARD_AGAIN = 85, 55    -- ticks the whole card is up before the teacher sets off: the first time, later
+  local CARD_LEAVES = 10                  -- ... of which the last few see it draw back to its strips
+  local MARKS = 32                        -- button marks the teacher leaves behind, at most
+  local TEACHER_STAYS = 50                -- ticks the teacher stands at the end of its run
   local ATTACK, JUMP, UP, MENU = 0x01, 0x02, 0x20, 0x40
 
   local wanted = false                    -- launched from the menu: a match on the hall's map has just been started
   local start_blob, pending
   local back_from                         -- the room the hall is entered from: the player comes out of its door
+  local demo                              -- on a room's card: the teacher's run (see "the teacher")
+  local card_up = false                   -- the card has been seen (the cover over the room has opened)
   local pristine, current_map             -- the map the game is on, made ready and saved (see "rooms")
   local selectors = {}                    -- map -> its place in the game's map list, once it had to be searched
   local settle, settling, released = 0, nil, false
@@ -55,7 +65,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
   local actor = { posed = false, parked = nil }   -- player 1, lent to the ghost while a frame is drawn
   local checked = {}                      -- rooms whose saved run was looked up this session
   local unsaved                           -- the room whose new ghost is not in its file yet
-  local save_ghost                        -- (defined with the tapes, below)
+  local save_ghost, teach                 -- (defined with the tapes and the teacher, below)
 
   local function log(...) if A.log then A.log(...) end end
 
@@ -128,6 +138,10 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     if A.whole_room then zoom = math.min(1, vw / room.w, vh / room.h) end     -- (for the tools: all of a room in one picture)
     local tx = fit(p.x + (p.facing or 1) * 20, room.x, room.w, vw / zoom)
     local ty = fit(p.y - 16, room.y, room.h, vh / zoom)
+    if A.card.wanted then
+      -- all of the card leaves a band of the picture free: the player stands in it
+      ty = math.max(p.y + vh / 2 - hud.BAND_LOW, math.min(p.y + vh / 2 - hud.BAND_HIGH, ty))
+    end
     if snap then cam.x, cam.y = tx, ty
     else cam.x, cam.y = cam.x + (tx - cam.x) * 0.1, cam.y + (ty - cam.y) * 0.1 end
     -- whole screen pixels, so the mod's drawings never shimmer against the game's
@@ -171,6 +185,21 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     tier_shown = 5
     A.state = A.room_id == "hub" and "hub" or (first and "card" or "ready")
     if A.state == "hub" then hall.read(time_of, A.medal_for) end
+    demo, card_up = nil, false
+    if A.state == "card" and A.room.teach then
+      local list, len = tape.unpack(A.room.teach)
+      if list then
+        demo = { list = list, len = len, t = 0, phase = "wait", wait = CARD_READ, mask = 0, at = {}, off = {}, marks = {}, attacks = false }
+        for t = 1, len do
+          if bit.band(list[t], ATTACK) ~= 0 then demo.attacks = true break end
+        end
+      end
+    end
+    A.demo = demo
+    local c = A.card
+    c.wanted = A.state == "card"
+    if first then c.age = 0 end
+    aim_camera(true)
   end
 
   -- Put the players into a room at once (no cover). Use A.go from play.
@@ -223,6 +252,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     hold()                                -- the ticks to come are counted from the next one
     actor.posed = false
     cam.zoom = 1
+    A.card.whole, A.card.thin, A.card.wanted = 0, 0, false
     game.read()
     aim_camera(true)
     return true
@@ -251,7 +281,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     actor.posed = false                   -- the reload put player 1 back as well
     hold()
     game.read()
-    begin_attempt()
+    begin_attempt()                       -- (the view is on the start at once, too)
   end
 
   -- The floor under a spot, if the spot itself is free.
@@ -445,6 +475,78 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     game.set_pose(1, look)
   end
 
+  ---------------------------------------------------------------- the teacher
+
+  -- On a room's card the room is shown being done: the player's own character
+  -- plays the room's route (rooms.lua: `teach`, a tape made by
+  -- tools/arcade/solve.py from the route in the room's file), live, with every
+  -- egg, sound and particle of a real run, and the buttons it holds are drawn
+  -- over its head (lib/hud.lua). The teacher's phases:
+  --   wait   the whole card is up, the teacher stands at the start
+  --   play   the card has drawn back to its strips; the tape runs
+  --   stay   at the end of its run it stands a moment
+  --   back   the cover closes over the room, which goes back to its first tick
+  -- and so on, until a press of the player's: that takes the room back to its
+  -- first tick and waits for them.
+  -- The buttons the teacher holds from this tick on. For the picture of them:
+  -- when each was pressed and let go, and where a jump or an attack was
+  -- pressed the buttons of that moment stay hanging in the air as a mark.
+  local function teacher_holds(mask)
+    local d, was = demo, demo.mask
+    d.mask = mask
+    if mask == was then return end
+    for b = 0, 5 do
+      local button = bit.lshift(1, b)
+      local now, before = bit.band(mask, button) ~= 0, bit.band(was, button) ~= 0
+      if now and not before then d.at[button] = A.clock
+      elseif before and not now then d.off[button] = A.clock end
+    end
+    local p = A.player
+    if p and #d.marks < MARKS and bit.band(mask, bit.bnot(was), ATTACK + JUMP) ~= 0 then
+      d.marks[#d.marks + 1] = { x = p.x, y = p.y, mask = mask }
+    end
+  end
+
+  -- The card slides: all of it is in while it is read, only its strips while
+  -- the teacher shows the room, nothing once the room is the player's.
+  local function slide_card()
+    local c, d = A.card, demo
+    local up = A.state == "card"
+    c.wanted = up and not (d and (d.phase == "play" or d.phase == "stay" or (d.phase == "wait" and d.wait <= CARD_LEAVES)))
+    local whole, thin = c.wanted and 1 or 0, up and 1 or 0
+    c.whole, c.thin = c.whole + (whole - c.whole) * 0.32, c.thin + (thin - c.thin) * 0.32
+    if math.abs(whole - c.whole) < 0.03 then c.whole = whole end
+    if math.abs(thin - c.thin) < 0.03 then c.thin = thin end
+    if up then c.age = c.age + 1 end
+  end
+
+  -- One tick of a card. Holds the game still except while the teacher runs.
+  function teach()
+    local d = demo
+    if not d then hold() return end
+    if d.phase == "play" then return end
+    hold()
+    if d.phase == "wait" then
+      d.wait = d.wait - 1
+      if d.wait <= 0 and card_up then d.phase = "play" end
+    elseif d.phase == "stay" then
+      d.wait = d.wait - 1
+      if d.wait <= 0 then
+        d.phase = "back"
+        fx.shut()
+      end
+    elseif fx.covered() then            -- "back": once more from the top
+      game.load(start_blob)
+      actor.posed = false
+      game.read()
+      things.reset(A.room)
+      fx.clear()
+      fx.open()
+      d.t, d.phase, d.wait, d.marks = 0, "wait", CARD_AGAIN, {}
+      aim_camera(true)
+    end
+  end
+
   ---------------------------------------------------------------- per tick
 
   -- Requests from outside (keys bound in main.lua).
@@ -533,9 +635,15 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
         fx.open()
       end
     elseif state == "card" then
-      hold()
+      if fx.uncovered() then card_up = true end
       if buttons == 0 then released = true
-      elseif released and fx.uncovered() then A.state, released = "ready", false end
+      elseif released and card_up then
+        -- any button: the room is the player's, from its first tick
+        fx.open()
+        A.retry()
+        fx.flash(0.22, 5)
+      end
+      if A.state == "card" then teach() end
     elseif state == "ready" then
       -- the run starts on the first press after every button was let go
       if buttons == 0 then released = true
@@ -569,11 +677,17 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
       end
     end
 
+    slide_card()
+
     -- the buttons the game gets on this tick
     state = A.state
     if state == "run" then
       mask_now = buttons
       game.seed(seed_for(A.tick + 1))
+    elseif state == "card" and demo and demo.phase == "play" then
+      mask_now = demo.list[demo.t + 1] or demo.list[demo.len]
+      teacher_holds(mask_now)
+      game.seed(seed_for(demo.t + 1))
     elseif state == "hub" then
       mask_now = bit.band(raw, ACTION + MENU)        -- in the hall the menu button is the game's own (pause)
     else
@@ -588,6 +702,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     if A.state == "off" or A.state == "boot" then return end
     if not held and game.ticked() then      -- (a paused game does not tick either)
       if not game.read() then return end
+      A.player = game.player(0)
       if A.state == "run" then
         A.tick = A.tick + 1
         local p = game.player(0)
@@ -606,6 +721,19 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
             local v = A.view
             fx.chunk("arcade", hud.sword_cell(tier_shown), v.x - 18, v.y - v.vh / 2 + 29, { vx = fx.range(-0.5, 0.5), vy = -1.3, spin = fx.range(-14, 14), life = 46 })
             tier_shown = tier
+          end
+        end
+      elseif A.state == "card" and demo and demo.phase == "play" then
+        -- the teacher's run: the same rules as the player's, and no clock
+        demo.t = demo.t + 1
+        local p = game.player(0)
+        local there = things.update(p)
+        if there or p.dead or demo.t >= demo.len + 20 then
+          demo.phase, demo.wait = "stay", TEACHER_STAYS
+          teacher_holds(0)
+          if there then
+            things.splash()
+            fx.shake(1)
           end
         end
       end
@@ -672,6 +800,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     end
     if A.hud ~= false then hud.draw(A) end
     fx.draw_screen()
+    if A.hud ~= false then hud.card(A) end      -- (over the cover: the room changes behind its card)
     draw.finish()
   end
 

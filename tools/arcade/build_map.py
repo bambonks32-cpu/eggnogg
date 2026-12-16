@@ -35,9 +35,10 @@ have the same size: that is how the mod knows which map the game is on (the game
 offers nothing else to ask).
 
 The developer's run of a room is found by search (tools/arcade/solve.py) and kept
-in tools/arcade/dev/<room>.txt as "<room hash> <ticks> <tape>". From it come the
-room's developer time and the tape of its demonstration. The search starts from a
-route: `route:` lines in the room's file (steps separated by commas; the lines of
+in tools/arcade/dev/<room>.txt as "<room hash> <ticks> <tape> <ticks of the fastest
+route> <tape of the first route that finishes>". From the first three come the room's
+developer time and its developer ghost; the last is what the teacher plays on the
+room's card (`teach` in rooms.lua). The search starts from a route: `route:` lines in the room's file (steps separated by commas; the lines of
 one route add up; `route2:`, `route3:` ... are other ways to try). A step is
 buttons and how long, for example
 
@@ -45,8 +46,14 @@ buttons and how long, for example
     route: right
 
 See tools/arcade/solve.lua for the words a step may use.
+
+Other lines of a chamber file: `name:` (on the card and in the hall), `tip:` (a few
+words shown while the teacher plays; `{jump}`, `{attack}`, `{up}`, `{down}`, `{left}`,
+`{right}` become the game's own pictures), `wing:`, `next:` (the
+room the result screen leads on to), `sword: no` (the player starts unarmed), and
+`dev:`, `platinum:`, `gold:`, `silver:`, `bronze:` to set a medal's time by hand.
 """
-import hashlib, io, json, math, os, shutil, sys
+import hashlib, io, json, math, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_art
@@ -67,11 +74,13 @@ CLOSETS = (3, 6)                # columns of the two sealed closets in the top l
 SORT_ORDER = 1000000            # the maps come last in the game's own map list
 DEV_MARGIN = 0.04               # the developer medal: this close to the developer's own run
 RULES = 2                       # raise when the mod changes what decides a run (lib/things.lua): runs saved before no longer count
+TIP_FITS = 28                   # letters of a room's tip that fit the screen (a picture counts as one)
+PICTURES = {"up", "down", "left", "right", "jump", "attack"}     # ... and the pictures it may use (lib/hud.lua)
 
 # Lines of a chamber file that do not change how the room plays. Everything else, the
 # drawing and the room's place go into its hash: a saved best run counts only for the
 # version of the room it was made in.
-NOT_PLAY = {"name", "wing", "next", "dev", "platinum", "gold", "silver", "bronze"}
+NOT_PLAY = {"name", "tip", "wing", "next", "dev", "platinum", "gold", "silver", "bronze"}
 
 # Symbols the game itself understands (MAP_FORMAT.md, "Allowed glyphs").
 NATIVE = set(" !#()*+-.12:=?@ACEFGHIKLNOPQSTWXYZ^_`cefilmqstuvwx|~")
@@ -120,6 +129,12 @@ def read_chamber(path):
     wing = head.get("wing", "hall")
     if wing not in WINGS:
         sys.exit("%s: unknown wing %r" % (name, wing))
+    tip = head.get("tip", "")
+    for word in re.findall(r"\{(\w*)\}", tip):
+        if word not in PICTURES:
+            sys.exit("%s: the tip names a picture {%s}; there are %s" % (name, word, ", ".join(sorted(PICTURES))))
+    if len(re.sub(r"\{\w*\}", "#", tip)) > TIP_FITS:
+        sys.exit("%s: the tip is longer than the %d letters that fit the screen" % (name, TIP_FITS))
     # the hall's sets of doors: "setN: NAME = room room room" and, for a set that is not open
     # from the start, "| medals it takes"
     sets = []
@@ -175,15 +190,18 @@ def find_places(chambers):
 
 
 def developer_run(cid, digest):
-    """The solved run of a chamber, if it is of this version of the room: (ticks, tape)."""
+    """The solved run of a chamber, if it is of this version of the room: (ticks, tape, the
+    teacher's tape or None)."""
     path = os.path.join(DEV, cid + ".txt")
     if not os.path.exists(path):
         return None
-    made_for, ticks, tape = open(path).read().split()[:3]
+    fields = open(path).read().split()
+    made_for, ticks, tape = fields[:3]
     if made_for != digest:
         print("dev: the run of %s is of another version of the room; solve it again" % cid)
         return None
-    return int(ticks), tape
+    teach = fields[4] if len(fields) > 4 and fields[4] != "-" else None
+    return int(ticks), tape, teach
 
 
 def lua_value(v, indent=""):
@@ -250,7 +268,9 @@ def main():
                 entry["sets"] = ch["sets"]
             run = developer_run(ch["id"], entry["hash"])
             if run:
-                entry["solved"], entry["tape"] = run
+                entry["solved"], entry["tape"] = run[:2]
+                if run[2]:
+                    entry["teach"] = run[2]
                 entry.setdefault("dev", math.ceil(run[0] * (1 + DEV_MARGIN)))
             table[ch["id"]] = entry
         look = {k: v for k, v in WINGS[wing].items() if k not in ("title", "tileset")}

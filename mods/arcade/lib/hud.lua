@@ -1,5 +1,5 @@
 -- What is written on the screen: the clock, the medals to beat, the card shown
--- before a run and the result after it. Laid out in game pixels (draw.gtext),
+-- before a run (and the buttons its teacher holds) and the result after it. Laid out in game pixels (draw.gtext),
 -- so every letter sits on the same pixel grid as the game.
 
 return function(draw, art)
@@ -28,50 +28,172 @@ return function(draw, art)
   end
   H.reachable = reachable
 
-  -- The card shown when a room is entered: its name, what to do (as pictures:
-  -- the eggs, then the cup), the five medals and their times.
-  local function card(A, gw, gh, room, medals)
+  -- The card of a room, drawn over everything else (H.card). First all of
+  -- it: a bar above with the room's name and what to do, as pictures (the eggs,
+  -- then the cup), and a panel below with the five medals and their times.
+  -- When the teacher sets off (lib/arcade.lua) both draw back to two thin
+  -- strips, as in a film, so nothing of the room is hidden: above, the room's
+  -- tip; below, how to begin.
+  local TOP, PANEL, PANEL_BEST = 38, 25, 35     -- the bar above; the panel below, and with a best time in it
+  local STRIP_TOP, STRIP_BOTTOM = 11, 10
+  -- While all of the card is up, the view keeps the player's feet between these
+  -- two heights of the picture (lib/arcade.lua), so they stand between the bars.
+  H.BAND_HIGH, H.BAND_LOW = TOP + 22, 160 - STRIP_BOTTOM - PANEL_BEST - 14
+  local INK, LINE = { 0.02, 0.015, 0.05 }, { 0.36, 0.34, 0.4 }
+  local LANDS = { -8, -6, -3, 0, 1, 0 }         -- a letter or a sword dropping into its place, tick by tick
+  local PICTURES = { up = "\144", down = "\145", right = "\146", left = "\147", attack = "\148", jump = "\149" }
+
+  local function bar(y, h, gw) if h > 0 then draw.gbox(0, y, gw, h, INK[1], INK[2], INK[3], 1) end end
+  local function line(y, gw) draw.gbox(0, y, gw, 1, LINE[1], LINE[2], LINE[3], 1) end
+  local function landing(t)               -- (nil: not there yet)
+    if t >= 0 then return LANDS[t + 1] or 0 end
+  end
+
+  -- A room's tip with the buttons as pictures: "{down} + {jump} AT THE WALL".
+  local captions = {}
+  local function caption(room)
+    if captions[room] == nil then captions[room] = room.tip and room.tip:gsub("{(%a+)}", PICTURES) or false end
+    return captions[room]
+  end
+
+  -- `k`: how far the strips are in (0..1). Returns the top edge of the lower one.
+  local function strips(A, gw, gh, room, k)
+    local top = math.floor(STRIP_TOP * k + 0.5) - STRIP_TOP
+    local bottom = gh - math.floor(STRIP_BOTTOM * k + 0.5)
+    bar(top, STRIP_TOP - 1, gw)
+    line(top + STRIP_TOP - 1, gw)
+    draw.gtext(caption(room) or room.name or A.room_id, gw / 2, top + 2, 1, 0.92, 0.92, 0.95, 1, 0.5, false)
+    line(bottom, gw)
+    bar(bottom + 1, STRIP_BOTTOM - 1, gw)
+    if math.floor(A.clock / 28) % 2 == 0 then draw.gtext("PRESS ANY BUTTON", gw / 2, bottom + 2, 1, 1, 1, 1, 1, 0.5, false) end
+    return bottom
+  end
+
+  -- `k`: how far the card is in (0..1); `age`: ticks since it first came up
+  -- (its letters and medals drop in one after another); `base`: where the
+  -- panel stands (the lower strip's top edge).
+  local function card(A, gw, room, medals, k, age, base)
     local mid = gw / 2
-    draw.gbox(0, 0, gw, gh, 0.02, 0.015, 0.05, 0.86)
-    draw.gtext(room.name or A.room_id, mid, 22, 2, 1, 1, 1, 1, 0.5)
+    local top = math.floor(TOP * k + 0.5) - TOP
+    bar(top, TOP - 1, gw)
+    line(top + TOP - 1, gw)
+    local name = room.name or A.room_id
+    local x = mid - draw.gtext_width(name, 2) / 2
+    for i = 1, #name do
+      local dy = landing(age - 1 - i)
+      if dy then draw.gtext(name:sub(i, i), x + (i - 1) * 16, top + 5 + dy, 2, 1, 1, 1, 1, 0, false) end
+    end
 
     local things = A.things
     local eggs = math.min(things.total, 8)
     local has_cup = things.goal ~= nil
     local width = eggs * 10 + (has_cup and (eggs > 0 and 30 or 12) or 0)
-    local x = mid - width / 2 + 5
+    local y = top + 29
+    x = mid - width / 2 + 5
     for _ = 1, eggs do
-      draw.gsprite("arcade", art.egg, x, 54)
+      draw.gsprite("arcade", art.egg, x, y)
       x = x + 10
     end
     if has_cup then
       if eggs > 0 then
-        draw.gsprite("glyphs", RIGHT, x + 4, 54, { r = 0.75, g = 0.75, b = 0.75 })
+        draw.gsprite("glyphs", RIGHT, x + 4, y, { r = 0.75, g = 0.75, b = 0.75 })
         x = x + 18
       end
-      draw.gsprite("arcade", art.cup_full, x, 53)
+      draw.gsprite("arcade", art.cup_full, x, y - 1)
     end
 
     -- the five medals and their times; the ones already won are lit
     local best = A.best[A.room_id]
+    local height = best and PANEL_BEST or PANEL
+    local panel = base - math.floor(height * k + 0.5)
+    if panel >= base then return end
+    line(panel, gw)
+    bar(panel + 1, base - panel, gw)                -- (down to and over the strip's own edge)
     if medals then
       local won = best and A.medal_for(room, best.ticks) or 0
-      local step = 44
+      local step = 46
       local left = mid - step * 2
       for tier = 1, 5 do
-        local lit = tier <= won
-        local grey = lit and 1 or 0.62
-        local gx = left + (tier - 1) * step
-        draw.gsprite("arcade", H.sword_cell(tier), gx, 80)
-        draw.gtext(H.time(medals[6 - tier]), gx, 90, 1, grey, grey, grey, 1, 0.5)
-        if lit then
-          draw.gsprite("glyphs", CHECK, gx, 104)
-          if (A.clock + tier * 17) % 90 < 8 then draw.gsprite("misc", 36, gx + 5, 78) end
+        local dy = landing(age - 10 - tier * 3)
+        if dy then
+          local lit = tier <= won
+          local grey, dim = lit and 1 or 0.55, lit and 1 or 0.8
+          local gx = left + (tier - 1) * step
+          draw.gsprite("arcade", H.sword_cell(tier), gx, panel + 8 + dy, { r = dim, g = dim, b = dim })
+          draw.gtext(H.time(medals[6 - tier]), gx, panel + 13, 1, grey, grey, grey, 1, 0.5, false)
+          if lit and (A.clock + tier * 17) % 90 < 8 then draw.gsprite("misc", 36, gx + 5, panel + 6) end
         end
       end
     end
-    if best then draw.gtext("BEST " .. H.time(best.ticks), mid, 118, 1, 1, 1, 1, 1, 0.5) end
-    if math.floor(A.clock / 28) % 2 == 0 then draw.gtext("PRESS ANY BUTTON", mid, 138, 1, 1, 1, 1, 1, 0.5) end
+    if best and age > 28 then draw.gtext("BEST " .. H.time(best.ticks), mid, panel + 25, 1, 1, 1, 1, 1, 0.5, false) end
+  end
+
+  -- The buttons the teacher holds, over its head: a cross for the directions
+  -- and the game's own pictures for jump and attack (attack only in rooms
+  -- whose teacher uses it). What is held is lit, what has just been pressed
+  -- jumps a pixel outward, and what was let go glows on for a moment: a jump is
+  -- often held for two ticks only. No box behind them, only a dark edge: an egg
+  -- over the teacher's head stays in sight.
+  -- Where the teacher pressed jump or attack, the buttons of that moment stay
+  -- hanging in the air, paler: by the end of its run the way through the room
+  -- can be read off them.
+  local ARMS = { { 3, 0, 0x20, 0, -1 }, { 0, 3, 0x08, -1, 0 }, { 6, 3, 0x04, 1, 0 }, { 3, 6, 0x10, 0, 1 } }    -- x, y of each arm; its button; which way is outward
+  local JUMP_PICTURE, ATTACK_PICTURE = 0x95, 0x94
+  local AROUND = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 }, { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } }
+  local DARK = { r = INK[1], g = INK[2], b = INK[3], a = 0.9 }
+  local UNLIT, MARKED = 0.44, 0.8         -- how bright: a button not held; a held one on a mark
+  local HOPS, GLOWS = 4, 14               -- ticks a pressed button stays out; ticks a released one glows on
+  local PAD_UP = 29                       -- the buttons' top edge over the player's feet
+  local tone = { r = 1, g = 1, b = 1 }
+  local bit = require("bit")
+
+  -- How lit one of the teacher's buttons is on this tick (0..1), and whether it is out.
+  local function lit(d, clock, button)
+    if bit.band(d.mask, button) ~= 0 then return 1, clock - (d.at[button] or -HOPS) < HOPS end
+    return math.max(0, 1 - (clock - (d.off[button] or -GLOWS)) / GLOWS), false
+  end
+
+  local function picture(index, x, y, level)
+    for e = 1, 8 do draw.sprite("glyphs", index, x + AROUND[e][1], y + AROUND[e][2], DARK) end
+    tone.r = level
+    tone.g, tone.b = level, level + (1 - level) * 0.1
+    draw.sprite("glyphs", index, x, y, tone)
+  end
+
+  -- One set of buttons, its top-left corner at a world position: the
+  -- teacher's own (`d`, `clock`), or a mark it left behind (`mark`: the
+  -- buttons held there; paler, and only the pictures that were pressed).
+  local function buttons(x0, y0, attacks, d, clock, mark)
+    draw.rect(x0 + 2, y0 - 1, 5, 11, INK[1], INK[2], INK[3], 0.9)
+    draw.rect(x0 - 1, y0 + 2, 3, 5, INK[1], INK[2], INK[3], 0.9)
+    draw.rect(x0 + 7, y0 + 2, 3, 5, INK[1], INK[2], INK[3], 0.9)
+    local low, high = mark and UNLIT * 0.75 or UNLIT, mark and MARKED or 1
+    draw.rect(x0 + 3, y0 + 3, 3, 3, low * 0.7, low * 0.68, low * 0.8, 1)
+    for i = 1, 6 do
+      local arm = ARMS[i]
+      local button = arm and arm[3] or (i == 5 and 0x02 or 0x01)
+      local shine, out = 0, false
+      if mark then shine = bit.band(mark, button) ~= 0 and 1 or 0
+      else shine, out = lit(d, clock, button) end
+      local level, step = low + (high - low) * shine, out and 1 or 0
+      if arm then
+        draw.rect(x0 + arm[1] + arm[4] * step, y0 + arm[2] + arm[5] * step, 3, 3, level, level, level + (1 - level) * 0.1, 1)
+      elseif (i == 5 or attacks) and (shine > 0 or not mark) then
+        picture(i == 5 and JUMP_PICTURE or ATTACK_PICTURE, x0 + (i == 5 and 16 or 26), y0 + 5 - step, level)
+      end
+    end
+  end
+
+  local function pad(A, d, p)
+    local v = A.view
+    local w = d.attacks and 30 or 20
+    for i = 1, #d.marks do
+      local m = d.marks[i]
+      buttons(m.x - w / 2, m.y - PAD_UP, d.attacks, nil, nil, m.mask)
+    end
+    -- over the head, and never out of the picture or under the upper strip
+    local left, top = v.x - v.vw / 2 + 3, v.y - v.vh / 2 + STRIP_TOP + 3
+    buttons(math.max(left, math.min(left + v.vw - 6 - w, p.x - w / 2)), math.max(top, p.y - PAD_UP), d.attacks, d, A.clock)
   end
 
   local function result(A, gw, gh, room, medals)
@@ -121,7 +243,8 @@ return function(draw, art)
       return
     end
     if state == "card" then
-      card(A, gw, gh, room, medals)
+      local d, p = A.demo, A.player
+      if d and p and (d.phase ~= "wait" or not A.card.wanted) then pad(A, d, p) end
       return
     end
 
@@ -160,6 +283,16 @@ return function(draw, art)
         draw.sprite("glyphs", DOWN, p.x, p.y - 22 + bob)
       end
     end
+  end
+
+  -- The room's card, over everything else on the screen (the cover between
+  -- rooms too). How far it is in is the flow's to say: A.card (lib/arcade.lua).
+  function H.card(A)
+    local c, room = A.card, A.room
+    if not room or (c.thin <= 0 and c.whole <= 0) then return end
+    local gw, gh = draw.gui_size()
+    local base = strips(A, gw, gh, room, math.max(c.thin, c.whole))
+    if c.whole > 0 then card(A, gw, room, A.medals(room), c.whole, c.age, base) end
   end
 
   return H

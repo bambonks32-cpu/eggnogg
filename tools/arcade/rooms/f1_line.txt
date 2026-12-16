@@ -1,5 +1,6 @@
 # FOOTWORK, first steps 1: one screen, three eggs and the cup.
 name: THE LINE
+tip: EVERY EGG, THEN THE CUP
 wing: foot
 next: f1_hurdles
 sword: no

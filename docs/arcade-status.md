@@ -78,7 +78,7 @@ measurements; never put a hazard in an end room (softlock).
   does, how, its window and a difficulty from 1 to 5, in twelve sections (written from the
   reports' summary tables; the reports hold the full tables).
 - `docs/arcade-challenges.md` is the content design: the rules in one page, how a room
-  teaches (a teacher ghost with its buttons shown, then the run, then the medal), the hall
+  teaches (the card, a teacher with its buttons shown, then the run, then the medal), the hall
   with doors of three rooms each, about sixty rooms in nine wings (FOOTWORK, WALLS, THE
   RANGE, DANGER, THE SALLE, FISTS, THE CAMP, THE LONG RUN, SPARRING) each with its idea and
   its tight part, dares, hat-tricks, a cellar for the one-tick rooms, the speedrun
@@ -112,9 +112,20 @@ THE TOWER 367. HIGH PLACES: THE DROP 131, FOUR TILES 131, UP AND OVER 216.
 What works, each checked in the game:
 
 - Menu entry ARCADE starts a match on the companion map and boots into the hall. A door (UP)
-  leads into a room behind a cover; first time in, the room's card is shown; the game is held
-  until the first press; the clock counts game ticks; eggs and the cup end the run; the medal
+  leads into a room behind a cover; on entering, the room's card is shown and its teacher
+  plays the room; a press makes the room the player's; the game is held until the first
+  press after that; the clock counts game ticks; eggs and the cup end the run; the medal
   (a coloured sword) falls and sticks in the floor; jump = again, attack = next room.
+- The card and the teacher (`lib/arcade.lua` "the teacher", drawn by `lib/hud.lua`): first
+  the whole card (name, goal as pictures, five medals with times, the best time), with the
+  view moved so the player stands between its bars; then the card draws back to two thin
+  strips and the player's own character plays the room's first finishing route live
+  (`teach` in `rooms.lua`, a tape recorded by the solver). The buttons it holds float over
+  its head (lit while held, a short afterglow, a one-pixel hop on the press), a paler copy
+  stays hanging where each jump or attack was pressed, and the upper strip shows the
+  room's tip (`tip:` in the room file; `{jump}`, `{down}` and the like become the game's
+  own pictures). Card and teacher take turns; any press goes back to the room's first tick.
+  The card is drawn over the cover, so the room changes behind it.
 - The hall (`lib/hall.lua`, room file `tools/arcade/rooms/hub.txt`): one door for every
   room, in bays of three under a hanging sign with the set's name; a plate over each door
   shows the medal won behind it; standing at a door shows the room's name and best time. A
@@ -223,10 +234,9 @@ every solved room, whole, with the developer run's path, its button presses and 
 popped each egg: `.game/inst/0/shots/trace_<room>.png`).
 Offline: `luajit tools/arcade/test_tape.lua`, `luajit tools/arcade/test_ghost.lua`.
 
-Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): the
-teacher on the room's card (the room's route played as a ghost with its buttons shown, the
-whole room in view behind the card); ghost choice (best, developer, none); a hold-to-leave
-indicator; sounds; THE RANGE and DANGER (swords lying in rooms, blasts pop eggs); dummy
+Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): ghost
+choice (best, developer, none); a hold-to-leave indicator; sounds (the card and the hall
+are silent so far); THE RANGE and DANGER (swords lying in rooms, blasts pop eggs); dummy
 drills (with the spawn seed); bots; full-map speedruns; dares, hat-tricks, the cellar.
 For the hall: more of a room than a wall of doors (its walls are bare), and map particles
 (v2 maps can define their own, drawn by the game; the test game has the feature, not yet
@@ -238,7 +248,9 @@ sealed closet; a run starts held and begins on the first button press; timer in 
 medals drawn as swords (the only coloured things in the base game); HUD text white and grey
 only; five medal tiers from a developer time (1.0, 1.1, 1.3, 1.75, 2.6 times it); one door
 per room instead of one per set, every room of an open set open at once, sets 3 and 4 at 3
-and 6 medals; the rooms that replaced the dropped ones.
+and 6 medals; the rooms that replaced the dropped ones; the teacher is the player's own
+character playing live (not a ghost) and shows the room's written route, which is close to
+the best medals in the simplest rooms; a tip in words on every room.
 
 Open product questions for the user: the mod's name; whether an online leaderboard is wanted
 for the competition build (`mod.http` is GET-only and a server is needed) or shareable ghost

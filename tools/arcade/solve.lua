@@ -256,7 +256,7 @@ return function(dev)
       dev.log(("%s: %s: %s"):format(id, name, at and ("finishes on tick " .. at) or
         ("does not finish (%d ticks, %d eggs left, %.0f px to go)"):format(len, math.floor(lowest / FAR), lowest % FAR)))
       local better
-      if at then better = not won or at < n
+      if at then better = not won or at < n or (at == n and changes(list, at) < changes(best, n))     -- (as fast: the plainer one)
       else better = not won and (not low or lowest < low) end
       if better then
         best, n, won, low = {}, at or len, at ~= nil, lowest
@@ -265,12 +265,13 @@ return function(dev)
       return at
     end
 
-    local route_ticks
+    local route_ticks, teach            -- the fastest route's time; the first route that finishes, as a tape
     for i, steps in ipairs(job.routes or {}) do
       local trace = {}
       local _, _, masks = A.bake(follow(steps, room, trace), LIMIT, true)
       local at = offer(masks, #masks, "route " .. i)
       for _, line in ipairs(trace) do dev.log(line) end
+      if at and not teach then teach = tape.pack(masks, at) end
       if at and (not route_ticks or at < route_ticks) then route_ticks = at end
     end
     if room.tape then offer(tape.unpack(room.tape), room.solved, "the run found last time") end
@@ -447,7 +448,7 @@ return function(dev)
     if at ~= n then dev.log(("%s: THE RESULT DOES NOT REPLAY (%s, not %d)"):format(id, tostring(at), n)) return end
     local text = tape.pack(best, n)
     local f = assert(io.open(game.path("solved_" .. id .. ".txt"), "w"))
-    f:write(("%s %d %s %s\n"):format(room.hash, n, text, route_ticks and tostring(route_ticks) or "-"))
+    f:write(("%s %d %s %s %s\n"):format(room.hash, n, text, route_ticks and tostring(route_ticks) or "-", teach or "-"))
     f:close()
     assert(ghost.save(game.path("solved_" .. id .. ".ghost.txt"), ghost.pack(id, room, n, poses)))
     dev.log(("%s: SOLVED %d ticks (%.2f s), %d button changes; started from %s%d; route %s; last gain at try %d%s; tape %s"):format(

@@ -1,9 +1,10 @@
 # FOOTWORK, edges: an egg high on each end wall, the cup in the middle.
 name: THERE AND BACK
+tip: {down} + {jump} ON THE WALL: KICK OFF
 wing: foot
 sword: no
-route: left until col 2.1, left jump for 2, left for 8, right until col 16.9, right jump for 2, right for 8, left
-route2: left until col 1.9, left jump for 2, left for 5, left down jump for 2, right until col 17.1, right jump for 2, right for 5, right down jump for 2, left
+route: left until col 1.9, left jump for 2, left for 5, left down jump for 2, right until col 17.1, right jump for 2, right for 5, right down jump for 2, left
+route2: left until col 2.1, left jump for 2, left for 8, right until col 16.9, right jump for 2, right for 8, left
 ---
 @@@@@@@@@@@@@@@@@@@
 @                 @

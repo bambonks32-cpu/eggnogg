@@ -1,6 +1,7 @@
 # FOOTWORK, first steps: a low block, then two steps too tall for a jump. A wall can
 # be jumped off.
 name: FIRST STEPS
+tip: A WALL CAN BE JUMPED OFF
 wing: foot
 next: f2_leap
 sword: no

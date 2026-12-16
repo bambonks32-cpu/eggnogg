@@ -9,9 +9,10 @@ build_map.py) and no run of its current version yet. The search itself is
 tools/arcade/solve.lua, a test script that runs inside the game (tools/arcade/run.sh);
 this wrapper hands it the rooms and their routes, and files what it finds:
 
-    tools/arcade/dev/<room>.txt     "<room hash> <ticks> <tape> <the route's own ticks>"
-                                    (build_map.py takes the room's developer time and
-                                    the tape of its demonstration from here)
+    tools/arcade/dev/<room>.txt     "<room hash> <ticks> <tape> <the fastest route's ticks> <the
+                                    first route's tape>" (build_map.py takes the room's developer
+                                    time from here, and its teacher: the first route that finishes
+                                    is what the room's card shows, so put the intended way first)
     mods/arcade/dev/<room>.txt      what the run looked like: the developer's ghost
 
 A search starts from the run found last time, so running it again never makes a room
