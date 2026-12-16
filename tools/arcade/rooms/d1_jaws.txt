@@ -1,0 +1,35 @@
+# DANGER, spikes (2): teeth overhead. Under them the feet must not rise: run. Between two
+# tunnels the sky is open and the floor is stone: jump there, and only there. Measured at a
+# full run with the direction held: the jump may start up to 12 px before the teeth end
+# (the feet are out from under them by its ninth tick) and it comes down 57 px on.
+#   gap 1 (4 tiles, stone goes on under the next teeth): any jump after the teeth end.
+#   gap 2 (4 tiles, a row of four eggs): one jump takes all four only from the first 3 px
+#     after the teeth (2 ticks) and lands just short of the next mouth; the easy way takes
+#     three, stops and jumps straight up for the fourth.
+#   gap 3 (3 tiles): shorter than a jump. Let go of the direction in the air, or tap back
+#     on the tick of the jump (which keeps more speed).
+name: THE JAWS
+tip: NO JUMPING UNDER TEETH
+wing: danger
+next: d1_maiden
+sword: no
+route: right until col 12.4, right jump for 2, right until land
+route: right until col 22.3, right jump for 2, right until land, wait for 10, jump for 2, wait until land
+route: right until col 31.7, right jump for 2, right for 17, wait until land
+route: right
+route2: right until col 12.4, right jump for 2, right until land
+route2: right until col 22.95, right jump for 2, right until land
+route2: right until col 31.2, left jump for 1, right until land
+route2: right
+---
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@       @@@@@    @@@@@@    @@@@@   @@@@     @
+@       @@@@@    @@@@@@    @@@@@   @@@@     @
+@       @@@@@    @@@@@@    @@@@@   @@@@     @
+@       @@@@@    @@@@@@    @@@@@   @@@@     @
+@       @@@@@    @@@@@@    @@@@@   @@@@     @
+@       @@@@@    @@@@@@    @@@@@   @@@@     @
+@       vvvvv oo vvvvvvoooovvvvv o vvvv     @
+@ >      o o       o o      o o     o    g  @
+@@@@@@@@XXXXX@@@@@@XXXX@@@@XXXXX@@@XXXX@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

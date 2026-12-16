@@ -104,8 +104,8 @@ grey sword until then).
 - The **cellar** (down the stairwell from the ground floor) holds the rooms that need a
   window of one or two ticks. It opens with ten golds.
 
-Built: two floors and the stairwell; the doors, plates, signs and chains of sets 1 to 5
-and 9 (a door for every room that exists; sets 5 and 9 ask for 8 medals for now); dares,
+Built: two floors and the stairwell; the doors, plates, signs and chains of sets 1 to 5,
+8 and 9 (a door for every room that exists; sets 5, 8 and 9 ask for 8 medals for now); dares,
 hat-tricks and the cellar are design. The doors, plates and signs are tiles of the hall's own map with a
 sheet of their own (`tools/arcade/build_art.py`), so the game draws them behind the
 player; the mod draws only what changes (medals, chains, writing).
@@ -268,7 +268,7 @@ tries).
 
 ### DANGER (no sword unless said)
 
-**Set 8: SPIKES** (first room built)
+**Set 8: SPIKES** (built)
 
 Spikes kill what comes down on them, and nothing else: you run and slide over them, you
 take off from them, and their sides are walls like any other.
@@ -276,12 +276,17 @@ take off from them, and their sides are walls like any other.
 | Room | The idea | The room | Tight part | Best |
 | --- | --- | --- | --- | --- |
 | SPIKE CARPET | run over spikes, never land on them | a carpet too long to jump, with eggs lying on it; then eggs at jump height over spikes, with single stones to come down on | every stone can be flown over: the row of four eggs falls to one jump taken from the last 6 px before its spikes (4 ticks of room) instead of two hops; the last stone is a springboard only on its last 6 px | 264 |
-| THE JAWS | teeth overhead: under them you run, and the first tick you may jump again is where they end | low tunnels with spikes below and above, gaps between them with eggs at jump height | the jump in the first ticks after the teeth end: earlier you rise into them, later you fly into the next ones | design |
-| IRON MAIDEN | the side of a spike is a wall; all of it on one clock | a chamber where every floor is spikes: stones to land on, a tunnel of teeth, a shaft to climb by kicks | three kicks per air time, and stone to come down on | design |
+| THE JAWS | teeth overhead: under them you run, and you jump only where they end | four low tunnels with teeth above and spikes below; three gaps between them (4, 4 and 3 tiles) with eggs at jump height, the middle one a row of four | the row of four in one jump: only from the first 3 px after the teeth (2 ticks); the 3-tile gap without slowing down: the jump leaves under the last 12 px of teeth with a one-tick tap back | 304 |
+| IRON MAIDEN | the side of a spike is a wall | teeth, a single stone to come down on, more teeth, then a pit of spikes with a spiked post behind it: off the post, off the back of the teeth, over the post | both kicks at full speed: the first 5 ticks into the jump, the second 10 ticks after it (the taught way hangs on each wall first) | 234 |
 
-SPIKE CARPET's medals: the taught way (five jumps, each from stone to stone) is 279 ticks
-played without a fault, which is platinum; the developer medal (275) needs the row of four
-in one jump.
+The medals: in SPIKE CARPET the taught way (five jumps, each from stone to stone) is 279
+ticks played without a fault, which is platinum; the developer medal (275) needs the row
+of four in one jump. In THE JAWS the taught way (three eggs of the row, then stop and jump
+straight up for the fourth; the 3-tile gap by letting go of the direction) is 366, which
+is gold; the developer medal is 317. In IRON MAIDEN the taught way is 260, which is
+platinum; the developer medal is 244. A jump under the teeth dies in all of them, and a
+jump too late in a gap ends hanging on the next tooth, over spikes: the way out is a kick
+off it, back to where you came from.
 
 Water gets a set of its own, after the mines: **DEEP WATER** (pools of 2 and 3 tiles:
 water kills at a touch and gives no coyote time, so 3 tiles is the limit of a running

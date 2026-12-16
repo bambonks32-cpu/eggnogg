@@ -1,0 +1,29 @@
+# DANGER, spikes (3): everything is spiked, and it is all on one clock. A tunnel of teeth;
+# a gap whose floor is spikes but for one stone (a jump from where the teeth end lands on
+# it: 7 ticks of room); a second tunnel that ends in a pit of spikes two tiles wide in
+# front of a spiked post. The side of a spike is a wall: jump at the post, kick off it,
+# kick off the back of the tunnel's block and sail over the post. The eggs draw the way.
+# Measured (two kicks at a full run): 150 to 370 ways over for every jump tick from 2
+# before the teeth end to 6 after; the fastest lands 68 ticks after the teeth end.
+name: IRON MAIDEN
+tip: SIDES OF SPIKES ARE WALLS
+wing: danger
+sword: no
+route: right until col 10.4, right jump for 2, right until land
+route: right until col 22.6, right jump for 2, right for 14, right jump for 2, left for 16, left jump for 2, right until land
+route: right
+route2: right until col 10.4, right jump for 2, right until land
+route2: right until col 21.8, right jump for 2, right for 5, right jump for 2, left for 10, left jump for 2, right until land
+route2: right
+---
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@     @@@@@    @@@@@@           @
+@     @@@@@    @@@@@@           @
+@     @@@@@    @@@@@@           @
+@     @@@@@    @@@@@@           @
+@     @@@@@    @@@@@@  o        @
+@     @@@@@    @@@@@@o          @
+@     vvvvv oo vvvvvv oX        @
+@ >    o o      o o    @  o  g  @
+@@@@@@XXXXXXXX@XXXXXXXX@@@@@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

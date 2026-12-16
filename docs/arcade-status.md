@@ -109,13 +109,13 @@ the maps `maps/arcade_<wing>/` and the room table `mods/arcade/lib/rooms.lua`;
 `tools/arcade/build_art.py` draws the mod's sheet and the maps' own tiles from text;
 `tools/arcade/solve.py` finds each room's developer run.
 
-Rooms built (developer run in ticks, found by the solver; all seventeen replay in a newly
+Rooms built (developer run in ticks, found by the solver; all nineteen replay in a newly
 started game): FIRST STEPS: THE LINE 91, HURDLES 252, FIRST STEPS 202. EDGES: LEAP OF
 FAITH 258, DOWNHILL 190, THERE AND BACK 224. WALL JUMP: WALL JUMP 101 111, THE WELL 307,
 THE TOWER 367. HIGH PLACES: THE DROP 131, FOUR TILES 131, UP AND OVER 216. THROW 101:
-SKEWER 49, RELOAD 178, HIGH AND LOW 90. SPIKES: SPIKE CARPET 264. MINES: FIFTH BEEP 129.
-Every one but SPIKE CARPET has its door in the hall (the SPIKES doors come with the set's
-other two rooms).
+SKEWER 49, RELOAD 178, HIGH AND LOW 90. SPIKES: SPIKE CARPET 264, THE JAWS 304, IRON
+MAIDEN 234. MINES: FIFTH BEEP 129. Every one has its door in the hall: twelve on the
+ground floor, seven upstairs (THROW 101, SPIKES, MINES).
 
 A room's `next:` may name a room that is not built yet: the builder says so and leaves it
 out, so the result offers the hall and not a room that does not exist.

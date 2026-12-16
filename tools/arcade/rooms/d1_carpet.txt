@@ -5,7 +5,7 @@
 name: SPIKE CARPET
 tip: RUN OVER SPIKES, NEVER LAND
 wing: danger
-next: d1_stones
+next: d1_jaws
 sword: no
 route: right until col 9.0, right jump for 2, right until land
 route: right jump for 2, right until land, right jump for 2, right until land
