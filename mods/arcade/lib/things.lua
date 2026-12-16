@@ -9,8 +9,9 @@
 -- Every popped egg sends a few drops flying to the cup, which fills up as they
 -- land. That is only the picture: the cup counts as full from the tick the
 -- last egg pops, so the clock never waits for a drop.
+-- What is heard of all this is in lib/sound.lua.
 
-return function(draw, fx, art, game)
+return function(draw, fx, art, game, sound)
   local T = { eggs = {}, left = 0, total = 0, goal = nil }
 
   local EGG_HALF_W, EGG_HALF_H = 4, 5
@@ -31,7 +32,7 @@ return function(draw, fx, art, game)
     local g = marks.g and marks.g[1]
     if g then
       -- the cup stands in its cell, its foot sunk into the floor like a player's
-      T.goal = { x = g[1] + 8, y = g[2] + 12, open = T.total == 0, landed = 0, wanted = T.total * DROPS_PER_EGG, bump = 0, full_at = nil }
+      T.goal = { x = g[1] + 8, y = g[2] + 12, open = T.total == 0, landed = 0, wanted = T.total * DROPS_PER_EGG, bump = 0 }
     end
   end
 
@@ -95,16 +96,16 @@ return function(draw, fx, art, game)
           g.landed = g.landed + 1
           g.bump = 6
           fx.burst(g.x, g.y - 4, 2, { speed_lo = 0.4, speed_hi = 1.0, up = 0.9, life_lo = 8, life_hi = 14, size = 1 })
-          if g.landed >= g.wanted then
-            g.full_at = T.clock
+          local full = g.landed >= g.wanted
+          if full then
             fx.ring(g.x, g.y, 4, 18, 14)
             fx.burst(g.x, g.y - 5, 10, { speed_lo = 0.5, speed_hi = 1.6, up = 1.2, life_lo = 14, life_hi = 26, arc_from = math.pi, arc_to = math.pi * 2 })
-            if T.on_full then T.on_full(g) end
           end
+          if not g.drunk then (full and sound.full or sound.drop)() end       -- (a cup already emptied is past ringing)
         end)
       end
     end
-    if T.on_pop then T.on_pop(T.total - T.left, T.total, e) end
+    sound.pop(T.total - T.left, T.total)
   end
 
   -- One tick. Returns true on the tick the run is complete. `quiet`: count

@@ -441,6 +441,47 @@ in the cloud test install, 2026-12-02), and read in the 2.0.3 source (`lua_manag
 - Mixer buffer 1024 samples in the source (about 46 ms at 22,050 Hz): sounds start up to one
   buffer late, unevenly.
 
+**The built-in ids are the game's own synth, and they take parameters** (source:
+`audio_play_builtin_sfx` in `lua_manager.c` calls the game's `sound_pip`, `sound_noise`
+and so on; measured in Yule 2.1.2 by recording the game's output, 2026-12-15, music off).
+None of this is in the docs. A mod that uses them needs no sound files and sounds like the
+game, because it plays on the same instrument.
+
+| Id | Options (defaults) | What comes out (measured) | Where the game uses it |
+| --- | --- | --- | --- |
+| `pip` | `pitch` (1), `duration` ms (100) | a clean tone of 1046.5 Hz x `pitch` (C6 at 1) that fades linearly over `duration`; even 3 ms plays about 7 ms; peak about 0.58 of full scale (0.46 at pitch 4) | jump `pip(1, 150)`, head bump `pip(0.5, 50)`, menu cursor `pip(1, 10)` |
+| `pulse` | `pitch` (1), `duration` ms (50) | the same pitch, square-like and louder (rms 0.34 against 0.21) | |
+| `noise` | `freq` (250), `duration` ms (100) | a hiss with nothing above about `freq` Hz (centre of the spectrum 219 Hz at 50, 6100 Hz at 10000), fading over `duration`; `freq = 1` is silent; peak 0.5 to 0.7 | slide `noise(250, 5)`, stab `noise(1, 100)`, respawn `noise(50, 100)` |
+| `thump` | `freq` (250) | a thud of 220 ms, `freq` is its brightness; peak about 0.58 | landing `thump(1000)`, wall jump `thump(500)`, block `thump(100)`, hits `thump(250)` |
+| `sword_ching`, `ching` | `pitch` (1), `tone` (1) | steel on steel, 220 to 250 ms. **The names mislead: `pitch` is the loudness and `tone` the share of hiss** (the game's function is `ringmod(3, 50)` plus `noise(2000, 50)` with a random pitch of its own). Peak 0.57 at 1/1, 0.32 at 0.5/1, 0.16 at 0.5/0, 0.09 at 0.25/0, 0.04 at 0.1/0; from 1.5/1 it clips. The game plays one per tick at most | sword against sword, menu button `sword_ching(1, 0.5)` |
+| `fm` | `carrier` (5), `mod` (1000), `index` (100) | tones of about 480 ms | room change `fm(5, 40, 40)`, countdown `fm(60, 100, 105)`, winner `fm(60, 1000, 1000)` |
+| `ringmod` | `freq` (3), `duration` ms (50) | a metallic tone at 1500 Hz x `freq` | inside the ching |
+| `shred` | `amount` (1), `duration` ms (250) | noisy, 100 to 460 ms | |
+| `creepy` | `freq` (50) | a drone of 1.9 s, loud (peak 0.77) | |
+| `warble` | `amount` (1) | **do not call it: see below** | respawn |
+
+- **Only the ching has a loudness.** Every other voice plays at the game's one level, and
+  `volume` in the options does nothing for built-in ids (0 skips the sound). For anything
+  quiet, use a ching with a small `pitch`.
+- **Voices add up and clip.** Three pips on the same tick peak at full scale; six are a
+  distorted block. Play notes one after another, not as chords.
+- **12 voices** (`synth_effects_init(12, 8)` in the game). A thirteenth sound is not played:
+  of sixteen 900 ms pips started one tick apart, exactly the first twelve sounded. The
+  game's own sounds use the same twelve.
+- **`play_sfx("warble", ...)` silences the whole synth until the game is restarted**
+  (confirmed twice: every sound after it, the game's own included, was silent). The game's
+  `sound_warble` takes a pointer to a table of its own; Yule hands it a number. Worth
+  reporting to Loaf.
+- The synth plays normally while a mod holds the game still (no ticks simulated), and a
+  sound starts within about 25 ms of the tick that asked for it (-25 to +28 ms measured).
+- Each call first looks for a mod file of that name, so a mod can also replace a built-in id
+  with a file of its own.
+- The player's "SFX volume" in Options, Mods, Framework (`sfx_volume` in
+  `mods/modframework.cfg`, 0 to 100) scales the synth's output (`hooked_syn_update` in
+  `hooks.c`) and is handed to the mod audio as its master level (source, not measured), so
+  a mod on the synth needs no volume setting of its own. `music_volume = 0` in that file
+  gives a recording without music.
+
 ### 6.10 `mod.game` (telemetry and control)
 
 **Player arguments are zero-based (0 or 1).** Read calls are telemetry. Writes mark the mod

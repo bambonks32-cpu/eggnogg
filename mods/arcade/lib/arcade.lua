@@ -24,7 +24,7 @@
 -- run is kept as its time and tape (lib/store.lua) and, for its ghost, as a
 -- file of what the player looked like on every tick (lib/ghost.lua).
 
-return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hall)
+return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hall, sound)
   local bit = require("bit")
   local A = {
     state = "off", room = nil, room_id = nil, tick = 0, clock = 0, since = 0, view = nil,
@@ -270,6 +270,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     if id == "hub" then back_from = A.room_id end
     A.state = "leaving"
     fx.shut()
+    sound.enter()
   end
 
   -- Start the room over: back to its first tick, at once.
@@ -282,6 +283,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     hold()
     game.read()
     begin_attempt()                       -- (the view is on the start at once, too)
+    sound.again()
   end
 
   -- The floor under a spot, if the spot itself is free.
@@ -411,6 +413,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     things.splash()
     fx.flash(0.4, 8)
     fx.shake(2)
+    sound.finish(result.medal)
     if result.medal > 0 then
       -- the medal is a sword that falls from above and sticks in the floor beside the player
       local p = game.player(0)
@@ -517,7 +520,11 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     c.whole, c.thin = c.whole + (whole - c.whole) * 0.32, c.thin + (thin - c.thin) * 0.32
     if math.abs(whole - c.whole) < 0.03 then c.whole = whole end
     if math.abs(thin - c.thin) < 0.03 then c.thin = thin end
-    if up then c.age = c.age + 1 end
+    if up then
+      c.age = c.age + 1
+      local room, best = A.room, A.best[A.room_id]
+      sound.card(c.age, #(room.name or A.room_id), room.dev and (best and A.medal_for(room, best.ticks) or 0))
+    end
   end
 
   -- One tick of a card. Holds the game still except while the teacher runs.
@@ -542,6 +549,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
       things.reset(A.room)
       fx.clear()
       fx.open()
+      sound.hush()
       d.t, d.phase, d.wait, d.marks = 0, "wait", CARD_AGAIN, {}
       aim_camera(true)
     end
@@ -577,6 +585,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     A.clock = A.clock + 1
     A.player = game.player(0)
     fx.tick()
+    sound.tick()
     things.tick(A.clock)
     local raw = game.buttons()
     local buttons = bit.band(raw, ACTION)
@@ -595,7 +604,8 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     if bit.band(raw, MENU) ~= 0 and A.state ~= "hub" and A.state ~= "boot" then
       A.menu_held = A.menu_held + 1
       if A.menu_held == 1 then want_retry = true
-      elseif A.menu_held == A.HOLD_TO_LEAVE then want_back = true end
+      elseif A.menu_held == A.HOLD_TO_LEAVE then want_back = true
+      elseif A.menu_held % 10 == 0 and A.menu_held < A.HOLD_TO_LEAVE then sound.hold(A.menu_held / 10) end
     else
       A.menu_held = 0
     end
@@ -642,6 +652,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
         fx.open()
         A.retry()
         fx.flash(0.22, 5)
+        sound.yours()
       end
       if A.state == "card" then teach() end
     elseif state == "ready" then
@@ -658,6 +669,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
         fx.shake(3)
         fx.ring(z.x, z.floor, 2, 14, 12)
         fx.burst(z.x, z.floor - 1, 12, { speed_lo = 0.6, speed_hi = 2.2, up = 0.7, life_lo = 12, life_hi = 24, arc_from = math.pi, arc_to = math.pi * 2 })
+        sound.prize(z.tier, A.result.record and A.result.before ~= nil)
       end
       if buttons == 0 then released = true
       elseif released and A.since > 14 then
@@ -721,6 +733,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
             local v = A.view
             fx.chunk("arcade", hud.sword_cell(tier_shown), v.x - 18, v.y - v.vh / 2 + 29, { vx = fx.range(-0.5, 0.5), vy = -1.3, spin = fx.range(-14, 14), life = 46 })
             tier_shown = tier
+            sound.slip()
           end
         end
       elseif A.state == "card" and demo and demo.phase == "play" then
@@ -734,6 +747,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
           if there then
             things.splash()
             fx.shake(1)
+            sound.finish()
           end
         end
       end
@@ -751,6 +765,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     A.state, A.room, A.room_id, A.view, start_blob, pending = "off", nil, nil, nil, nil, nil
     pristine, current_map = nil, nil
     fx.open(true)
+    sound.hush()
     game.free_camera()
     game.solo(false)
   end

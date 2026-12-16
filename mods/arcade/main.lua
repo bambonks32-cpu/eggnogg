@@ -11,6 +11,7 @@
 --   lib/store.lua    best runs, kept between sessions
 --   lib/ghost.lua    what a run looked like, as a file (ghosts/<room>.txt)
 --   lib/fx.lua       particles, shake, flashes
+--   lib/sound.lua    sounds, played on the game's own synth
 --   lib/hud.lua      the clock, medals, prompts, results
 --   lib/draw.lua     drawing helpers
 --   lib/dev.lua      scripted test runs (inert without dev_script.lua)
@@ -24,10 +25,11 @@ local ghost = mod.dofile("lib/ghost.lua")
 local art = mod.dofile("lib/art.lua")
 draw.white(art.white)
 local fx = mod.dofile("lib/fx.lua")(draw)
-local things = mod.dofile("lib/things.lua")(draw, fx, art, game)
+local sound = mod.dofile("lib/sound.lua")(game)
+local things = mod.dofile("lib/things.lua")(draw, fx, art, game, sound)
 local hud = mod.dofile("lib/hud.lua")(draw, art)
-local hall = mod.dofile("lib/hall.lua")(draw, art, hud, rooms, store, fx)
-local arcade = mod.dofile("lib/arcade.lua")(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hall)
+local hall = mod.dofile("lib/hall.lua")(draw, art, hud, rooms, store, fx, sound)
+local arcade = mod.dofile("lib/arcade.lua")(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hall, sound)
 
 -- Our own drawings. At load time this usually reports "waiting for graphics
 -- atlas rebuild": the sheet is registered and can be drawn once the game rebuilds.
@@ -37,7 +39,7 @@ do
 end
 
 local make_dev = mod.dofile("lib/dev.lua")
-local dev = make_dev and make_dev(game, arcade, { things = things, fx = fx, tape = tape, store = store, ghost = ghost, rooms = rooms, draw = draw, hall = hall })
+local dev = make_dev and make_dev(game, arcade, { things = things, fx = fx, tape = tape, store = store, ghost = ghost, rooms = rooms, draw = draw, hall = hall, sound = sound })
 if dev then arcade.log = dev.log end
 
 game.menu_entry("arcade", "ARCADE", { 1.0, 0.82, 0.25 }, arcade.launch)

@@ -379,23 +379,48 @@ The base game's look and nothing else: white things on the game's own colours, t
 medals' swords the only colour, one art pixel per game pixel. What is felt, per moment:
 
 - **An egg pops**: the shell splits in two halves that fly along with whatever hit it,
-  a ring, drops that fly to the cup, a pop whose pitch rises with every egg popped within
-  a second of the last, a one-pixel shake.
-- **A skewer** (two or more eggs on one throw): the pops are one chord; the sword leaves a
-  short trail.
-- **The cup fills**: it hops with each drop; full, it rings and spills a little.
-- **The finish**: the game's own freeze of a kill (6 ticks), the time written large, the
-  medal sword falling from above and sticking in the floor with dust.
+  a ring, drops that fly to the cup, a one-pixel shake. Its shell cracks and it sounds a
+  note one step further up a scale than the egg before; the last egg of a room is always
+  the same note, the top of the scale, and two more notes answer it: the cup is open.
+- **A skewer** (two or more eggs on one throw): the eggs' notes run up the scale one
+  after another; the sword leaves a short trail.
+- **The cup fills**: it hops with each drop and each drop rings in it, quietly; full, it
+  rings out and spills a little.
+- **The clock passes a medal's time**: the medal drops off the clock with one low note.
+- **The finish**: the game's own freeze of a kill (6 ticks), a thud and two rising notes
+  (two falling ones for a run too slow for any medal), the time written large, the medal
+  sword falling from above and sticking in the floor with dust and a ring of steel, then
+  the medal's own notes: more of them, and higher, the better its colour. A new best
+  repeats the top note an octave up; the two best medals glitter after it.
 - **Dying**: the game's own death, one beat, and the start again: no words.
 - **A better time**: the old medal sword is knocked out of the floor by the new one.
+- **The hall's doors**: walking past them, each door ticks like an entry of the game's
+  menu, three notes to a set, a shut set an octave lower. A shut door that is tried
+  rattles its chain. Going through a door is the ring of the game's menu button.
 - **A new medal**: back in the hall the sword is thrown from your hand up onto the plate
-  over the room's door, with a ring and sparks; a better one knocks the old one off.
-- **A set opens**: the first time you walk up to it with medals enough, its chains and
-  padlocks break, one door after the other, and its sign lights up.
+  over the room's door, with a ring and sparks and the medal's notes; a better one knocks
+  the old one off.
+- **A set opens**: once the medals are enough, the hall says NEW DOORS OPEN (the three
+  door notes, an octave up) whenever you come in; the first time you walk up to the set,
+  its chains shake and break, one door after the other, and its sign lights up.
 - **The card**: its bars slide, its letters and medal swords drop into place with a small
-  bounce; taking a room over is a short white flash and the bars leaving.
+  bounce, the letters as quick rising ticks, the swords as five small rings (the medals
+  already won ring brighter); taking a room over is a short white flash, a ring, and the
+  bars leaving.
+- **Holding the button that leads back to the hall**: three rising ticks, then the door.
 - The ghosts are drawn by the game itself, as a second player; the teacher is the player's
   own character.
+
+**Sound.** The mod has no sound files. Everything is played on the game's own synth, in
+the voices the game makes its own sounds with (`mod.audio.play_sfx` with the built-in ids;
+measured in `docs/yule-api.md`, 6.9): the tone of its jump (`pip`), the hiss of its slide
+(`noise`), the thud of its landing (`thump`), the ring of its swords (`ching`). So the
+Arcade cannot sound foreign to the game; what is its own is the tune (`lib/sound.lua`).
+Three facts about the synth shape it: voices that sound together add up and clip, so
+notes are played one after another and never as a chord; only the sword's ring can be
+made quiet, so it is used for everything small (a drop in the cup, a medal's glitter);
+and there are twelve voices, shared with the game's own sounds, so every sound is short.
+The player's SFX volume in the framework's options covers all of it.
 
 ## 8. Order of building
 

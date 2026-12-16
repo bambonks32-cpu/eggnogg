@@ -215,6 +215,32 @@ function game.solid(x, y) return G.is_solid(x, y) end
 -- Run the game's own update once, right now (lib/arcade.lua, A.bake).
 function game.step() return G.simulate_ticks(1, 1) end
 
+-- The game's own synth: the voices it makes its jump, landing and sword sounds
+-- with (measured in the game: docs/yule-api.md, 6.9).
+--   pip    a clean tone of 1046.5 Hz x `pitch` that fades away over `ms`
+--          (the game's jump is pip(1, 150), its menu cursor pip(1, 10))
+--   noise  a hiss with nothing above about `freq` Hz, fading over `ms`
+--   thump  a thud of 220 ms; `freq` is how bright it is
+--   ching  steel on steel, 220 ms; `level` (0..1) is how loud, `grit` (0..1)
+--          how much hiss goes with the ring. The game plays one per tick at most.
+-- All but the ching have one loudness, the game's own, and voices that sound
+-- together add up, so they are played one after another rather than at once.
+-- The synth has 12 voices; a thirteenth sound is simply not played.
+-- (The game's other voices stay unused. One of them, "warble", must never be
+-- asked for: Yule 2.1.2 hands the game a number where it expects a table, and
+-- the whole synth is silent from then on.)
+local play = mod.audio and mod.audio.play_sfx
+local PIP, NOISE, THUMP, CHING = { pitch = 1, duration = 100 }, { freq = 250, duration = 100 }, { freq = 250 }, { pitch = 1, tone = 1 }
+if play then
+  function game.pip(pitch, ms) PIP.pitch, PIP.duration = pitch, ms return play("pip", PIP) end
+  function game.noise(freq, ms) NOISE.freq, NOISE.duration = freq, ms return play("noise", NOISE) end
+  function game.thump(freq) THUMP.freq = freq return play("thump", THUMP) end
+  function game.ching(level, grit) CHING.pitch, CHING.tone = level, grit or 0 return play("sword_ching", CHING) end
+else
+  local function silent() return false end
+  game.pip, game.noise, game.thump, game.ching = silent, silent, silent, silent
+end
+
 -- The full path of a file in the mod's folder.
 function game.path(name) return mod.get_path(name) end
 

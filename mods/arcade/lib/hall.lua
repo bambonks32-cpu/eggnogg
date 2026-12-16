@@ -11,10 +11,11 @@
 --
 -- What the player has not seen yet happens in front of them: a new medal is
 -- thrown up onto its plate when they come back out of its door, and a set's
--- chains break when they first walk up to it with medals enough. The hall
--- remembers what it has shown (lib/store.lua), so neither is ever missed.
+-- chains break when they first walk up to it with medals enough (until then
+-- the hall says "NEW DOORS OPEN" whenever they come in). The hall remembers
+-- what it has shown (lib/store.lua), so neither is ever missed.
 
-return function(draw, art, hud, rooms, store, fx)
+return function(draw, art, hud, rooms, store, fx, sound)
   local H = { doors = {}, sets = {}, medals = 0, near = nil }
 
   local DOOR_W, DOOR_H = 32, 64           -- a door with its plate, in pixels
@@ -30,11 +31,13 @@ return function(draw, art, hud, rooms, store, fx)
   local RATTLE = 24                       -- ticks a tried chain shakes
   local HANG_WAIT, HANG_FLY, HANG_GLOW = 18, 22, 30   -- a new medal: a beat, its flight up to the plate, its shine there
   local BREAK_GAP, BREAK_AT, LIT = 14, 12, 40         -- a set opening: from one door to the next, a chain's last shake, the sign's flash
+  local NEWS_WAIT = 20                    -- ticks of nothing happening before the hall says that doors have opened
 
   local by_id = {}
   local near_since = 0                    -- the tick the player came to H.near
   local queue, act = {}, nil              -- what is still to be shown, and what is being shown
-  local told = false                      -- the player was told that doors have opened
+  local told, idle = false, 0             -- the news of this visit has been told (if there was any); ticks since anything happened
+  local arrived = false                   -- the player has been seen in the hall since it was entered
 
   -- the hall as it is built: the doors in their sets, from left to right
   do
@@ -54,7 +57,7 @@ return function(draw, art, hud, rooms, store, fx)
         n = n + 1
         local m, room = marks[n], rooms[id]
         if m and room then
-          local d = { id = id, room = room, set = set, x = m[1], mid = m[1] + DOOR_W / 2, floor = m[2] + 16, top = m[2] + 16 - DOOR_H, tier = 0, shown = 0 }
+          local d = { id = id, room = room, set = set, place = #set.doors + 1, x = m[1], mid = m[1] + DOOR_W / 2, floor = m[2] + 16, top = m[2] + 16 - DOOR_H, tier = 0, shown = 0 }
           H.doors[#H.doors + 1], by_id[id] = d, d
           set.doors[#set.doors + 1] = d
         end
@@ -67,7 +70,7 @@ return function(draw, art, hud, rooms, store, fx)
 
   -- Read what has been won (`times`: room -> best ticks, or nil): on entering the hall.
   function H.read(times, medal_for)
-    H.medals, H.near, queue, act, told = 0, nil, {}, nil, false
+    H.medals, H.near, queue, act, told, idle, arrived = 0, nil, {}, nil, false, 0, false
     for _, d in ipairs(H.doors) do
       d.ticks = times(d.id)
       d.tier = d.ticks and medal_for(d.room, d.ticks) or 0
@@ -89,7 +92,10 @@ return function(draw, art, hud, rooms, store, fx)
   end
 
   -- A door that is still shut was tried: its chain shakes.
-  function H.refuse(door, clock) door.rattled = clock end
+  function H.refuse(door, clock)
+    door.rattled = clock
+    sound.locked()
+  end
 
   local function plate(d) return d.x + PLATE_X, d.top + PLATE_Y end
 
@@ -99,6 +105,7 @@ return function(draw, art, hud, rooms, store, fx)
     local px, py = plate(d)
     if t == HANG_WAIT then
       c.x0, c.y0 = p and p.x or d.mid, (p and p.y or d.floor) - 8
+      sound.toss()
     elseif t == HANG_WAIT + HANG_FLY then
       if d.shown > 0 then       -- the sword that hung there falls off
         fx.chunk("arcade", hud.sword_cell(d.shown), px, py, { vx = fx.range(-0.6, 0.6), vy = -1.4, spin = fx.range(-16, 16), life = 44 })
@@ -108,6 +115,7 @@ return function(draw, art, hud, rooms, store, fx)
       fx.ring(px, py, 3, 15, 14)
       fx.burst(px, py, 14, { speed_lo = 0.5, speed_hi = 1.9, up = 0.5, life_lo = 14, life_hi = 30 })
       fx.shake(2)
+      sound.hung(d.tier)
     elseif t >= HANG_WAIT + HANG_FLY + HANG_GLOW then
       return true
     end
@@ -120,6 +128,7 @@ return function(draw, art, hud, rooms, store, fx)
       local q = t - (k - 1) * BREAK_GAP
       if q == 1 then
         d.rattled = clock
+        sound.rattle()
       elseif q == BREAK_AT then
         d.free, d.rattled = true, nil
         local y = d.top + LOCK_Y
@@ -128,11 +137,13 @@ return function(draw, art, hud, rooms, store, fx)
         fx.chunk("arcade", art.chain, d.x + 20, d.top + CHAIN_Y, { vx = 1.3, vy = -1.2, spin = 13, life = 44 })
         fx.burst(d.x + 16, y + 6, 10, { speed_lo = 0.6, speed_hi = 2.0, up = 0.6, life_lo = 12, life_hi = 24 })
         fx.shake(2)
+        sound.snap()
       end
     end
     if t == (#set.doors - 1) * BREAK_GAP + BREAK_AT + 8 then
       set.open, set.lit = true, clock
       store.set_note("open." .. set.key, 1)
+      sound.opened()
       if set.x then
         local mx, my = set.x + SIGN_W / 2, set.y + 8
         fx.ring(mx, my, 6, 30, 16)
@@ -151,7 +162,11 @@ return function(draw, art, hud, rooms, store, fx)
         if math.abs(p.x - d.mid) <= REACH and math.abs(p.y - d.floor) < 6 then found = d break end
       end
     end
-    if found ~= H.near then H.near, near_since = found, clock end
+    if found ~= H.near then
+      H.near, near_since = found, clock
+      if found and arrived then sound.door(found.place, found.set.open) end     -- (not for the door the player has just come out of)
+    end
+    arrived = true
 
     if not act and view and fx.uncovered() then
       local half = view.vw / view.zoom / 2
@@ -164,14 +179,20 @@ return function(draw, art, hud, rooms, store, fx)
       end
     end
     if act then
-      act.t = act.t + 1
-      if (act.kind == "medal" and hang or unchain)(act, p, clock) then
-        -- the last medal is up and it was one too many for a set's chains: say so
-        if act.kind == "medal" and not told and p and queue[1] and queue[1].kind == "open" then
-          told = true
-          fx.text(p.x, p.y - 26, "NEW DOORS OPEN", { life = 110, rise = 0.12 })
+      act.t, idle = act.t + 1, 0
+      if (act.kind == "medal" and hang or unchain)(act, p, clock) then act = nil end
+    elseif not told and p and view and fx.uncovered() then
+      -- nothing more to show from here: if a set's chains wait for the player somewhere else, say so
+      idle = idle + 1
+      if idle >= NEWS_WAIT then
+        told = true
+        for _, c in ipairs(queue) do
+          if c.kind == "open" then
+            fx.text(p.x, p.y - 38, "NEW DOORS OPEN", { life = 110, rise = 0.05 })      -- (between a door's arrow and its plate)
+            sound.news()
+            break
+          end
         end
-        act = nil
       end
     end
     return found

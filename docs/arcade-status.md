@@ -1,6 +1,6 @@
 # Arcade mod: where the work stands
 
-Hand-off note, kept up to date while the work goes on (last update 2026-12-15, night).
+Hand-off note, kept up to date while the work goes on (last update 2026-12-16).
 Read this first when picking the work up again.
 
 ## The goal
@@ -35,7 +35,7 @@ depth protocol, report format): hand it to any agent that continues an area.
 | Stage hazards | `verified_hazards.md` | complete (two sessions): mine timing and blast field, the mine jump as full tables (52 px high, lands up to 91 px out), mine plus wall jumps (5 and 6 tile walls), mines give no ground speed, water and pit gaps (no coyote time over water), every way of arriving on spikes, spike ceilings by clearance, throws that light mines, blast ring-outs, mine chase, the ball geyser of built-in map 2, level-design tables, 11 room and drill designs with measured times, 11 passing demos; open: jump windows over a resting spike ball, balls on ledges, a second boost from a mine in a platform, head bounce across gaps |
 | Spawns and spawn camping | `verified_spawns.md` | complete: respawn timer and placement formula, the seed that picks the spot (for the mod's dummy drills), camping tables against 24 victim behaviours, a spawn-camping manual, room-entry rules, armed respawn limit, round start, 12 passing demos, 8 drill designs with medal numbers; open: mines near a spawn, built-in maps, other window sizes |
 | Aerial combat | `verified_aerial.md` | complete (two sessions): air stab, air throw, unarmed air kick (disarms), passive blade, head bounce and pin, anti-air, air against air; then by environment: fall height changes nothing (bounce and kick are the same from 14 to 160 px, and the bounce can miss at top fall speed), the kick dive, a bounce gives the three wall jumps back (head-step climb, 92 px), bouncing off a head in the air, attacks from a hang and after each wall jump (the cling throw beats a high guard 56 to 112 px away), ceilings and shafts (double kick in a one-tile shaft), ledge drops, kick ring-outs into pits, water and mines, air attacks stop air control (a jump with an attack over a 48 px pit falls in), landing frames (stab on the landing tick, jump buffered 9 ticks), kick loop, air steal, empty jump into a low stab, cross-ups, player order, a sword in flight against a jumper; 24 passing demos; open list in its section 13 (5-tile head-step, attacks on stunned or ducking targets, blast against an airborne player) |
-| Action cancel matrix | `verified_cancels.md` | done for about 25 actions, armed and unarmed, flat floor, opponent far, player 0: glide stab, landing stab, slide entries, buffer table; open: situation scripts (stun, hitstop, respawn, duel range, player 1) and the other environments need rerunning |
+| Action cancel matrix | `verified_cancels.md` | done for about 25 actions, armed and unarmed, flat floor, opponent far, player 0: glide stab, landing stab, slide entries, buffer table; open: situation scripts (stun, hitstop, respawn, duel range, player 1) and the other environments need rerunning; a second session on exactly these, on real freezes and on chains for speed was started on 2026-12-16 (instance 9) |
 | Glitch hunt | `verified_glitches.md` | 5 confirmed (end-room death softlock, early revive on the crossing tick, swords vanish at room borders, edge-pinned head start), 1 refuted; open: thing-slot overflow (`g7_slots.lua` not run), same-tick cases, out of bounds |
 | Full-map speedruns (built-in maps) | `verified_mapruns.md` | finished for this round (greedy planner, not proven optimal): a map atlas in words and numbers; terrain-only runs of CLASSIC (1196 ticks unarmed, 1314 armed) and BUBBLE BATTLEFIELD (1618), runs against an idle opponent and against the CPU on CLASSIC (1477, 1395) and COMBAT CAVERNS (920, 946), SWORDSKETBRAWL to 7 points (2006); opening kills on every map; the slide under a standing guard (4 to 7 ticks); 10 demo scripts. Findings that bind the mod: a player leaves a room only as the leader, so every map needs an opening kill (or the mod makes player 0 the leader); frames drawn between ticks use the gameplay random numbers, so respawn places depend on frame timing unless the generator is set before every tick (the mod does that in a run); routes against an opponent mostly hold on one seed only (COMBAT CAVERNS against the CPU holds on all 30); maps 3 and 4 still vary between identical runs. Open: THE BIG STINKY (no full route), BUBBLE BATTLEFIELD against an opponent, the source of the leftover variation |
 | Map package capabilities | `map_capabilities.md` | room graph, variable rooms, custom tiles, sword targets, springs, removable gates, respawn markers, state restore all work; open: 200-seed respawn check, goal tiles (`m08` not run), horizontal exit lock, 17-room limit |
@@ -98,8 +98,8 @@ Files (the head of `mods/arcade/main.lua` lists them): `lib/game.lua` is the onl
 calls `mod.game` (official API, no FFI); `lib/arcade.lua` is the flow; `lib/hall.lua` the
 hall; `lib/things.lua` the objects of a room (eggs, the cup); `lib/tape.lua`,
 `lib/store.lua`, `lib/ghost.lua` runs and their storage; `lib/fx.lua`, `lib/hud.lua`,
-`lib/draw.lua` what is drawn; `lib/dev.lua` the scripted test driver (inert in a shipped
-copy). `tools/arcade/build_map.py` packs the room files in `tools/arcade/rooms/*.txt` into
+`lib/draw.lua` what is drawn; `lib/sound.lua` what is heard; `lib/dev.lua` the scripted
+test driver (inert in a shipped copy). `tools/arcade/build_map.py` packs the room files in `tools/arcade/rooms/*.txt` into
 the maps `maps/arcade_<wing>/` and the room table `mods/arcade/lib/rooms.lua`;
 `tools/arcade/build_art.py` draws the mod's sheet and the maps' own tiles from text;
 `tools/arcade/solve.py` finds each room's developer run.
@@ -182,6 +182,25 @@ What works, each checked in the game:
 - Best runs persist: time and tape in `mod.storage` (forgotten when the room's layout hash
   changes), the ghost as a pose file `mods/arcade/ghosts/<room>.txt`. The ghost is drawn by
   the game itself: the idle second player is posed as the recording around each frame.
+- Sounds (`lib/sound.lua`), with no sound files: everything is played on the game's own
+  synth through `mod.audio.play_sfx` with the built-in ids, in the voices the game itself
+  uses (the tone of its jump, the hiss of its slide, the thud of its landing, the ring of
+  its swords). Eggs climb a scale, the last egg always on the same top note; drops ring in
+  the cup; a finish is a thud and two notes, then the medal's sword rings into the floor
+  and the medal plays its notes (more and higher the better its colour, the top note again
+  an octave up for a new best); a medal's time passing is one low note; the hall's doors
+  tick like menu entries, three notes to a set; chains rattle and snap; a card's letters
+  tick and its medal swords ring. Notes are played one after another (the synth's voices
+  add up and clip), small things on the sword's ring (the one voice with a loudness).
+  Checked by recording: `tests/d13_sounds.lua` plays every sound and logs it,
+  `tools/arcade/check_sounds.py` finds each one in the recording (287 logged, all there,
+  5 clipped samples in 68 s). Nobody has listened to them yet: they are designed from
+  measurements and need ears.
+- The hall says NEW DOORS OPEN when the medals are enough for a set whose chains are still
+  on: after the medals in sight have gone up and a beat of nothing, on every visit until
+  the player has walked to the set. (Found by the sound test: it used to be said only when
+  no medal at all was left to hang, so three wins in a row, with the first room's door out
+  of sight, opened a set without a word.)
 - A run cannot be paused: after the pause menu (Escape), the mods menu, or the game's bare
   pause key (F10), the room starts over. The menu button (P, or Start on a controller) in a
   room: tap = start over, held 40 ticks = back to the hall; in the hall it is the game's own
@@ -215,6 +234,13 @@ Facts about Yule and the game found on the way (not in the docs, or different fr
   number (the game has `turtle_set_scalex` / `turtle_set_scaley` for the other case). So
   the mod builds rectangles from squares and never squashes a sprite (`lib/draw.lua`).
   Worth reporting to Loaf.
+- `mod.audio.play_sfx`'s built-in ids are the game's own synth functions and take
+  parameters (`pip {pitch, duration}`, `noise {freq, duration}`, `thump {freq}`,
+  `sword_ching {pitch, tone}` and six more): measured voice by voice in `docs/yule-api.md`
+  6.9. The synth has 12 voices and no headroom; only the ching has a loudness (its
+  `pitch` option is in fact the level). **`play_sfx("warble")` silences the whole synth
+  until the game is restarted** (the game's function expects a pointer). Worth reporting
+  to Loaf.
 - A player's picture is centred on its `y`: a standing player's `y` is 0.15 px above the
   floor's top edge and its feet are drawn 7 px into the black of the floor. The box swords
   hit (y-9 .. y+7) is the picture's cell, give or take a pixel.
@@ -226,17 +252,21 @@ mod and map into the test game, runs the script, collects its output and screens
 `KEEP=1` keeps the saved runs of the run before, `AUDIO=file.wav` records the sound. Scripts
 are in `tools/arcade/tests/`: `d4_slice` (the loop: hall, door, runs, back, the medal going up), `d6_ghost` (a ghost changes nothing),
 `d7_tape` (tape = run, storage, ghost file; run twice, the second time with `KEEP=1`),
-`d8_noise` (sound), `d9_keys`, `d10_pause`, `d11_quit` (real key presses and mouse clicks
-through xdotool: `dev.real()`, `dev.keys(...)`, `dev.wait_frames(n)`, `dev.snap(name)`),
-`d12_start` (a room's first tick after different ways of getting there), `check_dev` (every
+`d8_noise` (how loud a tape played under the cover is), `d9_keys`, `d10_pause`, `d11_quit`
+(real key presses and mouse clicks through xdotool: `dev.real()`, `dev.keys(...)`,
+`dev.wait_frames(n)`, `dev.snap(name)`), `d12_start` (a room's first tick after different
+ways of getting there), `d13_sounds` (every sound once, logged; run it with `AUDIO=` and
+give the recording and the output to `tools/arcade/check_sounds.py`, which also draws the
+spectrogram with `--picture`; put `music_volume=0` into the test game's
+`mods/modframework.cfg` first), `check_dev` (every
 developer run replays; also `tools/arcade/solve.py --check`), `trace_dev` (a picture of
 every solved room, whole, with the developer run's path, its button presses and what
 popped each egg: `.game/inst/0/shots/trace_<room>.png`).
 Offline: `luajit tools/arcade/test_tape.lua`, `luajit tools/arcade/test_ghost.lua`.
 
 Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): ghost
-choice (best, developer, none); a hold-to-leave indicator; sounds (the card and the hall
-are silent so far); THE RANGE and DANGER (swords lying in rooms, blasts pop eggs); dummy
+choice (best, developer, none); a hold-to-leave indicator (it is heard now, not yet
+seen); THE RANGE and DANGER (swords lying in rooms, blasts pop eggs); dummy
 drills (with the spawn seed); bots; full-map speedruns; dares, hat-tricks, the cellar.
 For the hall: more of a room than a wall of doors (its walls are bare), and map particles
 (v2 maps can define their own, drawn by the game; the test game has the feature, not yet
@@ -250,8 +280,10 @@ only; five medal tiers from a developer time (1.0, 1.1, 1.3, 1.75, 2.6 times it)
 per room instead of one per set, every room of an open set open at once, sets 3 and 4 at 3
 and 6 medals; the rooms that replaced the dropped ones; the teacher is the player's own
 character playing live (not a ghost) and shows the room's written route, which is close to
-the best medals in the simplest rooms; a tip in words on every room.
+the best medals in the simplest rooms; a tip in words on every room; sounds played on the
+game's own synth, with no sound files and no volume setting of the mod's own.
 
 Open product questions for the user: the mod's name; whether an online leaderboard is wanted
 for the competition build (`mod.http` is GET-only and a server is needed) or shareable ghost
-codes are enough; whether to ask Loaf for a silent `simulate_ticks`.
+codes are enough; whether to ask Loaf for a silent `simulate_ticks`, and to report to him
+the `scale_y` bug of `mod.ui.draw_sprite` and the `warble` call that silences the synth.
