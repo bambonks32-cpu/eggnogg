@@ -31,7 +31,7 @@ depth protocol, report format): hand it to any agent that continues an area.
 | Walls and vertical movement | `verified_walls.md` | complete: wall jump rule and its three launch speeds (vx 2.00; vy -2.60, -2.05, -1.68), cling, single-wall and chimney climbs (an armed player climbs a chimney without limit), ledges, ceilings, reach grids, demos; open list in its section 8 |
 | Slide and momentum | `verified_momentum.md` | run curve (75 ticks to full speed), braking and turning, slide rules and distances, speed sources (none lasts; unarmed running is the fastest sustained movement), pit / step / tunnel costs; open: 1000 px leader run (`lead1.lua` output unread), forced run in duel range, pushes, demos |
 | Thrown swords | `verified_things.md` | complete: throw rule (release 15 ticks after the press), 11 aim vectors, flight, bounces (walls x-0.5), ceilings and windows, kill and block boxes, target tables, 14 passing demos; open list in its section 8 |
-| Pickups and re-arming | `verified_pickups.md` | pickup ranges and timing, catch windows, volley, disarm drops, mine-launched swords; open: races (`p60_race` output unread), player 1, throw-slide loops |
+| Pickups and re-arming | `verified_pickups.md` | complete (two sessions): duck, slide and air pickup radii for both players, what follows a pickup tick by tick (duck: throw released 33 ticks later, 32 through a jump; slide: 35, 34), races for one sword (the earlier press wins, player 0 wins ties), catching thrown swords by phase and by sliding into them (a 39-tick window at 200 px), the volley (release 16 ticks after the catch), the reload cycle by sword spacing (55 ticks at 16 to 24 px), boomerang catch bands for 22 throws by wall distance and which of them allow a second throw, disarm drops (54 px toward the attacker; the victim never gets it back), throws that light a mine (one spot of 2 to 12 px per aim), pickups during landing, hitstop and stun, room changes and `*` tiles, what `apply_sword_snapshot` can do, 11 passing demos. Refuted: the 144-tick fountain and catching its sword, a re-throw from the boomerang at 70 px, a held attack turning into a throw. Open: a third throw in a boomerang loop, duck against slide for one sword, slide catches at other distances |
 | Stage hazards | `verified_hazards.md` | complete (two sessions): mine timing and blast field, the mine jump as full tables (52 px high, lands up to 91 px out), mine plus wall jumps (5 and 6 tile walls), mines give no ground speed, water and pit gaps (no coyote time over water), every way of arriving on spikes, spike ceilings by clearance, throws that light mines, blast ring-outs, mine chase, the ball geyser of built-in map 2, level-design tables, 11 room and drill designs with measured times, 11 passing demos; open: jump windows over a resting spike ball, balls on ledges, a second boost from a mine in a platform, head bounce across gaps |
 | Spawns and spawn camping | `verified_spawns.md` | complete: respawn timer and placement formula, the seed that picks the spot (for the mod's dummy drills), camping tables against 24 victim behaviours, a spawn-camping manual, room-entry rules, armed respawn limit, round start, 12 passing demos, 8 drill designs with medal numbers; open: mines near a spawn, built-in maps, other window sizes |
 | Aerial combat | `verified_aerial.md` | complete (two sessions): air stab, air throw, unarmed air kick (disarms), passive blade, head bounce and pin, anti-air, air against air; then by environment: fall height changes nothing (bounce and kick are the same from 14 to 160 px, and the bounce can miss at top fall speed), the kick dive, a bounce gives the three wall jumps back (head-step climb, 92 px), bouncing off a head in the air, attacks from a hang and after each wall jump (the cling throw beats a high guard 56 to 112 px away), ceilings and shafts (double kick in a one-tile shaft), ledge drops, kick ring-outs into pits, water and mines, air attacks stop air control (a jump with an attack over a 48 px pit falls in), landing frames (stab on the landing tick, jump buffered 9 ticks), kick loop, air steal, empty jump into a low stab, cross-ups, player order, a sword in flight against a jumper; 24 passing demos; open list in its section 13 (5-tile head-step, attacks on stunned or ducking targets, blast against an airborne player) |
@@ -96,7 +96,7 @@ measurements; never put a hazard in an end room (softlock).
 
 Files (the head of `mods/arcade/main.lua` lists them): `lib/game.lua` is the only file that
 calls `mod.game` (official API, no FFI); `lib/arcade.lua` is the flow; `lib/hall.lua` the
-hall; `lib/things.lua` the objects of a room (eggs, the cup); `lib/tape.lua`,
+hall; `lib/things.lua` the objects of a room (eggs, the cup, what a mine's flame pops); `lib/tape.lua`,
 `lib/store.lua`, `lib/ghost.lua` runs and their storage; `lib/fx.lua`, `lib/hud.lua`,
 `lib/draw.lua` what is drawn; `lib/sound.lua` what is heard; `lib/dev.lua` the scripted
 test driver (inert in a shipped copy). `tools/arcade/build_map.py` packs the room files in `tools/arcade/rooms/*.txt` into
@@ -104,10 +104,12 @@ the maps `maps/arcade_<wing>/` and the room table `mods/arcade/lib/rooms.lua`;
 `tools/arcade/build_art.py` draws the mod's sheet and the maps' own tiles from text;
 `tools/arcade/solve.py` finds each room's developer run.
 
-Rooms built (developer run in ticks, found by the solver; all twelve replay in a newly
+Rooms built (developer run in ticks, found by the solver; all fifteen replay in a newly
 started game): FIRST STEPS: THE LINE 91, HURDLES 252, FIRST STEPS 202. EDGES: LEAP OF
 FAITH 258, DOWNHILL 190, THERE AND BACK 224. WALL JUMP: WALL JUMP 101 111, THE WELL 307,
-THE TOWER 367. HIGH PLACES: THE DROP 131, FOUR TILES 131, UP AND OVER 216.
+THE TOWER 367. HIGH PLACES: THE DROP 131, FOUR TILES 131, UP AND OVER 216. THROW 101:
+SKEWER 49, RELOAD 178. MINES: FIFTH BEEP 129. The last three have no doors in the hall
+yet (a test script enters them with `A.go(id)`, and SKEWER leads on to RELOAD).
 
 What works, each checked in the game:
 
@@ -161,7 +163,7 @@ What works, each checked in the game:
   players' keys and controllers drive the one player), hands the game exactly that mask, and
   reseeds the game's random numbers before every run tick, so a tape played from the room's
   first tick is the same run (`tools/arcade/tests/d7_tape.lua`: 0 differences).
-- The rooms lie in several small maps ("wings": `hall`, `foot`, `walls`), each one wide room in
+- The rooms lie in several small maps ("wings": `hall`, `foot`, `walls`, `range`, `danger`), each one wide room in
   which its chambers are sealed in rock at places that never change
   (`tools/arcade/places.json`). The mod knows a map by its size (128 cells minus the wing's
   number wide). Entering a room of another wing starts a match on that wing's map under the
@@ -180,6 +182,29 @@ What works, each checked in the game:
   sword and the egg stops it. The room hash contains a rules number (`RULES` in
   `build_map.py`): raise it whenever a rule changes what a tape does, and every stored run
   is forgotten.
+- A mine's blast pops the eggs its flame touches, on the tick it blows (`in_flame` in
+  `lib/things.lua`). The flame is the game's own picture, measured on screenshots: a ball
+  of 25 px around the middle of the mine's tile and a column on top of it, 9 px to either
+  side and 58 px high. The mod learns of a lit mine from `mod.game.entities` (a thing of
+  type 4 at the tile's middle, from the tick it lights to the tick before the blast) and
+  of the mines' places from the room file. An egg 24 or 40 px over the floor above a mine
+  goes, one 56 px up stays (by one pixel: do not hang eggs at 48 or 56 px unless the body
+  is meant to take them).
+- Swords lie in rooms (`*` in a room file: a sword on the floor under that cell). The game
+  has 13 places for loose things in a whole map, so a wing with swords has a sealed store
+  of them (its "armory": real `*` cells in the wing's margin, as many as its fullest room
+  wants), and on every room entry and every retry the mod moves as many as the room wants
+  to its marks and puts the rest away (`game.place`, with `mod.game.sword_snapshot` and
+  `apply_sword_snapshot`: moving a sword that exists keeps it drawn and working; one made
+  in an empty slot is real but never drawn, so none is ever made). A sword thrown or left
+  lying is gone or back in place at the next try.
+- A room just larger than the screen does not scroll (`still_view` in `build_map.py`,
+  `view` in `rooms.lua`): 16 cells wide instead of 15, or 11 high instead of 10 (12 where
+  nobody can stand on the bottom row). The view leaves out half a cell of each side wall,
+  the ceiling row, and the bottom row too in the 12-high case, and stands still. Before,
+  such a room followed the player by a cell, which hid RELOAD's lower floor and its sword
+  at the start. The hall and three older rooms (FIRST STEPS, THE WELL, FIFTH BEEP) stand
+  still vertically by the same rule.
 - Developer runs are found by search, not played by hand (`tools/arcade/solve.py`, the
   search itself is `solve.lua` running inside the game). A room file carries a rough route
   (`route:` lines: "right until col 6, right jump for 2, right until land ..."); the solver
@@ -291,9 +316,20 @@ every solved room, whole, with the developer run's path, its button presses and 
 popped each egg: `.game/inst/0/shots/trace_<room>.png`).
 Offline: `luajit tools/arcade/test_tape.lua`, `luajit tools/arcade/test_ghost.lua`.
 
-Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): THE
-RANGE and DANGER (swords lying in rooms, blasts pop eggs); dummy
+Writing a route for the solver, learned the hard way: a direction held toward a wall in
+the air makes the player hang on the wall and never land (release it before the wall and
+use `wait until land`); a step one tile wide is overshot (the player ends on the next
+step's face); letting go of the direction at full speed slides 15 to 20 px; `dev.wait(n)`
+in a test script runs ticks with no buttons, it does not keep what `dev.set` set.
+
+Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): the hall's
+second floor with doors for sets 5 to 9 (the hall cannot take 27 doors in one room: several
+floors joined by stairwell doors); the other rooms of THE RANGE and DANGER (HIGH AND LOW,
+the trick shots, OUT OF HAND, SPIKES, the two other mine rooms); a ghost's thrown swords
+(a ghost is only a body so far); dummy
 drills (with the spawn seed); bots; full-map speedruns; dares, hat-tricks, the cellar.
+Small things seen and not yet done: the line MENU: AGAIN, HOLD: HALL has a shade that dims
+the legs of a player who starts on the bottom row.
 For the hall: more of a room than a wall of doors (its walls are bare), and map particles
 (v2 maps can define their own, drawn by the game; the test game has the feature, not yet
 tried).
@@ -312,7 +348,12 @@ choice lives on the result screen (no settings menu), is one choice for all room
 the developer's ghost can be raced and watched from the first finish on (the design had
 it locked until gold: dropped, because showing how a room is done is what the ghosts
 are for); a shade behind the result; the button is called MENU on the screen (the game
-itself never names it; Yule calls it CMD_MENU, the default key is P).
+itself never names it; Yule calls it CMD_MENU, the default key is P); a blast pops what
+its flame is seen to touch (not everything in its kill radius); FIFTH BEEP as a column of
+eggs over the mine instead of a ledge to reach; the order of THE RANGE (RELOAD moved up
+into THROW 101, set 7 renamed OUT OF HAND, THE FOUNTAIN dropped); RELOAD with two floors
+and one sword to pick up instead of four in a row; one-screen rooms with a still view
+that cuts into their ring of rock.
 
 Open product questions for the user: the mod's name; whether an online leaderboard is wanted
 for the competition build (`mod.http` is GET-only and a server is needed) or shareable ghost

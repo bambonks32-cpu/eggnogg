@@ -8,8 +8,9 @@ is its fastest line.
 
 Built today: eggs (popped by the body, the held sword and thrown swords), the cup, the
 clock, the five medals, ghosts, runs stored as their buttons, the solver, the hall with its
-doors, and the twelve rooms of FOOTWORK and WALLS, each with a developer run found by the
-solver (section 4 gives their times). Everything else in this document is design.
+doors, the twelve rooms of FOOTWORK and WALLS and the first three of THE RANGE and DANGER
+(swords lying in a room, mines whose blast pops eggs), each with a developer run found by
+the solver (section 4 gives their times). Everything else in this document is design.
 
 ## 1. The rules, all of them
 
@@ -18,7 +19,9 @@ starts with your first button.
 
 - **Eggs.** Pop every egg. An egg pops when your body touches it, when the sword in your
   hand touches it, or when a sword you threw flies through it (a sword pops every egg on
-  its way). A mine's blast pops the eggs it reaches.
+  its way). A mine's blast pops the eggs its flame touches: the ball of fire around the
+  mine and the column that stands on it (58 px high, so an egg two tiles over a mine goes
+  and one three tiles over it stays).
 - **The cup.** Each egg sends its drops to the cup. When the last egg is popped the cup is
   full: touch it and the clock stops.
 - **The dummy.** Some rooms have an opponent: the second player, driven by the room's
@@ -103,7 +106,7 @@ player; the mod draws only what changes (medals, chains, writing).
 | --- | --- | --- |
 | FOOTWORK | First steps, Edges | running, jumping, buffers, turning |
 | WALLS | Wall jump, High places | wall jumps, climbs, hangs, kicks off walls |
-| THE RANGE | Throw 101, Trick shots, Rapid fire | throwing, aiming, catching, re-arming |
+| THE RANGE | Throw 101, Trick shots, Out of hand | throwing, re-arming, aiming, catching |
 | DANGER | Spikes, Mines | what kills and what does not, mine jumps |
 | THE SALLE | Guard, The bind, Timing | sword against sword, against a scripted dummy |
 | FISTS | Karate, In the air | unarmed fighting, disarms, head bounces |
@@ -118,6 +121,10 @@ Fifteen sets of three, their dares, the cellar, the long runs: about sixty rooms
 Names are working titles. "Tight part" is the window that separates gold from the medals
 above it. Sketches use the room files' letters: `@` rock, `o` egg, `g` cup, `>` start,
 `X` spikes, `m` mine, `w` water, `*` a sword lying there, `d` the dummy.
+
+A room whose idea has to be seen at a glance is one screen: at most 16 cells wide and 11
+high with its ring of rock (12 high when nobody can stand on its bottom row). The view then
+shows all of it and never moves. Larger rooms are courses: the view follows the player.
 
 ### FOOTWORK (no sword): built
 
@@ -173,38 +180,50 @@ bottom: hangs and drops instead of climbs). Cellar: **THE CHIMNEY** (armed; a sh
 tile wide, 8 tiles up: wall jump, attack one tick later, buffered jump at the other wall,
 again and again).
 
-### THE RANGE (sword in hand)
+### THE RANGE (sword in hand): first rooms built
 
 Swords pop eggs. A thrown sword leaves 15 ticks after the press and pops everything on its
-way; the sword is then gone until you pick one up.
+way; the sword is then gone until you pick one up. A throw from the ground needs a run:
+the direction first, attack a tick later, held.
+
+In a throwing room the eggs hang over a pit whose only floor is water. Anywhere else the
+body is faster than the sword: a jump pops whatever it can reach.
 
 **Set 5: THROW 101**
 
-| Room | The idea | The room | Tight part |
-| --- | --- | --- | --- |
-| SKEWER | the throw: hold attack | three eggs in a row across water; the cup beside you | starting the throw on the first tick and walking to the cup during the wind-up |
-| HIGH AND LOW | aiming: up or down in the last 5 ticks of the wind-up, one step a tick (11 angles) | eggs at three heights across the water, two spare swords on your island | two throws instead of three: one diagonal takes two eggs |
-| OVER THE WALL | the lob: up on the last tick only | eggs behind a wall, far away | the one-tick lob from the right distance (it lands 208 to 392 px out) |
+| Room | The idea | The room | Tight part | Best |
+| --- | --- | --- | --- | --- |
+| SKEWER | the throw: run and hold attack | one screen: three eggs in a row over water, the cup behind you | attack on the second tick, and turning for the cup while the sword is still on its way (a flat throw pops eggs from 18 to 93 px out, then it dips) | 49 |
+| RELOAD | picking up: down and jump over a sword (standing: a duck; running: a slide that loses no speed) | one screen: two floors beside a pit of water, an egg across the pit from each, one sword lying downstairs | the slide over the sword instead of the duck, and the second throw from as near the cup as the egg allows | 178 |
+| HIGH AND LOW | aiming: up or down held through the wind-up (up: steep, 85 px high at 64 px out; down: a lob that peaks 44 px up at 90 px out and comes down at 175) | one spot to throw from with two swords at your feet, a wide pit, three fans of eggs: the flat row, the lob's arc, the steep diagonal | the order: the lob first (its last egg pops 80 ticks after the press), and the re-arms (a duck pickup throws again after 33 ticks) | design |
 
 **Set 6: TRICK SHOTS**
 
 | Room | The idea | The room | Tight part |
 | --- | --- | --- | --- |
+| OVER THE WALL | the lob clears a wall | eggs behind a wall two or three tiles high | the distance: the lob is 39 px up at 64 px out and 44 at 96 |
 | THE WINDOW | a throw through a hole one tile high | a wall with a window, the egg behind it | the band 24 px wide from which the angle fits |
-| THE BANK | swords bounce off walls | an egg behind a pillar, a wall beyond it | the lob that comes back off the wall |
-| BOOMERANG | catching your own sword: throw at a wall, jump, take it out of the air | one sword, three eggs, no spares | jump 32 to 39 ticks after the press (wall 70 px away), throw again from the same jump |
+| THE BANK | swords bounce off walls (and come back at half speed) | an egg behind a pillar, a wall beyond it | the lob that comes back off the wall |
 
-**Set 7: RAPID FIRE**
+**Set 7: OUT OF HAND**
 
 | Room | The idea | The room | Tight part |
 | --- | --- | --- | --- |
-| RELOAD | picking up: duck over a sword, or slide over it without stopping | four swords in the floor, four eggs high across a pit | slide pickups: 55 ticks from one throw to the next |
+| BOOMERANG | catching your own sword: throw at a near wall, jump, take it out of the air and throw again | one sword, eggs for two throws, a wall 3 tiles ahead under a ceiling 7 tiles up | measured: thrown straight up from 48 px, it comes back 60 px high and is caught by a jump 43 to 60 ticks after the press (18 ticks of room). The fast line: a flat throw on jump tick 10 from 32 px, the next jump 30 ticks after the press, 35 ticks from one release to the next |
 | THROW IT AWAY | the sword slows you: 2.10 px a tick armed, 2.52 without | a long hall, the first eggs in a line ahead, the rest for the body | throwing at the first step and sprinting on (it pays beyond 400 px) |
-| THE FUSE | a sword that bounces onto a mine lights it | eggs around a mine across water | the distance: the bounce must land on the mine's tile (bands of 10 to 20 px) |
+| THE FUSE | a sword that lands on a mine lights it | eggs over a mine across water, marks on the floor to throw from | one spot per aim, 8 px wide: the lob from 168 to 178 px (lit 86 ticks after the press), a flat throw on jump tick 10 from 106 to 108 px (41 ticks) |
+
+Measured and corrected against the first plan (`research/tech/verified_pickups.md`): the
+aims between flat and full (one step for every tick of up or down, 11 angles) need
+tick-exact holds, so the 101 rooms only ask for flat, full up and full down. A sword
+picked up takes a new press of attack to throw: a held one does nothing. The reload cycle
+of 55 ticks from throw to throw holds for swords lying 16 to 24 px apart. A boomerang at
+70 px is caught but too low to throw again from the same jump.
 
 Dare: **ONE SWORD** (HIGH AND LOW with no spares and a wall behind the eggs: every
-throw must come back). Cellar: **THE FOUNTAIN** (a sword on a mine is thrown up again
-every 144 ticks: catch it in the air, throw it before you land).
+throw must come back). Dropped: **THE FOUNTAIN** (a sword on a mine is thrown up again
+and again, but never at the same interval, and it cannot be caught in the air: 0 of 15,000
+tries).
 
 ### DANGER (no sword unless said)
 
@@ -216,15 +235,16 @@ every 144 ticks: catch it in the air, throw it before you land).
 | LOW CEILING | spikes overhead: only the feet count | a tunnel under spikes two tiles up, three low blocks in it | each hop taken 10 to 30 px before its block: 8 ticks of room |
 | DEEP WATER | water kills at a touch and gives no coyote time | pools of 2 and 3 tiles, then one pit of 4 | 3 tiles of water is the limit of a running jump (4 ticks of room); the pit takes the coyote jump |
 
-**Set 9: MINES**
+**Set 9: MINES** (first room built)
 
-A mine lights when you stand on it, beeps five times and blows 44 ticks after it lit.
+A mine lights when you stand on it, beeps five times and blows 44 ticks after it lit. Its
+blast kills within 24 px and throws whatever is in the air above it.
 
-| Room | The idea | The room | Tight part |
-| --- | --- | --- | --- |
-| FIFTH BEEP | the mine jump: twice the height | a platform three tiles up with no wall to climb, a mine under it | the jump 32 to 37 ticks after the mine lit, with no direction held |
-| WATER FOUR | the mine long jump | four tiles of water after a mine | the direction only from the blast on (held earlier, the jump is lower) |
-| WALL OF FIRE | mine and wall jumps together: the only way up a wall of 5 tiles | a mine at the foot of the wall | three early wall jumps after the blast |
+| Room | The idea | The room | Tight part | Best |
+| --- | --- | --- | --- | --- |
+| FIFTH BEEP | the mine jump: twice the height | one screen: a mine in the floor, three eggs in a column over it; the flame takes the lower two, the top one hangs where only the blast carries you (a jump reaches 24 px, the blast 52) | the jump 7 to 14 ticks before the blast, best 11 (jump at the fifth beep and you are 8 before it; 6 or less kills), from the middle of the mine: off centre, the blast throws you out of the column | 129 |
+| WATER FOUR | the mine long jump | four tiles of water after a mine, eggs along the arc, the cup on the far shore | the direction held from the jump press on (lower, but it lands up to 84 px out); held only from the blast on, the jump is higher and 20 px short | design |
+| WALL OF FIRE | mine and wall jumps together: the only way up a wall of 5 tiles | a mine at the foot of the wall, eggs up its face, the cup on top | three wall jumps after the blast (the fastest line is on top 48 ticks after it) | design |
 
 Dare: **ON THE BEAT** (WATER FOUR with the mine already lit when the room starts: you
 have to arrive on its fifth beep). Cellar: **FIVE TILES** (a pit of 5: run over a lit
@@ -347,10 +367,10 @@ it really finishes the room. An online board needs a server and a way for the mo
 | chimney climb | THE CHIMNEY (cellar) |
 | throw, aim, far lob | SKEWER, HIGH AND LOW, OVER THE WALL |
 | window shot, bank shot | THE WINDOW, THE BANK |
-| wall return, air catch, volley | BOOMERANG, THE CATCH, THE FOUNTAIN |
+| wall return, air catch, volley | BOOMERANG, THE CATCH |
 | duck pickup, slide pickup, double throw | RELOAD |
 | throw-away sprint | THROW IT AWAY |
-| sword on a mine, thrown fuse | THE FUSE, THE FOUNTAIN |
+| sword on a mine, thrown fuse | THE FUSE |
 | spikes, spike ceiling, water | SPIKE CARPET, LOW CEILING, DEEP WATER |
 | mine high jump, long jump, wall climb | FIFTH BEEP, WATER FOUR, WALL OF FIRE |
 | boosted coyote jump | FIVE TILES (cellar) |

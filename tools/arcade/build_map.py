@@ -47,6 +47,13 @@ buttons and how long, for example
 
 See tools/arcade/solve.lua for the words a step may use.
 
+In a chamber `*` is a sword lying on the floor under its cell, and it is the mod's doing too:
+the game has only a few places for loose things (13 for the whole map), so a wing with swords
+has a small sealed store of them (its "armory", real `*` cells beside the closets) and the mod
+moves as many as a chamber wants to the chamber's `*` cells when the player goes in (the rest
+are put away). Mines (`m`) are the game's own; the mod is told where they are, because their
+blasts pop eggs.
+
 Other lines of a chamber file: `name:` (on the card and in the hall), `tip:` (a few
 words shown while the teacher plays; `{jump}`, `{attack}`, `{up}`, `{down}`, `{left}`,
 `{right}` become the game's own pictures), `wing:`, `next:` (the
@@ -71,10 +78,13 @@ MARGIN = 9                      # solid cells left of and above the chambers of 
 EDGE = 5                        # solid cells right of and below them
 GAP = 5                         # solid cells between two chambers (a wide window shows more than a small chamber)
 CLOSETS = (3, 6)                # columns of the two sealed closets in the top left corner (rows 3 and 4)
+ARMORY_ROW, ARMORY_MAX = 7, 7   # a wing's store of swords: cells of this row, from column 1 on; the most it can hold
 SORT_ORDER = 1000000            # the maps come last in the game's own map list
 DEV_MARGIN = 0.04               # the developer medal: this close to the developer's own run
 RULES = 2                       # raise when the mod changes what decides a run (lib/things.lua): runs saved before no longer count
 TIP_FITS = 28                   # letters of a room's tip that fit the screen (a picture counts as one)
+SCREEN = (15, 10)               # cells of a chamber that one screen shows
+NO_FOOTING = set("@wWXm")       # cells nobody stands in: under a row of only these, a row is never stood on
 PICTURES = {"up", "down", "left", "right", "jump", "attack"}     # ... and the pictures it may use (lib/hud.lua)
 
 # Lines of a chamber file that do not change how the room plays. Everything else, the
@@ -84,8 +94,11 @@ NOT_PLAY = {"name", "tip", "wing", "next", "dev", "platinum", "gold", "silver", 
 
 # Symbols the game itself understands (MAP_FORMAT.md, "Allowed glyphs").
 NATIVE = set(" !#()*+-.12:=?@ACEFGHIKLNOPQSTWXYZ^_`cefilmqstuvwx|~")
+LAID = "*"                      # ... of which this one, in a chamber, is the mod's: a sword from the wing's armory
+TOLD = {"m"}                    # ... and these are listed for the mod as well (lib/things.lua)
 
 # The wings and their looks. Colours are the game's palette slots. New wings go at the end.
+# `armory`: how many swords the wing keeps for its chambers (the most that lie in any one).
 WINGS = {
     "hall": {"title": "Hall", "ambient": "dust", "appearance": {"primary": {
         "fg1": [0.93, 0.86, 0.72], "fg2": [0.55, 0.46, 0.40], "bg1": [0.16, 0.11, 0.16], "bg2": [0.07, 0.05, 0.09],
@@ -96,6 +109,12 @@ WINGS = {
     "walls": {"title": "Walls", "ambient": "dust", "appearance": {"primary": {
         "fg1": [0.55, 0.85, 0.75], "fg2": [0.20, 0.45, 0.50], "bg1": [0.08, 0.16, 0.24], "bg2": [0.03, 0.07, 0.13],
         "water": [0.10, 0.30, 0.70], "water_hi": [0.60, 0.85, 1.00], "special": [0.80, 1.00, 0.90], "special2": [0.30, 0.70, 0.80]}}},
+    "range": {"title": "The Range", "ambient": "dust", "armory": 6, "appearance": {"primary": {
+        "fg1": [0.80, 0.72, 0.96], "fg2": [0.42, 0.34, 0.62], "bg1": [0.14, 0.10, 0.27], "bg2": [0.06, 0.04, 0.14],
+        "water": [0.12, 0.26, 0.62], "water_hi": [0.66, 0.86, 1.00], "special": [1.00, 0.86, 0.56], "special2": [0.86, 0.46, 0.66]}}},
+    "danger": {"title": "Danger", "ambient": "dust", "armory": 2, "appearance": {"primary": {
+        "fg1": [0.96, 0.50, 0.38], "fg2": [0.56, 0.20, 0.22], "bg1": [0.21, 0.07, 0.09], "bg2": [0.09, 0.02, 0.04],
+        "water": [0.08, 0.22, 0.46], "water_hi": [0.62, 0.84, 1.00], "special": [1.00, 0.90, 0.62], "special2": [0.98, 0.62, 0.30]}}},
 }
 
 
@@ -144,6 +163,21 @@ def read_chamber(path):
         sets.append({"name": title.strip(), "rooms": ids.split(), "needs": int(needs or 0)})
     return {"id": name, "head": head, "grid": grid, "w": width, "h": len(grid), "wing": wing, "sets": sets,
             "routes": [routes[key] for key in sorted(routes)]}
+
+
+def still_view(ch):
+    """The part of a chamber the view keeps to, [x, y, w, h] in cells, or None for all of it.
+    A chamber one cell wider or a cell or two taller than the screen would make the view
+    follow the player by just that much, hiding now this end of the room and now that one.
+    But its outer ring is only rock: so the view leaves out half a cell of each side wall, or
+    the ceiling, and the bottom row as well where nobody can stand on it, and stands still."""
+    x, y, w, h = 0, 0, ch["w"], ch["h"]
+    if w - SCREEN[0] == 1:
+        x, w = 0.5, SCREEN[0]
+    floor_shows = any(sym not in NO_FOOTING for sym in ch["grid"][-2])
+    if 1 <= h - SCREEN[1] <= (1 if floor_shows else 2):
+        y, h = 1, SCREEN[1]
+    return [x, y, w, h] if (w, h) != (ch["w"], ch["h"]) else None
 
 
 def room_hash(ch, place):
@@ -249,15 +283,23 @@ def main():
         own = {t["symbol"] for t in tileset["tiles"]} if tileset else set()
         for c in CLOSETS:
             grid[3][c] = grid[4][c] = " "
+        armory = WINGS[wing].get("armory", 0)
+        if armory > ARMORY_MAX:
+            sys.exit("wing %s: an armory holds %d swords at most" % (wing, ARMORY_MAX))
+        for c in range(1, 1 + armory):
+            grid[ARMORY_ROW][c] = LAID
         for ch in mine:
             place = places[ch["id"]]
             ox, oy = place[1], place[2]
             marks = {}
             for r, row in enumerate(ch["grid"]):
                 for c, sym in enumerate(row):
-                    grid[oy + r][ox + c] = sym if sym in NATIVE or sym in own else " "
-                    if sym in marked or not (sym in NATIVE or sym in own):
+                    native = (sym in NATIVE and sym != LAID) or sym in own
+                    grid[oy + r][ox + c] = sym if native else " "
+                    if sym in marked or sym in TOLD or not native:
                         marks.setdefault(sym, []).append([(ox + c) * CELL, (oy + r) * CELL])
+            if len(marks.get(LAID, [])) > armory:
+                sys.exit("%s: %d swords lie in it, the armory of wing %s holds %d" % (ch["id"], len(marks[LAID]), wing, armory))
             entry = {"map": n + 1, "x": ox * CELL, "y": oy * CELL, "w": ch["w"] * CELL, "h": ch["h"] * CELL,
                      "hash": room_hash(ch, place), "marks": marks}
             for key, value in ch["head"].items():
@@ -266,6 +308,9 @@ def main():
                     except ValueError: entry[key] = value
             if ch["sets"]:
                 entry["sets"] = ch["sets"]
+            view = still_view(ch)
+            if view:
+                entry["view"] = {"x": int((ox + view[0]) * CELL), "y": (oy + view[1]) * CELL, "w": view[2] * CELL, "h": view[3] * CELL}
             run = developer_run(ch["id"], entry["hash"])
             if run:
                 entry["solved"], entry["tape"] = run[:2]
@@ -273,7 +318,7 @@ def main():
                     entry["teach"] = run[2]
                 entry.setdefault("dev", math.ceil(run[0] * (1 + DEV_MARGIN)))
             table[ch["id"]] = entry
-        look = {k: v for k, v in WINGS[wing].items() if k not in ("title", "tileset")}
+        look = {k: v for k, v in WINGS[wing].items() if k not in ("title", "tileset", "armory")}
         # both players start a match in the closets; the mod puts them where a room wants them
         look["spawn"] = {"players": {"1": {"x": CLOSETS[1], "y": 5, "facing": "right"}, "2": {"x": CLOSETS[0], "y": 5, "facing": "right"}}}
         data = {
@@ -307,6 +352,8 @@ def main():
             if name.endswith(".png") and not (sheet and name == build_art.SHEET_NAME):
                 os.remove(os.path.join(folder, name))
         maps.append({"id": wing, "w": width * CELL, "h": height * CELL, "closets": [[c * CELL + 8, 5 * CELL] for c in CLOSETS]})
+        if armory:
+            maps[-1]["armory"] = [armory, (ARMORY_ROW + 1) * CELL]
     # maps of wings that no longer exist
     for name in os.listdir(MAPS_OUT):
         folder = os.path.join(MAPS_OUT, name)
@@ -317,9 +364,11 @@ def main():
         f.write("-- Generated by tools/arcade/build_map.py from tools/arcade/rooms/*.txt. Do not edit.\n")
         f.write("-- `_maps`: the wings' maps in order (maps/arcade_<id>): the size in world pixels, by which\n")
         f.write("-- the mod knows a map, and the feet of its two sealed closets ([1] the unused second\n")
-        f.write("-- player's; [2] the first player's when a match starts).\n")
+        f.write("-- player's; [2] the first player's when a match starts), and with an `armory` how many\n")
+        f.write("-- swords lie in its store and the top of the floor they lie on.\n")
         f.write("-- Per chamber: its map, its place and size in world pixels, a hash of everything that\n")
         f.write("-- decides how it plays (saved runs carry it), the top-left corner of every marker cell;\n")
+        f.write("-- `view`: the part of it the camera keeps to, where that is not all of it (still_view);\n")
         f.write("-- with a solved developer run, its time (`solved`), its tape and the developer medal's\n")
         f.write("-- time (`dev`).\nreturn {\n")
         f.write("  _maps = {\n")

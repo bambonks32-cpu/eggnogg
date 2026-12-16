@@ -1,0 +1,98 @@
+{
+ "format": "eggnogg-map/v2",
+ "id": "arcade_range",
+ "name": "Arcade: The Range",
+ "author": "bambonks32-cpu",
+ "description": "A wing of the Arcade mod. Start the Arcade from the main menu (ARCADE), not from the map list.",
+ "sort_order": 1000003,
+ "rules": {
+  "mode": "swords",
+  "round_end_rooms": "any",
+  "score_target": null,
+  "armed_respawn_limit": 4
+ },
+ "layout": {
+  "kind": "room_graph",
+  "room_format": "variable_cells",
+  "start": "range",
+  "connections": [],
+  "nodes": [
+   {
+    "id": "range",
+    "room": "range",
+    "x": 0,
+    "y": 0,
+    "mirror_x": false,
+    "appearance": "primary"
+   }
+  ]
+ },
+ "defaults": {
+  "room": {
+   "ambient": "none"
+  }
+ },
+ "rooms": {
+  "range": {
+   "ambient": "dust",
+   "appearance": {
+    "primary": {
+     "fg1": [
+      0.8,
+      0.72,
+      0.96
+     ],
+     "fg2": [
+      0.42,
+      0.34,
+      0.62
+     ],
+     "bg1": [
+      0.14,
+      0.1,
+      0.27
+     ],
+     "bg2": [
+      0.06,
+      0.04,
+      0.14
+     ],
+     "water": [
+      0.12,
+      0.26,
+      0.62
+     ],
+     "water_hi": [
+      0.66,
+      0.86,
+      1.0
+     ],
+     "special": [
+      1.0,
+      0.86,
+      0.56
+     ],
+     "special2": [
+      0.86,
+      0.46,
+      0.66
+     ]
+    }
+   },
+   "spawn": {
+    "players": {
+     "1": {
+      "x": 6,
+      "y": 5,
+      "facing": "right"
+     },
+     "2": {
+      "x": 3,
+      "y": 5,
+      "facing": "right"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,6 +1,7 @@
 {
- "wings": ["hall", "foot", "walls"],
+ "wings": ["hall", "foot", "walls", "range", "danger"],
  "places": {
+  "d2_fifth": ["danger", 9, 9, 15, 11],
   "f1_hurdles": ["foot", 9, 9, 32, 10],
   "f1_line": ["foot", 46, 9, 15, 10],
   "f1_steps": ["foot", 66, 9, 26, 11],
@@ -8,6 +9,8 @@
   "f2_leap": ["foot", 42, 25, 37, 8],
   "f2_shuttle": ["foot", 97, 9, 19, 10],
   "hub": ["hall", 9, 9, 59, 11],
+  "r1_reload": ["range", 29, 9, 16, 12],
+  "r1_skewer": ["range", 9, 9, 15, 12],
   "w1_101": ["walls", 9, 9, 15, 10],
   "w1_tower": ["walls", 29, 9, 15, 16],
   "w1_well": ["walls", 49, 9, 34, 11],

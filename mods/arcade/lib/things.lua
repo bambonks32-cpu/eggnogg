@@ -3,8 +3,12 @@
 -- file says where they are with marker letters (tools/arcade/rooms/*.txt):
 --
 --   o   an egg: pops when the player's body touches it, or the sword in the
---       player's hand, or a sword in flight
+--       player's hand, or a sword in flight, or the flame of a mine
 --   g   the cup: touching it ends the run, once every egg is popped
+--
+-- Mines (m) are the game's own. A lit one is seen from the tick it is lit to
+-- the tick before it blows (lib/game.lua, game.fuses): the tick it is gone is
+-- the blast, and that pops every egg its flame touches.
 --
 -- Every popped egg sends a few drops flying to the cup, which fills up as they
 -- land. That is only the picture: the cup counts as full from the tick the
@@ -20,10 +24,15 @@ return function(draw, fx, art, game, sound)
   local FLYING_AHEAD = 6                  -- px of a flying sword in front of its own position
   local FLYING_SPEED = 0.5                -- px/tick: slower than this, a loose sword is lying or stuck
   local WALL_STEP = 4                     -- px between the points of a sword's line that are tested for a wall
+  -- The flame of a blast as the game draws it on the tick it blows (measured on
+  -- screenshots): a ball around the middle of the mine's tile, a column on top.
+  local FLAME_BALL = 25                   -- px: the ball's radius
+  local FLAME_HALF, FLAME_TOP = 9, 58     -- px: half the column's width, and how far above that middle it stands
 
   function T.reset(room)
     T.eggs, T.goal = {}, nil
     local marks = room.marks
+    T.mines, T.lit = marks.m ~= nil, nil       -- lit: the mines that were lit on the tick before
     for i, m in ipairs(marks.o or {}) do
       T.eggs[i] = { x = m[1] + 8, y = m[2] + 8, alive = true, phase = (i * 37) % 60 }
     end
@@ -77,8 +86,16 @@ return function(draw, fx, art, game, sound)
     return true
   end
 
+  -- Does the flame of a mine, the middle of its tile at (mx, my), touch egg `e`?
+  local function in_flame(e, mx, my)
+    local dx = math.max(math.abs(e.x - mx) - EGG_HALF_W, 0)
+    local up = my - e.y
+    local dy = math.max(math.abs(up) - EGG_HALF_H, 0)
+    return dx * dx + dy * dy <= FLAME_BALL * FLAME_BALL or (dx <= FLAME_HALF and up > 0 and up - EGG_HALF_H <= FLAME_TOP)
+  end
+
   -- `push`: the sideways speed of whatever popped the egg (the shell flies along).
-  -- `by`: what popped it ("body", "blade" or "sword").
+  -- `by`: what popped it ("body", "blade", "sword" or "blast").
   local function pop(e, push, quiet, by)
     e.alive, e.by = false, by
     T.left = T.left - 1
@@ -144,6 +161,23 @@ return function(draw, fx, art, game, sound)
         end
       end
     end
+    if T.mines then
+      -- a mine that was lit and is no longer has blown
+      local lit, was = game.fuses(), T.lit
+      T.lit = lit
+      for k = 1, was and T.left > 0 and #was or 0 do
+        local f, still = was[k], false
+        for j = 1, lit and #lit or 0 do
+          if lit[j].x == f.x and lit[j].y == f.y then still = true break end
+        end
+        if not still then
+          for i = 1, #T.eggs do
+            local e = T.eggs[i]
+            if e.alive and in_flame(e, f.x, f.y) then pop(e, (e.x - f.x) * 0.25, quiet, "blast") end
+          end
+        end
+      end
+    end
     local g = T.goal
     if g then
       if T.left == 0 then g.open = true end
@@ -155,14 +189,14 @@ return function(draw, fx, art, game, sound)
   -- What decides play, to keep and to put back (the search for developer runs
   -- goes back to moments in the middle of a run).
   function T.save()
-    local s = { left = T.left, open = T.goal and T.goal.open }
+    local s = { left = T.left, open = T.goal and T.goal.open, lit = T.lit }
     for i, e in ipairs(T.eggs) do s[i] = e.alive end
     return s
   end
 
   function T.load(s)
     for i, e in ipairs(T.eggs) do e.alive = s[i] end
-    T.left = s.left
+    T.left, T.lit = s.left, s.lit
     if T.goal then T.goal.open = s.open end
   end
 

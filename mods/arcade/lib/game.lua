@@ -73,6 +73,22 @@ function game.loose_swords()
   return s and s.swords or {}
 end
 
+-- Lit mines: the middle of each one's tile as { x, y }, from the tick it is lit
+-- to the tick before it blows (the game keeps a "thing" there for as long).
+-- Nil when none is lit.
+local FUSE = 4
+function game.fuses()
+  local list, out = G.entities(false, false), nil
+  for i = 1, list and #list or 0 do
+    local t = list[i]
+    if t.type == FUSE then
+      out = out or {}
+      out[#out + 1] = { x = t.x, y = t.y }
+    end
+  end
+  return out
+end
+
 -- The float whose 8 hex digits start at character `i` of `s` (the game's
 -- blobs arrive as hex text).
 local HEX = {}
@@ -85,6 +101,17 @@ local function float_at(s, i)
   local frac = (b2 % 128) * 65536 + b1 * 256 + HEX[c1] * 16 + HEX[c2]
   local v = exp == 0 and math.ldexp(frac, -149) or math.ldexp(frac + 8388608, exp - 150)
   return b3 >= 128 and -v or v
+end
+
+-- ... and a number as such a float's 8 hex digits.
+local function float_hex(v)
+  if v == 0 then return "00000000" end
+  local m, e = math.frexp(math.abs(v))
+  local exact, exp = (m * 2 - 1) * 8388608, e + 126
+  local frac = math.floor(exact + 0.5)
+  if frac - exact == 0.5 and frac % 2 == 1 then frac = frac - 1 end      -- (half way: to the even one, as the game's own floats are rounded)
+  if frac == 8388608 then frac, exp = 0, exp + 1 end
+  return ("%02x%02x%02x%02x"):format(frac % 256, math.floor(frac / 256) % 256, (exp % 2) * 128 + math.floor(frac / 65536), (v < 0 and 128 or 0) + math.floor(exp / 2))
 end
 
 -- A player's sword in the hand, as the game computes with it: the hand and
@@ -134,7 +161,13 @@ function game.freeze() G.block_next_tick(true) end
 -- Put players somewhere, standing still. `spots` is { [0] = spot, [1] = spot },
 -- a spot being { x, y, facing, sword }; `room` is the big room both end up in.
 -- A match's start countdown ("3, 2, 1") ends here as well.
-function game.place(room, spots)
+--
+-- `laid`: where swords are to lie, a list of { x, floor } (the top of the floor
+-- under each), and `store_floor`, the floor the map's own loose swords lie on
+-- now. Those are moved, one for each place, and the rest are put away: a mod
+-- can move a sword of the game's, but one made from nothing is never drawn.
+-- So `laid` cannot be longer than the map has swords.
+function game.place(room, spots, laid, store_floor)
   local s = G.snapshot(0, false)
   if not s or s.error then return false, "no snapshot" end
   s.room_index = room
@@ -157,6 +190,21 @@ function game.place(room, spots)
     for index, key in pairs({ [0] = "p0_has_sword", [1] = "p1_has_sword" }) do
       local spot = spots[index]
       if spot and spot.sword ~= nil and swords[key] ~= spot.sword then swords[key], change = spot.sword, true end
+    end
+    if laid then
+      local stored, moved = swords.swords, {}
+      if #stored < #laid then return false, ("%d swords to lay, the map has %d"):format(#laid, #stored) end
+      for i, at in ipairs(laid) do
+        local w = stored[i]
+        local dx, dy = at.x - w.x, at.floor - store_floor
+        -- (its two ends, which the game keeps as well: the first four floats of this blob)
+        local a = w.action_blob
+        w.action_blob = float_hex(float_at(a, 1) + dx) .. float_hex(float_at(a, 9) + dy) .. float_hex(float_at(a, 17) + dx) .. float_hex(float_at(a, 25) + dy) .. a:sub(33)
+        w.x, w.prev_x, w.y, w.prev_y = at.x, at.x, w.y + dy, w.y + dy
+        w.room_index = room
+        moved[i] = w
+      end
+      swords.swords, change = moved, true       -- (a sword that is not listed is gone)
     end
     if change then G.apply_sword_snapshot(swords) end
   end

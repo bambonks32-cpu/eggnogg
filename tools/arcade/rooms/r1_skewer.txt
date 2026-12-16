@@ -1,0 +1,19 @@
+# THE RANGE, throw 101 (1): the throw. Three eggs in a row over a pit of water, the cup behind you.
+name: SKEWER
+tip: RUN AND HOLD {attack}: A THROW
+wing: range
+next: r1_reload
+route: right for 1, right attack for 16, left
+---
+@@@@@@@@@@@@@@@
+@             @
+@             @
+@             @
+@             @
+@             @
+@             @
+@             @
+@g > o o o    @
+@@@@@         @
+@@@@@wwwwwwwww@
+@@@@@@@@@@@@@@@

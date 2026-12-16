@@ -147,8 +147,11 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     if A.whole_room then zoom = math.min(1, vw / room.w, vh / room.h) end     -- (for the tools: all of a room in one picture)
     local at, ahead = p, p.facing or 1
     if A.state == "won" and watch and watch.x then at, ahead = watch, watch.dir end     -- (a ghost that is being watched)
-    local tx = fit(at.x + ahead * 20, room.x, room.w, vw / zoom)
-    local ty = fit(at.y - 16, room.y, room.h, vh / zoom)
+    -- (a room just larger than the screen has a `view`: all of it but some of the rock around
+    -- it, so that the view stands still)
+    local r = not A.whole_room and room.view or room
+    local tx = fit(at.x + ahead * 20, r.x, r.w, vw / zoom)
+    local ty = fit(at.y - 16, r.y, r.h, vh / zoom)
     if A.card.wanted then
       -- all of the card leaves a band of the picture free: the player stands in it
       ty = math.max(p.y + vh / 2 - hud.BAND_LOW, math.min(p.y + vh / 2 - hud.BAND_HIGH, ty))
@@ -238,7 +241,14 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
 
   local function rest()
     game.load(pristine)
-    local ok, err = game.place(0, spots)
+    -- a wing with swords keeps them in a store (its "armory"): the room gets as
+    -- many as it has `*` marks, laid where those are
+    local armory, laid = rooms._maps[A.room.map].armory, nil
+    if armory then
+      laid = {}
+      for i, m in ipairs(A.room.marks["*"] or {}) do laid[i] = { x = m[1] + 8, floor = m[2] + 16 } end
+    end
+    local ok, err = game.place(0, spots, laid, armory and armory[2])
     log("enter", A.room_id, ok, err)
     settling, settle = "rest", SETTLE_REST
   end

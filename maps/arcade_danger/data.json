@@ -1,0 +1,98 @@
+{
+ "format": "eggnogg-map/v2",
+ "id": "arcade_danger",
+ "name": "Arcade: Danger",
+ "author": "bambonks32-cpu",
+ "description": "A wing of the Arcade mod. Start the Arcade from the main menu (ARCADE), not from the map list.",
+ "sort_order": 1000004,
+ "rules": {
+  "mode": "swords",
+  "round_end_rooms": "any",
+  "score_target": null,
+  "armed_respawn_limit": 4
+ },
+ "layout": {
+  "kind": "room_graph",
+  "room_format": "variable_cells",
+  "start": "danger",
+  "connections": [],
+  "nodes": [
+   {
+    "id": "danger",
+    "room": "danger",
+    "x": 0,
+    "y": 0,
+    "mirror_x": false,
+    "appearance": "primary"
+   }
+  ]
+ },
+ "defaults": {
+  "room": {
+   "ambient": "none"
+  }
+ },
+ "rooms": {
+  "danger": {
+   "ambient": "dust",
+   "appearance": {
+    "primary": {
+     "fg1": [
+      0.96,
+      0.5,
+      0.38
+     ],
+     "fg2": [
+      0.56,
+      0.2,
+      0.22
+     ],
+     "bg1": [
+      0.21,
+      0.07,
+      0.09
+     ],
+     "bg2": [
+      0.09,
+      0.02,
+      0.04
+     ],
+     "water": [
+      0.08,
+      0.22,
+      0.46
+     ],
+     "water_hi": [
+      0.62,
+      0.84,
+      1.0
+     ],
+     "special": [
+      1.0,
+      0.9,
+      0.62
+     ],
+     "special2": [
+      0.98,
+      0.62,
+      0.3
+     ]
+    }
+   },
+   "spawn": {
+    "players": {
+     "1": {
+      "x": 6,
+      "y": 5,
+      "facing": "right"
+     },
+     "2": {
+      "x": 3,
+      "y": 5,
+      "facing": "right"
+     }
+    }
+   }
+  }
+ }
+}

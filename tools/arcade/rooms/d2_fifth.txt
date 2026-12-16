@@ -1,0 +1,19 @@
+# DANGER, mines (1): the mine jump. The top egg hangs where only the blast takes you.
+name: FIFTH BEEP
+tip: {jump} JUST BEFORE THE 5TH BEEP
+wing: danger
+next: d2_water
+sword: no
+route: right until col 5.45, wait for 36, jump for 2, wait for 20, right until land, right
+---
+@@@@@@@@@@@@@@@
+@             @
+@             @
+@             @
+@             @
+@     o       @
+@     o       @
+@     o       @
+@ >        g  @
+@@@@@@m@@@@@@@@
+@@@@@@@@@@@@@@@

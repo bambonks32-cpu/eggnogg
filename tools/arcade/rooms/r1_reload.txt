@@ -1,0 +1,20 @@
+# THE RANGE, throw 101 (2): picking up. Two floors, an egg across the pit from each, one more sword downstairs.
+name: RELOAD
+tip: {down} + {jump} OVER A SWORD
+wing: range
+next: r1_highlow
+route: right for 1, right attack for 16, wait until eggs 1, left until col 2.6, wait until land, wait for 4
+route: right until col 4.3, wait for 12, down jump for 2, wait for 16, right until col 7.5, right attack for 16, right
+---
+@@@@@@@@@@@@@@@@
+@              @
+@              @
+@              @
+@              @
+@        >   o @
+@  @@@@@@@     @
+@              @
+@   *    g   o @
+@@@@@@@@@@     @
+@@@@@@@@@@wwwww@
+@@@@@@@@@@@@@@@@
