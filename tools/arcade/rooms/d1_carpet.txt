@@ -1,0 +1,30 @@
+# DANGER, spikes (1): spikes kill only what comes down on them. A carpet too long to jump,
+# with eggs lying on it: run. Then eggs at jump height: take off where you like, on the
+# spikes too, but come down on stone. Every stone here can be flown over by one jump
+# taken from exactly the right place (the row of four: 4 ticks of room).
+name: SPIKE CARPET
+tip: RUN OVER SPIKES, NEVER LAND
+wing: danger
+next: d1_stones
+sword: no
+route: right until col 9.0, right jump for 2, right until land
+route: right jump for 2, right until land, right jump for 2, right until land
+route: right until col 22.7, right jump for 2, right until land
+route: right until col 26.9, right jump for 2, right until land
+route: right
+route2: right until col 10.2, right jump for 2, right until land
+route2: right until col 14.9, right jump for 2, right until land
+route2: right until col 22.9, right jump for 2, right until land, right jump for 2, right until land
+route2: right
+---
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@                                  @
+@                                  @
+@                                  @
+@                                  @
+@                                  @
+@                                  @
+@          o   oooo     oo oo      @
+@ >    o o                       g @
+@@@@@@XXXXXX@@@X@X@@@@@XXX@XXX@@@@@@
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@

@@ -268,13 +268,29 @@ tries).
 
 ### DANGER (no sword unless said)
 
-**Set 8: SPIKES**
+**Set 8: SPIKES** (first room built)
 
-| Room | The idea | The room | Tight part |
-| --- | --- | --- | --- |
-| SPIKE CARPET | spikes kill only what lands on them: running over them is safe | two carpets; eggs hang over them at jump height | the eggs: a jump that starts before a carpet and lands behind it (a carpet of 3 tiles is the limit) |
-| LOW CEILING | spikes overhead: only the feet count | a tunnel under spikes two tiles up, three low blocks in it | each hop taken 10 to 30 px before its block: 8 ticks of room |
-| DEEP WATER | water kills at a touch and gives no coyote time | pools of 2 and 3 tiles, then one pit of 4 | 3 tiles of water is the limit of a running jump (4 ticks of room); the pit takes the coyote jump |
+Spikes kill what comes down on them, and nothing else: you run and slide over them, you
+take off from them, and their sides are walls like any other.
+
+| Room | The idea | The room | Tight part | Best |
+| --- | --- | --- | --- | --- |
+| SPIKE CARPET | run over spikes, never land on them | a carpet too long to jump, with eggs lying on it; then eggs at jump height over spikes, with single stones to come down on | every stone can be flown over: the row of four eggs falls to one jump taken from the last 6 px before its spikes (4 ticks of room) instead of two hops; the last stone is a springboard only on its last 6 px | 264 |
+| THE JAWS | teeth overhead: under them you run, and the first tick you may jump again is where they end | low tunnels with spikes below and above, gaps between them with eggs at jump height | the jump in the first ticks after the teeth end: earlier you rise into them, later you fly into the next ones | design |
+| IRON MAIDEN | the side of a spike is a wall; all of it on one clock | a chamber where every floor is spikes: stones to land on, a tunnel of teeth, a shaft to climb by kicks | three kicks per air time, and stone to come down on | design |
+
+SPIKE CARPET's medals: the taught way (five jumps, each from stone to stone) is 279 ticks
+played without a fault, which is platinum; the developer medal (275) needs the row of four
+in one jump.
+
+Water gets a set of its own, after the mines: **DEEP WATER** (pools of 2 and 3 tiles:
+water kills at a touch and gives no coyote time, so 3 tiles is the limit of a running
+jump, with 4 ticks of room), **STEPPING STONES** (single tiles in water every 3 tiles: a
+hop out of the landing buffer is always 54.4 px, so every third one has to be trimmed in
+the air) and a third room still open. Dropped: **LOW CEILING** (teeth two tiles up change
+nothing for a plain jump; one tile up is THE JAWS) and a wall of spikes to vault (worked
+out from the wall-jump numbers, not run to the end: a kick sends you away from the wall
+for 16 ticks, too long to get over its top from its own face).
 
 **Set 9: MINES** (first room built)
 
@@ -456,7 +472,10 @@ it really finishes the room. An online board needs a server and a way for the mo
 | duck pickup, slide pickup, double throw | RELOAD |
 | throw-away sprint | THROW IT AWAY |
 | sword on a mine, thrown fuse | THE FUSE |
-| spikes, spike ceiling, water | SPIKE CARPET, LOW CEILING, DEEP WATER |
+| spikes, spike take-off | SPIKE CARPET |
+| spike ceiling | THE JAWS |
+| spike sides | IRON MAIDEN |
+| water | DEEP WATER, STEPPING STONES |
 | mine high jump, long jump, wall climb | FIFTH BEEP, WATER FOUR, WALL OF FIRE |
 | boosted coyote jump | FIVE TILES (cellar) |
 | guard height, stab chain | HIGH, MID, LOW |
