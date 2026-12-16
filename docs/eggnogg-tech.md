@@ -100,7 +100,7 @@ Stabs at the same height never kill.
 | Throw block | a guard at the height the sword arrives at knocks it down | face it, right height | per distance | 3 |
 | Jump reflect | an armed jump toward a flying sword deflects it; the jump goes on to kill the thrower | jump toward and hold toward | 80 px: jump ticks 5 to 25 | 3 |
 | Shoot-down | two swords within 8 px of each other collide; the faster one stops | throw into a throw | - | 4 |
-| Sword on a mine | a sword that lands on a mine is launched again and again; swords lying near a blast fly off and kill | bounce a sword onto a mine | cycle of about 144 ticks | 2 |
+| Sword on a mine | a sword that lands on a mine is launched again and again; swords lying near a blast fly off and kill | bounce a sword onto a mine | no fixed cycle: 62 to 231 ticks under an open sky, 97 to 101 under a ceiling 112 px up; the launched sword cannot be caught in the air | 2 |
 
 A neutral throw kills an unarmed standing target at 70 to 200 px (in 29 to 66 ticks). Your
 own throw kills you off a wall 12 to 80 px in front of you.
