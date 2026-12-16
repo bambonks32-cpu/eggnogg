@@ -1,0 +1,20 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# mode arena
+## B border
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B leader=p0 victim 0 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=p0 victim 4 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=p0 victim 8 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=p0 victim 16 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=p0 victim 24 px from the right border x1048: 40/13:2[-25@33 x1=1046 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:.[ x1=1039 room=1]
+# B leader=p1 victim 0 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=p1 victim 4 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=p1 victim 8 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=p1 victim 16 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=p1 victim 24 px from the right border x1048: 40/13:2[-25@33 x1=1046 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:.[ x1=1039 room=1]
+# B leader=none victim 0 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=none victim 4 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=none victim 8 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=none victim 16 px from the right border x1048: 40/13:2[-25@33 x1=1048 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:2[-25@33 x1=1048 room=1]
+# B leader=none victim 24 px from the right border x1048: 40/13:2[-25@33 x1=1046 room=1] 40/17:2[-25@33 x1=1048 room=1] 48/21:2[-25@33 x1=1048 room=1] 56/25:.[ x1=1039 room=1]
+## DONE

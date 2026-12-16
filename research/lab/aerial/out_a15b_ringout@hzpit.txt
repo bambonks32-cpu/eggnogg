@@ -1,0 +1,193 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# tiles at floor: x664 id 20, x680 id 20
+# hazard kind pit
+T == R pit atk=kick vic=una (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Kh    | Kh    | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | khH   | Kh    | Kh    | Kh   
+T 4  | S     | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | .    
+T 8  | S     | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | .    
+T 12 | XH    | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | .    
+T 16 | XH    | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | .    
+T 20 | XH    | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | .    
+T 24 | XH    | Kh    | .     | 2     | Kh    | Kh    | 2     | Kh    | Kh    | Kh    | Kh    | .    
+T 28 | XH    | 2     | .     | 2     | Kh    | Kh    | 2     | 2     | Kh    | 2     | Kh    | .    
+T 32 | XH    | 2     | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 36 | XH    | 2     | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 40 | XH    | XH    | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T == R pit atk=kick vic=mid (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Kh    | Kh    | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | khH   | Kh    | Kh    | xh   
+T 4  | S     | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | xh   
+T 8  | S     | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | X    
+T 12 | XH    | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | X    
+T 16 | XH    | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | X    
+T 20 | XH    | khH   | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | X    
+T 24 | XH    | Kh    | .     | 2d    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | X    
+T 28 | XH    | 2d    | .     | 2d    | Kh    | Kh    | 2d    | 2d    | Kh    | 2d    | Kh    | X    
+T 32 | XH    | 2d    | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 36 | XH    | 2d    | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 40 | XH    | XdH   | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T == R pit atk=kick vic=hi (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Kh    | Kh    | XH    | xh    | xh    | Kh    | Kh    | xh    | xh    | Kh    | Kh    | xh   
+T 4  | S     | khH   | XH    | xh    | xh    | Kh    | Kh    | xh    | xh    | Kh    | Kh    | xh   
+T 8  | S     | khH   | XH    | X     | X     | Kh    | Kh    | X     | X     | Kh    | Kh    | X    
+T 12 | XH    | khH   | XH    | X     | X     | Kh    | Kh    | X     | X     | Kh    | Kh    | X    
+T 16 | XH    | khH   | XH    | X     | X     | Kh    | Kh    | X     | X     | Kh    | Kh    | X    
+T 20 | XH    | Kh    | XH    | X     | X     | Kh    | Kh    | X     | X     | Kh    | Kh    | X    
+T 24 | XH    | Kh    | .     | X     | X     | Kh    | Kh    | X     | X     | Kh    | Kh    | X    
+T 28 | XH    | Kh    | .     | X     | X     | Kh    | bd    | X     | X     | bd    | Kh    | X    
+T 32 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 36 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 40 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T == R pit atk=fleche vic=una (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Kh    | Kh    | Kh    | .     | Kh    | Kh    | .     | Kh    | Kh    | Kh    | Kh    | Kh   
+T 4  | Kh    | Kh    | Kh    | .     | .     | Kh    | .     | K     | K     | K     | K     | K    
+T 8  | .     | .     | Kh    | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 12 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 16 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 20 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 24 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 28 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 32 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 36 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 40 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T == R pit atk=fleche vic=mid (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Kh    | Kh    | Kh    | xh    | xh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh   
+T 4  | b     | b     | Kh    | xh    | xh    | K     | b     | K     | K     | K     | K     | K    
+T 8  | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 12 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 16 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 20 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 24 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 28 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 32 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 36 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 40 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T == R pit atk=fleche vic=hi (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | xh    | xh    | Kh    | Kh    | xh    | xh    | Kh    | Kh    | xh    | Kh    | Kh    | Kh   
+T 4  | xh    | xh    | Kh    | b     | xh    | xh    | b     | Kh    | xh    | Kh    | Kh    | Kh   
+T 8  | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 12 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 16 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 20 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 24 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 28 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 32 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 36 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 40 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T == R pit atk=none vic=una (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | XH    | XH    | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh   
+T 4  | XH    | XH    | XH    | S     | S     | S     | khH   | khH   | khH   | Kh    | Kh    | .    
+T 8  | XH    | XH    | XH    | S     | S     | S     | khH   | khH   | khH   | .     | .     | .    
+T 12 | XH    | XH    | XH    | S     | S     | S     | XH    | XH    | XH    | .     | .     | .    
+T 16 | XH    | XH    | XH    | S     | S     | S     | XH    | XH    | XH    | .     | .     | .    
+T 20 | XH    | XH    | XH    | S     | S     | S     | XH    | XH    | XH    | .     | .     | .    
+T 24 | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 28 | XH    | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 32 | XH    | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 36 | .     | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 40 | .     | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T == R pit atk=none vic=mid (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | XH    | XH    | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | xh    | xh    | xh   
+T 4  | XH    | XH    | XH    | S     | S     | S     | khH   | khH   | khH   | xh    | xh    | xh   
+T 8  | XH    | XH    | XH    | S     | S     | S     | khH   | khH   | khH   | X     | X     | X    
+T 12 | XH    | XH    | XH    | S     | S     | S     | XH    | XH    | XH    | X     | X     | X    
+T 16 | XH    | XH    | XH    | S     | S     | S     | XH    | XH    | XH    | X     | X     | X    
+T 20 | XH    | XH    | XH    | S     | S     | S     | XH    | XH    | XH    | X     | X     | X    
+T 24 | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 28 | XH    | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 32 | XH    | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 36 | .     | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 40 | .     | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T == R pit atk=none vic=hi (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | XH    | XH    | XH    | Kh    | Kh    | Kh    | xh    | xh    | xh    | xh    | xh    | xh   
+T 4  | XH    | XH    | XH    | S     | S     | S     | xh    | xh    | xh    | xh    | xh    | xh   
+T 8  | XH    | XH    | XH    | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 12 | XH    | XH    | XH    | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 16 | XH    | XH    | XH    | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 20 | XH    | XH    | XH    | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 24 | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 28 | XH    | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 32 | XH    | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 36 | .     | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 40 | .     | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T == O across pit atk=none vic=mid (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 616 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 632 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 644 | K      | K      | K      | K      | K      | K      | K      | K      | K      | K     
+T == O across pit atk=none vic=hi (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 616 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 632 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 644 | .      | .      | .      | .      | .      | X      | X      | X      | X      | X     
+T == O across pit atk=none vic=una (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 616 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 632 | K      | K      | K      | K      | K      | K      | K      | K      | K      | K     
+T 644 | K      | K      | K      | K      | K      | K      | K      | K      | K      | K     
+T == O across pit atk=none vic=stabhi (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 616 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 632 | .      | .      | .      | .      | .      | .      | .      | .      | .      | .     
+T 644 | Kf     | Kf     | Kf     | Kf     | Kf     | Kf     | Kf     | Kf     | Kf     | Kf    
+T == O across pit atk=fleche vic=mid (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 616 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 632 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 644 | XF     | XF     | XF     | XF     | kF     | XF     | XF     | XF     | XF     | kF    
+T == O across pit atk=fleche vic=hi (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 616 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 632 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 644 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T == O across pit atk=fleche vic=una (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 616 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 632 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 644 | XF     | XF     | XF     | XF     | kF     | XF     | XF     | XF     | XF     | kF    
+T == O across pit atk=fleche vic=stabhi (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 616 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 632 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF    
+T 644 | kFf    | kFf    | kFf    | kFf    | kFf    | kFf    | kFf    | kFf    | kFf    | kFf   
+T == O across pit atk=kick vic=mid (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 616 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 632 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | X     
+T 644 | XF     | XF     | XF     | XdF    | XdF    | XF     | XF     | XdF    | 2d     | 2d    
+T == O across pit atk=kick vic=hi (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 616 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 632 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 644 | XF     | XF     | XF     | XdF    | XdF    | XF     | XF     | XdF    | XdF    | X     
+T == O across pit atk=kick vic=una (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 616 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 632 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 644 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | 2      | 2     
+T == O across pit atk=kick vic=stabhi (rows victim x, cols jump x / k; run from 840)
+T vx  | 716/5  | 716/9  | 716/13 | 716/17 | 716/21 | 708/5  | 708/9  | 708/13 | 708/17 | 708/21
+T 600 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 616 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | .     
+T 632 | XF     | XF     | XF     | XF     | XF     | XF     | XF     | XF     | .      | 2d    
+T 644 | kFf    | kFf    | kFf    | kFf    | kFf    | kFf    | kFf    | kFf    | Kf     | Kf    
+## DONE

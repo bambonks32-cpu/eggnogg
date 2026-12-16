@@ -1,0 +1,130 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# tiles at floor: x664 id 2, x680 id 6
+# hazard kind mine
+## P push
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# P kick armed=false vs una: 24/9:S+1(v0.2) 24/13:S-5(v0.6) 32/13:2+25(v2.1) 40/13:2+22(v1.8) 40/17:2+29(v2.2) 40/21:2+30(v2.2) 40/25:2+36(v2.7) 48/17:2+24(v1.9) 48/21:2+26(v2.1) 48/25:2+28(v2.3) 56/21:2+26(v2.1) 56/25:2+28(v2.3)
+# P kick armed=false vs mid: 24/9:S+1(v0.2) 24/13:S-5(v0.6) 32/13:2d+25(v2.1) 40/9:X+7(v1.0) 40/13:2d+22(v1.8) 40/17:2d+29(v2.2) 40/21:2d+30(v2.2) 40/25:2d+37(v2.7) 48/13:2d+22(v1.8) 48/17:2d+24(v1.9) 48/21:2d+26(v2.1) 48/25:2d+29(v2.3) 56/17:bd+23(v1.9) 56/21:2d+26(v2.1) 56/25:2d+29(v2.3)
+# P kick armed=false vs hi: 24/9:S+1(v0.2) 24/13:S-5(v0.6) 32/9:X+7(v1.0) 32/13:Sd+28(v1.9) 40/9:X+7(v1.0) 40/13:X+7(v1.0) 40/17:X+7(v1.0) 40/21:bd+30(v2.1) 40/25:bd+36(v2.7) 48/13:bd+22(v1.8) 48/17:bd+24(v1.9) 48/21:X+7(v1.0) 48/25:X+7(v1.0) 56/17:bd+23(v1.9) 56/21:bd+26(v2.1) 56/25:bd+29(v2.3)
+# P fleche armed=true vs hi: 24/9:X+7(v1.0) 24/13:b+7(v1.1) 32/9:X+7(v1.0) 32/13:X+7(v1.0) 32/17:b+6(v1.2) 32/21:b+9(v0.9) 40/13:b+3(v0.4) 40/17:X+7(v1.0) 40/21:X+7(v1.0) 40/25:b+7(v1.3) 48/17:b+4(v0.5) 48/21:b+4(v0.6) 48/25:X+7(v1.0) 56/21:b+4(v0.6) 56/25:b+5(v0.7)
+# P fleche armed=true vs mid: 24/9:b+4(v0.9) 24/13:b+7(v1.1) 32/13:b+4(v0.9) 32/17:b+6(v1.2) 32/21:b+9(v0.9) 40/13:X+7(v1.0) 40/17:X+7(v1.0) 40/21:K+18(v1.0) 40/25:b+7(v1.3) 48/17:b+3(v0.5) 48/21:K+11(v0.6) 48/25:K+13(v0.7) 56/21:K+11(v0.6) 56/25:K+13(v0.7)
+# P none armed=false vs una: 40/9:S-0(v0.1) 40/13:S-0(v0.1) 40/17:S-0(v0.1) 40/21:S-0(v0.1) 40/25:S-0(v0.1) 48/9:S+12(v1.3) 48/13:S+12(v1.3) 48/17:S+12(v1.3) 48/21:S+12(v1.3) 48/25:S+12(v1.3)
+# P none armed=true vs mid: 40/9:S-0(v0.1) 40/13:S-0(v0.1) 40/17:S-0(v0.1) 40/21:S-0(v0.1) 40/25:S-0(v0.1) 48/9:S+12(v1.3) 48/13:S+12(v1.3) 48/17:S+12(v1.3) 48/21:S+12(v1.3) 48/25:S+12(v1.3) 56/9:K+18(v0.9) 56/13:K+18(v0.9) 56/17:K+18(v0.9) 56/21:K+18(v0.9) 56/25:K+18(v0.9)
+T == R mine atk=kick vic=una (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Kh    | K     | T     | T     | T     | T     | T     | TH    | TH    | T     | T     | Th   
+T 4  | S     | K     | TH    | Th    | T     | T     | T     | T     | TH    | T     | T     | .    
+T 8  | S     | Kh    | XH    | Th    | K     | K     | Th    | T     | T     | Kh    | T     | .    
+T 12 | S     | Kh    | XH    | Kh    | Kh    | K     | Kh    | Th    | Th    | Kh    | Kh    | .    
+T 16 | S     | Kh    | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Th    | Kh    | Kh    | .    
+T 20 | S     | Kh    | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | .    
+T 24 | X     | Kh    | .     | 2     | Kh    | Kh    | 2     | Kh    | Kh    | Kh    | Kh    | .    
+T 28 | X     | 2     | .     | 2     | Kh    | Kh    | 2     | 2     | Kh    | 2     | Kh    | .    
+T 32 | XH    | 2     | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 36 | XH    | 2     | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 40 | XH    | 2     | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T == R mine atk=kick vic=mid (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Kh    | K     | T     | T     | T     | Xd    | T     | TH    | TH    | T     | T     | xh   
+T 4  | S     | K     | TH    | Th    | T     | T     | T     | T     | TH    | T     | T     | xh   
+T 8  | S     | Kh    | XH    | Th    | K     | K     | Th    | T     | T     | K     | T     | X    
+T 12 | S     | Kh    | XH    | Kh    | Kh    | K     | Kh    | Th    | Th    | Kh    | Kh    | X    
+T 16 | S     | Kh    | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Th    | Kh    | Kh    | X    
+T 20 | S     | Kh    | XH    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | X    
+T 24 | X     | Kh    | .     | 2d    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | X    
+T 28 | X     | 2d    | .     | 2d    | Kh    | Kh    | 2d    | 2d    | Kh    | 2d    | Kh    | X    
+T 32 | XH    | 2d    | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 36 | XH    | 2d    | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 40 | XH    | 2d    | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T == R mine atk=kick vic=hi (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Kh    | K     | T     | xh    | xh    | T     | T     | xh    | xh    | T     | T     | xh   
+T 4  | S     | K     | TH    | xh    | xh    | K     | T     | xh    | xh    | K     | T     | xh   
+T 8  | S     | K     | XH    | X     | X     | K     | Kh    | X     | X     | K     | K     | X    
+T 12 | S     | Kh    | XH    | X     | X     | Kh    | Kh    | X     | X     | Kh    | Kh    | X    
+T 16 | S     | Kh    | XH    | X     | X     | Kh    | Kh    | X     | X     | Kh    | Kh    | X    
+T 20 | S     | Kh    | XH    | X     | X     | Kh    | Kh    | X     | X     | Kh    | Kh    | X    
+T 24 | X     | Kh    | .     | X     | X     | Kh    | Kh    | X     | X     | Kh    | Kh    | X    
+T 28 | X     | Kh    | .     | X     | X     | Kh    | bd    | X     | X     | bd    | Kh    | X    
+T 32 | XH    | Sd    | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 36 | XH    | Sd    | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 40 | XH    | Sd    | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T == R mine atk=fleche vic=una (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Th    | Th    | Th    | .     | Th    | Th    | .     | kh    | kh    | Kh    | kh    | Kh   
+T 4  | Kh    | Kh    | Kh    | .     | .     | Kh    | .     | k     | k     | K     | K     | K    
+T 8  | .     | .     | Kh    | .     | .     | .     | .     | K     | k     | K     | K     | K    
+T 12 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 16 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 20 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 24 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 28 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 32 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 36 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 40 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T == R mine atk=fleche vic=mid (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | Kh    | Kh    | Kh    | xh    | xh    | kh    | Kh    | kh    | kh    | Kh    | kh    | Kh   
+T 4  | b     | b     | Kh    | xh    | xh    | K     | b     | k     | k     | K     | K     | K    
+T 8  | b     | b     | b     | X     | X     | K     | b     | K     | k     | K     | K     | K    
+T 12 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 16 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 20 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 24 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 28 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 32 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 36 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 40 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T == R mine atk=fleche vic=hi (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | xh    | xh    | Kh    | Kh    | xh    | xh    | Kh    | Kh    | xh    | Kh    | Kh    | Kh   
+T 4  | xh    | xh    | Kh    | b     | xh    | xh    | b     | Kh    | xh    | Kh    | Kh    | Kh   
+T 8  | X     | X     | b     | b     | X     | xh    | b     | b     | X     | b     | b     | b    
+T 12 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 16 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 20 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 24 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 28 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 32 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 36 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 40 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T == R mine atk=none vic=una (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | .     | Th    | Th    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | Th    | Th    | Th   
+T 4  | .     | T     | T     | S     | S     | S     | Kh    | Kh    | Kh    | Th    | Th    | .    
+T 8  | T     | T     | T     | S     | S     | S     | Kh    | Kh    | Kh    | .     | .     | .    
+T 12 | T     | TH    | TH    | S     | S     | S     | S     | S     | S     | .     | .     | .    
+T 16 | X     | XH    | XH    | S     | S     | S     | T     | T     | T     | .     | .     | .    
+T 20 | XH    | XH    | XH    | S     | S     | S     | T     | T     | T     | .     | .     | .    
+T 24 | XH    | XH    | XH    | S     | S     | S     | TH    | TH    | TH    | .     | .     | .    
+T 28 | XH    | .     | .     | S     | S     | S     | XH    | XH    | XH    | .     | .     | .    
+T 32 | XH    | .     | .     | S     | S     | S     | XH    | XH    | XH    | .     | .     | .    
+T 36 | .     | .     | .     | X     | X     | X     | XH    | XH    | XH    | .     | .     | .    
+T 40 | .     | .     | .     | X     | X     | X     | XH    | XH    | XH    | .     | .     | .    
+T == R mine atk=none vic=mid (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | .     | Th    | Th    | Kh    | Kh    | Kh    | Kh    | Kh    | Kh    | xh    | xh    | xh   
+T 4  | .     | T     | T     | S     | S     | S     | Kh    | Kh    | Kh    | xh    | xh    | xh   
+T 8  | T     | T     | T     | S     | S     | S     | Kh    | Kh    | Kh    | X     | X     | X    
+T 12 | T     | TH    | TH    | S     | S     | S     | S     | S     | S     | X     | X     | X    
+T 16 | X     | XH    | XH    | S     | S     | S     | T     | T     | T     | X     | X     | X    
+T 20 | XH    | XH    | XH    | S     | S     | S     | T     | T     | T     | X     | X     | X    
+T 24 | XH    | XH    | XH    | S     | S     | S     | TH    | TH    | TH    | X     | X     | X    
+T 28 | XH    | .     | .     | S     | S     | S     | XH    | XH    | XH    | X     | X     | X    
+T 32 | XH    | .     | .     | S     | S     | S     | XH    | XH    | XH    | X     | X     | X    
+T 36 | .     | .     | .     | X     | X     | X     | XH    | XH    | XH    | X     | X     | X    
+T 40 | .     | .     | .     | X     | X     | X     | XH    | XH    | XH    | X     | X     | X    
+T == R mine atk=none vic=hi (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | .     | Th    | Th    | Kh    | Kh    | Kh    | xh    | xh    | xh    | xh    | xh    | xh   
+T 4  | .     | T     | T     | S     | S     | S     | xh    | xh    | xh    | xh    | xh    | xh   
+T 8  | T     | T     | T     | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 12 | T     | TH    | TH    | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 16 | X     | XH    | XH    | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 20 | XH    | XH    | XH    | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 24 | XH    | XH    | XH    | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 28 | XH    | .     | .     | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 32 | XH    | .     | .     | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 36 | .     | .     | .     | X     | X     | X     | X     | X     | X     | X     | X     | X    
+T 40 | .     | .     | .     | X     | X     | X     | X     | X     | X     | X     | X     | X    
+## DONE

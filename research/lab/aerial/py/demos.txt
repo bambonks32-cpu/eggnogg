@@ -1,0 +1,291 @@
+=== d01_air_fleche
+-- WORKS 01: armed standing jump toward an idle unarmed opponent 56 px away, tap attack on jump tick 19: he dies. (report 2.3)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 760, 56, true, false)
+  D.run(lab, 70, function(t) local s = t <= 36 and "right" or ""; if t == 1 then s = s .. "+jump" end; if t == 19 then s = s .. "+attack" end; return s end)
+  return D.ok(lab, 1, "air fleche", D.dead(lab, 1) and not D.dead(lab, 0), "p1 dead=" .. tostring(D.dead(lab, 1)))
+end
+=== d02_air_kick_disarm
+-- WORKS 02: unarmed jump toward an armed mid guard 40 px away, attack on tick 15: 25 damage and his sword is knocked away. (2.3, 7.1)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 760, 40, false, true)
+  D.run(lab, 45, function(t) if t == 1 then return "jump+right" end; if t == 15 then return "attack+right" end; return t < 36 and "right" or "" end)
+  return D.ok(lab, 2, "air kick disarm", D.hp(lab, 1) == 75 and not D.armed(lab, 1), ("p1 hp %d armed %s"):format(D.hp(lab, 1), tostring(D.armed(lab, 1))))
+end
+=== d03_kick_hop
+-- WORKS 03: unarmed standing jump, attack 2 ticks before landing (tick 35): a forward hop; ends >= 25 px further than a plain jump. (2.1)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 600, 400, false, false)
+  local base = lab.save()
+  D.run(lab, 70, function(t) return t == 1 and "jump" or "" end)
+  local plain = lab.p(0).x
+  lab.load(base)
+  D.run(lab, 70, function(t) if t == 1 then return "jump" end; if t == 35 then return "attack" end; return "" end)
+  local hop = lab.p(0).x
+  return D.ok(lab, 3, "kick hop", hop - plain >= 25, ("plain x %.1f, hop x %.1f (+%.1f)"):format(plain, hop, hop - plain))
+end
+=== d04_passive_blade
+-- WORKS 04: armed jump toward a mid guard 56 px away with NO attack: the held tip kills on contact. (2.2)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 760, 56, true, true)
+  D.run(lab, 60, function(t) local s = t <= 36 and "right" or ""; if t == 1 then s = s .. "+jump" end; return s end)
+  return D.ok(lab, 4, "passive blade", D.dead(lab, 1) and not D.dead(lab, 0), "p1 dead=" .. tostring(D.dead(lab, 1)))
+end
+=== d05_head_bounce
+-- WORKS 05: fall onto a standing head from 30 px: bounce vy -1.85 and the victim is squashed (duck, 0x88 = 2). (2.4, 7.1)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 600, 200, false, false)
+  lab.place(0, { x = 800, y = D.FY - 30, vx = 0, vy = 0 })
+  local vb, sq, pv = nil, false, 0
+  D.run(lab, 30, nil, nil, function() local p = lab.p(0); if not vb and pv > 0 and p.vy < 0 then vb = p.vy end; pv = p.vy; sq = sq or D.squashed(lab, 1) end)
+  return D.ok(lab, 5, "head bounce", vb and math.abs(vb + 1.85) < 0.01 and sq, ("vy after bounce %s, squashed %s"):format(tostring(vb), tostring(sq)))
+end
+=== d06_pogo
+-- WORKS 06: dropped exactly over the head (dx 0) with no input: keeps bouncing (3+ bounces in 90 ticks). (2.4)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 600, 200, false, false)
+  lab.place(0, { x = 800, y = D.FY - 30, vx = 0, vy = 0 })
+  local n, pv = 0, 0
+  D.run(lab, 90, nil, nil, function() local p = lab.p(0); if pv > 0 and p.vy < 0 then n = n + 1 end; pv = p.vy end)
+  return D.ok(lab, 6, "pogo", n >= 3, n .. " bounces")
+end
+=== d07_high_guard_antiair
+-- WORKS 07: an armed jump-in fleche (gap 50, tick 19) against a held high guard is blocked; nobody dies. (2.5)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 750, 50, true, true, "up")
+  local blk = false
+  D.run(lab, 70, function(t) local s = t <= 36 and "right" or ""; if t == 1 then s = s .. "+jump" end; if t == 19 then s = s .. "+attack" end; return s end, "up",
+    function() if bit.band(lab.peek(0, 0x80, "u32"), 8) ~= 0 or bit.band(lab.peek(1, 0x80, "u32"), 8) ~= 0 then blk = true end end)
+  return D.ok(lab, 7, "high guard anti-air", blk and not D.dead(lab, 0) and not D.dead(lab, 1), "blocked=" .. tostring(blk))
+end
+=== d08_earlier_jumper
+-- WORKS 08: both armed, gap 40, both jump toward each other and fleche 8 ticks after their jump; p0 jumps 6 ticks earlier and wins. (2.6)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 760, 40, true, true)
+  D.run(lab, 80, function(t) local s = "right"; if t == 1 then s = s .. "+jump" end; if t == 8 then s = s .. "+attack" end; return s end,
+    function(t) local s = "left"; if t == 7 then s = s .. "+jump" end; if t == 14 then s = s .. "+attack" end; return s end)
+  return D.ok(lab, 8, "earlier jumper", D.dead(lab, 1) and not D.dead(lab, 0), ("p0 dead %s p1 dead %s"):format(tostring(D.dead(lab, 0)), tostring(D.dead(lab, 1))))
+end
+=== d09_kick_dive
+-- WORKS 09: air kick pressed at the top of a 128 px fall: no speed cap (vy passes 3.14, reaches ~6). (7.2)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 600, 400, false, false)
+  lab.place(0, { x = 700, y = D.FY - 128, vx = 0, vy = 0 })
+  local vmax = 0
+  D.run(lab, 80, function(t) return t == 2 and "attack" or "" end, nil, function() vmax = math.max(vmax, lab.p(0).vy) end, function() return lab.p(0).grounded end)
+  return D.ok(lab, 9, "kick dive", vmax > 5, ("max vy %.2f"):format(vmax))
+end
+=== d10_bounce_resets_wj
+-- WORKS 10: a head bounce sets the wall-jump count (0x90) to 0. (7.3)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 600, 200, false, false)
+  lab.place(0, { x = 800, y = D.FY - 30, vx = 0, vy = 0 })
+  lab.poke(0, 0x90, "u8", 3)
+  local after, pv = nil, 0
+  D.run(lab, 30, nil, nil, function() local p = lab.p(0); if not after and pv > 0 and p.vy < 0 then after = lab.peek(0, 0x90, "u8") end; pv = p.vy end)
+  return D.ok(lab, 10, "bounce resets wall jumps", after == 0, "count after bounce " .. tostring(after))
+end
+=== d11_head_step_climb
+-- WORKS 11: victim jumps next to a wall (7 px from its face) just as p0 falls on him from 60 px; bounce, then 3 wall jumps at
+-- bounce+13, +18, +14 holding toward the wall: feet reach 85+ px (one wall alone: 72). (7.3)
+return function(lab)
+  local D = lab.include("dlib")
+  lab.reset(); D.box(10, 11, 8, 21) -- wall, right face x 720
+  lab.place(1, { x = 727, facing = 1, sword = false }); lab.place(0, { x = 900, facing = -1, sword = false })
+  D.run(lab, 10)
+  lab.place(0, { x = 727, y = D.FY - 60, vx = 0, vy = 0, facing = -1 })
+  lab.poke(0, 0x90, "u8", 3)
+  local bt, top, wjt, wjc, pv = nil, 1e9, {}, 0, 0
+  D.run(lab, 200, function(t)
+    if not bt then return "" end
+    local last = wjt[#wjt] or bt
+    local k = ({ 13, 18, 14 })[#wjt + 1]
+    return (k and t == last + k) and "left+jump" or "left"
+  end, function(t) return t == 1 and "jump" or "" end, function(t)
+    local p = lab.p(0)
+    if not bt and pv > 0 and p.vy < 0 then bt = t end
+    pv = p.vy
+    if bt then top = math.min(top, p.y) end
+    local w = lab.peek(0, 0x90, "u8"); if w > wjc then wjt[#wjt + 1] = t end; wjc = w
+  end)
+  return D.ok(lab, 11, "head-step climb", D.FY - top >= 85, ("top %.1f px, bounce t%s, wall jumps %s"):format(D.FY - top, tostring(bt), table.concat(wjt, ",")))
+end
+=== d12_mid_air_squash
+-- WORKS 12: p0 falls from 80 px over p1; p1 jumps on tick 5: p1 is squashed while still in the air. (7.4)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 600, 200, false, false)
+  lab.place(0, { x = 800, y = D.FY - 80, vx = 0, vy = 0 })
+  local airsq = false
+  D.run(lab, 60, nil, function(t) return t == 5 and "jump" or "" end, function() if D.squashed(lab, 1) and not lab.p(1).grounded then airsq = true end end)
+  return D.ok(lab, 12, "mid-air squash", airsq, "p1 squashed in the air: " .. tostring(airsq))
+end
+=== d13_kick_ringout
+-- WORKS 13 (map maps/hzpit; pit at x 656..704): idle victim 8 px right of the pit edge, unarmed attacker 48 px further right
+-- jumps left and kicks on tick 21: the victim is pushed into the pit and dies; the attacker lives. (9.1)
+return function(lab)
+  local D = lab.include("dlib")
+  if D.tile(680, 152) ~= 20 then lab.note("DEMO 13 kick ringout: SKIPPED (needs maps/hzpit)"); return nil end
+  lab.reset()
+  lab.place(1, { x = 712, facing = 1, sword = false }); lab.place(0, { x = 760, facing = -1, sword = false })
+  D.run(lab, 20)
+  D.run(lab, 170, function(t) local s = t <= 36 and "left" or ""; if t == 1 then s = s .. "+jump" end; if t == 21 then s = s .. "+attack" end; return s end)
+  return D.ok(lab, 13, "kick ring-out", D.dead(lab, 1) and not D.dead(lab, 0), ("p1 dead %s at x %.1f y %.1f"):format(tostring(D.dead(lab, 1)), lab.p(1).x, lab.p(1).y))
+end
+=== d14_kick_onto_mine
+-- WORKS 14 (map maps/hzmine; mine at x 672..688): victim 16 px right of the mine, attacker 48 px further right kicks on tick 21:
+-- the victim is pushed onto the mine, it lights, the blast kills him; the attacker lives. (9.1)
+return function(lab)
+  local D = lab.include("dlib")
+  if D.tile(680, 152) ~= 6 then lab.note("DEMO 14 kick onto mine: SKIPPED (needs maps/hzmine)"); return nil end
+  lab.reset()
+  lab.place(1, { x = 704, facing = 1, sword = false }); lab.place(0, { x = 752, facing = -1, sword = false })
+  D.run(lab, 20)
+  local lit = false
+  D.run(lab, 170, function(t) local s = t <= 36 and "left" or ""; if t == 1 then s = s .. "+jump" end; if t == 21 then s = s .. "+attack" end; return s end, nil,
+    function() for _, th in ipairs(lab.things()) do if th.type == 4 then lit = true end end end)
+  return D.ok(lab, 14, "kick onto mine", lit and D.dead(lab, 1) and not D.dead(lab, 0), ("mine lit %s, p1 dead %s, p0 dead %s"):format(tostring(lit), tostring(D.dead(lab, 1)), tostring(D.dead(lab, 0))))
+end
+=== d15_cling_throw
+-- WORKS 15: armed p0 hangs on a wall (face x 720) at 23.7 px; holds attack 16 ticks: the sword thrown from the wall kills a
+-- HIGH guard 80 px away. (8.1)
+return function(lab)
+  local D = lab.include("dlib")
+  lab.reset(); D.box(10, 11, 10, 21)
+  lab.place(0, { x = 722, facing = -1, sword = true }); lab.place(1, { x = 800, facing = -1, sword = true })
+  D.run(lab, 40, function(t) return t == 1 and "jump+left" or "left" end, "up")
+  D.run(lab, 120, function(t) return t <= 16 and "attack" or "" end, "up")
+  return D.ok(lab, 15, "cling throw", D.dead(lab, 1) and not D.dead(lab, 0), "p1 dead=" .. tostring(D.dead(lab, 1)))
+end
+=== d16_kick_loop
+-- WORKS 16: unarmed vs an idle unarmed victim 40 px away: jump+kick (tick 15); on every landing tick press jump again and kick
+-- 12 ticks after it: 4 kicks of 25 kill (about tick 151). (10.2)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 760, 40, false, false)
+  local J, hits = 1, 0
+  local hp = 100
+  D.run(lab, 260, function(t)
+    local p = lab.p(0)
+    if t == J then return "jump+right" end
+    if (J == 1 and t == 15) or (J > 1 and t == J + 12) then return "attack+right" end
+    if t > J + 3 and p.grounded then J = t + 1; return "jump+right" end
+    return "right"
+  end, nil, function() if D.hp(lab, 1) < hp then hits = hits + 1; hp = D.hp(lab, 1) end end, function() return D.dead(lab, 1) end)
+  return D.ok(lab, 16, "kick loop", D.dead(lab, 1), ("hits %d, p1 dead %s"):format(hits, tostring(D.dead(lab, 1))))
+end
+=== d17_air_steal
+-- WORKS 17: same loop against an idle ARMED victim: the first kick disarms, p0 catches the sword in the air (~tick 45) and his
+-- held tip kills the victim (~tick 85). (10.2)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 760, 40, false, true)
+  local J, caught = 1, nil
+  D.run(lab, 200, function(t)
+    local p = lab.p(0)
+    if t == J then return "jump+right" end
+    if (J == 1 and t == 15) or (J > 1 and t == J + 12) then return "attack+right" end
+    if t > J + 3 and p.grounded then J = t + 1; return "jump+right" end
+    return "right"
+  end, nil, function(t) if not caught and D.armed(lab, 0) and not lab.p(0).grounded then caught = t end end, function() return D.dead(lab, 1) end)
+  return D.ok(lab, 17, "air steal", caught ~= nil and D.dead(lab, 1), ("caught in the air at t%s, p1 dead %s"):format(tostring(caught), tostring(D.dead(lab, 1))))
+end
+=== d18_empty_jump_low
+-- WORKS 18: armed jump with no air attack toward a HIGH guard 82 px away, down+attack on the landing tick (37): the low stab kills. (10.4)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 700, 82, true, true, "up")
+  D.run(lab, 80, function(t) local s = t <= 36 and "right" or ""; if t == 1 then s = s .. "+jump" end; if t == 37 then s = s .. "+down+attack" end; return s end, "up")
+  return D.ok(lab, 18, "empty jump low", D.dead(lab, 1) and not D.dead(lab, 0), "p1 dead=" .. tostring(D.dead(lab, 1)))
+end
+=== d19_landing_stab
+-- WORKS 19: armed standing jump; attack on the landing tick 37 gives a stab at once; on tick 36 it gives the slow air wind-up. (10.1)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 600, 400, true, false)
+  local base = lab.save()
+  local s37, s36
+  D.run(lab, 38, function(t) if t == 1 then return "jump" end; if t == 37 then return "attack" end; return "" end)
+  s37 = D.st(lab, 0)
+  lab.load(base)
+  D.run(lab, 38, function(t) if t == 1 then return "jump" end; if t == 36 then return "attack" end; return "" end)
+  s36 = D.st(lab, 0)
+  return D.ok(lab, 19, "landing stab", s37 == "stab" and s36 == "throw", ("press on 37 -> %s on 38; press on 36 -> %s"):format(s37, s36))
+end
+=== d20_air_crossup
+-- WORKS 20: armed p0 runs 12 ticks from 740 at a mid-guard opponent at 800, jumps on 13, holds back (left) from tick 35 and taps
+-- attack on 35 (3 ticks): the air stab turns toward him and kills. (10.5, session 1 a10 cell T=22 k=22)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 740, 60, true, true)
+  local L
+  D.run(lab, 110, function(t)
+    local p = lab.p(0)
+    if not L and t > 15 and p.grounded then L = t end
+    if L then return "" end
+    local s = t < 35 and "right" or "left"
+    if t == 13 then s = s .. "+jump" end
+    if t >= 35 and t < 38 then s = s .. "+attack" end
+    return s
+  end)
+  return D.ok(lab, 20, "air cross-up", D.dead(lab, 1) and not D.dead(lab, 0), "p1 dead=" .. tostring(D.dead(lab, 1)))
+end
+=== d21_low_roof_tip
+-- WORKS 21: under a 1-tile ceiling the jump is cut (apex 15.7, lands t25); a plain jump toward a mid guard 30 px away kills
+-- with the held tip (open floor: 50-56 px). (8.3)
+return function(lab)
+  local D = lab.include("dlib")
+  lab.reset(); D.box(0, 32, 20, 20)
+  lab.place(0, { x = 700, from_y = 345, facing = 1, sword = true }); lab.place(1, { x = 730, from_y = 345, facing = -1, sword = true })
+  D.run(lab, 20)
+  local top = 1e9
+  D.run(lab, 60, function(t) local s = t <= 24 and "right" or ""; if t == 1 then s = s .. "+jump" end; return s end, nil, function() top = math.min(top, lab.p(0).y) end)
+  return D.ok(lab, 21, "low-roof tip", D.dead(lab, 1) and not D.dead(lab, 0), ("apex %.1f, p1 dead %s"):format(D.FY - top, tostring(D.dead(lab, 1))))
+end
+=== d22_shaft_double_kick
+-- WORKS 22: victim in a 1-tile shaft; unarmed p0 dropped 80 px into the shaft 4 px behind his x, kick on tick 13: two hits, 50 damage. (8.4)
+return function(lab)
+  local D = lab.include("dlib")
+  lab.reset(); D.box(13, 14, 16, 21); D.box(16, 17, 16, 21)
+  local x0 = 528 + 16 * 15
+  lab.place(1, { x = x0 + 10, facing = -1, sword = false }); lab.place(0, { x = 1000, sword = false })
+  D.run(lab, 20)
+  lab.place(0, { x = x0 + 14, y = D.FY - 80, vx = 0, vy = 0, facing = -1 })
+  D.run(lab, 90, function(t) return t == 13 and "attack" or "" end)
+  return D.ok(lab, 22, "shaft double kick", D.hp(lab, 1) == 50, "p1 hp " .. D.hp(lab, 1))
+end
+=== d23_bounce_invulnerable
+-- WORKS 23: an invulnerable opponent (0x7C kept > 0, as after a respawn) still gets squashed by a head bounce. (11)
+return function(lab)
+  local D = lab.include("dlib")
+  D.pair(lab, 600, 200, false, false)
+  lab.place(0, { x = 800, y = D.FY - 30, vx = 0, vy = 0 })
+  local sq = false
+  D.run(lab, 30, nil, nil, function() lab.poke(1, 0x7C, "u8", 30); sq = sq or D.squashed(lab, 1) end)
+  return D.ok(lab, 23, "bounce on the invulnerable", sq, "squashed " .. tostring(sq))
+end
+=== d24_late_jump_throw
+-- WORKS 24: p1 (armed, 200 px away) jump-throws (jump t1, attack held t3-19, release t18). Standing still, unarmed p0 dies;
+-- jumping 20 ticks after the release he survives. (12.2)
+return function(lab)
+  local D = lab.include("dlib")
+  local function p1in(t) local x = t == 1 and "jump" or ""; if t >= 3 and t < 20 then x = x .. "+attack" end; return x end
+  D.pair(lab, 700, 200, false, true)
+  local base = lab.save()
+  D.run(lab, 120, nil, p1in)
+  local stand = D.dead(lab, 0)
+  lab.load(base)
+  D.run(lab, 120, function(t) return t == 38 and "jump" or "" end, p1in)
+  local jumped = D.dead(lab, 0)
+  return D.ok(lab, 24, "late jump over a long throw", stand and not jumped, ("standing dies %s, late jump dies %s"):format(tostring(stand), tostring(jumped)))
+end

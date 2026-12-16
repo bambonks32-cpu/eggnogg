@@ -1,0 +1,50 @@
+# lab ready after 90 ticks, state blob 169376 bytes
+# mode blank
+## W sword vs jumper
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == W none: p0 jumps t1 at x700; sword spawned t1 at x700+4*a (vx -4, owner p1) at height h above the floor (rows h, cols a / attack k)
+T h  | 10/3  | 10/9  | 16/3  | 16/9  | 16/15 | 22/9  | 22/15 | 28/15 | 28/21
+T 2  | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 8  | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 14 | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 20 | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 26 | .     | .     | X15   | X15   | X15   | .     | .     | .     | .    
+T 32 | .     | .     | D15   | D15   | D15   | .     | .     | .     | .    
+T 38 | .     | .     | X15   | X15   | X15   | D21   | D21   | .     | .    
+T == W fleche: p0 jumps t1 at x700; sword spawned t1 at x700+4*a (vx -4, owner p1) at height h above the floor (rows h, cols a / attack k)
+T h  | 10/3  | 10/9  | 16/3  | 16/9  | 16/15 | 22/9  | 22/15 | 28/15 | 28/21
+T 2  | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 8  | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 14 | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 20 | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 26 | .     | .     | X15   | X15   | X15   | .     | .     | .     | .    
+T 32 | .     | .     | D15   | D15   | X15   | .     | .     | .     | .    
+T 38 | .     | .     | X15   | X15   | X15   | D21   | D21   | .     | .    
+T == W kick: p0 jumps t1 at x700; sword spawned t1 at x700+4*a (vx -4, owner p1) at height h above the floor (rows h, cols a / attack k)
+T h  | 10/3  | 10/9  | 16/3  | 16/9  | 16/15 | 22/9  | 22/15 | 28/15 | 28/21
+T 2  | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 8  | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 14 | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 20 | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 26 | .     | .     | X15   | X15   | X15   | .     | .     | .     | .    
+T 32 | .     | .     | X15   | X15   | X15   | .     | .     | .     | .    
+T 38 | .     | .     | X15   | X15   | X15   | X21   | X21   | .     | .    
+T == W none-una: p0 jumps t1 at x700; sword spawned t1 at x700+4*a (vx -4, owner p1) at height h above the floor (rows h, cols a / attack k)
+T h  | 10/3  | 10/9  | 16/3  | 16/9  | 16/15 | 22/9  | 22/15 | 28/15 | 28/21
+T 2  | .     | .     | .     | .     | .     | .     | .     | C36   | C36  
+T 8  | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 14 | C10   | C10   | .     | .     | .     | .     | .     | .     | .    
+T 20 | C10   | C10   | .     | .     | .     | .     | .     | .     | .    
+T 26 | C13   | C13   | X15   | X15   | X15   | .     | .     | .     | .    
+T 32 | .     | .     | X15   | X15   | X15   | .     | .     | .     | .    
+T 38 | .     | .     | X15   | X15   | X15   | C21   | C21   | C28   | C28  
+## J jump over throws
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+## ERROR mods\lab\lab_script.lua:66: attempt to perform arithmetic on upvalue 'rel' (a nil value)
+stack traceback:
+	mods\lab\lab_script.lua: in function 'src'
+	mods\lab\inc/common3.lua:34: in function 'src'
+	mods\lab\main.lua:213: in function 'resolve'
+	mods\lab\main.lua:445: in function 'run'
+	mods\lab\lab_script.lua:66: in function 'script'
+	mods\lab\main.lua:542: in function <mods\lab\main.lua:542>

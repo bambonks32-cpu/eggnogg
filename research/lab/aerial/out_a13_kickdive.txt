@@ -1,0 +1,59 @@
+# lab ready after 90 ticks, state blob 169376 bytes
+## A kick dive
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# A vic=una dx=4: h40/b4=2@3.2 h40/b8=2@3.2 h40/b12=2@3.2 h40/b16=2@3.2 h40/b24=2@3.2 h40/b32=2@3.2 h40/b40=2@3.2 h80/b4=2@4.0 h80/b8=2@4.5 h80/b12=2@4.8 h80/b16=2@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=2@3.9 h120/b8=2@4.3 h120/b12=2@4.8 h120/b16=2@5.2 h120/b24=2@5.8 h120/b32=. h120/b40=. h160/b4=2@3.9 h160/b8=2@4.3 h160/b12=2@4.8 h160/b16=2@5.2 h160/b24=2@5.8 h160/b32=. h160/b40=. h200/b4=2@4.0 h200/b8=2@4.5 h200/b12=2@4.9 h200/b16=2@5.2 h200/b24=2@6.0 h200/b32=. h200/b40=.
+# A vic=una dx=8: h40/b4=2@3.2 h40/b8=2@3.2 h40/b12=2@3.2 h40/b16=2@3.2 h40/b24=2@3.2 h40/b32=2@3.2 h40/b40=2@3.2 h80/b4=2@4.0 h80/b8=2@4.5 h80/b12=2@4.8 h80/b16=2@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=2@3.9 h120/b8=2@4.3 h120/b12=2@4.8 h120/b16=2@5.2 h120/b24=2@5.8 h120/b32=. h120/b40=. h160/b4=2@3.9 h160/b8=2@4.3 h160/b12=2@4.8 h160/b16=2@5.2 h160/b24=2@5.8 h160/b32=. h160/b40=. h200/b4=2@4.0 h200/b8=2@4.5 h200/b12=2@4.9 h200/b16=2@5.2 h200/b24=2@6.0 h200/b32=. h200/b40=.
+# A vic=una dx=12: h40/b4=2@3.2 h40/b8=2@3.2 h40/b12=2@3.2 h40/b16=2@3.2 h40/b24=2@3.2 h40/b32=2@3.2 h40/b40=2@3.2 h80/b4=2@4.0 h80/b8=2@4.5 h80/b12=2@4.8 h80/b16=2@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=2@3.9 h120/b8=2@4.3 h120/b12=2@4.8 h120/b16=2@5.2 h120/b24=2@5.8 h120/b32=. h120/b40=. h160/b4=2@3.9 h160/b8=2@4.3 h160/b12=2@4.8 h160/b16=2@5.2 h160/b24=2@5.8 h160/b32=. h160/b40=. h200/b4=2@4.0 h200/b8=2@4.5 h200/b12=2@4.9 h200/b16=2@5.2 h200/b24=2@6.0 h200/b32=. h200/b40=.
+# A vic=una dx=16: h40/b4=2@3.2 h40/b8=2@3.2 h40/b12=2@3.2 h40/b16=2@3.2 h40/b24=2@3.2 h40/b32=2@3.2 h40/b40=2@3.2 h80/b4=2@4.0 h80/b8=2@4.5 h80/b12=2@4.8 h80/b16=2@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=2@3.9 h120/b8=2@4.3 h120/b12=2@4.8 h120/b16=2@5.2 h120/b24=2@5.8 h120/b32=. h120/b40=. h160/b4=2@3.9 h160/b8=2@4.3 h160/b12=2@4.8 h160/b16=2@5.2 h160/b24=2@5.8 h160/b32=. h160/b40=. h200/b4=2@4.0 h200/b8=2@4.5 h200/b12=2@4.9 h200/b16=2@5.2 h200/b24=2@6.0 h200/b32=. h200/b40=.
+# A vic=mid dx=4: h40/b4=2d@3.2 h40/b8=2d@3.2 h40/b12=2d@3.2 h40/b16=2d@3.2 h40/b24=2d@3.2 h40/b32=2d@3.2 h40/b40=2d@3.2 h80/b4=2d@4.0 h80/b8=2d@4.5 h80/b12=2d@4.8 h80/b16=2d@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=2d@3.9 h120/b8=2d@4.3 h120/b12=2d@4.8 h120/b16=2d@5.2 h120/b24=2d@5.8 h120/b32=. h120/b40=. h160/b4=2d@3.9 h160/b8=2d@4.3 h160/b12=2d@4.8 h160/b16=2d@5.2 h160/b24=2d@5.8 h160/b32=. h160/b40=. h200/b4=2d@4.0 h200/b8=2d@4.5 h200/b12=2d@4.9 h200/b16=2d@5.2 h200/b24=2d@6.0 h200/b32=. h200/b40=.
+# A vic=mid dx=8: h40/b4=2d@3.2 h40/b8=2d@3.2 h40/b12=2d@3.2 h40/b16=2d@3.2 h40/b24=2d@3.2 h40/b32=2d@3.2 h40/b40=2d@3.2 h80/b4=2d@4.0 h80/b8=2d@4.5 h80/b12=2d@4.8 h80/b16=2d@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=2d@3.9 h120/b8=2d@4.3 h120/b12=2d@4.8 h120/b16=2d@5.2 h120/b24=2d@5.8 h120/b32=. h120/b40=. h160/b4=2d@3.9 h160/b8=2d@4.3 h160/b12=2d@4.8 h160/b16=2d@5.2 h160/b24=2d@5.8 h160/b32=. h160/b40=. h200/b4=2d@4.0 h200/b8=2d@4.5 h200/b12=2d@4.9 h200/b16=2d@5.2 h200/b24=2d@6.0 h200/b32=. h200/b40=.
+# A vic=mid dx=12: h40/b4=2d@3.2 h40/b8=2d@3.2 h40/b12=2d@3.2 h40/b16=2d@3.2 h40/b24=2d@3.2 h40/b32=2d@3.2 h40/b40=2d@3.2 h80/b4=2d@4.0 h80/b8=2d@4.5 h80/b12=2d@4.8 h80/b16=2d@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=2d@3.9 h120/b8=2d@4.3 h120/b12=2d@4.8 h120/b16=2d@5.2 h120/b24=2d@5.8 h120/b32=. h120/b40=. h160/b4=2d@3.9 h160/b8=2d@4.3 h160/b12=2d@4.8 h160/b16=2d@5.2 h160/b24=2d@5.8 h160/b32=. h160/b40=. h200/b4=2d@4.0 h200/b8=2d@4.5 h200/b12=2d@4.9 h200/b16=2d@5.2 h200/b24=2d@6.0 h200/b32=. h200/b40=.
+# A vic=mid dx=16: h40/b4=2d@3.2 h40/b8=2d@3.2 h40/b12=2d@3.2 h40/b16=2d@3.2 h40/b24=2d@3.2 h40/b32=2d@3.2 h40/b40=2d@3.2 h80/b4=2d@4.0 h80/b8=2d@4.5 h80/b12=2d@4.8 h80/b16=2d@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=2d@3.9 h120/b8=2d@4.3 h120/b12=2d@4.8 h120/b16=2d@5.2 h120/b24=2d@5.8 h120/b32=. h120/b40=. h160/b4=2d@3.9 h160/b8=2d@4.3 h160/b12=2d@4.8 h160/b16=2d@5.2 h160/b24=2d@5.8 h160/b32=. h160/b40=. h200/b4=2d@4.0 h200/b8=2d@4.5 h200/b12=2d@4.9 h200/b16=2d@5.2 h200/b24=2d@6.0 h200/b32=. h200/b40=.
+# A vic=hi dx=4: h40/b4=bd@3.2 h40/b8=bd@3.2 h40/b12=bd@3.2 h40/b16=bd@3.2 h40/b24=bd@3.2 h40/b32=bd@3.2 h40/b40=bd@3.2 h80/b4=bd@4.0 h80/b8=bd@4.5 h80/b12=bd@4.8 h80/b16=bd@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=bd@3.9 h120/b8=bd@4.3 h120/b12=bd@4.8 h120/b16=bd@5.2 h120/b24=bd@5.8 h120/b32=. h120/b40=. h160/b4=bd@3.9 h160/b8=bd@4.3 h160/b12=bd@4.8 h160/b16=bd@5.2 h160/b24=bd@5.8 h160/b32=. h160/b40=. h200/b4=bd@4.0 h200/b8=bd@4.5 h200/b12=bd@4.9 h200/b16=bd@5.2 h200/b24=bd@6.0 h200/b32=. h200/b40=.
+# A vic=hi dx=8: h40/b4=bd@3.2 h40/b8=bd@3.2 h40/b12=bd@3.2 h40/b16=bd@3.2 h40/b24=bd@3.2 h40/b32=bd@3.2 h40/b40=bd@3.2 h80/b4=bd@4.0 h80/b8=bd@4.5 h80/b12=bd@4.8 h80/b16=bd@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=bd@3.9 h120/b8=bd@4.3 h120/b12=bd@4.8 h120/b16=bd@5.2 h120/b24=bd@5.8 h120/b32=. h120/b40=. h160/b4=bd@3.9 h160/b8=bd@4.3 h160/b12=bd@4.8 h160/b16=bd@5.2 h160/b24=bd@5.8 h160/b32=. h160/b40=. h200/b4=bd@4.0 h200/b8=bd@4.5 h200/b12=bd@4.9 h200/b16=bd@5.2 h200/b24=bd@6.0 h200/b32=. h200/b40=.
+# A vic=hi dx=12: h40/b4=bd@3.2 h40/b8=bd@3.2 h40/b12=bd@3.2 h40/b16=bd@3.2 h40/b24=bd@3.2 h40/b32=bd@3.2 h40/b40=bd@3.2 h80/b4=bd@4.0 h80/b8=bd@4.5 h80/b12=bd@4.8 h80/b16=bd@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=bd@3.9 h120/b8=bd@4.3 h120/b12=bd@4.8 h120/b16=bd@5.2 h120/b24=bd@5.8 h120/b32=. h120/b40=. h160/b4=bd@3.9 h160/b8=bd@4.3 h160/b12=bd@4.8 h160/b16=bd@5.2 h160/b24=bd@5.8 h160/b32=. h160/b40=. h200/b4=bd@4.0 h200/b8=bd@4.5 h200/b12=bd@4.9 h200/b16=bd@5.2 h200/b24=bd@6.0 h200/b32=. h200/b40=.
+# A vic=hi dx=16: h40/b4=bd@3.2 h40/b8=bd@3.2 h40/b12=bd@3.2 h40/b16=bd@3.2 h40/b24=bd@3.2 h40/b32=bd@3.2 h40/b40=bd@3.2 h80/b4=bd@4.0 h80/b8=bd@4.5 h80/b12=bd@4.8 h80/b16=bd@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=bd@3.9 h120/b8=bd@4.3 h120/b12=bd@4.8 h120/b16=bd@5.2 h120/b24=bd@5.8 h120/b32=. h120/b40=. h160/b4=bd@3.9 h160/b8=bd@4.3 h160/b12=bd@4.8 h160/b16=bd@5.2 h160/b24=bd@5.8 h160/b32=. h160/b40=. h200/b4=bd@4.0 h200/b8=bd@4.5 h200/b12=bd@4.9 h200/b16=bd@5.2 h200/b24=bd@6.0 h200/b32=. h200/b40=.
+# A vic=duck dx=4: h40/b4=2d@3.3 h40/b8=2d@3.3 h40/b12=2d@3.3 h40/b16=2d@3.3 h40/b24=2d@3.3 h40/b32=2d@3.3 h40/b40=2d@3.3 h80/b4=2d@4.0 h80/b8=2d@4.5 h80/b12=2d@4.8 h80/b16=2d@4.8 h80/b24=. h80/b32=. h80/b40=. h120/b4=2d@4.0 h120/b8=2d@4.5 h120/b12=2d@4.9 h120/b16=2d@5.2 h120/b24=2d@6.0 h120/b32=. h120/b40=. h160/b4=2d@4.0 h160/b8=2d@4.5 h160/b12=2d@4.9 h160/b16=2d@5.2 h160/b24=2d@6.0 h160/b32=. h160/b40=. h200/b4=2d@4.0 h200/b8=2d@4.5 h200/b12=2d@4.9 h200/b16=2d@5.4 h200/b24=2d@6.0 h200/b32=. h200/b40=.
+# A vic=duck dx=8: h40/b4=2d@3.3 h40/b8=2d@3.3 h40/b12=2d@3.3 h40/b16=2d@3.3 h40/b24=2d@3.3 h40/b32=2d@3.3 h40/b40=2d@3.3 h80/b4=2d@4.2 h80/b8=2d@4.6 h80/b12=2d@5.0 h80/b16=2d@5.0 h80/b24=. h80/b32=. h80/b40=. h120/b4=2d@4.0 h120/b8=2d@4.5 h120/b12=2d@4.9 h120/b16=2d@5.4 h120/b24=. h120/b32=. h120/b40=. h160/b4=2d@4.0 h160/b8=2d@4.5 h160/b12=2d@4.9 h160/b16=. h160/b24=2d@6.0 h160/b32=. h160/b40=. h200/b4=2d@4.2 h200/b8=2d@4.6 h200/b12=. h200/b16=2d@5.4 h200/b24=. h200/b32=. h200/b40=.
+# A vic=duck dx=12: h40/b4=2d@3.5 h40/b8=2d@3.5 h40/b12=2d@3.5 h40/b16=2d@3.5 h40/b24=2d@3.5 h40/b32=2d@3.5 h40/b40=2d@3.5 h80/b4=2d@4.2 h80/b8=2d@4.6 h80/b12=2d@5.0 h80/b16=2d@5.0 h80/b24=. h80/b32=. h80/b40=. h120/b4=2d@4.2 h120/b8=2d@4.6 h120/b12=. h120/b16=2d@5.4 h120/b24=. h120/b32=. h120/b40=. h160/b4=. h160/b8=. h160/b12=2d@4.9 h160/b16=. h160/b24=2d@6.0 h160/b32=. h160/b40=. h200/b4=2d@4.2 h200/b8=2d@4.6 h200/b12=. h200/b16=2d@5.4 h200/b24=. h200/b32=. h200/b40=.
+# A vic=duck dx=16: h40/b4=2d@3.5 h40/b8=2d@3.5 h40/b12=2d@3.5 h40/b16=2d@3.5 h40/b24=2d@3.5 h40/b32=2d@3.5 h40/b40=2d@3.5 h80/b4=2d@4.2 h80/b8=2d@4.6 h80/b12=2d@5.0 h80/b16=2d@5.0 h80/b24=. h80/b32=. h80/b40=. h120/b4=2d@4.2 h120/b8=2d@4.6 h120/b12=. h120/b16=2d@5.4 h120/b24=. h120/b32=. h120/b40=. h160/b4=. h160/b8=. h160/b12=2d@4.9 h160/b16=. h160/b24=2d@6.0 h160/b32=. h160/b40=. h200/b4=2d@4.2 h200/b8=2d@4.6 h200/b12=. h200/b16=2d@5.4 h200/b24=. h200/b32=. h200/b40=.
+# A kick from the top of a 32 px fall: max vy 3.15, lands t22 (no kick: compare free fall)
+# A kick from the top of a 64 px fall: max vy 4.35, lands t30 (no kick: compare free fall)
+# A kick from the top of a 128 px fall: max vy 6.15, lands t42 (no kick: compare free fall)
+# A kick from the top of a 192 px fall: max vy 7.50, lands t52 (no kick: compare free fall)
+# A kick from the top of a 256 px fall: max vy 7.50, lands t72 (no kick: compare free fall)
+## B corpse
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B t3 p1 dead x800.0 y348.3 dead=true | things: 
+# B t6 p1 dead x800.0 y346.0 dead=true | things: 
+# B t9 p1 dead x800.0 y345.1 dead=true | things: 
+# B t12 p1 dead x800.0 y345.5 dead=true | things: 
+# B t15 p1 dead x800.0 y347.4 dead=true | things: 
+# B t18 p1 dead x800.0 y350.5 dead=true | things: 
+# B t21 p1 dead x800.0 y351.3 dead=true | things: 
+# B t24 p1 dead x800.0 y350.4 dead=true | things: 
+# B t27 p1 dead x800.0 y350.8 dead=true | things: 
+# B t30 p1 dead x800.0 y351.9 dead=true | things: 
+# B t33 p1 dead x800.0 y351.6 dead=true | things: 
+# B t36 p1 dead x800.0 y351.8 dead=true | things: 
+# B t39 p1 dead x800.0 y351.9 dead=true | things: 
+# B t42 p1 dead x800.0 y351.9 dead=true | things: 
+# B after stab kill: p1 dead x812.2 y351.9 | 
+# B drop on the dead body dx=-8: bounce=nil
+# B drop on the dead body dx=-4: bounce=nil
+# B drop on the dead body dx=0: bounce=nil
+# B drop on the dead body dx=4: bounce=nil
+# B drop on the dead body dx=8: bounce=nil
+## C bounce wall climb
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# C victim jump=false drop from 30 (count was 3): best top 70.38 px (k1=13 k2=18 k3=14 bounce t17 wj 30,48,62,84)
+# C victim jump=false drop from 60 (count was 3): best top 67.26 px (k1=13 k2=18 k3=14 bounce t28 wj 41,59,73,95)
+# C victim jump=1 drop from 30 (count was 3): best top 85.38 px (k1=13 k2=18 k3=14 bounce t9 wj 22,40,54,76)
+# C victim jump=1 drop from 60 (count was 3): best top 92.28 px (k1=13 k2=18 k3=14 bounce t20 wj 33,51,65,87)
+# C victim jump=6 drop from 30 (count was 3): best top 80.88 px (k1=13 k2=18 k3=14 bounce t12 wj 25,43,57,79)
+# C victim jump=6 drop from 60 (count was 3): best top -1.00 px ()
+# C victim jump=12 drop from 30 (count was 3): best top 75.80 px (k1=13 k2=18 k3=14 bounce t15 wj 28,46,60,82)
+# C victim jump=12 drop from 60 (count was 3): best top 86.13 px (k1=13 k2=18 k3=14 bounce t22 wj 35,53,67,89)
+# C victim jump=18 drop from 30 (count was 3): best top 70.38 px (k1=13 k2=18 k3=14 bounce t17 wj 30,48,62,84)
+# C victim jump=18 drop from 60 (count was 3): best top 79.84 px (k1=13 k2=18 k3=14 bounce t24 wj 37,55,69,91)
+## DONE

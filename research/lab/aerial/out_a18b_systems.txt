@@ -1,0 +1,78 @@
+# lab ready after 90 ticks, state blob 169376 bytes
+# mode blank
+## J jump over throws
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# J aim= D=64: no throw released
+# J aim=mid D=64 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim= D=64: no throw released
+# J aim=mid D=64 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim= D=96: no throw released
+# J aim=mid D=96 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim= D=96: no throw released
+# J aim=mid D=96 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim= D=128: no throw released
+# J aim=mid D=128 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim= D=128: no throw released
+# J aim=mid D=128 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim= D=160: no throw released
+# J aim=mid D=160 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim= D=160: no throw released
+# J aim=mid D=160 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim= D=200: no throw released
+# J aim=mid D=200 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim= D=200: no throw released
+# J aim=mid D=200 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=64: no throw released
+# J aim=up D=64 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=64: no throw released
+# J aim=up D=64 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=96: no throw released
+# J aim=up D=96 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=96: no throw released
+# J aim=up D=96 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=128: no throw released
+# J aim=up D=128 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=128: no throw released
+# J aim=up D=128 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=160: no throw released
+# J aim=up D=160 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=160: no throw released
+# J aim=up D=160 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=200: no throw released
+# J aim=up D=200 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=200: no throw released
+# J aim=up D=200 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=64: no throw released
+# J aim=down D=64 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=64: no throw released
+# J aim=down D=64 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=96: no throw released
+# J aim=down D=96 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=96: no throw released
+# J aim=down D=96 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=128: no throw released
+# J aim=down D=128 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=128: no throw released
+# J aim=down D=128 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=160: no throw released
+# J aim=down D=160 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=160: no throw released
+# J aim=down D=160 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=200: no throw released
+# J aim=down D=200 p0armed=false release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=200: no throw released
+# J aim=down D=200 p0armed=true release t-1000: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+## C kick catch
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# C q=9: p0 armed at t45 x793.3 y340.4 air=true; p1 dead t81 (p0 jump)
+# C q=12: p0 armed at t45 x793.3 y340.4 air=true; p1 dead t85 (p0 jump)
+# C q=15: p0 armed at t45 x793.3 y340.4 air=true; p1 dead t88 (p0 jump)
+## I target state
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# I target=inv15 atk=none: 32/9:. 32/15:. 32/21:. 32/27:. 40/9:S 40/15:S 40/21:S 40/27:S 44/9:S 44/15:S 44/21:S 44/27:S 50/9:. 50/15:. 50/21:. 50/27:. 56/9:. 56/15:. 56/21:. 56/27:.
+# I target=inv15 atk=fleche: 32/9:. 32/15:. 32/21:. 32/27:. 40/9:. 40/15:. 40/21:. 40/27:. 44/9:. 44/15:. 44/21:. 44/27:. 50/9:. 50/15:. 50/21:. 50/27:. 56/9:. 56/15:. 56/21:. 56/27:.
+# I target=inv15 atk=kick: 32/9:. 32/15:. 32/21:. 32/27:. 40/9:. 40/15:. 40/21:. 40/27:. 44/9:. 44/15:. 44/21:. 44/27:. 50/9:. 50/15:. 50/21:. 50/27:. 56/9:. 56/15:. 56/21:. 56/27:.
+# I target=stun atk=none: 32/9:. 32/15:. 32/21:. 32/27:. 40/9:S 40/15:S 40/21:S 40/27:S 44/9:S 44/15:S 44/21:S 44/27:S 50/9:K 50/15:K 50/21:K 50/27:K 56/9:K 56/15:K 56/21:K 56/27:K
+# I target=stun atk=fleche: 32/9:. 32/15:. 32/21:. 32/27:. 40/9:. 40/15:. 40/21:. 40/27:. 44/9:. 44/15:. 44/21:K 44/27:. 50/9:. 50/15:. 50/21:. 50/27:K 56/9:. 56/15:. 56/21:K 56/27:K
+# I target=stun atk=kick: 32/9:. 32/15:2 32/21:. 32/27:. 40/9:. 40/15:2 40/21:2 40/27:2 44/9:. 44/15:2 44/21:2 44/27:2 50/9:. 50/15:2 50/21:2 50/27:2 56/9:. 56/15:. 56/21:2 56/27:2
+## DONE

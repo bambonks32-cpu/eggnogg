@@ -1,0 +1,208 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## P push
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# P kick armed1=true mid gap=24 k=27: bd victim moved 28.3 px (vx peak?)
+# P kick armed1=true hi gap=24 k=27: bd victim moved 28.3 px (vx peak?)
+# P fleche armed1=true hi gap=24 k=27: b victim moved 5.0 px (vx peak?)
+# P fleche armed1=true hi gap=48 k=9: X victim moved 0.0 px (vx peak?)
+# P fleche armed1=true mid gap=24 k=27: K victim moved 12.9 px (vx peak?)
+# P fleche armed1=true mid gap=48 k=9: X victim moved 0.0 px (vx peak?)
+T == R water left edge atk=kick vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | k     | k     | k     | k     | k     | k     | k     | k     | K     | K    
+T 4  | X     | X     | K     | X     | X     | K     | K     | K     | K     | K    
+T 8  | X     | X     | K     | X     | X     | K     | K     | K     | K     | K    
+T 12 | X     | X     | K     | K     | K     | K     | K     | K     | K     | K    
+T 16 | X     | X     | K     | K     | K     | K     | K     | K     | K     | K    
+T 20 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 24 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R water left edge atk=kick vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | k     | k     | k     | k     | k     | k     | k     | k     | K     | K    
+T 4  | X     | X     | K     | X     | X     | K     | K     | K     | K     | K    
+T 8  | X     | X     | K     | X     | X     | K     | K     | K     | K     | K    
+T 12 | X     | X     | K     | K     | K     | K     | K     | K     | K     | K    
+T 16 | X     | X     | K     | K     | K     | K     | K     | K     | K     | K    
+T 20 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 24 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R water left edge atk=fleche vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | k     | k     | k     | k     | k     | k     | K     | K     | K     | K    
+T 4  | k     | X     | X     | k     | K     | .     | K     | K     | K     | K    
+T 8  | X     | X     | X     | X     | K     | .     | K     | K     | K     | K    
+T 12 | X     | X     | .     | .     | .     | .     | K     | K     | K     | K    
+T 16 | X     | X     | .     | .     | .     | .     | K     | K     | K     | K    
+T 20 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 24 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R water left edge atk=fleche vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | k     | k     | k     | k     | k     | k     | K     | K     | K     | K    
+T 4  | k     | X     | X     | k     | K     | .     | K     | K     | K     | K    
+T 8  | X     | X     | X     | X     | K     | .     | K     | K     | K     | K    
+T 12 | X     | X     | .     | .     | K     | .     | K     | K     | K     | K    
+T 16 | X     | X     | .     | .     | K     | .     | K     | K     | K     | K    
+T 20 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 24 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R water left edge atk=none vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | k     | k     | k     | k     | k     | k     | k     | k     | k     | k    
+T 4  | X     | X     | X     | X     | X     | k     | k     | k     | K     | K    
+T 8  | X     | X     | X     | X     | X     | k     | k     | k     | .     | .    
+T 12 | X     | X     | X     | X     | X     | X     | X     | X     | .     | .    
+T 16 | X     | X     | X     | X     | X     | X     | X     | X     | .     | .    
+T 20 | X     | X     | .     | .     | .     | .     | .     | .     | .     | .    
+T 24 | X     | X     | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R water left edge atk=none vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | k     | k     | k     | k     | k     | k     | k     | k     | k     | k    
+T 4  | X     | X     | X     | X     | X     | k     | k     | k     | K     | K    
+T 8  | X     | X     | X     | X     | X     | k     | k     | k     | .     | .    
+T 12 | X     | X     | X     | X     | X     | X     | X     | X     | .     | .    
+T 16 | X     | X     | X     | X     | X     | X     | X     | X     | .     | .    
+T 20 | X     | X     | .     | .     | .     | .     | .     | .     | .     | .    
+T 24 | X     | X     | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R spikes left edge atk=kick vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | km    | km    | 4m    | 4m    | 4m    | 4m    | 4m    | 4m    | 4     | 4    
+T 4  | 4m    | Xm    | 4m    | 4m    | 4m    | 4     | 4     | 4     | Xm    | 4    
+T 8  | 4m    | Xm    | 4m    | 4m    | 4m    | Xm    | 4     | 4     | Xm    | Xm   
+T 12 | Km    | Km    | Xm    | Xm    | Xm    | Xm    | Xm    | 4     | Xm    | Xm   
+T 16 | Km    | Km    | xm    | Xm    | Xm    | Xm    | Xm    | Xm    | Xm    | Xm   
+T 20 | km    | Km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 24 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 28 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 32 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T == R spikes left edge atk=kick vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | km    | km    | Xdm   | Xdm   | Xdm   | Xdm   | Xdm   | Xdm   | Xdm   | Xdm  
+T 4  | 4dm   | Xm    | 4dm   | Xdm   | Xdm   | 4dm   | 4dm   | 4dm   | Xdm   | 4dm  
+T 8  | 4dm   | Xm    | Xdm   | Xdm   | Xdm   | Xdm   | 4dm   | 4dm   | Xdm   | Xdm  
+T 12 | km    | km    | Xdm   | Xdm   | Xdm   | Xdm   | Xdm   | 4dm   | Xdm   | Xdm  
+T 16 | km    | km    | xm    | Xdm   | Xdm   | Xdm   | Xdm   | Xdm   | Xdm   | Xdm  
+T 20 | km    | Km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 24 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 28 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 32 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T == R spikes left edge atk=fleche vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | km    | Km    | .m    | .m    | .m    | xm    | Km    | Km    | km    | km   
+T 4  | xm    | .m    | Tm    | .m    | .m    | Tm    | km    | K     | km    | km   
+T 8  | Tm    | xm    | Xm    | Tm    | xm    | Tm    | km    | km    | km    | km   
+T 12 | km    | Km    | Tm    | Tm    | Tm    | Tm    | km    | km    | km    | km   
+T 16 | Km    | km    | Tm    | Tm    | Tm    | xm    | km    | km    | km    | km   
+T 20 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 24 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 28 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 32 | km    | km    | km    | km    | km    | km    | km    | km    | Km    | km   
+T == R spikes left edge atk=fleche vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | km    | Km    | .m    | .m    | Km    | xm    | Km    | Km    | km    | km   
+T 4  | xm    | .m    | Tm    | .m    | Km    | Tm    | km    | K     | km    | km   
+T 8  | Tm    | xm    | Xm    | Tm    | km    | Tm    | km    | km    | km    | km   
+T 12 | km    | Km    | Tm    | Tm    | km    | Tm    | km    | km    | km    | km   
+T 16 | Km    | km    | Tm    | Tm    | km    | xm    | km    | km    | km    | km   
+T 20 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 24 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 28 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 32 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T == R spikes left edge atk=none vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | Km    | Km    | Sm    | Sm    | Sm    | Xm    | Xm    | Xm    | .     | .    
+T 4  | Xm    | Xm    | Xm    | Xm    | Xm    | X     | X     | X     | .     | .    
+T 8  | Xm    | Xm    | Xm    | Xm    | Xm    | X     | X     | X     | xm    | xm   
+T 12 | km    | km    | X     | X     | X     | X     | X     | X     | Tm    | Tm   
+T 16 | km    | km    | xm    | xm    | xm    | X     | X     | X     | Tm    | Tm   
+T 20 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 24 | km    | km    | Km    | Km    | Km    | km    | km    | km    | km    | km   
+T 28 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 32 | Km    | Km    | km    | km    | km    | km    | km    | km    | km    | km   
+T == R spikes left edge atk=none vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | Km    | Km    | Sm    | Sm    | Sm    | Xm    | Xm    | Xm    | .     | .    
+T 4  | Xm    | Xm    | Xm    | Xm    | Xm    | X     | X     | X     | .     | .    
+T 8  | Xm    | Xm    | Xm    | Xm    | Xm    | X     | X     | X     | xm    | xm   
+T 12 | km    | km    | X     | X     | X     | X     | X     | X     | Tm    | Tm   
+T 16 | km    | km    | xm    | xm    | xm    | X     | X     | X     | Tm    | Tm   
+T 20 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 24 | km    | km    | Km    | Km    | Km    | km    | km    | km    | km    | km   
+T 28 | km    | km    | km    | km    | km    | km    | km    | km    | km    | km   
+T 32 | Km    | Km    | km    | km    | km    | km    | km    | km    | km    | km   
+T == R mine right edge atk=kick vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | Km    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm   
+T 4  | Km    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm   
+T 8  | Km    | Xm    | Tm    | Km    | Km    | Tm    | Tm    | Tm    | Km    | Tm   
+T 12 | Km    | Xm    | Km    | Km    | Km    | Km    | Tm    | Tm    | Km    | Km   
+T 16 | Km    | Xm    | Km    | Km    | Km    | Km    | Km    | Tm    | Km    | Km   
+T 20 | Km    | Xm    | Km    | Km    | Km    | Km    | Km    | Km    | Km    | Km   
+T 24 | Km    | .m    | 4m    | Km    | Km    | 4m    | Km    | Km    | Km    | Km   
+T 28 | Km    | Km    | 4m    | Km    | Km    | 4m    | 4m    | Km    | 4     | Km   
+T 32 | 4m    | .m    | 4m    | 4m    | 4m    | 4     | 4     | 4     | 4     | 4    
+T == R mine right edge atk=kick vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | Km    | Tm    | Tm    | Tm    | Xdm   | Tm    | Tm    | Tm    | Tm    | Tm   
+T 4  | Km    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm    | Tm   
+T 8  | Km    | Xm    | Tm    | Km    | Km    | Tm    | Tm    | Tm    | km    | Tm   
+T 12 | Km    | Xm    | km    | Km    | Km    | km    | Tm    | Tm    | km    | km   
+T 16 | Km    | Xm    | km    | Km    | Km    | km    | km    | Tm    | Km    | km   
+T 20 | Km    | Xm    | Km    | Km    | Km    | Km    | km    | km    | Km    | Km   
+T 24 | Km    | .m    | 4dm   | Km    | Km    | Km    | Km    | km    | Km    | Km   
+T 28 | Km    | Km    | 4dm   | km    | km    | 4dm   | 4dm   | Km    | Xdm   | Km   
+T 32 | 4dm   | .m    | Xdm   | Xdm   | Xdm   | Xdm   | 4dm   | 4dm   | Xdm   | Xdm  
+T == R mine right edge atk=fleche vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | Tm    | Tm    | .     | Tm    | Tm    | .m    | km    | km    | Km    | km   
+T 4  | Km    | Km    | .     | .     | Km    | .m    | km    | km    | Km    | Km   
+T 8  | .     | Km    | .m    | .m    | .m    | .m    | Km    | km    | Km    | Km   
+T 12 | .     | .     | .m    | .m    | .m    | .m    | Km    | Km    | Km    | Km   
+T 16 | .m    | .m    | .m    | .m    | .m    | .m    | Km    | Km    | Km    | Km   
+T 20 | .m    | .m    | .m    | .m    | .m    | .m    | Km    | Km    | Km    | Km   
+T 24 | .m    | .m    | .m    | .m    | .m    | .m    | Km    | Km    | K     | K    
+T 28 | .m    | .m    | .m    | .m    | .m    | .m    | Km    | Km    | km    | K    
+T 32 | .m    | .m    | .m    | .m    | .m    | Xm    | K     | K     | km    | km   
+T == R mine right edge atk=fleche vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | Tm    | Tm    | .     | Tm    | km    | .m    | km    | km    | Km    | km   
+T 4  | Km    | Km    | .     | .     | Km    | .m    | km    | km    | Km    | Km   
+T 8  | .     | Km    | .m    | .m    | Km    | .m    | Km    | km    | Km    | Km   
+T 12 | .     | .     | .m    | .m    | Km    | .m    | Km    | Km    | Km    | Km   
+T 16 | .m    | .m    | .m    | .m    | Km    | .m    | Km    | Km    | Km    | Km   
+T 20 | .m    | .m    | .m    | .m    | Km    | .m    | Km    | Km    | Km    | Km   
+T 24 | .m    | .m    | .m    | .m    | Km    | .m    | Km    | Km    | K     | K    
+T 28 | .m    | .m    | .m    | .m    | Km    | .m    | Km    | Km    | km    | K    
+T 32 | .m    | .m    | .m    | .m    | Km    | Xm    | K     | K     | km    | km   
+T == R mine right edge atk=none vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | Tm    | Tm    | Km    | Km    | Km    | Km    | Km    | Km    | Tm    | Tm   
+T 4  | Tm    | Tm    | S     | S     | S     | Km    | Km    | Km    | Tm    | Tm   
+T 8  | Tm    | Tm    | Sm    | Sm    | Sm    | Km    | Km    | Km    | .m    | .m   
+T 12 | Tm    | Tm    | Sm    | Sm    | Sm    | Sm    | Sm    | Sm    | .m    | .m   
+T 16 | Xm    | Xm    | Sm    | Sm    | Sm    | Tm    | Tm    | Tm    | .m    | .m   
+T 20 | Xm    | Xm    | Sm    | Sm    | Sm    | Tm    | Tm    | Tm    | .m    | .m   
+T 24 | Xm    | Xm    | Sm    | Sm    | Sm    | Tm    | Tm    | Tm    | .     | .    
+T 28 | .m    | .m    | Sm    | Sm    | Sm    | Xm    | Xm    | Xm    | .     | .    
+T 32 | .m    | .m    | Sm    | Sm    | Sm    | Xm    | Xm    | Xm    | .     | .    
+T == R mine right edge atk=none vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | Tm    | Tm    | Km    | Km    | Km    | Km    | Km    | Km    | Tm    | Tm   
+T 4  | Tm    | Tm    | S     | S     | S     | Km    | Km    | Km    | Tm    | Tm   
+T 8  | Tm    | Tm    | Sm    | Sm    | Sm    | Km    | Km    | Km    | .m    | .m   
+T 12 | Tm    | Tm    | Sm    | Sm    | Sm    | Sm    | Sm    | Sm    | .m    | .m   
+T 16 | Xm    | Xm    | Sm    | Sm    | Sm    | Tm    | Tm    | Tm    | .m    | .m   
+T 20 | Xm    | Xm    | Sm    | Sm    | Sm    | Tm    | Tm    | Tm    | .m    | .m   
+T 24 | Xm    | Xm    | Sm    | Sm    | Sm    | Tm    | Tm    | Tm    | .     | .    
+T 28 | .m    | .m    | Sm    | Sm    | Sm    | Xm    | Xm    | Xm    | .     | .    
+T 32 | .m    | .m    | Sm    | Sm    | Sm    | Xm    | Xm    | Xm    | .     | .    
+## DONE

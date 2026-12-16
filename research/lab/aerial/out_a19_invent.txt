@@ -1,0 +1,10 @@
+# lab ready after 90 ticks, state blob 169376 bytes
+## H 5-tile top
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H trials ending on the 5-tile top: 0 of 1620
+# H reference without a victim: 0 of 980 searched climbs end on the 5-tile top
+## L ledge stab
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# L platform 2 tiles: glide stab started rel px before the edge / victim dx past the edge (~ = the stab ran in the air): 30/16:. 30/32:. 30/48:. 30/64:. 20/16:S~ 20/32:K~ 20/48:.~ 20/64:.~ 12/16:.~ 12/32:.~ 12/48:.~ 12/64:.~ 6/16:.~ 6/32:.~ 6/48:.~ 6/64:.~ 2/16:.~ 2/32:K~ 2/48:.~ 2/64:.~
+# L platform 4 tiles: glide stab started rel px before the edge / victim dx past the edge (~ = the stab ran in the air): 30/16:. 30/32:. 30/48:. 30/64:. 20/16:S~ 20/32:.~ 20/48:.~ 20/64:.~ 12/16:.~ 12/32:.~ 12/48:.~ 12/64:.~ 6/16:.~ 6/32:.~ 6/48:.~ 6/64:.~ 2/16:.~ 2/32:.~ 2/48:.~ 2/64:.~
+## DONE

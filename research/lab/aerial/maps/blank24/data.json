@@ -1,0 +1,31 @@
+{
+ "format": "eggnogg-map/v1",
+ "id": "ae_blank24",
+ "name": "AE blank24",
+ "author": "lab",
+ "description": "blank 33x24 armed",
+ "sort_order": 0,
+ "rules": {
+  "mode": "swords",
+  "round_end_rooms": "inner_only",
+  "score_target": null,
+  "armed_respawn_limit": 4
+ },
+ "layout": {
+  "kind": "mirrored_source_rooms",
+  "room_format": "variable_cells",
+  "order": [
+   "center",
+   "outer"
+  ]
+ },
+ "defaults": {
+  "room": {
+   "ambient": "none"
+  }
+ },
+ "rooms": {
+  "center": {},
+  "outer": {}
+ }
+}

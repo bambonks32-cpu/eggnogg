@@ -1,0 +1,4 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# DEMO 13 kick ring-out: WORKS | p1 dead true at x 686.8 y 209.1
+# DEMOS 1 of 1 WORK
+## DONE

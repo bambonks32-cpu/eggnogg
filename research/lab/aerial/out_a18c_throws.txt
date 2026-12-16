@@ -1,0 +1,35 @@
+# lab ready after 90 ticks, state blob 169376 bytes
+# mode blank
+## J jump over throws
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# J aim=mid D=64 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=mid D=64 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=mid D=96 p0armed=false release t18: jump at release-12..+30: oooooooooooooxxxxxxxxoooooooooooooooooooooo
+# J aim=mid D=96 p0armed=true release t18: jump at release-12..+30: oooooooooooooxxxxxxxxxxoooooooooooooooooooo
+# J aim=mid D=128 p0armed=false release t18: jump at release-12..+30: ooooooooooooooxxxxxxxxxxxxxxxxxxxxxoooooooo
+# J aim=mid D=128 p0armed=true release t18: jump at release-12..+30: ooooooooooooooxxxxxoooooooooxxxxxxxxxoooooo
+# J aim=mid D=160 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooxxxxxxccccccccccoccccccccxx
+# J aim=mid D=160 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooxxxoooooxxxoooooooooxxxoooo
+# J aim=mid D=200 p0armed=false release t18: jump at release-12..+30: xxxxxxxxxxxxxxxxxxxxxxxxcccccoooooooooooooo
+# J aim=mid D=200 p0armed=true release t18: jump at release-12..+30: xxxxxxxxxxxxxxxxxxxxxxxxxxxoooooooooooooooo
+# J aim=up D=64 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=64 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=96 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=96 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=128 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=128 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=160 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=160 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=200 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=up D=200 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=64 p0armed=false release t18: jump at release-12..+30: ooooooooooooxxxxxxxoooooooooooooooooooooooo
+# J aim=down D=64 p0armed=true release t18: jump at release-12..+30: oooooooooxxxxxxxxxxxooooooooooooooooooooooo
+# J aim=down D=96 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=96 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=128 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=128 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=160 p0armed=false release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=160 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+# J aim=down D=200 p0armed=false release t18: jump at release-12..+30: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# J aim=down D=200 p0armed=true release t18: jump at release-12..+30: ooooooooooooooooooooooooooooooooooooooooooo
+## DONE

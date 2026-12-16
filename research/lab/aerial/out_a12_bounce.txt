@@ -1,0 +1,817 @@
+# lab ready after 90 ticks, state blob 169376 bytes
+## A miss map
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# A dx=0 h=12 bounce t7 feet_before=342.10 (vfeet-9.75)
+# A dx=0 h=13 bounce t7 feet_before=341.10 (vfeet-10.75)
+# A dx=0 h=14 bounce t7 feet_before=340.10 (vfeet-11.75)
+# A dx=0 h=15 bounce t8 feet_before=340.00 (vfeet-11.85)
+# A dx=0 h=16 bounce t9 feet_before=340.05 (vfeet-11.80)
+# A dx=0 h=17 bounce t10 feet_before=340.25 (vfeet-11.60)
+# A dx=0 h=18 bounce t11 feet_before=340.60 (vfeet-11.25)
+# A dx=0 h=19 bounce t12 feet_before=341.10 (vfeet-10.75)
+# A dx=0 h=20 bounce t12 feet_before=340.10 (vfeet-11.75)
+# A dx=0 h=21 bounce t13 feet_before=340.75 (vfeet-11.10)
+# A dx=0 h=22 bounce t14 feet_before=341.55 (vfeet-10.30)
+# A dx=0 h=23 bounce t14 feet_before=340.55 (vfeet-11.30)
+# A dx=0 h=24 bounce t15 feet_before=341.50 (vfeet-10.35)
+# A dx=0 h=25 bounce t15 feet_before=340.50 (vfeet-11.35)
+# A dx=0 h=26 bounce t16 feet_before=341.60 (vfeet-10.25)
+# A dx=0 h=27 bounce t16 feet_before=340.60 (vfeet-11.25)
+# A dx=0 h=28 bounce t17 feet_before=341.85 (vfeet-10.00)
+# A dx=0 h=29 bounce t17 feet_before=340.85 (vfeet-11.00)
+# A dx=0 h=30 bounce t17 feet_before=339.85 (vfeet-12.00)
+# A dx=0 h=31 bounce t18 feet_before=341.25 (vfeet-10.60)
+# A dx=0 h=32 bounce t18 feet_before=340.25 (vfeet-11.60)
+# A dx=0 h=33 bounce t19 feet_before=341.80 (vfeet-10.05)
+# A dx=0 h=34 bounce t19 feet_before=340.80 (vfeet-11.05)
+# A dx=0 h=35 bounce t20 feet_before=342.50 (vfeet-9.35)
+# A dx=0 h=36 bounce t20 feet_before=341.50 (vfeet-10.35)
+# A dx=0 h=37 bounce t20 feet_before=340.50 (vfeet-11.35)
+# A dx=0 h=38 bounce t21 feet_before=342.35 (vfeet-9.50)
+# A dx=0 h=39 bounce t21 feet_before=341.35 (vfeet-10.50)
+# A dx=0 h=40 bounce t21 feet_before=340.35 (vfeet-11.50)
+# A dx=0 h=41 bounce t22 feet_before=342.35 (vfeet-9.50)
+# A dx=0 h=42 bounce t22 feet_before=341.35 (vfeet-10.50)
+# A dx=0 h=43 bounce t22 feet_before=340.35 (vfeet-11.50)
+# A dx=0 h=44 bounce t23 feet_before=342.50 (vfeet-9.35)
+# A dx=0 h=45 bounce t23 feet_before=341.50 (vfeet-10.35)
+# A dx=0 h=46 bounce t23 feet_before=340.50 (vfeet-11.35)
+# A dx=0 h=47 bounce t24 feet_before=342.64 (vfeet-9.21)
+# A dx=0 h=48 bounce t24 feet_before=341.64 (vfeet-10.21)
+# A dx=0 h=49 bounce t24 feet_before=340.64 (vfeet-11.21)
+# A dx=0 h=51 bounce t25 feet_before=341.79 (vfeet-10.06)
+# A dx=0 h=52 bounce t25 feet_before=340.79 (vfeet-11.06)
+# A dx=0 h=54 bounce t26 feet_before=341.93 (vfeet-9.92)
+# A dx=0 h=55 bounce t26 feet_before=340.93 (vfeet-10.92)
+# A dx=0 h=56 bounce t26 feet_before=339.93 (vfeet-11.92)
+# A dx=0 h=57 bounce t27 feet_before=342.08 (vfeet-9.77)
+# A dx=0 h=58 bounce t27 feet_before=341.08 (vfeet-10.77)
+# A dx=0 h=59 bounce t27 feet_before=340.08 (vfeet-11.77)
+# A dx=0 h=60 bounce t28 feet_before=342.22 (vfeet-9.63)
+# A dx=0 h=61 bounce t28 feet_before=341.22 (vfeet-10.63)
+# A dx=0 h=62 bounce t28 feet_before=340.22 (vfeet-11.63)
+# A dx=0 h=63 bounce t29 feet_before=342.37 (vfeet-9.48)
+# A dx=0 h=64 bounce t29 feet_before=341.37 (vfeet-10.48)
+# A dx=0 h=65 bounce t29 feet_before=340.37 (vfeet-11.48)
+# A dx=0 h=66 bounce t30 feet_before=342.51 (vfeet-9.34)
+# A dx=0 h=67 bounce t30 feet_before=341.51 (vfeet-10.34)
+# A dx=0 h=68 bounce t30 feet_before=340.51 (vfeet-11.34)
+# A dx=0 h=69 bounce t31 feet_before=342.66 (vfeet-9.19)
+# A dx=0 h=70 bounce t31 feet_before=341.66 (vfeet-10.19)
+# A dx=0 h=71 bounce t31 feet_before=340.66 (vfeet-11.19)
+# A dx=0 h=73 bounce t32 feet_before=341.80 (vfeet-10.05)
+# A dx=0 h=74 bounce t32 feet_before=340.80 (vfeet-11.05)
+# A dx=0 h=76 bounce t33 feet_before=341.95 (vfeet-9.90)
+# A dx=0 h=77 bounce t33 feet_before=340.95 (vfeet-10.90)
+# A dx=0 h=78 bounce t33 feet_before=339.95 (vfeet-11.90)
+# A dx=0 h=79 bounce t34 feet_before=342.09 (vfeet-9.76)
+# A dx=0 h=80 bounce t34 feet_before=341.09 (vfeet-10.76)
+# A dx=0 h=81 bounce t34 feet_before=340.09 (vfeet-11.76)
+# A dx=0 h=82 bounce t35 feet_before=342.24 (vfeet-9.61)
+# A dx=0 h=83 bounce t35 feet_before=341.24 (vfeet-10.61)
+# A dx=0 h=84 bounce t35 feet_before=340.24 (vfeet-11.61)
+# A dx=0 h=85 bounce t36 feet_before=342.38 (vfeet-9.47)
+# A dx=0 h=86 bounce t36 feet_before=341.38 (vfeet-10.47)
+# A dx=0 h=87 bounce t36 feet_before=340.38 (vfeet-11.47)
+# A dx=0 h=88 bounce t37 feet_before=342.53 (vfeet-9.32)
+# A dx=0 h=89 bounce t37 feet_before=341.53 (vfeet-10.32)
+# A dx=0 h=90 bounce t37 feet_before=340.53 (vfeet-11.32)
+# A dx=0 h=91 bounce t38 feet_before=342.67 (vfeet-9.18)
+# A dx=0 h=92 bounce t38 feet_before=341.67 (vfeet-10.18)
+# A dx=0 h=93 bounce t38 feet_before=340.67 (vfeet-11.18)
+# A dx=0 h=95 bounce t39 feet_before=341.82 (vfeet-10.03)
+# A dx=0 h=96 bounce t39 feet_before=340.82 (vfeet-11.03)
+# A dx=0 h=98 bounce t40 feet_before=341.96 (vfeet-9.89)
+# A dx=0 h=99 bounce t40 feet_before=340.96 (vfeet-10.89)
+# A dx=0 h=100 bounce t40 feet_before=339.96 (vfeet-11.89)
+# A dx=0 h=101 bounce t41 feet_before=342.11 (vfeet-9.74)
+# A dx=0 h=102 bounce t41 feet_before=341.11 (vfeet-10.74)
+# A dx=0 h=103 bounce t41 feet_before=340.11 (vfeet-11.74)
+# A dx=0 h=104 bounce t42 feet_before=342.25 (vfeet-9.60)
+# A dx=0 h=105 bounce t42 feet_before=341.25 (vfeet-10.60)
+# A dx=0 h=106 bounce t42 feet_before=340.25 (vfeet-11.60)
+# A dx=0 h=107 bounce t43 feet_before=342.40 (vfeet-9.45)
+# A dx=0 h=108 bounce t43 feet_before=341.40 (vfeet-10.45)
+# A dx=0 h=109 bounce t43 feet_before=340.40 (vfeet-11.45)
+# A dx=0 h=110 bounce t44 feet_before=342.54 (vfeet-9.31)
+# A dx=0 h=111 bounce t44 feet_before=341.54 (vfeet-10.31)
+# A dx=0 h=112 bounce t44 feet_before=340.54 (vfeet-11.31)
+# A dx=0 h=113 bounce t45 feet_before=342.69 (vfeet-9.16)
+# A dx=0 h=114 bounce t45 feet_before=341.69 (vfeet-10.16)
+# A dx=0 h=115 bounce t45 feet_before=340.69 (vfeet-11.16)
+# A dx=0 h=117 bounce t46 feet_before=341.83 (vfeet-10.02)
+# A dx=0 h=118 bounce t46 feet_before=340.83 (vfeet-11.02)
+# A dx=0 h=120 bounce t47 feet_before=341.98 (vfeet-9.87)
+# A dx=0 h=121 bounce t47 feet_before=340.98 (vfeet-10.87)
+# A dx=0 h=122 bounce t47 feet_before=339.98 (vfeet-11.87)
+# A dx=0 h=123 bounce t48 feet_before=342.12 (vfeet-9.73)
+# A dx=0 h=124 bounce t48 feet_before=341.12 (vfeet-10.73)
+# A dx=0 h=125 bounce t48 feet_before=340.12 (vfeet-11.73)
+# A dx=0 h=126 bounce t49 feet_before=342.27 (vfeet-9.58)
+# A dx=0 h=127 bounce t49 feet_before=341.27 (vfeet-10.58)
+# A dx=0 h=128 bounce t49 feet_before=340.27 (vfeet-11.58)
+# A dx=0 h=129 bounce t50 feet_before=342.41 (vfeet-9.44)
+# A dx=0 h=130 bounce t50 feet_before=341.41 (vfeet-10.44)
+# A dx=0 h=131 bounce t50 feet_before=340.41 (vfeet-11.44)
+# A dx=0 h=132 bounce t51 feet_before=342.56 (vfeet-9.29)
+# A dx=0 h=133 bounce t51 feet_before=341.56 (vfeet-10.29)
+# A dx=0 h=134 bounce t51 feet_before=340.56 (vfeet-11.29)
+# A dx=0 h=135 bounce t52 feet_before=342.70 (vfeet-9.15)
+# A dx=0 h=136 bounce t52 feet_before=341.70 (vfeet-10.15)
+# A dx=0 h=137 bounce t52 feet_before=340.70 (vfeet-11.15)
+# A dx=0 h=139 bounce t53 feet_before=341.85 (vfeet-10.00)
+# A dx=0 h=140 bounce t53 feet_before=340.85 (vfeet-11.00)
+# A dx=0 h=142 bounce t54 feet_before=341.99 (vfeet-9.86)
+# A dx=0 h=143 bounce t54 feet_before=340.99 (vfeet-10.86)
+# A dx=0 h=144 bounce t54 feet_before=339.99 (vfeet-11.86)
+# A dx=0 h=145 bounce t55 feet_before=342.14 (vfeet-9.71)
+# A dx=0 h=146 bounce t55 feet_before=341.14 (vfeet-10.71)
+# A dx=0 h=147 bounce t55 feet_before=340.14 (vfeet-11.71)
+# A dx=0 h=148 bounce t56 feet_before=342.28 (vfeet-9.57)
+# A dx=0 h=149 bounce t56 feet_before=341.28 (vfeet-10.57)
+# A dx=0 h=150 bounce t56 feet_before=340.28 (vfeet-11.57)
+# A dx=0 h=151 bounce t57 feet_before=342.43 (vfeet-9.42)
+# A dx=0 h=152 bounce t57 feet_before=341.43 (vfeet-10.42)
+# A dx=0 h=153 bounce t57 feet_before=340.43 (vfeet-11.42)
+# A dx=0 h=154 bounce t58 feet_before=342.57 (vfeet-9.28)
+# A dx=0 h=155 bounce t58 feet_before=341.57 (vfeet-10.28)
+# A dx=0 h=156 bounce t58 feet_before=340.57 (vfeet-11.28)
+# A dx=0 h=158 bounce t59 feet_before=341.71 (vfeet-10.14)
+# A dx=0 h=159 bounce t59 feet_before=340.71 (vfeet-11.14)
+# A dx=0 h=161 bounce t60 feet_before=341.86 (vfeet-9.99)
+# A dx=0 h=162 bounce t60 feet_before=340.86 (vfeet-10.99)
+# A dx=0 h=163 bounce t60 feet_before=339.86 (vfeet-11.99)
+# A dx=0 h=164 bounce t61 feet_before=342.00 (vfeet-9.85)
+# A dx=0 h=165 bounce t61 feet_before=341.00 (vfeet-10.85)
+# A dx=0 h=166 bounce t61 feet_before=340.00 (vfeet-11.85)
+# A dx=0 h=167 bounce t62 feet_before=342.15 (vfeet-9.70)
+# A dx=0 h=168 bounce t62 feet_before=341.15 (vfeet-10.70)
+# A dx=0 h=169 bounce t62 feet_before=340.15 (vfeet-11.70)
+# A dx=0 h=170 bounce t63 feet_before=342.29 (vfeet-9.56)
+# A dx=0 h=171 bounce t63 feet_before=341.29 (vfeet-10.56)
+# A dx=0 h=172 bounce t63 feet_before=340.29 (vfeet-11.56)
+# A dx=0 h=173 bounce t64 feet_before=342.44 (vfeet-9.41)
+# A dx=0 h=174 bounce t64 feet_before=341.44 (vfeet-10.41)
+# A dx=0 h=175 bounce t64 feet_before=340.44 (vfeet-11.41)
+# A dx=0 h=176 bounce t65 feet_before=342.58 (vfeet-9.27)
+# A dx=0 h=177 bounce t65 feet_before=341.58 (vfeet-10.27)
+# A dx=0 h=178 bounce t65 feet_before=340.58 (vfeet-11.27)
+# A dx=0 h=180 bounce t66 feet_before=341.73 (vfeet-10.12)
+# A dx=0 h=181 bounce t66 feet_before=340.73 (vfeet-11.12)
+# A dx=0 h=183 bounce t67 feet_before=341.87 (vfeet-9.98)
+# A dx=0 h=184 bounce t67 feet_before=340.87 (vfeet-10.98)
+# A dx=0 h=185 bounce t67 feet_before=339.87 (vfeet-11.98)
+# A dx=0 h=186 bounce t68 feet_before=342.02 (vfeet-9.83)
+# A dx=0 h=187 bounce t68 feet_before=341.02 (vfeet-10.83)
+# A dx=0 h=188 bounce t68 feet_before=340.02 (vfeet-11.83)
+# A dx=0 h=189 bounce t69 feet_before=342.16 (vfeet-9.69)
+# A dx=0 h=190 bounce t69 feet_before=341.16 (vfeet-10.69)
+# A dx=0 h=191 bounce t69 feet_before=340.16 (vfeet-11.69)
+# A dx=0 h=192 bounce t70 feet_before=342.31 (vfeet-9.54)
+# A dx=0 h=193 bounce t70 feet_before=341.31 (vfeet-10.54)
+# A dx=0 h=194 bounce t70 feet_before=340.31 (vfeet-11.54)
+# A dx=0 h=195 bounce t71 feet_before=342.45 (vfeet-9.40)
+# A dx=0 h=196 bounce t71 feet_before=341.45 (vfeet-10.40)
+# A dx=0 h=197 bounce t71 feet_before=340.45 (vfeet-11.40)
+# A dx=0 h=198 bounce t72 feet_before=342.60 (vfeet-9.25)
+# A dx=0 h=199 bounce t72 feet_before=341.60 (vfeet-10.25)
+# A dx=0 h=200 bounce t72 feet_before=340.60 (vfeet-11.25)
+# A dx=0 heights 12..200: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bb.bbbbbbbbbbbbbbbbbb.bb.bbbbbbbbbbbbbbbbbb.bb.bbbbbbbbbbbbbbbbbb.bb.bbbbbbbbbbbbbbbbbb.bb.bbbbbbbbbbbbbbb.bb.bbbbbbbbbbbbbbbbbb.bb.bbbbbbbbbbbbbbbbbb
+# A dx=2 h=12 bounce t7 feet_before=342.10 (vfeet-9.75)
+# A dx=2 h=13 bounce t7 feet_before=341.10 (vfeet-10.75)
+# A dx=2 h=14 bounce t7 feet_before=340.10 (vfeet-11.75)
+# A dx=2 h=15 bounce t9 feet_before=341.05 (vfeet-10.80)
+# A dx=2 h=16 bounce t9 feet_before=340.05 (vfeet-11.80)
+# A dx=2 h=17 bounce t10 feet_before=340.25 (vfeet-11.60)
+# A dx=2 h=18 bounce t11 feet_before=340.60 (vfeet-11.25)
+# A dx=2 h=19 bounce t12 feet_before=341.10 (vfeet-10.75)
+# A dx=2 h=20 bounce t12 feet_before=340.10 (vfeet-11.75)
+# A dx=2 h=21 bounce t13 feet_before=340.75 (vfeet-11.10)
+# A dx=2 h=22 bounce t14 feet_before=341.55 (vfeet-10.30)
+# A dx=2 h=23 bounce t14 feet_before=340.55 (vfeet-11.30)
+# A dx=2 h=24 bounce t15 feet_before=341.50 (vfeet-10.35)
+# A dx=2 h=25 bounce t15 feet_before=340.50 (vfeet-11.35)
+# A dx=2 h=26 bounce t16 feet_before=341.60 (vfeet-10.25)
+# A dx=2 h=27 bounce t16 feet_before=340.60 (vfeet-11.25)
+# A dx=2 h=28 bounce t17 feet_before=341.85 (vfeet-10.00)
+# A dx=2 h=29 bounce t17 feet_before=340.85 (vfeet-11.00)
+# A dx=2 h=30 bounce t18 feet_before=342.25 (vfeet-9.60)
+# A dx=2 h=31 bounce t18 feet_before=341.25 (vfeet-10.60)
+# A dx=2 h=32 bounce t18 feet_before=340.25 (vfeet-11.60)
+# A dx=2 h=33 bounce t19 feet_before=341.80 (vfeet-10.05)
+# A dx=2 h=34 bounce t19 feet_before=340.80 (vfeet-11.05)
+# A dx=2 h=35 bounce t20 feet_before=342.50 (vfeet-9.35)
+# A dx=2 h=36 bounce t20 feet_before=341.50 (vfeet-10.35)
+# A dx=2 h=37 bounce t20 feet_before=340.50 (vfeet-11.35)
+# A dx=2 h=38 bounce t21 feet_before=342.35 (vfeet-9.50)
+# A dx=2 h=39 bounce t21 feet_before=341.35 (vfeet-10.50)
+# A dx=2 h=40 bounce t21 feet_before=340.35 (vfeet-11.50)
+# A dx=2 h=41 bounce t22 feet_before=342.35 (vfeet-9.50)
+# A dx=2 h=42 bounce t22 feet_before=341.35 (vfeet-10.50)
+# A dx=2 h=43 bounce t22 feet_before=340.35 (vfeet-11.50)
+# A dx=2 h=44 bounce t23 feet_before=342.50 (vfeet-9.35)
+# A dx=2 h=45 bounce t23 feet_before=341.50 (vfeet-10.35)
+# A dx=2 h=46 bounce t23 feet_before=340.50 (vfeet-11.35)
+# A dx=2 h=47 bounce t24 feet_before=342.64 (vfeet-9.21)
+# A dx=2 h=48 bounce t24 feet_before=341.64 (vfeet-10.21)
+# A dx=2 h=49 bounce t24 feet_before=340.64 (vfeet-11.21)
+# A dx=2 h=51 bounce t25 feet_before=341.79 (vfeet-10.06)
+# A dx=2 h=52 bounce t25 feet_before=340.79 (vfeet-11.06)
+# A dx=2 h=54 bounce t26 feet_before=341.93 (vfeet-9.92)
+# A dx=2 h=55 bounce t26 feet_before=340.93 (vfeet-10.92)
+# A dx=2 h=57 bounce t27 feet_before=342.08 (vfeet-9.77)
+# A dx=2 h=58 bounce t27 feet_before=341.08 (vfeet-10.77)
+# A dx=2 h=59 bounce t27 feet_before=340.08 (vfeet-11.77)
+# A dx=2 h=60 bounce t28 feet_before=342.22 (vfeet-9.63)
+# A dx=2 h=61 bounce t28 feet_before=341.22 (vfeet-10.63)
+# A dx=2 h=62 bounce t28 feet_before=340.22 (vfeet-11.63)
+# A dx=2 h=63 bounce t29 feet_before=342.37 (vfeet-9.48)
+# A dx=2 h=64 bounce t29 feet_before=341.37 (vfeet-10.48)
+# A dx=2 h=65 bounce t29 feet_before=340.37 (vfeet-11.48)
+# A dx=2 h=66 bounce t30 feet_before=342.51 (vfeet-9.34)
+# A dx=2 h=67 bounce t30 feet_before=341.51 (vfeet-10.34)
+# A dx=2 h=68 bounce t30 feet_before=340.51 (vfeet-11.34)
+# A dx=2 h=69 bounce t31 feet_before=342.66 (vfeet-9.19)
+# A dx=2 h=70 bounce t31 feet_before=341.66 (vfeet-10.19)
+# A dx=2 h=71 bounce t31 feet_before=340.66 (vfeet-11.19)
+# A dx=2 h=73 bounce t32 feet_before=341.80 (vfeet-10.05)
+# A dx=2 h=74 bounce t32 feet_before=340.80 (vfeet-11.05)
+# A dx=2 h=76 bounce t33 feet_before=341.95 (vfeet-9.90)
+# A dx=2 h=77 bounce t33 feet_before=340.95 (vfeet-10.90)
+# A dx=2 h=79 bounce t34 feet_before=342.09 (vfeet-9.76)
+# A dx=2 h=80 bounce t34 feet_before=341.09 (vfeet-10.76)
+# A dx=2 h=81 bounce t34 feet_before=340.09 (vfeet-11.76)
+# A dx=2 h=82 bounce t35 feet_before=342.24 (vfeet-9.61)
+# A dx=2 h=83 bounce t35 feet_before=341.24 (vfeet-10.61)
+# A dx=2 h=84 bounce t35 feet_before=340.24 (vfeet-11.61)
+# A dx=2 h=85 bounce t36 feet_before=342.38 (vfeet-9.47)
+# A dx=2 h=86 bounce t36 feet_before=341.38 (vfeet-10.47)
+# A dx=2 h=87 bounce t36 feet_before=340.38 (vfeet-11.47)
+# A dx=2 h=88 bounce t37 feet_before=342.53 (vfeet-9.32)
+# A dx=2 h=89 bounce t37 feet_before=341.53 (vfeet-10.32)
+# A dx=2 h=90 bounce t37 feet_before=340.53 (vfeet-11.32)
+# A dx=2 h=91 bounce t38 feet_before=342.67 (vfeet-9.18)
+# A dx=2 h=92 bounce t38 feet_before=341.67 (vfeet-10.18)
+# A dx=2 h=93 bounce t38 feet_before=340.67 (vfeet-11.18)
+# A dx=2 h=95 bounce t39 feet_before=341.82 (vfeet-10.03)
+# A dx=2 h=96 bounce t39 feet_before=340.82 (vfeet-11.03)
+# A dx=2 h=98 bounce t40 feet_before=341.96 (vfeet-9.89)
+# A dx=2 h=99 bounce t40 feet_before=340.96 (vfeet-10.89)
+# A dx=2 h=101 bounce t41 feet_before=342.11 (vfeet-9.74)
+# A dx=2 h=102 bounce t41 feet_before=341.11 (vfeet-10.74)
+# A dx=2 h=103 bounce t41 feet_before=340.11 (vfeet-11.74)
+# A dx=2 h=104 bounce t42 feet_before=342.25 (vfeet-9.60)
+# A dx=2 h=105 bounce t42 feet_before=341.25 (vfeet-10.60)
+# A dx=2 h=106 bounce t42 feet_before=340.25 (vfeet-11.60)
+# A dx=2 h=107 bounce t43 feet_before=342.40 (vfeet-9.45)
+# A dx=2 h=108 bounce t43 feet_before=341.40 (vfeet-10.45)
+# A dx=2 h=109 bounce t43 feet_before=340.40 (vfeet-11.45)
+# A dx=2 h=110 bounce t44 feet_before=342.54 (vfeet-9.31)
+# A dx=2 h=111 bounce t44 feet_before=341.54 (vfeet-10.31)
+# A dx=2 h=112 bounce t44 feet_before=340.54 (vfeet-11.31)
+# A dx=2 h=113 bounce t45 feet_before=342.69 (vfeet-9.16)
+# A dx=2 h=114 bounce t45 feet_before=341.69 (vfeet-10.16)
+# A dx=2 h=115 bounce t45 feet_before=340.69 (vfeet-11.16)
+# A dx=2 h=117 bounce t46 feet_before=341.83 (vfeet-10.02)
+# A dx=2 h=118 bounce t46 feet_before=340.83 (vfeet-11.02)
+# A dx=2 h=120 bounce t47 feet_before=341.98 (vfeet-9.87)
+# A dx=2 h=121 bounce t47 feet_before=340.98 (vfeet-10.87)
+# A dx=2 h=123 bounce t48 feet_before=342.12 (vfeet-9.73)
+# A dx=2 h=124 bounce t48 feet_before=341.12 (vfeet-10.73)
+# A dx=2 h=125 bounce t48 feet_before=340.12 (vfeet-11.73)
+# A dx=2 h=126 bounce t49 feet_before=342.27 (vfeet-9.58)
+# A dx=2 h=127 bounce t49 feet_before=341.27 (vfeet-10.58)
+# A dx=2 h=128 bounce t49 feet_before=340.27 (vfeet-11.58)
+# A dx=2 h=129 bounce t50 feet_before=342.41 (vfeet-9.44)
+# A dx=2 h=130 bounce t50 feet_before=341.41 (vfeet-10.44)
+# A dx=2 h=131 bounce t50 feet_before=340.41 (vfeet-11.44)
+# A dx=2 h=132 bounce t51 feet_before=342.56 (vfeet-9.29)
+# A dx=2 h=133 bounce t51 feet_before=341.56 (vfeet-10.29)
+# A dx=2 h=134 bounce t51 feet_before=340.56 (vfeet-11.29)
+# A dx=2 h=135 bounce t52 feet_before=342.70 (vfeet-9.15)
+# A dx=2 h=136 bounce t52 feet_before=341.70 (vfeet-10.15)
+# A dx=2 h=137 bounce t52 feet_before=340.70 (vfeet-11.15)
+# A dx=2 h=139 bounce t53 feet_before=341.85 (vfeet-10.00)
+# A dx=2 h=140 bounce t53 feet_before=340.85 (vfeet-11.00)
+# A dx=2 h=142 bounce t54 feet_before=341.99 (vfeet-9.86)
+# A dx=2 h=143 bounce t54 feet_before=340.99 (vfeet-10.86)
+# A dx=2 h=145 bounce t55 feet_before=342.14 (vfeet-9.71)
+# A dx=2 h=146 bounce t55 feet_before=341.14 (vfeet-10.71)
+# A dx=2 h=147 bounce t55 feet_before=340.14 (vfeet-11.71)
+# A dx=2 h=148 bounce t56 feet_before=342.28 (vfeet-9.57)
+# A dx=2 h=149 bounce t56 feet_before=341.28 (vfeet-10.57)
+# A dx=2 h=150 bounce t56 feet_before=340.28 (vfeet-11.57)
+# A dx=2 h=151 bounce t57 feet_before=342.43 (vfeet-9.42)
+# A dx=2 h=152 bounce t57 feet_before=341.43 (vfeet-10.42)
+# A dx=2 h=153 bounce t57 feet_before=340.43 (vfeet-11.42)
+# A dx=2 h=154 bounce t58 feet_before=342.57 (vfeet-9.28)
+# A dx=2 h=155 bounce t58 feet_before=341.57 (vfeet-10.28)
+# A dx=2 h=156 bounce t58 feet_before=340.57 (vfeet-11.28)
+# A dx=2 h=158 bounce t59 feet_before=341.71 (vfeet-10.14)
+# A dx=2 h=159 bounce t59 feet_before=340.71 (vfeet-11.14)
+# A dx=2 h=161 bounce t60 feet_before=341.86 (vfeet-9.99)
+# A dx=2 h=162 bounce t60 feet_before=340.86 (vfeet-10.99)
+# A dx=2 h=164 bounce t61 feet_before=342.00 (vfeet-9.85)
+# A dx=2 h=165 bounce t61 feet_before=341.00 (vfeet-10.85)
+# A dx=2 h=167 bounce t62 feet_before=342.15 (vfeet-9.70)
+# A dx=2 h=168 bounce t62 feet_before=341.15 (vfeet-10.70)
+# A dx=2 h=169 bounce t62 feet_before=340.15 (vfeet-11.70)
+# A dx=2 h=170 bounce t63 feet_before=342.29 (vfeet-9.56)
+# A dx=2 h=171 bounce t63 feet_before=341.29 (vfeet-10.56)
+# A dx=2 h=172 bounce t63 feet_before=340.29 (vfeet-11.56)
+# A dx=2 h=173 bounce t64 feet_before=342.44 (vfeet-9.41)
+# A dx=2 h=174 bounce t64 feet_before=341.44 (vfeet-10.41)
+# A dx=2 h=175 bounce t64 feet_before=340.44 (vfeet-11.41)
+# A dx=2 h=176 bounce t65 feet_before=342.58 (vfeet-9.27)
+# A dx=2 h=177 bounce t65 feet_before=341.58 (vfeet-10.27)
+# A dx=2 h=178 bounce t65 feet_before=340.58 (vfeet-11.27)
+# A dx=2 h=180 bounce t66 feet_before=341.73 (vfeet-10.12)
+# A dx=2 h=181 bounce t66 feet_before=340.73 (vfeet-11.12)
+# A dx=2 h=183 bounce t67 feet_before=341.87 (vfeet-9.98)
+# A dx=2 h=184 bounce t67 feet_before=340.87 (vfeet-10.98)
+# A dx=2 h=186 bounce t68 feet_before=342.02 (vfeet-9.83)
+# A dx=2 h=187 bounce t68 feet_before=341.02 (vfeet-10.83)
+# A dx=2 h=188 bounce t68 feet_before=340.02 (vfeet-11.83)
+# A dx=2 h=189 bounce t69 feet_before=342.16 (vfeet-9.69)
+# A dx=2 h=190 bounce t69 feet_before=341.16 (vfeet-10.69)
+# A dx=2 h=191 bounce t69 feet_before=340.16 (vfeet-11.69)
+# A dx=2 h=192 bounce t70 feet_before=342.31 (vfeet-9.54)
+# A dx=2 h=193 bounce t70 feet_before=341.31 (vfeet-10.54)
+# A dx=2 h=194 bounce t70 feet_before=340.31 (vfeet-11.54)
+# A dx=2 h=195 bounce t71 feet_before=342.45 (vfeet-9.40)
+# A dx=2 h=196 bounce t71 feet_before=341.45 (vfeet-10.40)
+# A dx=2 h=197 bounce t71 feet_before=340.45 (vfeet-11.40)
+# A dx=2 h=198 bounce t72 feet_before=342.60 (vfeet-9.25)
+# A dx=2 h=199 bounce t72 feet_before=341.60 (vfeet-10.25)
+# A dx=2 h=200 bounce t72 feet_before=340.60 (vfeet-11.25)
+# A dx=2 heights 12..200: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.bb.bb.bbbbbbbbbbbbbbb.bb.bb.bbbbbbbbbbbbbbb.bb.bb.bbbbbbbbbbbbbbb.bb.bb.bbbbbbbbbbbbbbb.bb.bb.bbbbbbbbbbbb.bb.bb.bb.bbbbbbbbbbbb.bb.bb.bbbbbbbbbbbbbbb
+# A dx=4 h=12 bounce t7 feet_before=342.10 (vfeet-9.75)
+# A dx=4 h=13 bounce t7 feet_before=341.10 (vfeet-10.75)
+# A dx=4 h=14 bounce t8 feet_before=341.00 (vfeet-10.85)
+# A dx=4 h=15 bounce t9 feet_before=341.05 (vfeet-10.80)
+# A dx=4 h=16 bounce t10 feet_before=341.25 (vfeet-10.60)
+# A dx=4 h=17 bounce t11 feet_before=341.60 (vfeet-10.25)
+# A dx=4 h=18 bounce t11 feet_before=340.60 (vfeet-11.25)
+# A dx=4 h=19 bounce t12 feet_before=341.10 (vfeet-10.75)
+# A dx=4 h=20 bounce t13 feet_before=341.75 (vfeet-10.10)
+# A dx=4 h=21 bounce t13 feet_before=340.75 (vfeet-11.10)
+# A dx=4 h=22 bounce t14 feet_before=341.55 (vfeet-10.30)
+# A dx=4 h=23 bounce t14 feet_before=340.55 (vfeet-11.30)
+# A dx=4 h=24 bounce t15 feet_before=341.50 (vfeet-10.35)
+# A dx=4 h=25 bounce t16 feet_before=342.60 (vfeet-9.25)
+# A dx=4 h=26 bounce t16 feet_before=341.60 (vfeet-10.25)
+# A dx=4 h=27 bounce t16 feet_before=340.60 (vfeet-11.25)
+# A dx=4 h=28 bounce t17 feet_before=341.85 (vfeet-10.00)
+# A dx=4 h=29 bounce t17 feet_before=340.85 (vfeet-11.00)
+# A dx=4 h=30 bounce t18 feet_before=342.25 (vfeet-9.60)
+# A dx=4 h=31 bounce t18 feet_before=341.25 (vfeet-10.60)
+# A dx=4 h=32 bounce t19 feet_before=342.80 (vfeet-9.05)
+# A dx=4 h=33 bounce t19 feet_before=341.80 (vfeet-10.05)
+# A dx=4 h=34 bounce t19 feet_before=340.80 (vfeet-11.05)
+# A dx=4 h=35 bounce t20 feet_before=342.50 (vfeet-9.35)
+# A dx=4 h=36 bounce t20 feet_before=341.50 (vfeet-10.35)
+# A dx=4 h=38 bounce t21 feet_before=342.35 (vfeet-9.50)
+# A dx=4 h=39 bounce t21 feet_before=341.35 (vfeet-10.50)
+# A dx=4 h=41 bounce t22 feet_before=342.35 (vfeet-9.50)
+# A dx=4 h=42 bounce t22 feet_before=341.35 (vfeet-10.50)
+# A dx=4 h=44 bounce t23 feet_before=342.50 (vfeet-9.35)
+# A dx=4 h=45 bounce t23 feet_before=341.50 (vfeet-10.35)
+# A dx=4 h=47 bounce t24 feet_before=342.64 (vfeet-9.21)
+# A dx=4 h=48 bounce t24 feet_before=341.64 (vfeet-10.21)
+# A dx=4 h=49 bounce t24 feet_before=340.64 (vfeet-11.21)
+# A dx=4 h=51 bounce t25 feet_before=341.79 (vfeet-10.06)
+# A dx=4 h=52 bounce t25 feet_before=340.79 (vfeet-11.06)
+# A dx=4 h=54 bounce t26 feet_before=341.93 (vfeet-9.92)
+# A dx=4 h=55 bounce t26 feet_before=340.93 (vfeet-10.92)
+# A dx=4 h=57 bounce t27 feet_before=342.08 (vfeet-9.77)
+# A dx=4 h=58 bounce t27 feet_before=341.08 (vfeet-10.77)
+# A dx=4 h=60 bounce t28 feet_before=342.22 (vfeet-9.63)
+# A dx=4 h=61 bounce t28 feet_before=341.22 (vfeet-10.63)
+# A dx=4 h=63 bounce t29 feet_before=342.37 (vfeet-9.48)
+# A dx=4 h=64 bounce t29 feet_before=341.37 (vfeet-10.48)
+# A dx=4 h=66 bounce t30 feet_before=342.51 (vfeet-9.34)
+# A dx=4 h=67 bounce t30 feet_before=341.51 (vfeet-10.34)
+# A dx=4 h=69 bounce t31 feet_before=342.66 (vfeet-9.19)
+# A dx=4 h=70 bounce t31 feet_before=341.66 (vfeet-10.19)
+# A dx=4 h=71 bounce t31 feet_before=340.66 (vfeet-11.19)
+# A dx=4 h=73 bounce t32 feet_before=341.80 (vfeet-10.05)
+# A dx=4 h=74 bounce t32 feet_before=340.80 (vfeet-11.05)
+# A dx=4 h=76 bounce t33 feet_before=341.95 (vfeet-9.90)
+# A dx=4 h=77 bounce t33 feet_before=340.95 (vfeet-10.90)
+# A dx=4 h=79 bounce t34 feet_before=342.09 (vfeet-9.76)
+# A dx=4 h=80 bounce t34 feet_before=341.09 (vfeet-10.76)
+# A dx=4 h=82 bounce t35 feet_before=342.24 (vfeet-9.61)
+# A dx=4 h=83 bounce t35 feet_before=341.24 (vfeet-10.61)
+# A dx=4 h=85 bounce t36 feet_before=342.38 (vfeet-9.47)
+# A dx=4 h=86 bounce t36 feet_before=341.38 (vfeet-10.47)
+# A dx=4 h=88 bounce t37 feet_before=342.53 (vfeet-9.32)
+# A dx=4 h=89 bounce t37 feet_before=341.53 (vfeet-10.32)
+# A dx=4 h=91 bounce t38 feet_before=342.67 (vfeet-9.18)
+# A dx=4 h=92 bounce t38 feet_before=341.67 (vfeet-10.18)
+# A dx=4 h=93 bounce t38 feet_before=340.67 (vfeet-11.18)
+# A dx=4 h=95 bounce t39 feet_before=341.82 (vfeet-10.03)
+# A dx=4 h=96 bounce t39 feet_before=340.82 (vfeet-11.03)
+# A dx=4 h=98 bounce t40 feet_before=341.96 (vfeet-9.89)
+# A dx=4 h=99 bounce t40 feet_before=340.96 (vfeet-10.89)
+# A dx=4 h=101 bounce t41 feet_before=342.11 (vfeet-9.74)
+# A dx=4 h=102 bounce t41 feet_before=341.11 (vfeet-10.74)
+# A dx=4 h=104 bounce t42 feet_before=342.25 (vfeet-9.60)
+# A dx=4 h=105 bounce t42 feet_before=341.25 (vfeet-10.60)
+# A dx=4 h=107 bounce t43 feet_before=342.40 (vfeet-9.45)
+# A dx=4 h=108 bounce t43 feet_before=341.40 (vfeet-10.45)
+# A dx=4 h=110 bounce t44 feet_before=342.54 (vfeet-9.31)
+# A dx=4 h=111 bounce t44 feet_before=341.54 (vfeet-10.31)
+# A dx=4 h=112 bounce t44 feet_before=340.54 (vfeet-11.31)
+# A dx=4 h=113 bounce t45 feet_before=342.69 (vfeet-9.16)
+# A dx=4 h=114 bounce t45 feet_before=341.69 (vfeet-10.16)
+# A dx=4 h=115 bounce t45 feet_before=340.69 (vfeet-11.16)
+# A dx=4 h=117 bounce t46 feet_before=341.83 (vfeet-10.02)
+# A dx=4 h=118 bounce t46 feet_before=340.83 (vfeet-11.02)
+# A dx=4 h=120 bounce t47 feet_before=341.98 (vfeet-9.87)
+# A dx=4 h=121 bounce t47 feet_before=340.98 (vfeet-10.87)
+# A dx=4 h=123 bounce t48 feet_before=342.12 (vfeet-9.73)
+# A dx=4 h=124 bounce t48 feet_before=341.12 (vfeet-10.73)
+# A dx=4 h=126 bounce t49 feet_before=342.27 (vfeet-9.58)
+# A dx=4 h=127 bounce t49 feet_before=341.27 (vfeet-10.58)
+# A dx=4 h=129 bounce t50 feet_before=342.41 (vfeet-9.44)
+# A dx=4 h=130 bounce t50 feet_before=341.41 (vfeet-10.44)
+# A dx=4 h=132 bounce t51 feet_before=342.56 (vfeet-9.29)
+# A dx=4 h=133 bounce t51 feet_before=341.56 (vfeet-10.29)
+# A dx=4 h=134 bounce t51 feet_before=340.56 (vfeet-11.29)
+# A dx=4 h=135 bounce t52 feet_before=342.70 (vfeet-9.15)
+# A dx=4 h=136 bounce t52 feet_before=341.70 (vfeet-10.15)
+# A dx=4 h=137 bounce t52 feet_before=340.70 (vfeet-11.15)
+# A dx=4 h=139 bounce t53 feet_before=341.85 (vfeet-10.00)
+# A dx=4 h=140 bounce t53 feet_before=340.85 (vfeet-11.00)
+# A dx=4 h=142 bounce t54 feet_before=341.99 (vfeet-9.86)
+# A dx=4 h=143 bounce t54 feet_before=340.99 (vfeet-10.86)
+# A dx=4 h=145 bounce t55 feet_before=342.14 (vfeet-9.71)
+# A dx=4 h=146 bounce t55 feet_before=341.14 (vfeet-10.71)
+# A dx=4 h=148 bounce t56 feet_before=342.28 (vfeet-9.57)
+# A dx=4 h=149 bounce t56 feet_before=341.28 (vfeet-10.57)
+# A dx=4 h=151 bounce t57 feet_before=342.43 (vfeet-9.42)
+# A dx=4 h=152 bounce t57 feet_before=341.43 (vfeet-10.42)
+# A dx=4 h=154 bounce t58 feet_before=342.57 (vfeet-9.28)
+# A dx=4 h=155 bounce t58 feet_before=341.57 (vfeet-10.28)
+# A dx=4 h=156 bounce t58 feet_before=340.57 (vfeet-11.28)
+# A dx=4 h=158 bounce t59 feet_before=341.71 (vfeet-10.14)
+# A dx=4 h=159 bounce t59 feet_before=340.71 (vfeet-11.14)
+# A dx=4 h=161 bounce t60 feet_before=341.86 (vfeet-9.99)
+# A dx=4 h=162 bounce t60 feet_before=340.86 (vfeet-10.99)
+# A dx=4 h=164 bounce t61 feet_before=342.00 (vfeet-9.85)
+# A dx=4 h=165 bounce t61 feet_before=341.00 (vfeet-10.85)
+# A dx=4 h=167 bounce t62 feet_before=342.15 (vfeet-9.70)
+# A dx=4 h=168 bounce t62 feet_before=341.15 (vfeet-10.70)
+# A dx=4 h=170 bounce t63 feet_before=342.29 (vfeet-9.56)
+# A dx=4 h=171 bounce t63 feet_before=341.29 (vfeet-10.56)
+# A dx=4 h=173 bounce t64 feet_before=342.44 (vfeet-9.41)
+# A dx=4 h=174 bounce t64 feet_before=341.44 (vfeet-10.41)
+# A dx=4 h=176 bounce t65 feet_before=342.58 (vfeet-9.27)
+# A dx=4 h=177 bounce t65 feet_before=341.58 (vfeet-10.27)
+# A dx=4 h=178 bounce t65 feet_before=340.58 (vfeet-11.27)
+# A dx=4 h=180 bounce t66 feet_before=341.73 (vfeet-10.12)
+# A dx=4 h=181 bounce t66 feet_before=340.73 (vfeet-11.12)
+# A dx=4 h=183 bounce t67 feet_before=341.87 (vfeet-9.98)
+# A dx=4 h=184 bounce t67 feet_before=340.87 (vfeet-10.98)
+# A dx=4 h=186 bounce t68 feet_before=342.02 (vfeet-9.83)
+# A dx=4 h=187 bounce t68 feet_before=341.02 (vfeet-10.83)
+# A dx=4 h=189 bounce t69 feet_before=342.16 (vfeet-9.69)
+# A dx=4 h=190 bounce t69 feet_before=341.16 (vfeet-10.69)
+# A dx=4 h=192 bounce t70 feet_before=342.31 (vfeet-9.54)
+# A dx=4 h=193 bounce t70 feet_before=341.31 (vfeet-10.54)
+# A dx=4 h=195 bounce t71 feet_before=342.45 (vfeet-9.40)
+# A dx=4 h=196 bounce t71 feet_before=341.45 (vfeet-10.40)
+# A dx=4 h=198 bounce t72 feet_before=342.60 (vfeet-9.25)
+# A dx=4 h=199 bounce t72 feet_before=341.60 (vfeet-10.25)
+# A dx=4 h=200 bounce t72 feet_before=340.60 (vfeet-11.25)
+# A dx=4 heights 12..200: bbbbbbbbbbbbbbbbbbbbbbbbb.bb.bb.bb.bbb.bb.bb.bb.bb.bb.bb.bbb.bb.bb.bb.bb.bb.bb.bbb.bb.bb.bb.bb.bb.bbbbbb.bb.bb.bb.bb.bb.bbbbbb.bb.bb.bb.bb.bb.bbb.bb.bb.bb.bb.bb.bb.bbb.bb.bb.bb.bb.bb.bb.bbb
+# A dx=6 h=12 bounce t7 feet_before=342.10 (vfeet-9.75)
+# A dx=6 h=13 bounce t8 feet_before=342.00 (vfeet-9.85)
+# A dx=6 h=14 bounce t9 feet_before=342.05 (vfeet-9.80)
+# A dx=6 h=15 bounce t10 feet_before=342.25 (vfeet-9.60)
+# A dx=6 h=16 bounce t11 feet_before=342.60 (vfeet-9.25)
+# A dx=6 h=17 bounce t11 feet_before=341.60 (vfeet-10.25)
+# A dx=6 h=18 bounce t12 feet_before=342.10 (vfeet-9.75)
+# A dx=6 h=19 bounce t13 feet_before=342.75 (vfeet-9.10)
+# A dx=6 h=20 bounce t13 feet_before=341.75 (vfeet-10.10)
+# A dx=6 h=21 bounce t14 feet_before=342.55 (vfeet-9.30)
+# A dx=6 h=22 bounce t14 feet_before=341.55 (vfeet-10.30)
+# A dx=6 h=23 bounce t15 feet_before=342.50 (vfeet-9.35)
+# A dx=6 h=24 bounce t15 feet_before=341.50 (vfeet-10.35)
+# A dx=6 h=25 bounce t16 feet_before=342.60 (vfeet-9.25)
+# A dx=6 h=26 bounce t16 feet_before=341.60 (vfeet-10.25)
+# A dx=6 h=27 bounce t17 feet_before=342.85 (vfeet-9.00)
+# A dx=6 h=28 bounce t17 feet_before=341.85 (vfeet-10.00)
+# A dx=6 h=29 bounce t18 feet_before=343.25 (vfeet-8.60)
+# A dx=6 h=30 bounce t18 feet_before=342.25 (vfeet-9.60)
+# A dx=6 h=32 bounce t19 feet_before=342.80 (vfeet-9.05)
+# A dx=6 h=33 bounce t19 feet_before=341.80 (vfeet-10.05)
+# A dx=6 h=35 bounce t20 feet_before=342.50 (vfeet-9.35)
+# A dx=6 h=36 bounce t20 feet_before=341.50 (vfeet-10.35)
+# A dx=6 h=38 bounce t21 feet_before=342.35 (vfeet-9.50)
+# A dx=6 h=41 bounce t22 feet_before=342.35 (vfeet-9.50)
+# A dx=6 h=44 bounce t23 feet_before=342.50 (vfeet-9.35)
+# A dx=6 h=45 bounce t23 feet_before=341.50 (vfeet-10.35)
+# A dx=6 h=47 bounce t24 feet_before=342.64 (vfeet-9.21)
+# A dx=6 h=48 bounce t24 feet_before=341.64 (vfeet-10.21)
+# A dx=6 h=51 bounce t25 feet_before=341.79 (vfeet-10.06)
+# A dx=6 h=54 bounce t26 feet_before=341.93 (vfeet-9.92)
+# A dx=6 h=57 bounce t27 feet_before=342.08 (vfeet-9.77)
+# A dx=6 h=60 bounce t28 feet_before=342.22 (vfeet-9.63)
+# A dx=6 h=63 bounce t29 feet_before=342.37 (vfeet-9.48)
+# A dx=6 h=66 bounce t30 feet_before=342.51 (vfeet-9.34)
+# A dx=6 h=67 bounce t30 feet_before=341.51 (vfeet-10.34)
+# A dx=6 h=69 bounce t31 feet_before=342.66 (vfeet-9.19)
+# A dx=6 h=70 bounce t31 feet_before=341.66 (vfeet-10.19)
+# A dx=6 h=73 bounce t32 feet_before=341.80 (vfeet-10.05)
+# A dx=6 h=76 bounce t33 feet_before=341.95 (vfeet-9.90)
+# A dx=6 h=79 bounce t34 feet_before=342.09 (vfeet-9.76)
+# A dx=6 h=82 bounce t35 feet_before=342.24 (vfeet-9.61)
+# A dx=6 h=85 bounce t36 feet_before=342.38 (vfeet-9.47)
+# A dx=6 h=88 bounce t37 feet_before=342.53 (vfeet-9.32)
+# A dx=6 h=89 bounce t37 feet_before=341.53 (vfeet-10.32)
+# A dx=6 h=91 bounce t38 feet_before=342.67 (vfeet-9.18)
+# A dx=6 h=92 bounce t38 feet_before=341.67 (vfeet-10.18)
+# A dx=6 h=95 bounce t39 feet_before=341.82 (vfeet-10.03)
+# A dx=6 h=98 bounce t40 feet_before=341.96 (vfeet-9.89)
+# A dx=6 h=101 bounce t41 feet_before=342.11 (vfeet-9.74)
+# A dx=6 h=104 bounce t42 feet_before=342.25 (vfeet-9.60)
+# A dx=6 h=107 bounce t43 feet_before=342.40 (vfeet-9.45)
+# A dx=6 h=110 bounce t44 feet_before=342.54 (vfeet-9.31)
+# A dx=6 h=111 bounce t44 feet_before=341.54 (vfeet-10.31)
+# A dx=6 h=113 bounce t45 feet_before=342.69 (vfeet-9.16)
+# A dx=6 h=114 bounce t45 feet_before=341.69 (vfeet-10.16)
+# A dx=6 h=117 bounce t46 feet_before=341.83 (vfeet-10.02)
+# A dx=6 h=120 bounce t47 feet_before=341.98 (vfeet-9.87)
+# A dx=6 h=123 bounce t48 feet_before=342.12 (vfeet-9.73)
+# A dx=6 h=126 bounce t49 feet_before=342.27 (vfeet-9.58)
+# A dx=6 h=129 bounce t50 feet_before=342.41 (vfeet-9.44)
+# A dx=6 h=132 bounce t51 feet_before=342.56 (vfeet-9.29)
+# A dx=6 h=133 bounce t51 feet_before=341.56 (vfeet-10.29)
+# A dx=6 h=135 bounce t52 feet_before=342.70 (vfeet-9.15)
+# A dx=6 h=136 bounce t52 feet_before=341.70 (vfeet-10.15)
+# A dx=6 h=139 bounce t53 feet_before=341.85 (vfeet-10.00)
+# A dx=6 h=142 bounce t54 feet_before=341.99 (vfeet-9.86)
+# A dx=6 h=145 bounce t55 feet_before=342.14 (vfeet-9.71)
+# A dx=6 h=148 bounce t56 feet_before=342.28 (vfeet-9.57)
+# A dx=6 h=151 bounce t57 feet_before=342.43 (vfeet-9.42)
+# A dx=6 h=154 bounce t58 feet_before=342.57 (vfeet-9.28)
+# A dx=6 h=155 bounce t58 feet_before=341.57 (vfeet-10.28)
+# A dx=6 h=158 bounce t59 feet_before=341.71 (vfeet-10.14)
+# A dx=6 h=161 bounce t60 feet_before=341.86 (vfeet-9.99)
+# A dx=6 h=164 bounce t61 feet_before=342.00 (vfeet-9.85)
+# A dx=6 h=167 bounce t62 feet_before=342.15 (vfeet-9.70)
+# A dx=6 h=170 bounce t63 feet_before=342.29 (vfeet-9.56)
+# A dx=6 h=173 bounce t64 feet_before=342.44 (vfeet-9.41)
+# A dx=6 h=176 bounce t65 feet_before=342.58 (vfeet-9.27)
+# A dx=6 h=177 bounce t65 feet_before=341.58 (vfeet-10.27)
+# A dx=6 h=180 bounce t66 feet_before=341.73 (vfeet-10.12)
+# A dx=6 h=183 bounce t67 feet_before=341.87 (vfeet-9.98)
+# A dx=6 h=186 bounce t68 feet_before=342.02 (vfeet-9.83)
+# A dx=6 h=189 bounce t69 feet_before=342.16 (vfeet-9.69)
+# A dx=6 h=192 bounce t70 feet_before=342.31 (vfeet-9.54)
+# A dx=6 h=195 bounce t71 feet_before=342.45 (vfeet-9.40)
+# A dx=6 h=198 bounce t72 feet_before=342.60 (vfeet-9.25)
+# A dx=6 h=199 bounce t72 feet_before=341.60 (vfeet-10.25)
+# A dx=6 heights 12..200: bbbbbbbbbbbbbbbbbbb.bb.bb.b..b..bb.bb..b..b..b..b..b..bb.bb..b..b..b..b..b..bb.bb..b..b..b..b..b..bb.bb..b..b..b..b..b..bb.bb..b..b..b..b..b..bb..b..b..b..b..b..b..bb..b..b..b..b..b..b..bb.
+# A dx=7 h=12 bounce t8 feet_before=343.00 (vfeet-8.85)
+# A dx=7 h=13 bounce t9 feet_before=343.05 (vfeet-8.80)
+# A dx=7 h=14 bounce t10 feet_before=343.25 (vfeet-8.60)
+# A dx=7 h=15 bounce t10 feet_before=342.25 (vfeet-9.60)
+# A dx=7 h=16 bounce t11 feet_before=342.60 (vfeet-9.25)
+# A dx=7 h=17 bounce t12 feet_before=343.10 (vfeet-8.75)
+# A dx=7 h=18 bounce t13 feet_before=343.75 (vfeet-8.10)
+# A dx=7 h=19 bounce t13 feet_before=342.75 (vfeet-9.10)
+# A dx=7 h=20 bounce t14 feet_before=343.55 (vfeet-8.30)
+# A dx=7 h=21 bounce t14 feet_before=342.55 (vfeet-9.30)
+# A dx=7 h=22 bounce t15 feet_before=343.50 (vfeet-8.35)
+# A dx=7 h=23 bounce t15 feet_before=342.50 (vfeet-9.35)
+# A dx=7 h=25 bounce t16 feet_before=342.60 (vfeet-9.25)
+# A dx=7 h=27 bounce t17 feet_before=342.85 (vfeet-9.00)
+# A dx=7 h=29 bounce t18 feet_before=343.25 (vfeet-8.60)
+# A dx=7 h=30 bounce t18 feet_before=342.25 (vfeet-9.60)
+# A dx=7 h=32 bounce t19 feet_before=342.80 (vfeet-9.05)
+# A dx=7 h=35 bounce t20 feet_before=342.50 (vfeet-9.35)
+# A dx=7 h=38 bounce t21 feet_before=342.35 (vfeet-9.50)
+# A dx=7 h=41 bounce t22 feet_before=342.35 (vfeet-9.50)
+# A dx=7 h=44 bounce t23 feet_before=342.50 (vfeet-9.35)
+# A dx=7 h=47 bounce t24 feet_before=342.64 (vfeet-9.21)
+# A dx=7 h=60 bounce t28 feet_before=342.22 (vfeet-9.63)
+# A dx=7 h=63 bounce t29 feet_before=342.37 (vfeet-9.48)
+# A dx=7 h=66 bounce t30 feet_before=342.51 (vfeet-9.34)
+# A dx=7 h=69 bounce t31 feet_before=342.66 (vfeet-9.19)
+# A dx=7 h=82 bounce t35 feet_before=342.24 (vfeet-9.61)
+# A dx=7 h=85 bounce t36 feet_before=342.38 (vfeet-9.47)
+# A dx=7 h=88 bounce t37 feet_before=342.53 (vfeet-9.32)
+# A dx=7 h=91 bounce t38 feet_before=342.67 (vfeet-9.18)
+# A dx=7 h=101 bounce t41 feet_before=342.11 (vfeet-9.74)
+# A dx=7 h=104 bounce t42 feet_before=342.25 (vfeet-9.60)
+# A dx=7 h=107 bounce t43 feet_before=342.40 (vfeet-9.45)
+# A dx=7 h=110 bounce t44 feet_before=342.54 (vfeet-9.31)
+# A dx=7 h=113 bounce t45 feet_before=342.69 (vfeet-9.16)
+# A dx=7 h=123 bounce t48 feet_before=342.12 (vfeet-9.73)
+# A dx=7 h=126 bounce t49 feet_before=342.27 (vfeet-9.58)
+# A dx=7 h=129 bounce t50 feet_before=342.41 (vfeet-9.44)
+# A dx=7 h=132 bounce t51 feet_before=342.56 (vfeet-9.29)
+# A dx=7 h=135 bounce t52 feet_before=342.70 (vfeet-9.15)
+# A dx=7 h=145 bounce t55 feet_before=342.14 (vfeet-9.71)
+# A dx=7 h=148 bounce t56 feet_before=342.28 (vfeet-9.57)
+# A dx=7 h=151 bounce t57 feet_before=342.43 (vfeet-9.42)
+# A dx=7 h=154 bounce t58 feet_before=342.57 (vfeet-9.28)
+# A dx=7 h=167 bounce t62 feet_before=342.15 (vfeet-9.70)
+# A dx=7 h=170 bounce t63 feet_before=342.29 (vfeet-9.56)
+# A dx=7 h=173 bounce t64 feet_before=342.44 (vfeet-9.41)
+# A dx=7 h=176 bounce t65 feet_before=342.58 (vfeet-9.27)
+# A dx=7 h=189 bounce t69 feet_before=342.16 (vfeet-9.69)
+# A dx=7 h=192 bounce t70 feet_before=342.31 (vfeet-9.54)
+# A dx=7 h=195 bounce t71 feet_before=342.45 (vfeet-9.40)
+# A dx=7 h=198 bounce t72 feet_before=342.60 (vfeet-9.25)
+# A dx=7 heights 12..200: bbbbbbbbbbbb.b.b.bb.b..b..b..b..b..b............b..b..b..b............b..b..b..b.........b..b..b..b..b.........b..b..b..b..b.........b..b..b..b............b..b..b..b............b..b..b..b..
+# A dx=8 h=12 bounce t8 feet_before=343.00 (vfeet-8.85)
+# A dx=8 h=13 bounce t9 feet_before=343.05 (vfeet-8.80)
+# A dx=8 h=14 bounce t10 feet_before=343.25 (vfeet-8.60)
+# A dx=8 h=15 bounce t11 feet_before=343.60 (vfeet-8.25)
+# A dx=8 h=16 bounce t12 feet_before=344.10 (vfeet-7.75)
+# A dx=8 h=17 bounce t12 feet_before=343.10 (vfeet-8.75)
+# A dx=8 h=18 bounce t13 feet_before=343.75 (vfeet-8.10)
+# A dx=8 h=20 bounce t14 feet_before=343.55 (vfeet-8.30)
+# A dx=8 h=22 bounce t15 feet_before=343.50 (vfeet-8.35)
+# A dx=8 h=29 bounce t18 feet_before=343.25 (vfeet-8.60)
+# A dx=8 heights 12..200: bbbbbbb.b.b......b...........................................................................................................................................................................
+# A dx=9 h=12 bounce t9 feet_before=344.05 (vfeet-7.80)
+# A dx=9 h=13 bounce t10 feet_before=344.25 (vfeet-7.60)
+# A dx=9 h=16 bounce t12 feet_before=344.10 (vfeet-7.75)
+# A dx=9 heights 12..200: bb..b........................................................................................................................................................................................
+## B bounce jump
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B jump at bounce-12: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-11: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-10: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-9: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-8: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-7: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-6: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-5: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-4: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-3: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-2: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce-1: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce+0: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce+1: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce+2: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce+3: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B jump at bounce+4: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-12: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-11: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-10: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-9: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-8: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-7: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-6: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-5: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-4: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-3: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-2: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce-1: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce+0: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce+1: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce+2: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce+3: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B up+jump at bounce+4: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B attack at bounce-12: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-11: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-10: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-9: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-8: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-7: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-6: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-5: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-4: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-3: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-2: vy@bounce=3.150 top_above_floor=8.50 st=kick
+# B attack at bounce-1: vy@bounce=3.150 top_above_floor=18.95 st=kick
+# B attack at bounce+0: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B attack at bounce+1: vy@bounce=-1.850 top_above_floor=22.10 st=kick
+# B attack at bounce+2: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B attack at bounce+3: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B attack at bounce+4: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-12: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-11: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-10: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-9: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-8: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-7: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-6: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-5: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-4: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-3: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-2: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce-1: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce+0: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce+1: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce+2: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce+3: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+# B down at bounce+4: vy@bounce=-1.850 top_above_floor=22.10 st=jump
+## C corpse sword jumper
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# C corpse at nil,nil h=16 dx=0: bounce=nil
+# C corpse at nil,nil h=16 dx=4: bounce=nil
+# C corpse at nil,nil h=16 dx=8: bounce=nil
+# C corpse at nil,nil h=24 dx=0: bounce=nil
+# C corpse at nil,nil h=24 dx=4: bounce=nil
+# C corpse at nil,nil h=24 dx=8: bounce=nil
+# C corpse at nil,nil h=32 dx=0: bounce=nil
+# C corpse at nil,nil h=32 dx=4: bounce=nil
+# C corpse at nil,nil h=32 dx=8: bounce=nil
+# C corpse at nil,nil h=48 dx=0: bounce=nil
+# C corpse at nil,nil h=48 dx=4: bounce=nil
+# C corpse at nil,nil h=48 dx=8: bounce=nil
+# C sword at 800,357.1875 dx=0: bounce=nil p0 armed=false
+# C sword at 800,357.1875 dx=4: bounce=nil p0 armed=false
+# C sword at 800,357.1875 dx=8: bounce=nil p0 armed=false
+# C midair armed1=false p1 jump t1: bounce t28 p1air=true p1y=334.3 code S
+# C midair armed1=false p1 jump t2: bounce t27 p1air=true p1y=331.9 code S
+# C midair armed1=false p1 jump t3: bounce t27 p1air=true p1y=330.9 code S
+# C midair armed1=false p1 jump t4: bounce t27 p1air=true p1y=330.0 code S
+# C midair armed1=false p1 jump t5: bounce t27 p1air=true p1y=329.3 code S
+# C midair armed1=false p1 jump t6: bounce t27 p1air=true p1y=328.8 code S
+# C midair armed1=false p1 jump t10: bounce t27 p1air=true p1y=328.0 code S
+# C midair armed1=false p1 jump t11: bounce t27 p1air=true p1y=328.3 code S
+# C midair armed1=false p1 jump t12: bounce t27 p1air=true p1y=328.6 code S
+# C midair armed1=false p1 jump t13: bounce t27 p1air=true p1y=329.1 code S
+# C midair armed1=false p1 jump t14: bounce t27 p1air=true p1y=329.8 code S
+# C midair armed1=false p1 jump t16: bounce t28 p1air=true p1y=330.5 code S
+# C midair armed1=false p1 jump t17: bounce t28 p1air=true p1y=331.5 code S
+# C midair armed1=false p1 jump t18: bounce t28 p1air=true p1y=332.6 code S
+# C midair armed1=false p1 jump t20: bounce t29 p1air=true p1y=333.9 code S
+# C midair armed1=false p1 jump t21: bounce t29 p1air=true p1y=335.3 code S
+# C midair armed1=false p1 jump t23: bounce t30 p1air=true p1y=336.8 code S
+# C midair armed1=false p1 jump t24: bounce t30 p1air=true p1y=338.5 code S
+# C midair armed1=false p1 jump t26: bounce t31 p1air=true p1y=340.4 code .
+# C midair armed1=false p1 jump t28: bounce t32 p1air=true p1y=342.4 code .
+# C midair armed1=false p1 jump t29: bounce t32 p1air=true p1y=344.5 code .
+# C midair armed1=false p1 jump t31: bounce t33 p1air=true p1y=346.8 code .
+# C midair armed1=false p1 jump t33: bounce t34 p1air=true p1y=349.3 code .
+# C midair armed1=false p1 jump t34: bounce t34 p1air=false p1y=351.9 code .
+# C midair armed1=false p1 jump t35: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=false p1 jump t36: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=false p1 jump t37: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=false p1 jump t38: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=false p1 jump t39: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=false p1 jump t40: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=false jumps 1..40: bbbbbbsssbbbbbsbbbsbbsbbsbsbbsbsbbbbbbbb
+# C midair armed1=true p1 jump t1: bounce t28 p1air=true p1y=334.3 code S
+# C midair armed1=true p1 jump t2: bounce t27 p1air=true p1y=331.9 code S
+# C midair armed1=true p1 jump t3: bounce t27 p1air=true p1y=330.9 code S
+# C midair armed1=true p1 jump t4: bounce t27 p1air=true p1y=330.0 code S
+# C midair armed1=true p1 jump t5: bounce t27 p1air=true p1y=329.3 code S
+# C midair armed1=true p1 jump t6: bounce t27 p1air=true p1y=328.8 code S
+# C midair armed1=true p1 jump t10: bounce t27 p1air=true p1y=328.0 code S
+# C midair armed1=true p1 jump t11: bounce t27 p1air=true p1y=328.3 code S
+# C midair armed1=true p1 jump t12: bounce t27 p1air=true p1y=328.6 code S
+# C midair armed1=true p1 jump t13: bounce t27 p1air=true p1y=329.1 code S
+# C midair armed1=true p1 jump t14: bounce t27 p1air=true p1y=329.8 code S
+# C midair armed1=true p1 jump t16: bounce t28 p1air=true p1y=330.5 code S
+# C midair armed1=true p1 jump t17: bounce t28 p1air=true p1y=331.5 code S
+# C midair armed1=true p1 jump t18: bounce t28 p1air=true p1y=332.6 code S
+# C midair armed1=true p1 jump t20: bounce t29 p1air=true p1y=333.9 code S
+# C midair armed1=true p1 jump t21: bounce t29 p1air=true p1y=335.3 code S
+# C midair armed1=true p1 jump t23: bounce t30 p1air=true p1y=336.8 code S
+# C midair armed1=true p1 jump t24: bounce t30 p1air=true p1y=338.5 code S
+# C midair armed1=true p1 jump t26: bounce t31 p1air=true p1y=340.4 code .
+# C midair armed1=true p1 jump t28: bounce t32 p1air=true p1y=342.4 code .
+# C midair armed1=true p1 jump t29: bounce t32 p1air=true p1y=344.5 code .
+# C midair armed1=true p1 jump t31: bounce t33 p1air=true p1y=346.8 code .
+# C midair armed1=true p1 jump t33: bounce t34 p1air=true p1y=349.3 code .
+# C midair armed1=true p1 jump t34: bounce t34 p1air=false p1y=351.9 code .
+# C midair armed1=true p1 jump t35: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=true p1 jump t36: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=true p1 jump t37: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=true p1 jump t38: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=true p1 jump t39: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=true p1 jump t40: bounce t34 p1air=false p1y=351.9 code S
+# C midair armed1=true jumps 1..40: bbbbbbsssbbbbbsbbbsbbsbbsbsbbsbsbbbbbbbb
+## D kick physics
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# D kick@1 hold= hit flag 8-46; x end 700.0 | t2:J vx0.00 vy0.30 t5:J vx0.00 vy0.75 t10:K vx0.00 vy1.50 t15:K vx0.00 vy2.25 t20:K vx0.00 vy3.00 t25:K vx0.00 vy3.75 t30:K vx0.00 vy4.50 t35:K vx0.00 vy5.25 t40:K vx0.00 vy6.00 t45:K vx0.00 vy6.75
+# D kick@1 hold=right hit flag 8-46; x end 724.5 | t2:J vx0.35 vy0.30 t5:J vx0.75 vy0.75 t10:K vx0.77 vy1.50 t15:K vx0.68 vy2.25 t20:K vx0.60 vy3.00 t25:K vx0.53 vy3.75 t30:K vx0.47 vy4.50 t35:K vx0.41 vy5.25 t40:K vx0.36 vy6.00 t45:K vx0.32 vy6.75
+# D kick@1 hold=left hit flag 8-46; x end 675.5 | t2:J vx-0.35 vy0.30 t5:J vx-0.75 vy0.75 t10:K vx-0.77 vy1.50 t15:K vx-0.68 vy2.25 t20:K vx-0.60 vy3.00 t25:K vx-0.53 vy3.75 t30:K vx-0.47 vy4.50 t35:K vx-0.41 vy5.25 t40:K vx-0.36 vy6.00 t45:K vx-0.32 vy6.75
+# D kick@10 hold= hit flag 11-46; x end 700.0 | t5:J vx0.00 vy0.75 t10:K vx0.00 vy1.50 t11:K vx0.00 vy1.65 t15:K vx0.00 vy2.25 t20:K vx0.00 vy3.00 t25:K vx0.00 vy3.75 t30:K vx0.00 vy4.50 t35:K vx0.00 vy5.25 t40:K vx0.00 vy6.00 t45:K vx0.00 vy6.75
+# D kick@10 hold=right hit flag 11-46; x end 732.5 | t5:J vx0.75 vy0.75 t10:K vx1.08 vy1.50 t11:K vx1.05 vy1.65 t15:K vx0.95 vy2.25 t20:K vx0.84 vy3.00 t25:K vx0.74 vy3.75 t30:K vx0.65 vy4.50 t35:K vx0.57 vy5.25 t40:K vx0.50 vy6.00 t45:K vx0.44 vy6.75
+# D kick@10 hold=left hit flag 11-46; x end 667.5 | t5:J vx-0.75 vy0.75 t10:K vx-1.08 vy1.50 t11:K vx-1.05 vy1.65 t15:K vx-0.95 vy2.25 t20:K vx-0.84 vy3.00 t25:K vx-0.74 vy3.75 t30:K vx-0.65 vy4.50 t35:K vx-0.57 vy5.25 t40:K vx-0.50 vy6.00 t45:K vx-0.44 vy6.75
+# D kick@20 hold= hit flag 21-46; x end 700.0 | t5:J vx0.00 vy0.75 t10:J vx0.00 vy1.50 t15:J vx0.00 vy2.25 t20:K vx0.00 vy3.00 t21:K vx0.00 vy3.15 t25:K vx0.00 vy3.75 t30:K vx0.00 vy4.50 t35:K vx0.00 vy5.25 t40:K vx0.00 vy6.00 t45:K vx0.00 vy6.75
+# D kick@20 hold=right hit flag 21-47; x end 749.0 | t5:J vx0.75 vy0.75 t10:J vx1.17 vy1.50 t15:J vx1.40 vy2.25 t20:K vx1.43 vy2.91 t21:K vx1.39 vy3.06 t25:K vx1.26 vy3.66 t30:K vx1.11 vy4.41 t35:K vx0.98 vy5.16 t40:K vx0.86 vy5.91 t45:K vx0.76 vy6.66
+# D kick@20 hold=left hit flag 21-47; x end 651.0 | t5:J vx-0.75 vy0.75 t10:J vx-1.17 vy1.50 t15:J vx-1.40 vy2.25 t20:K vx-1.43 vy2.91 t21:K vx-1.39 vy3.06 t25:K vx-1.26 vy3.66 t30:K vx-1.11 vy4.41 t35:K vx-0.98 vy5.16 t40:K vx-0.86 vy5.91 t45:K vx-0.76 vy6.66
+# D kick@30 hold= hit flag 31-50; x end 700.0 | t5:J vx0.00 vy0.75 t10:J vx0.00 vy1.50 t15:J vx0.00 vy2.25 t20:J vx0.00 vy3.00 t25:J vx0.00 vy3.14 t30:K vx0.00 vy3.29 t31:K vx0.00 vy3.44 t35:K vx0.00 vy4.04 t40:K vx0.00 vy4.79 t45:K vx0.00 vy5.54 t50:K vx0.00 vy6.29
+# D kick@30 hold=right hit flag 31-52; x end 753.9 | t5:J vx0.75 vy0.75 t10:J vx1.17 vy1.50 t15:J vx1.40 vy2.25 t20:J vx1.42 vy2.79 t25:J vx1.28 vy2.86 t30:K vx1.18 vy3.04 t31:K vx1.15 vy3.19 t35:K vx1.04 vy3.79 t40:K vx0.92 vy4.54 t45:K vx0.81 vy5.29 t50:K vx0.71 vy6.04
+# D kick@30 hold=left hit flag 31-52; x end 646.1 | t5:J vx-0.75 vy0.75 t10:J vx-1.17 vy1.50 t15:J vx-1.40 vy2.25 t20:J vx-1.42 vy2.79 t25:J vx-1.28 vy2.86 t30:K vx-1.18 vy3.04 t31:K vx-1.15 vy3.19 t35:K vx-1.04 vy3.79 t40:K vx-0.92 vy4.54 t45:K vx-0.81 vy5.29 t50:K vx-0.71 vy6.04
+## E bounce wall
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# E victim 4 px from wall, bounce-first: best top 30.00 above floor (k1=1 bounce tnil wj ticks )
+# E victim 8 px from wall, bounce-first: best top 30.00 above floor (k1=1 bounce tnil wj ticks )
+# E victim 12 px from wall, bounce-first: best top 30.00 above floor (k1=1 bounce tnil wj ticks )
+# E reference no victim, mashing: top 57.30
+## F count after bounce
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# F count poked 3, then: bounce t17 wj=0 end wj=0
+## DONE

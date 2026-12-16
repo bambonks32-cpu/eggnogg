@@ -1,0 +1,121 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# tiles at floor: x664 id 5, x680 id 5
+# hazard kind spikes
+T == R spikes atk=kick vic=una (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | XH    | 2     | XH    | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 4  | XH    | 2     | XH    | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 8  | XH    | 2     | XH    | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 12 | XH    | 2     | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 16 | XH    | 2     | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 20 | XH    | XH    | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 24 | XH    | XH    | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 28 | XH    | XH    | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 32 | XH    | XH    | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 36 | XH    | XH    | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T 40 | S     | XH    | .     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | 2     | .    
+T == R spikes atk=kick vic=mid (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | XH    | 2d    | XH    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 4  | XH    | 2d    | XH    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 8  | XH    | 2d    | XH    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 12 | XH    | 2d    | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 16 | XH    | 2d    | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 20 | XH    | XdH   | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 24 | XH    | XdH   | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 28 | XH    | XdH   | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 32 | XH    | XdH   | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 36 | XH    | XdH   | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T 40 | S     | XdH   | .     | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | 2d    | X    
+T == R spikes atk=kick vic=hi (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | XH    | Sd    | XH    | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 4  | XH    | Sd    | XH    | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 8  | XH    | Sd    | XH    | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 12 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 16 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 20 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 24 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 28 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 32 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 36 | XH    | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T 40 | S     | XdH   | .     | X     | X     | bd    | bd    | X     | X     | bd    | bd    | X    
+T == R spikes atk=fleche vic=una (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | .     | .     | .     | .     | .     | .     | .     | Kh    | Kh    | Kh    | Kh    | Kh   
+T 4  | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 8  | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 12 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 16 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 20 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 24 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 28 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 32 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 36 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T 40 | .     | .     | .     | .     | .     | .     | .     | K     | K     | K     | K     | K    
+T == R spikes atk=fleche vic=mid (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | b     | b     | b     | X     | X     | Kh    | b     | Kh    | Kh    | Kh    | Kh    | Kh   
+T 4  | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 8  | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 12 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 16 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 20 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 24 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 28 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 32 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 36 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T 40 | b     | b     | b     | X     | X     | K     | b     | K     | K     | K     | K     | K    
+T == R spikes atk=fleche vic=hi (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 4  | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 8  | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 12 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 16 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 20 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 24 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 28 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 32 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 36 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T 40 | X     | X     | b     | b     | X     | X     | b     | b     | X     | b     | b     | b    
+T == R spikes atk=none vic=una (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | XH    | XH    | XH    | S     | S     | S     | XH    | XH    | XH    | .     | .     | .    
+T 4  | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 8  | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 12 | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 16 | XH    | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 20 | XH    | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 24 | .     | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 28 | .     | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | .     | .     | .    
+T 32 | .     | .     | .     | XH    | XH    | XH    | S     | S     | S     | .     | .     | .    
+T 36 | .     | .     | .     | XH    | XH    | XH    | S     | S     | S     | .     | .     | .    
+T 40 | .     | .     | .     | XH    | XH    | XH    | S     | S     | S     | .     | .     | .    
+T == R spikes atk=none vic=mid (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | XH    | XH    | XH    | S     | S     | S     | XH    | XH    | XH    | X     | X     | X    
+T 4  | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 8  | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 12 | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 16 | XH    | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 20 | XH    | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 24 | .     | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 28 | .     | .     | .     | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X    
+T 32 | .     | .     | .     | XH    | XH    | XH    | S     | S     | S     | X     | X     | X    
+T 36 | .     | .     | .     | XH    | XH    | XH    | S     | S     | S     | X     | X     | X    
+T 40 | .     | .     | .     | XH    | XH    | XH    | S     | S     | S     | X     | X     | X    
+T == R spikes atk=none vic=hi (rows e, cols gap/k; h = victim died over the hazard, H = attacker did)
+T e  | 24/9  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25 | 64/25
+T 0  | XH    | XH    | XH    | S     | S     | S     | X     | X     | X     | X     | X     | X    
+T 4  | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 8  | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 12 | XH    | XH    | XH    | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 16 | XH    | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 20 | XH    | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 24 | .     | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 28 | .     | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 32 | .     | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 36 | .     | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+T 40 | .     | .     | .     | XH    | XH    | XH    | X     | X     | X     | X     | X     | X    
+## DONE

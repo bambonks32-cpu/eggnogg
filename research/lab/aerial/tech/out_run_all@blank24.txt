@@ -1,0 +1,25 @@
+# lab ready after 90 ticks, state blob 169376 bytes
+# DEMO 01 air fleche: WORKS | p1 dead=true
+# DEMO 02 air kick disarm: WORKS | p1 hp 75 armed false
+# DEMO 03 kick hop: WORKS | plain x 600.0, hop x 632.4 (+32.4)
+# DEMO 04 passive blade: WORKS | p1 dead=true
+# DEMO 05 head bounce: WORKS | vy after bounce -1.8500000238419, squashed true
+# DEMO 06 pogo: WORKS | 3 bounces
+# DEMO 07 high guard anti-air: WORKS | blocked=true
+# DEMO 08 earlier jumper: WORKS | p0 dead false p1 dead true
+# DEMO 09 kick dive: WORKS | max vy 6.15
+# DEMO 10 bounce resets wall jumps: WORKS | count after bounce 0
+# DEMO 11 head-step climb: WORKS | top 92.3 px, bounce t20, wall jumps 33,51,65,87
+# DEMO 12 mid-air bounce: WORKS | bounce t27 with p1 airborne true; p1 squashed from tnil (airborne then: nil)
+# DEMO 15 cling throw: WORKS | p1 dead=true
+# DEMO 16 kick loop: WORKS | hits 4, p1 dead true
+# DEMO 17 air steal: WORKS | caught in the air at t45, p1 dead true
+# DEMO 18 empty jump low: WORKS | p1 dead=true
+# DEMO 19 landing stab: WORKS | press on 37 -> stab on 38; press on 36 -> throw
+# DEMO 20 air cross-up: WORKS | p1 dead=true
+# DEMO 21 low-roof tip: WORKS | apex 15.7, p1 dead true
+# DEMO 22 shaft double kick: WORKS | p1 hp 50
+# DEMO 23 bounce on the invulnerable: WORKS | squashed true
+# DEMO 24 late jump over a long throw: WORKS | standing dies true, late jump dies false
+# DEMOS 22 of 22 WORK
+## DONE

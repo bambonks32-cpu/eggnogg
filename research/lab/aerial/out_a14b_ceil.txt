@@ -1,0 +1,535 @@
+# lab ready after 90 ticks, state blob 169376 bytes
+# B ceiling 1 tiles: standing jump apex 15.70, lands t25
+T == B ceiling=1 atk=none vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 26  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 32  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 38  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 44  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=1 atk=none vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 26  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 44  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 50  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=1 atk=none vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 26  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 32  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 38  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 44  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=1 atk=fleche vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | b  | b  | b  | b  | b  | K  | K  | b  | b  | S  | S  | S  | S 
+T 26  | b  | b  | b  | b  | b  | b  | K  | T  | b  | b  | K  | K  | K  | K 
+T 32  | b  | b  | b  | b  | b  | b  | K  | T  | X  | X  | K  | K  | K  | K 
+T 38  | b  | b  | b  | b  | b  | b  | b  | K  | b  | X  | X  | X  | X  | X 
+T 44  | .  | b  | b  | b  | b  | b  | b  | b  | b  | b  | b  | X  | b  | b 
+T 50  | .  | b  | b  | b  | b  | b  | b  | .  | b  | b  | b  | b  | b  | b 
+T 56  | .  | b  | b  | b  | b  | b  | b  | .  | .  | b  | b  | b  | b  | b 
+T 62  | .  | b  | b  | b  | b  | b  | b  | .  | .  | b  | b  | b  | b  | b 
+T 68  | .  | b  | b  | b  | b  | b  | b  | .  | .  | b  | b  | b  | b  | b 
+T 74  | .  | b  | b  | b  | b  | b  | b  | .  | .  | b  | b  | b  | .  | . 
+T 80  | .  | b  | b  | b  | b  | b  | b  | .  | .  | b  | b  | b  | .  | . 
+T == B ceiling=1 atk=fleche vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | b  | b  | b  | b  | b  | X  | X  | X  | X  | X  | X  | X  | X 
+T 26  | b  | b  | b  | b  | b  | b  | X  | X  | X  | X  | X  | X  | X  | X 
+T 32  | K  | b  | b  | b  | b  | b  | b  | b  | X  | X  | X  | b  | b  | b 
+T 38  | K  | b  | b  | b  | b  | b  | b  | b  | b  | K  | X  | X  | b  | b 
+T 44  | .  | b  | b  | b  | b  | b  | b  | b  | b  | K  | K  | b  | b  | b 
+T 50  | .  | b  | b  | b  | b  | b  | b  | .  | b  | b  | K  | K  | K  | K 
+T 56  | .  | b  | b  | b  | b  | b  | b  | .  | .  | b  | b  | b  | K  | K 
+T 62  | .  | b  | b  | b  | b  | b  | b  | .  | .  | b  | b  | b  | K  | K 
+T 68  | .  | b  | b  | b  | b  | b  | b  | .  | .  | b  | b  | b  | K  | K 
+T 74  | .  | b  | b  | b  | b  | b  | b  | .  | .  | K  | b  | b  | .  | . 
+T 80  | .  | b  | b  | b  | b  | b  | b  | .  | .  | .  | K  | K  | .  | . 
+T == B ceiling=1 atk=fleche vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | K  | b  | b  | b  | b  | b  | b  | K  | K  | K  | S  | S  | S  | S 
+T 26  | K  | b  | b  | b  | b  | b  | K  | K  | K  | K  | K  | K  | K  | K 
+T 32  | K  | b  | b  | b  | b  | b  | K  | K  | K  | K  | K  | K  | K  | K 
+T 38  | K  | b  | b  | b  | b  | b  | b  | K  | K  | K  | K  | K  | K  | K 
+T 44  | .  | b  | b  | b  | b  | b  | b  | K  | K  | K  | K  | K  | K  | K 
+T 50  | .  | b  | b  | b  | b  | b  | b  | .  | .  | K  | K  | K  | K  | K 
+T 56  | .  | b  | b  | b  | b  | b  | b  | .  | .  | K  | K  | K  | K  | K 
+T 62  | .  | b  | b  | b  | b  | b  | b  | .  | .  | K  | K  | K  | K  | K 
+T 68  | .  | b  | b  | b  | b  | b  | b  | .  | .  | K  | K  | K  | K  | K 
+T 74  | .  | b  | b  | b  | b  | b  | b  | .  | .  | K  | K  | K  | .  | . 
+T 80  | .  | b  | b  | b  | b  | b  | b  | .  | .  | K  | .  | K  | .  | . 
+T == B ceiling=1 atk=kick vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | X  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | S  | 2d | 2d | 2d | S 
+T 26  | bd | .  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d | bd | bd | bd
+T 32  | bd | .  | .  | .  | .  | 2d | 2d | 2d | 2d | 2d | X  | X  | X  | X 
+T 38  | .  | .  | .  | .  | .  | .  | X  | 2d | 2d | 2d | X  | X  | X  | X 
+T 44  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | bd | bd | bd | X 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | bd
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | bd
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | 2  | bd
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | X  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=1 atk=kick vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | 1  | bd | bd | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 26  | 2  | .  | bd | bd | bd | bd | X  | X  | X  | X  | X  | X  | X  | X 
+T 32  | 2  | .  | .  | .  | .  | bd | bd | bd | bd | bd | X  | X  | X  | X 
+T 38  | .  | .  | .  | .  | .  | .  | .  | bd | bd | bd | 2d | 2  | X  | X 
+T 44  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | bd | bd | bd | X 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | bd | bd | bd | 2 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | bd | bd | bd | 2 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | bd | 2 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | X  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=1 atk=kick vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | S  | 2  | 2  | 2  | S 
+T 26  | b  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | b  | b  | b 
+T 32  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | S  | b  | b  | b 
+T 38  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | b  | b  | b 
+T 44  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | b 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | b 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | 2  | b 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=1 atk=throw vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | X  | k  | X  | X  | X  | X  | X  | X  | X  | KD | KD | X  | X 
+T 26  | b  | X  | KD | X  | X  | X  | X  | X  | X  | X  | K  | K  | K  | KD
+T 32  | b  | X  | KD | X  | X  | X  | X  | X  | X  | X  | K  | K  | K  | KD
+T 38  | b  | X  | X  | X  | KD | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 44  | .  | X  | X  | .D | .D | KD | KD | X  | X  | X  | X  | X  | b  | b 
+T 50  | .  | X  | X  | KD | .D | KD | KD | KD | X  | .D | X  | X  | b  | b 
+T 56  | .  | X  | .D | KD | .D | KD | KD | KD | KD | KD | X  | X  | b  | b 
+T 62  | .  | X  | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD | b  | b 
+T 68  | .  | X  | KD | .D | .D | KD | KD | KD | KD | KD | KD | KD | b  | b 
+T 74  | .  | X  | KD | .D | .D | KD | KD | KD | KD | KD | KD | KD | .  | . 
+T 80  | .  | X  | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD | .  | . 
+T == B ceiling=1 atk=throw vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | X  | .D | X  | KD | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 26  | b  | X  | KD | X  | KD | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 32  | K  | X  | X  | KD | KD | X  | X  | X  | X  | X  | X  | X  | b  | b 
+T 38  | K  | X  | X  | KD | KD | X  | X  | X  | X  | X  | X  | X  | b  | b 
+T 44  | .  | X  | X  | KD | KD | X  | .D | X  | X  | X  | k  | X  | b  | b 
+T 50  | .  | X  | KD | KD | KD | .D | .D | X  | X  | .D | X  | X  | K  | K 
+T 56  | .  | X  | KD | KD | KD | .D | .D | .D | .D | .D | X  | X  | K  | K 
+T 62  | .  | X  | KD | KD | KD | .D | .D | .D | .D | .D | .D | .D | K  | K 
+T 68  | .  | X  | KD | KD | KD | .D | .D | .D | .D | .D | .D | .D | K  | K 
+T 74  | .  | X  | KD | KD | KD | .D | .D | .D | .D | .D | .D | .D | .  | . 
+T 80  | .  | X  | KD | KD | KD | .D | .D | .D | .D | .D | .D | .D | .  | . 
+T == B ceiling=1 atk=throw vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | K  | X  | KD | k  | KD | KD | KD | KD | KD | KD | KD | KD | KD | KD
+T 26  | K  | X  | KD | KD | KD | KD | KD | KD | KD | KD | K  | K  | K  | KD
+T 32  | K  | X  | KD | KD | KD | KD | KD | KD | KD | KD | K  | K  | K  | KD
+T 38  | K  | X  | KD | KD | KD | KD | KD | KD | KD | KD | KD | KD | K  | K 
+T 44  | .  | X  | KD | KD | KD | KD | KD | KD | KD | KD | KD | k  | K  | K 
+T 50  | .  | X  | KD | KD | KD | KD | KD | KD | KD | KD | KD | KD | K  | K 
+T 56  | .  | X  | KD | KD | KD | KD | KD | KD | KD | KD | KD | KD | K  | K 
+T 62  | .  | X  | KD | KD | KD | KD | KD | KD | KD | KD | KD | KD | K  | K 
+T 68  | .  | X  | KD | KD | KD | KD | KD | KD | KD | KD | KD | KD | K  | K 
+T 74  | .  | X  | KD | KD | KD | KD | KD | KD | KD | KD | KD | KD | .  | . 
+T 80  | .  | X  | KD | KD | KD | KD | KD | KD | KD | KD | KD | KD | .  | . 
+# B ceiling 2 tiles: standing jump apex 23.85, lands t37
+T == B ceiling=2 atk=none vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 56  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 62  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=2 atk=none vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=2 atk=none vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 56  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 62  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 68  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=2 atk=fleche vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | K  | .  | .  | b  | b  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | X  | .  | b  | b  | b  | b  | .  | .  | .  | .  | .  | . 
+T 32  | b  | .  | .  | .  | .  | X  | b  | b  | b  | b  | b  | .  | .  | . 
+T 38  | b  | .  | .  | .  | .  | X  | X  | X  | b  | b  | K  | b  | b  | b 
+T 44  | .  | .  | .  | .  | .  | .  | .  | X  | X  | K  | K  | K  | K  | K 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | b  | K  | K  | K  | K  | K 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=2 atk=fleche vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | .  | .  | b  | b  | b  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | .  | .  | X  | X  | b  | b  | .  | .  | .  | .  | .  | . 
+T 32  | K  | .  | .  | .  | X  | X  | X  | X  | b  | b  | b  | .  | .  | . 
+T 38  | K  | .  | .  | .  | .  | b  | b  | X  | X  | X  | X  | b  | b  | b 
+T 44  | .  | .  | .  | .  | .  | .  | .  | b  | b  | X  | X  | X  | X  | X 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | b  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | b  | b 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=2 atk=fleche vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | K  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | K  | K  | K  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 44  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | . 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | .  | K  | K  | K 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=2 atk=kick vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | X  | .  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | bd | .  | X  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 32  | bd | .  | X  | X  | .  | S  | 2d | 2d | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | X  | X  | X  | 2d | 2d | 2d | 2d | 2d | 2d | .  | . 
+T 44  | .  | .  | .  | .  | X  | X  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 50  | .  | .  | .  | .  | .  | .  | X  | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 56  | .  | .  | .  | .  | .  | .  | .  | X  | bd | 2d | 2d | 2d | 2d | 2d
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | 2d | 2d
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=2 atk=kick vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | 1  | .  | X  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | 2  | .  | X  | X  | S  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 32  | 2  | .  | .  | X  | X  | S  | Sd | bd | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | .  | X  | X  | X  | X  | bd | bd | bd | bd | .  | . 
+T 44  | .  | .  | .  | .  | .  | X  | bd | X  | X  | X  | X  | X  | X  | bd
+T 50  | .  | .  | .  | .  | .  | .  | X  | bd | bd | bd | bd | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | bd | bd | bd | bd | bd | bd
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | bd | bd
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=2 atk=kick vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | .  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | .  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | S  | 2  | 2  | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | .  | . 
+T 44  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 50  | .  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | 2  | 2  | 2  | 2 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=2 atk=throw vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | X  | X  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 26  | b  | .D | .D | X  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 32  | b  | .D | .D | .D | .D | .D | .D | .D | .D | KD | X  | .D | .D | .D
+T 38  | b  | .D | .D | .D | .D | .D | .D | .D | KD | k  | X  | X  | X  | X 
+T 44  | .  | .D | .D | .D | .D | .D | .D | .D | KD | k  | X  | X  | X  | X 
+T 50  | .  | .D | .D | .D | .D | .D | .D | .D | KD | .D | X  | X  | X  | X 
+T 56  | .  | KD | .D | .D | .D | .D | .D | KD | KD | X  | X  | .D | X  | X 
+T 62  | .  | KD | .D | .D | .D | .D | .D | KD | KD | .D | KD | X  | X  | X 
+T 68  | .  | KD | .D | .D | .D | .D | .D | KD | X  | .D | .D | KD | KD | .D
+T 74  | .  | .D | KD | .D | .D | .D | KD | KD | X  | KD | .D | KD | KD | KD
+T 80  | .  | .D | KD | .D | .D | .D | KD | .D | .D | KD | .D | KD | KD | KD
+T == B ceiling=2 atk=throw vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | X  | X  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 26  | b  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 32  | K  | .D | .D | .D | .D | .D | .D | .D | .D | KD | KD | .D | .D | .D
+T 38  | K  | .D | .D | .D | .D | .D | .D | .D | KD | X  | X  | KD | KD | X 
+T 44  | .  | .D | .D | .D | .D | .D | .D | .D | .D | X  | X  | X  | X  | X 
+T 50  | .  | .D | .D | .D | .D | .D | .D | .D | .D | .D | KD | X  | X  | X 
+T 56  | .  | KD | .D | .D | .D | .D | .D | KD | .D | X  | KD | .D | X  | X 
+T 62  | .  | .D | .D | .D | .D | .D | .D | .D | X  | KD | KD | X  | X  | X 
+T 68  | .  | .D | .D | .D | .D | .D | .D | .D | X  | KD | KD | X  | .D | .D
+T 74  | .  | .D | KD | .D | .D | .D | KD | .D | KD | KD | KD | .D | .D | X 
+T 80  | .  | KD | .D | .D | .D | .D | .D | .D | KD | KD | KD | .D | .D | .D
+T == B ceiling=2 atk=throw vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | K  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 26  | K  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 32  | K  | .D | .D | .D | .D | .D | .D | .D | .D | KD | KD | .D | .D | .D
+T 38  | K  | .D | .D | .D | .D | .D | .D | .D | KD | k  | KD | KD | KD | KD
+T 44  | .  | .D | .D | .D | .D | .D | .D | .D | KD | KD | k  | KD | KD | KD
+T 50  | .  | .D | .D | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD
+T 56  | .  | .D | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD | k 
+T 62  | .  | KD | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD
+T 68  | .  | KD | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD
+T 74  | .  | KD | KD | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD | KD
+T 80  | .  | KD | KD | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD | KD
+# B ceiling 3 tiles: standing jump apex 23.85, lands t37
+T == B ceiling=3 atk=none vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 56  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 62  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=3 atk=none vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=3 atk=none vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 56  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 62  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 68  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=3 atk=fleche vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | K  | .  | .  | b  | b  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | X  | .  | b  | b  | b  | b  | .  | .  | .  | .  | .  | . 
+T 32  | b  | .  | .  | .  | .  | X  | b  | b  | b  | b  | b  | .  | .  | . 
+T 38  | b  | .  | .  | .  | .  | X  | X  | X  | b  | b  | K  | b  | b  | b 
+T 44  | .  | .  | .  | .  | .  | .  | .  | X  | X  | K  | K  | K  | K  | K 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | b  | K  | K  | K  | K  | K 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=3 atk=fleche vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | .  | .  | b  | b  | b  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | .  | .  | X  | X  | b  | b  | .  | .  | .  | .  | .  | . 
+T 32  | K  | .  | .  | .  | X  | X  | X  | X  | b  | b  | b  | .  | .  | . 
+T 38  | K  | .  | .  | .  | .  | b  | b  | X  | X  | X  | X  | b  | b  | b 
+T 44  | .  | .  | .  | .  | .  | .  | .  | b  | b  | X  | X  | X  | X  | X 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | b  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | b  | b 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=3 atk=fleche vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | K  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | K  | K  | K  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 44  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | . 
+T 50  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | .  | K  | K  | K 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=3 atk=kick vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | X  | .  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | bd | .  | X  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 32  | bd | .  | X  | X  | .  | S  | 2d | 2d | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | X  | X  | X  | 2d | 2d | 2d | 2d | 2d | 2d | .  | . 
+T 44  | .  | .  | .  | .  | X  | X  | 2d | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 50  | .  | .  | .  | .  | .  | .  | X  | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 56  | .  | .  | .  | .  | .  | .  | .  | X  | bd | 2d | 2d | 2d | 2d | 2d
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X  | 2d | 2d
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=3 atk=kick vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | 1  | .  | X  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | 2  | .  | X  | X  | S  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 32  | 2  | .  | .  | X  | X  | S  | Sd | bd | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | .  | X  | X  | X  | X  | bd | bd | bd | bd | .  | . 
+T 44  | .  | .  | .  | .  | .  | X  | bd | X  | X  | X  | X  | X  | X  | bd
+T 50  | .  | .  | .  | .  | .  | .  | X  | bd | bd | bd | bd | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | bd | bd | bd | bd | bd | bd
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | bd | bd
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=3 atk=kick vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | .  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | .  | S  | S  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | S  | 2  | 2  | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | .  | . 
+T 44  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 50  | .  | .  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | 2  | 2  | 2  | 2 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 80  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == B ceiling=3 atk=throw vic=mid (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | X  | X  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 26  | b  | .D | .D | X  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 32  | b  | .D | .D | .D | .D | .D | .D | .D | .D | KD | X  | .D | .D | .D
+T 38  | b  | .D | .D | .D | .D | .D | .D | .D | KD | k  | X  | X  | X  | X 
+T 44  | .  | .D | .D | .D | .D | .D | .D | .D | KD | k  | X  | X  | X  | X 
+T 50  | .  | .D | .D | .D | .D | .D | .D | .D | KD | .D | X  | X  | X  | X 
+T 56  | .  | .D | .D | .D | .D | .D | .D | KD | KD | X  | X  | .D | X  | X 
+T 62  | .  | .D | .D | .D | .D | .D | .D | KD | KD | .D | KD | X  | X  | X 
+T 68  | .  | .D | .D | .D | .D | .D | .D | KD | X  | .D | .D | KD | KD | .D
+T 74  | .  | .D | .D | .D | .D | .D | KD | KD | X  | KD | .D | KD | KD | KD
+T 80  | .  | .D | .D | .D | .D | .D | KD | .D | .D | KD | .D | KD | KD | KD
+T == B ceiling=3 atk=throw vic=hi (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | b  | X  | X  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 26  | b  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 32  | K  | .D | .D | .D | .D | .D | .D | .D | .D | KD | KD | .D | .D | .D
+T 38  | K  | .D | .D | .D | .D | .D | .D | .D | KD | X  | X  | KD | KD | X 
+T 44  | .  | .D | .D | .D | .D | .D | .D | .D | .D | X  | X  | X  | X  | X 
+T 50  | .  | .D | .D | .D | .D | .D | .D | .D | .D | .D | KD | X  | X  | X 
+T 56  | .  | .D | .D | .D | .D | .D | .D | KD | .D | X  | KD | .D | X  | X 
+T 62  | .  | .D | .D | .D | .D | .D | .D | .D | X  | KD | KD | X  | X  | X 
+T 68  | .  | .D | .D | .D | .D | .D | .D | .D | X  | KD | KD | X  | .D | .D
+T 74  | .  | .D | .D | .D | .D | .D | KD | .D | KD | KD | KD | .D | .D | X 
+T 80  | .  | .D | .D | .D | .D | .D | .D | .D | KD | KD | KD | .D | .D | .D
+T == B ceiling=3 atk=throw vic=una (rows gap, cols k; standing jump toward)
+T gap | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27
+T 20  | K  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 26  | K  | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D | .D
+T 32  | K  | .D | .D | .D | .D | .D | .D | .D | .D | KD | KD | .D | .D | .D
+T 38  | K  | .D | .D | .D | .D | .D | .D | .D | KD | k  | KD | KD | KD | KD
+T 44  | .  | .D | .D | .D | .D | .D | .D | .D | KD | KD | k  | KD | KD | KD
+T 50  | .  | .D | .D | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD
+T 56  | .  | .D | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD | k 
+T 62  | .  | .D | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD
+T 68  | .  | .D | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD
+T 74  | .  | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD | KD
+T 80  | .  | .D | .D | .D | .D | .D | KD | KD | KD | KD | KD | KD | KD | KD
+## D shaft kick trace
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# t1 p0 J x774.00 y271.85 vx0.00 vy0.15 fl0 | p1 S x778.00 hp100
+# t2 p0 J x774.00 y272.00 vx0.00 vy0.30 fl0 | p1 S x778.00 hp100
+# t3 p0 J x774.00 y272.30 vx0.00 vy0.45 fl0 | p1 S x778.00 hp100
+# t4 p0 J x774.00 y272.75 vx0.00 vy0.60 fl0 | p1 S x778.00 hp100
+# t5 p0 J x774.00 y273.35 vx0.00 vy0.75 fl0 | p1 S x778.00 hp100
+# t6 p0 J x774.00 y274.10 vx0.00 vy0.90 fl0 | p1 S x778.00 hp100
+# t7 p0 J x774.00 y275.00 vx0.00 vy1.05 fl0 | p1 S x778.00 hp100
+# t8 p0 J x774.00 y276.05 vx0.00 vy1.20 fl0 | p1 S x778.00 hp100
+# t9 p0 J x774.00 y277.25 vx0.00 vy1.35 fl0 | p1 S x778.00 hp100
+# t10 p0 K x774.00 y278.60 vx0.00 vy1.50 fl82 | p1 S x778.00 hp100
+# t11 p0 K x774.00 y280.10 vx0.00 vy1.65 fla2 | p1 S x778.00 hp100
+# t12 p0 K x774.00 y281.75 vx0.00 vy1.80 fla2 | p1 S x778.00 hp100
+# t13 p0 K x774.00 y283.55 vx0.00 vy1.95 fla2 | p1 S x778.00 hp100
+# t14 p0 K x774.00 y285.50 vx-0.19 vy2.10 fl1a2 | p1 S x778.00 hp100
+# t15 p0 K x774.00 y285.50 vx-0.19 vy2.10 fl1a2 | p1 S x778.00 hp100
+# t16 p0 K x774.00 y285.50 vx-0.19 vy2.10 fl1a2 | p1 S x778.00 hp100
+# t17 p0 K x774.00 y285.50 vx-0.19 vy2.10 fl1a2 | p1 S x778.00 hp100
+# t18 p0 K x773.81 y287.60 vx-0.18 vy2.25 fl1a2 | p1 S x778.00 hp100
+# t19 p0 K x773.63 y289.85 vx-0.18 vy2.40 fl1a2 | p1 S x778.00 hp100
+# t20 p0 K x773.45 y292.25 vx-0.17 vy2.55 fl1a2 | p1 S x778.00 hp100
+# t21 p0 K x773.28 y294.80 vx-0.17 vy2.70 fl1a2 | p1 S x778.00 hp100
+# t22 p0 K x773.11 y297.50 vx-0.16 vy2.85 fl1a2 | p1 S x778.00 hp100
+# t23 p0 K x772.95 y300.35 vx-0.16 vy3.00 fl1a2 | p1 S x778.00 hp100
+# t24 p0 K x772.79 y303.35 vx-0.16 vy3.15 fl1a2 | p1 S x778.00 hp100
+# t25 p0 K x772.63 y306.50 vx-0.15 vy3.30 fl1a2 | p1 S x778.00 hp100
+# t26 p0 K x772.48 y309.80 vx-0.15 vy3.45 fl1a2 | p1 S x778.00 hp100
+# t27 p0 K x772.33 y313.25 vx-0.15 vy3.60 fl1a2 | p1 S x778.00 hp100
+# t28 p0 K x772.18 y316.85 vx-0.14 vy3.75 fl1a2 | p1 S x778.00 hp100
+# t29 p0 K x772.04 y320.60 vx-0.14 vy3.90 fl1a2 | p1 S x778.00 hp100
+# t30 p0 K x771.90 y324.50 vx-0.13 vy4.05 fl1a2 | p1 S x778.00 hp100
+# t31 p0 K x771.77 y328.55 vx-0.13 vy4.20 fl1a2 | p1 S x778.00 hp100
+# t32 p0 K x771.64 y332.75 vx-0.13 vy4.35 fl1a2 | p1 S x778.00 hp100
+# t33 p0 K x771.51 y337.10 vx-0.12 vy4.50 fl1a2 | p1 S x778.00 hp100
+# t34 p0 K x771.38 y341.60 vx-0.12 vy4.65 fl81a4 | p1 S x778.00 hp100
+# t35 p0 K x769.69 y346.25 vx-1.31 vy4.80 fl81a4 | p1 S x779.58 hp100
+# t36 p0 K x768.37 y351.05 vx-1.28 vy4.95 fl81a4 | p1 S x780.77 hp100
+# t37 p0 S x768.37 y351.85 vx0.27 vy0.15 fl0 | p1 S x781.79 hp100
+# t38 p0 S x768.65 y351.85 vx0.23 vy0.15 fl0 | p1 S x782.65 hp100
+# t39 p0 S x768.88 y351.85 vx0.20 vy0.15 fl0 | p1 S x783.38 hp100
+# t40 p0 S x769.07 y351.85 vx0.17 vy0.15 fl0 | p1 S x783.38 hp100
+# t41 p0 S x769.24 y351.85 vx0.14 vy0.15 fl0 | p1 S x783.25 hp100
+# t42 p0 S x769.38 y351.85 vx0.12 vy0.15 fl0 | p1 S x783.14 hp100
+# t43 p0 S x769.50 y351.85 vx0.10 vy0.15 fl0 | p1 S x783.04 hp100
+# t44 p0 S x769.60 y351.85 vx0.09 vy0.15 fl0 | p1 S x782.96 hp100
+# t45 p0 S x769.69 y351.85 vx0.07 vy0.15 fl0 | p1 S x782.89 hp100
+# t46 p0 S x769.77 y351.85 vx0.06 vy0.15 fl0 | p1 S x782.83 hp100
+# t47 p0 S x769.83 y351.85 vx0.05 vy0.15 fl0 | p1 S x782.78 hp100
+# t48 p0 S x769.88 y351.85 vx0.05 vy0.15 fl0 | p1 S x782.74 hp100
+# t49 p0 S x769.93 y351.85 vx0.04 vy0.15 fl0 | p1 S x782.70 hp100
+# t50 p0 S x769.97 y351.85 vx0.03 vy0.15 fl0 | p1 S x782.67 hp100
+# t51 p0 S x770.00 y351.85 vx0.03 vy0.15 fl0 | p1 S x782.65 hp100
+# t52 p0 S x770.03 y351.85 vx0.02 vy0.15 fl0 | p1 S x782.62 hp100
+# t53 p0 S x770.05 y351.85 vx0.02 vy0.15 fl0 | p1 S x782.60 hp100
+# t54 p0 S x770.07 y351.85 vx0.02 vy0.15 fl0 | p1 S x782.59 hp100
+# t55 p0 S x770.09 y351.85 vx0.01 vy0.15 fl0 | p1 S x782.58 hp100
+# t56 p0 S x770.10 y351.85 vx0.01 vy0.15 fl0 | p1 S x782.56 hp100
+# t57 p0 S x770.12 y351.85 vx0.01 vy0.15 fl0 | p1 S x782.55 hp100
+# t58 p0 S x770.13 y351.85 vx0.01 vy0.15 fl0 | p1 S x782.55 hp100
+# t59 p0 S x770.13 y351.85 vx0.01 vy0.15 fl0 | p1 S x782.54 hp100
+# t60 p0 S x770.14 y351.85 vx0.01 vy0.15 fl0 | p1 S x782.53 hp100
+## DONE

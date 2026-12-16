@@ -1,0 +1,4 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# DEMO 14 kick onto mine: WORKS | mine lit true, p1 dead true, p0 dead false
+# DEMOS 1 of 1 WORK
+## DONE

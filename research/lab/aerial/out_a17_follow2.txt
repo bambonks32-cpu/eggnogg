@@ -1,0 +1,337 @@
+# lab ready after 90 ticks, state blob 169376 bytes
+## F2 frame data
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# F2 arm-none L=37 | attack | -10:W-10 -9:W-9 -8:W-8 -7:W-7 -6:W-6 -5:W-5 -4:W-4 -3:W-3 -2:W-2 -1:W-1 +0:T+0 +1:T+1 +2:T+2 +3:T+3 +4:T+4 +5:T+5 +6:T+6 +7:T+7 +8:T+8 +9:T+9 +10:T+10 +11:T+11 +12:T+12
+# F2 arm-none L=37 | up+attack | -10:W-10 -9:W-9 -8:W-8 -7:W-7 -6:W-6 -5:W-5 -4:W-4 -3:W-3 -2:W-2 -1:W-1 +0:T+0 +1:T+1 +2:T+2 +3:T+3 +4:T+4 +5:T+5 +6:T+6 +7:T+7 +8:T+8 +9:T+9 +10:T+10 +11:T+11 +12:T+12
+# F2 arm-none L=37 | jump | -10:- -9:J+1 -8:J+1 -7:J+1 -6:J+1 -5:J+1 -4:J+1 -3:J+1 -2:J+1 -1:J+1 +0:J+1 +1:J+2 +2:J+3 +3:J+4 +4:J+5 +5:J+6 +6:J+7 +7:J+8 +8:J+9 +9:J+10 +10:J+11 +11:J+12 +12:J+13
+# F2 arm-none L=37 | down+jump | -10:- -9:J+1 -8:J+1 -7:J+1 -6:J+1 -5:J+1 -4:J+1 -3:J+1 -2:J+1 -1:J+1 +0:J+2 +1:J+3 +2:J+4 +3:J+5 +4:J+6 +5:Ddk+5 +6:Ddk+6 +7:Ddk+7 +8:Ddk+8 +9:Ddk+9 +10:Ddk+10 +11:Ddk+11 +12:Ddk+12
+# F2 arm-none L=37 | right+down+jump | -10:- -9:- -8:- -7:- -6:- -5:- -4:Dsl+5 -3:Dsl+5 -2:Dsl+5 -1:Ddk+5 +0:Ddk+5 +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+# F2 arm-fl9 L=37 | attack | -10:- -9:- -8:- -7:- -6:- -5:- -4:- -3:- -2:- -1:- +0:- +1:- +2:T+2 +3:T+3 +4:T+4 +5:T+5 +6:T+6 +7:T+7 +8:T+8 +9:T+9 +10:T+10 +11:T+11 +12:T+12
+# F2 arm-fl9 L=37 | up+attack | -10:- -9:- -8:- -7:- -6:- -5:- -4:- -3:- -2:- -1:- +0:- +1:- +2:T+2 +3:T+3 +4:T+4 +5:T+5 +6:T+6 +7:T+7 +8:T+8 +9:T+9 +10:T+10 +11:T+11 +12:T+12
+# F2 arm-fl9 L=37 | jump | -10:- -9:- -8:J+2 -7:J+2 -6:J+2 -5:J+2 -4:J+2 -3:J+2 -2:J+2 -1:J+2 +0:J+2 +1:J+2 +2:J+3 +3:J+4 +4:J+5 +5:J+6 +6:J+7 +7:J+8 +8:J+9 +9:J+10 +10:J+11 +11:J+12 +12:J+13
+# F2 arm-fl9 L=37 | down+jump | -10:- -9:- -8:J+2 -7:J+2 -6:J+2 -5:J+2 -4:J+2 -3:J+2 -2:J+2 -1:J+2 +0:J+2 +1:J+3 +2:J+4 +3:J+5 +4:J+6 +5:J+7 +6:Ddk+6 +7:Ddk+7 +8:Ddk+8 +9:Ddk+9 +10:Ddk+10 +11:Ddk+11 +12:Ddk+12
+# F2 arm-fl9 L=37 | right+down+jump | -10:- -9:- -8:- -7:- -6:- -5:- -4:- -3:- -2:- -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+# F2 arm-fl25 L=37 | attack | -10:T-6 -9:T-6 -8:T-6 -7:T-6 -6:T-5 -5:- -4:- -3:- -2:- -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+# F2 arm-fl25 L=37 | up+attack | -10:T-6 -9:T-6 -8:T-6 -7:T-6 -6:T-5 -5:- -4:- -3:- -2:- -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+# F2 arm-fl25 L=37 | jump | -10:T-6 -9:T-6 -8:T-6 -7:T-6 -6:T-6 -5:- -4:- -3:- -2:- -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:J+18 +9:J+18 +10:J+18 +11:J+18 +12:J+18
+# F2 arm-fl25 L=37 | down+jump | -10:T-6 -9:T-6 -8:T-6 -7:T-6 -6:T-6 -5:- -4:- -3:- -2:- -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:J+18 +9:J+18 +10:J+18 +11:J+18 +12:J+18
+# F2 arm-fl25 L=37 | right+down+jump | -10:T-6 -9:T-6 -8:T-6 -7:T-6 -6:T-6 -5:- -4:- -3:- -2:- -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+# F2 una-none L=37 | attack | -10:K-10 -9:K-9 -8:K-8 -7:K-7 -6:K-6 -5:K-5 -4:K-4 -3:K-3 -2:K-2 -1:K-1 +0:K+0 +1:K+1 +2:K+2 +3:K+3 +4:K+4 +5:K+5 +6:K+6 +7:K+7 +8:K+8 +9:K+9 +10:K+10 +11:K+11 +12:K+12
+# F2 una-none L=37 | up+attack | -10:K-10 -9:K-9 -8:K-8 -7:K-7 -6:K-6 -5:K-5 -4:K-4 -3:K-3 -2:K-2 -1:K-1 +0:K+0 +1:K+1 +2:K+2 +3:K+3 +4:K+4 +5:K+5 +6:K+6 +7:K+7 +8:K+8 +9:K+9 +10:K+10 +11:K+11 +12:K+12
+# F2 una-none L=37 | jump | -10:- -9:J+1 -8:J+1 -7:J+1 -6:J+1 -5:J+1 -4:J+1 -3:J+1 -2:J+1 -1:J+1 +0:J+1 +1:J+2 +2:J+3 +3:J+4 +4:J+5 +5:J+6 +6:J+7 +7:J+8 +8:J+9 +9:J+10 +10:J+11 +11:J+12 +12:J+13
+# F2 una-none L=37 | down+jump | -10:- -9:J+1 -8:J+1 -7:J+1 -6:J+1 -5:J+1 -4:J+1 -3:J+1 -2:J+1 -1:J+1 +0:J+2 +1:J+3 +2:J+4 +3:J+5 +4:J+6 +5:Ddk+5 +6:Ddk+6 +7:Ddk+7 +8:Ddk+8 +9:Ddk+9 +10:Ddk+10 +11:Ddk+11 +12:Ddk+12
+# F2 una-none L=37 | right+down+jump | -10:- -9:- -8:- -7:- -6:- -5:- -4:Dsl+5 -3:Dsl+5 -2:Dsl+5 -1:Dsl+5 +0:Dsl+5 +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+# F2 una-kick9 L=37 | attack | -10:- -9:- -8:- -7:- -6:- -5:- -4:- -3:- -2:- -1:- +0:- +1:K+1 +2:K+2 +3:K+3 +4:K+4 +5:K+5 +6:K+6 +7:K+7 +8:K+8 +9:K+9 +10:K+10 +11:K+11 +12:K+12
+# F2 una-kick9 L=37 | up+attack | -10:- -9:- -8:- -7:- -6:- -5:- -4:- -3:- -2:- -1:- +0:- +1:K+1 +2:K+2 +3:K+3 +4:K+4 +5:K+5 +6:K+6 +7:K+7 +8:K+8 +9:K+9 +10:K+10 +11:K+11 +12:K+12
+# F2 una-kick9 L=37 | jump | -10:- -9:J+1 -8:J+1 -7:J+1 -6:J+1 -5:J+1 -4:J+1 -3:J+1 -2:J+1 -1:J+1 +0:J+1 +1:J+2 +2:J+3 +3:J+4 +4:J+5 +5:J+6 +6:J+7 +7:J+8 +8:J+9 +9:J+10 +10:J+11 +11:J+12 +12:J+13
+# F2 una-kick9 L=37 | down+jump | -10:- -9:J+1 -8:J+1 -7:J+1 -6:J+1 -5:J+1 -4:J+1 -3:J+1 -2:J+1 -1:J+1 +0:J+2 +1:J+3 +2:J+4 +3:J+5 +4:J+6 +5:Ddk+5 +6:Ddk+6 +7:Ddk+7 +8:Ddk+8 +9:Ddk+9 +10:Ddk+10 +11:Ddk+11 +12:Ddk+12
+# F2 una-kick9 L=37 | right+down+jump | -10:- -9:- -8:- -7:- -6:- -5:- -4:- -3:- -2:- -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+# F2 una-hop35 L=37 | attack | -10:K-10 -9:K-9 -8:K-8 -7:K-7 -6:K-6 -5:K-5 -4:K-4 -3:K-3 -2:K-2 -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+# F2 una-hop35 L=37 | up+attack | -10:K-10 -9:K-9 -8:K-8 -7:K-7 -6:K-6 -5:K-5 -4:K-4 -3:K-3 -2:K-2 -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+# F2 una-hop35 L=37 | jump | -10:K-2 -9:K-2 -8:K-2 -7:K-2 -6:K-2 -5:K-2 -4:K-2 -3:K-2 -2:K-2 -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:J+21 +12:J+21
+# F2 una-hop35 L=37 | down+jump | -10:K-2 -9:K-2 -8:K-2 -7:K-2 -6:K-2 -5:K-2 -4:K-2 -3:K-2 -2:K-2 -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:J+21 +12:J+21
+# F2 una-hop35 L=37 | right+down+jump | -10:K-2 -9:K-2 -8:K-2 -7:K-2 -6:K-2 -5:K-2 -4:K-2 -3:K-2 -2:K-2 -1:- +0:- +1:- +2:- +3:- +4:- +5:- +6:- +7:- +8:- +9:- +10:- +11:- +12:-
+## K2 kick loop
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# K2 vic=una react=idle q=6: -25@33  p0dead=false
+# K2 vic=una react=idle q=9: -25@33  p0dead=false
+# K2 vic=una react=idle q=12: -25@33 -25@72 -25@111 -25@150 KILL@151 p0dead=false
+# K2 vic=una react=idle q=15: -25@33 -25@72 -25@111 -25@150 KILL@151 p0dead=false
+# K2 vic=una react=away q=6: -25@33  p0dead=false
+# K2 vic=una react=away q=9: -25@33  p0dead=false
+# K2 vic=una react=away q=12: -25@33 -25@72 -50@296 KILL@297 p0dead=false
+# K2 vic=una react=away q=15: -25@33 -25@72 -25@111 -25@150 KILL@151 p0dead=false
+# K2 vic=una react=jump q=6: -25@33 -50@381  p0dead=false
+# K2 vic=una react=jump q=9: -25@33 -50@67 -50@321 KILL@322 p0dead=false
+# K2 vic=una react=jump q=12: -25@33 -50@67 -50@104 KILL@105 p0dead=false
+# K2 vic=una react=jump q=15: -25@33 -50@67 -50@285 KILL@286 p0dead=false
+# K2 vic=una react=guardhi q=6: -25@33  p0dead=false
+# K2 vic=una react=guardhi q=9: -25@33  p0dead=false
+# K2 vic=una react=guardhi q=12: -25@33  p0dead=false
+# K2 vic=una react=guardhi q=15: -25@33  p0dead=false
+# K2 vic=una react=punch q=6: -25@33  p0dead=false
+# K2 vic=una react=punch q=9: -25@33  p0dead=false
+# K2 vic=una react=punch q=12: -25@33  p0dead=false
+# K2 vic=una react=punch q=15: -25@33  p0dead=false
+# K2 vic=una react=stab q=6: -25@33  p0dead=false
+# K2 vic=una react=stab q=9: -25@33  p0dead=false
+# K2 vic=una react=stab q=12: -25@33  p0dead=false
+# K2 vic=una react=stab q=15: -25@33  p0dead=false
+# K2 vic=mid react=idle q=6: -25@33 -100@117 KILL@118 p0dead=false
+# K2 vic=mid react=idle q=9: -25@33 -100@80 KILL@81 p0dead=false
+# K2 vic=mid react=idle q=12: -25@33 -100@84 KILL@85 p0dead=false
+# K2 vic=mid react=idle q=15: -25@33 -100@87 KILL@88 p0dead=false
+# K2 vic=mid react=away q=6: -25@33  p0dead=false
+# K2 vic=mid react=away q=9: -25@33  p0dead=false
+# K2 vic=mid react=away q=12: -25@33  p0dead=false
+# K2 vic=mid react=away q=15: -25@33  p0dead=false
+# K2 vic=mid react=jump q=6: -25@33  p0dead=false
+# K2 vic=mid react=jump q=9: -25@33  p0dead=false
+# K2 vic=mid react=jump q=12: -25@33 -100@397 KILL@398 p0dead=false
+# K2 vic=mid react=jump q=15: -25@33 -100@69 KILL@70 p0dead=false
+# K2 vic=mid react=guardhi q=6: -25@33 -100@117 KILL@118 p0dead=false
+# K2 vic=mid react=guardhi q=9: -25@33 -100@80 KILL@81 p0dead=false
+# K2 vic=mid react=guardhi q=12: -25@33 -100@84 KILL@85 p0dead=false
+# K2 vic=mid react=guardhi q=15: -25@33 -100@87 KILL@88 p0dead=false
+# K2 vic=mid react=punch q=6: -25@33  p0dead=false
+# K2 vic=mid react=punch q=9: -25@33 -100@96 KILL@97 p0dead=false
+# K2 vic=mid react=punch q=12: -25@33  p0dead=false
+# K2 vic=mid react=punch q=15: -25@33  p0dead=false
+# K2 vic=mid react=stab q=6: -25@33  p0dead=false
+# K2 vic=mid react=stab q=9: -25@33 -100@96 KILL@97 p0dead=false
+# K2 vic=mid react=stab q=12: -25@33  p0dead=false
+# K2 vic=mid react=stab q=15: -25@33 -100@97 KILL@98 p0dead=false
+## X2 cross-up
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == X2 cross-up vs mid: hold left from landing+P (rows), attack d ticks later (cols); p1 idle
+T P  | 0  | 2  | 4  | 6  | 8  | 10 | 12
+T -6 | .  | .  | .  | .  | .  | .  | . 
+T -4 | .  | .  | .  | .  | .  | .  | . 
+T -2 | .  | .  | .  | .  | .  | .  | . 
+T 0  | .  | .  | .  | .  | .  | .  | . 
+T 2  | .  | .  | .  | .  | .  | .  | . 
+T 4  | .  | .  | .  | .  | .  | .  | . 
+T 6  | .  | .  | .  | .  | .  | .  | . 
+T == X2 cross-up vs hi: hold left from landing+P (rows), attack d ticks later (cols); p1 idle
+T P  | 0  | 2  | 4  | 6  | 8  | 10 | 12
+T -6 | .  | .  | .  | .  | .  | .  | . 
+T -4 | .  | .  | .  | .  | .  | .  | . 
+T -2 | .  | .  | .  | .  | .  | .  | . 
+T 0  | .  | .  | .  | .  | .  | .  | . 
+T 2  | .  | .  | .  | .  | .  | .  | . 
+T 4  | .  | .  | .  | .  | .  | .  | . 
+T 6  | .  | .  | .  | .  | .  | .  | . 
+## M mirror
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == M jumper p0 atk=none vic=mid
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 56  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 62  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == M jumper p1 atk=none vic=mid (codes swapped to the jumper's view)
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 56  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 62  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+# M atk=none vic=mid: 0 differing cells 
+T == M jumper p0 atk=none vic=hi
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T == M jumper p1 atk=none vic=hi (codes swapped to the jumper's view)
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 50  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+# M atk=none vic=hi: 11 differing cells g44/k1:S|X g44/k4:S|X g44/k7:S|X g44/k10:S|X g44/k13:S|X g44/k16:S|X g44/k19:S|X g44/k22:S|X g44/k25:S|X g44/k28:S|X g44/k31:S|X
+T == M jumper p0 atk=none vic=una
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 56  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 62  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 68  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == M jumper p1 atk=none vic=una (codes swapped to the jumper's view)
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 44  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S  | S 
+T 50  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 56  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 62  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 68  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+# M atk=none vic=una: 0 differing cells 
+T == M jumper p0 atk=fleche vic=mid
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | b  | T  | .  | b  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | X  | .  | b  | b  | .  | .  | .  | .  | .  | . 
+T 32  | b  | .  | .  | X  | b  | b  | b  | .  | .  | .  | . 
+T 38  | b  | .  | .  | .  | X  | X  | b  | b  | b  | .  | . 
+T 44  | .  | .  | .  | .  | .  | X  | K  | K  | K  | K  | b 
+T 50  | .  | .  | .  | .  | .  | .  | K  | K  | K  | T  | b 
+T 56  | .  | .  | .  | .  | .  | .  | K  | K  | K  | T  | X 
+T 62  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | X 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b 
+T == M jumper p1 atk=fleche vic=mid (codes swapped to the jumper's view)
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | b  | T  | .  | b  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | X  | .  | b  | b  | .  | .  | .  | .  | .  | . 
+T 32  | b  | .  | .  | X  | b  | b  | b  | .  | .  | .  | . 
+T 38  | b  | .  | .  | .  | X  | X  | b  | b  | b  | .  | . 
+T 44  | .  | .  | .  | .  | .  | X  | K  | K  | K  | K  | b 
+T 50  | .  | .  | .  | .  | .  | .  | K  | K  | K  | T  | b 
+T 56  | .  | .  | .  | .  | .  | .  | K  | K  | K  | T  | X 
+T 62  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K  | X 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b 
+# M atk=fleche vic=mid: 0 differing cells 
+T == M jumper p0 atk=fleche vic=hi
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | b  | .  | b  | b  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | .  | X  | b  | .  | .  | .  | .  | .  | . 
+T 32  | K  | .  | .  | X  | X  | X  | b  | .  | .  | .  | . 
+T 38  | K  | .  | .  | .  | b  | X  | X  | X  | b  | .  | . 
+T 44  | .  | .  | .  | .  | .  | b  | X  | X  | X  | X  | T 
+T 50  | .  | .  | .  | .  | .  | b  | b  | b  | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | b  | b  | b  | b  | X 
+T 62  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | K 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b 
+T == M jumper p1 atk=fleche vic=hi (codes swapped to the jumper's view)
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | b  | .  | b  | b  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | .  | X  | b  | .  | .  | .  | .  | .  | . 
+T 32  | K  | .  | .  | X  | X  | X  | b  | .  | .  | .  | . 
+T 38  | K  | .  | .  | .  | b  | X  | X  | X  | b  | .  | . 
+T 44  | .  | .  | .  | .  | .  | b  | X  | X  | X  | X  | X 
+T 50  | .  | .  | .  | .  | .  | b  | b  | b  | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | b  | b  | b  | b  | X 
+T 62  | .  | .  | .  | .  | .  | .  | .  | b  | b  | b  | K 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | b  | b  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b 
+# M atk=fleche vic=hi: 1 differing cells g44/k31:T|X
+T == M jumper p0 atk=fleche vic=una
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | K  | K  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | K  | K  | K  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 44  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 50  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 56  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K 
+T == M jumper p1 atk=fleche vic=una (codes swapped to the jumper's view)
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | K  | K  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 26  | K  | K  | K  | .  | .  | .  | .  | .  | .  | .  | . 
+T 32  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 38  | K  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 44  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 50  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 56  | .  | .  | .  | .  | .  | .  | K  | K  | K  | K  | K 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K  | K 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K  | K 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | K 
+# M atk=fleche vic=una: 0 differing cells 
+T == M jumper p0 atk=kick vic=mid
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | X  | .  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 26  | bd | X  | S  | S  | S  | .  | .  | .  | .  | .  | . 
+T 32  | bd | .  | X  | S  | 2d | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | X  | X  | 2d | 2d | 2d | 2d | .  | .  | . 
+T 44  | .  | .  | .  | X  | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 50  | .  | .  | .  | .  | X  | 2d | 2d | 2d | 2d | 2d | 2d
+T 56  | .  | .  | .  | .  | .  | X  | 2d | 2d | 2d | 2d | 2d
+T 62  | .  | .  | .  | .  | .  | .  | .  | X  | 2d | 2d | 2d
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == M jumper p1 atk=kick vic=mid (codes swapped to the jumper's view)
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | X  | .  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 26  | bd | X  | S  | S  | S  | .  | .  | .  | .  | .  | . 
+T 32  | bd | .  | X  | S  | 2d | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | X  | X  | 2d | 2d | 2d | 2d | .  | .  | . 
+T 44  | .  | .  | .  | X  | 2d | 2d | 2d | 2d | 2d | 2d | 2d
+T 50  | .  | .  | .  | .  | X  | 2d | 2d | 2d | 2d | 2d | 2d
+T 56  | .  | .  | .  | .  | .  | X  | 2d | 2d | 2d | 2d | 2d
+T 62  | .  | .  | .  | .  | .  | .  | .  | X  | 2d | 2d | 2d
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X  | X 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+# M atk=kick vic=mid: 0 differing cells 
+T == M jumper p0 atk=kick vic=hi
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | 1  | .  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 26  | 2  | X  | X  | S  | S  | .  | .  | .  | .  | .  | . 
+T 32  | 2  | .  | X  | X  | Sd | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | X  | X  | bd | bd | bd | .  | .  | . 
+T 44  | .  | .  | .  | X  | bd | X  | X  | X  | X  | bd | bd
+T 50  | .  | .  | .  | .  | X  | bd | bd | X  | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | bd | bd | bd | bd | bd
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | bd | bd | bd
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == M jumper p1 atk=kick vic=hi (codes swapped to the jumper's view)
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | 2  | .  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 26  | 2  | X  | X  | S  | S  | .  | .  | .  | .  | .  | . 
+T 32  | 2  | .  | X  | X  | Sd | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | X  | X  | bd | bd | bd | .  | .  | . 
+T 44  | .  | .  | .  | X  | bd | X  | X  | X  | X  | bd | bd
+T 50  | .  | .  | .  | .  | X  | bd | bd | X  | X  | X  | X 
+T 56  | .  | .  | .  | .  | .  | .  | bd | bd | bd | bd | bd
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | bd | bd | bd
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | X 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+# M atk=kick vic=hi: 1 differing cells g20/k1:1|2
+T == M jumper p0 atk=kick vic=una
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | b  | .  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | S  | S  | S  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | S  | 2  | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | .  | .  | . 
+T 44  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 50  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2 
+T 56  | .  | .  | .  | .  | .  | .  | b  | 2  | 2  | 2  | 2 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | 2 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T == M jumper p1 atk=kick vic=una (codes swapped to the jumper's view)
+T gap | 1  | 4  | 7  | 10 | 13 | 16 | 19 | 22 | 25 | 28 | 31
+T 20  | b  | .  | S  | S  | .  | .  | .  | .  | .  | .  | . 
+T 26  | b  | .  | S  | S  | S  | .  | .  | .  | .  | .  | . 
+T 32  | .  | .  | .  | S  | 2  | .  | .  | .  | .  | .  | . 
+T 38  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | .  | .  | . 
+T 44  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T 50  | .  | .  | .  | .  | .  | 2  | 2  | 2  | 2  | 2  | 2 
+T 56  | .  | .  | .  | .  | .  | .  | b  | 2  | 2  | 2  | 2 
+T 62  | .  | .  | .  | .  | .  | .  | .  | .  | .  | b  | 2 
+T 68  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+T 74  | .  | .  | .  | .  | .  | .  | .  | .  | .  | .  | . 
+# M atk=kick vic=una: 0 differing cells 
+## S same tick
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# S p0 armed=true p1 armed=true, same jump tick and same attack tick (gap 20-110 x k 0-18): .69 b43
+# S p0 armed=false p1 armed=false, same jump tick and same attack tick (gap 20-110 x k 0-18): .65 t47
+# S p0 armed=false p1 armed=true, same jump tick and same attack tick (gap 20-110 x k 0-18): .2 214 X96
+# S p0 armed=true p1 armed=false, same jump tick and same attack tick (gap 20-110 x k 0-18): -14 .2 K96
+## DONE

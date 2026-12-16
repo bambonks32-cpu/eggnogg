@@ -1,0 +1,206 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+T == R pit4 right edge atk=kick vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | XF    | XF    | XF    | XF    | XF    | xfF   | XF    | XF    | Kf    | XF   
+T 4  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | Kf    | XF   
+T 8  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 12 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 16 | XF    | XF    | XF    | XF    | XF    | .     | .     | .     | .     | .    
+T 20 | XF    | XF    | XF    | XF    | XF    | .     | .     | .     | .     | .    
+T 24 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R pit4 right edge atk=kick vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | XF    | XF    | XF    | XF    | XF    | xfF   | XF    | XF    | Kf    | XF   
+T 4  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | Kf    | XF   
+T 8  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 12 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 16 | XF    | XF    | XF    | XF    | XF    | .     | .     | .     | .     | .    
+T 20 | XF    | XF    | XF    | XF    | XF    | .     | .     | .     | .     | .    
+T 24 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R pit4 right edge atk=fleche vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | S     | XF    | Kf    | kfF   | S     | Kf    | kfF   | Kf    | Kf    | Kf   
+T 4  | S     | XF    | Kf    | kfF   | S     | Kf    | kfF   | Kf    | Kf    | Kf   
+T 8  | S     | XF    | Kf    | XF    | XF    | Kf    | kfF   | Kf    | .     | .    
+T 12 | XF    | XF    | Kf    | XF    | XF    | Kf    | S     | .     | .     | .    
+T 16 | XF    | XF    | .     | XF    | XF    | b     | .     | .     | .     | .    
+T 20 | XF    | XF    | .     | XF    | XF    | b     | .     | .     | .     | .    
+T 24 | XF    | .     | b     | b     | .     | b     | .     | .     | b     | .    
+T 28 | .     | .     | b     | b     | .     | b     | .     | .     | b     | .    
+T 32 | b     | b     | b     | b     | .     | b     | b     | .     | b     | .    
+T == R pit4 right edge atk=fleche vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | S     | XF    | Kf    | kfF   | S     | Kf    | kfF   | Kf    | Kf    | Kf   
+T 4  | S     | XF    | Kf    | kfF   | S     | Kf    | kfF   | Kf    | Kf    | Kf   
+T 8  | S     | XF    | Kf    | XF    | XF    | Kf    | kfF   | Kf    | .     | .    
+T 12 | XF    | XF    | Kf    | XF    | XF    | Kf    | S     | .     | .     | .    
+T 16 | XF    | XF    | .     | XF    | XF    | b     | .     | .     | .     | .    
+T 20 | XF    | XF    | .     | XF    | XF    | b     | .     | .     | .     | .    
+T 24 | XF    | .     | b     | b     | .     | b     | .     | .     | b     | .    
+T 28 | .     | .     | b     | b     | .     | b     | .     | .     | b     | .    
+T 32 | b     | b     | b     | b     | .     | b     | b     | .     | b     | .    
+T == R pit4 right edge atk=none vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF   
+T 4  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF   
+T 8  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 12 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 16 | XF    | XF    | XF    | XF    | XF    | .     | .     | .     | .     | .    
+T 20 | XF    | XF    | XF    | XF    | XF    | .     | .     | .     | .     | .    
+T 24 | XF    | XF    | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | XF    | XF    | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R pit4 right edge atk=none vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF   
+T 4  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF   
+T 8  | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 12 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 16 | XF    | XF    | XF    | XF    | XF    | .     | .     | .     | .     | .    
+T 20 | XF    | XF    | XF    | XF    | XF    | .     | .     | .     | .     | .    
+T 24 | XF    | XF    | .     | .     | .     | .     | .     | .     | .     | .    
+T 28 | XF    | XF    | .     | .     | .     | .     | .     | .     | .     | .    
+T 32 | .     | .     | .     | .     | .     | .     | .     | .     | .     | .    
+T == R pit6 left edge atk=kick vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | kF    | kF    | K     | kF    | kF    | K     | kF    | kF    | K     | K    
+T 4  | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 8  | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 12 | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 16 | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 20 | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 24 | kfF   | .     | 4     | Kf    | Kf    | 4     | Kf    | Kf    | Kf    | Kf   
+T 28 | XF    | .     | 4     | Kf    | Kf    | 4     | 4     | Kf    | 4     | Kf   
+T 32 | XF    | .     | 4     | 4     | 4     | 4     | 4     | 4     | 4     | 4    
+T == R pit6 left edge atk=kick vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | kF    | kF    | K     | kF    | kF    | K     | kF    | kF    | K     | K    
+T 4  | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 8  | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 12 | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 16 | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 20 | kfF   | XF    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 24 | kfF   | .     | 4d    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf    | Kf   
+T 28 | XdF   | .     | 4d    | Kf    | Kf    | 4d    | 4d    | Kf    | 4d    | Kf   
+T 32 | XdF   | .     | 4d    | 4d    | 4d    | 4d    | 4d    | 4d    | 4d    | 4d   
+T == R pit6 left edge atk=fleche vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | K     | kF    | K     | K     | K     | K     | K     | K     | K     | K    
+T 4  | Kf    | Kf    | .     | .     | Kf    | .     | K     | K     | K     | K    
+T 8  | .     | Kf    | .     | .     | .     | .     | K     | K     | K     | K    
+T 12 | .     | .     | .     | .     | .     | .     | K     | K     | K     | K    
+T 16 | .     | .     | .     | .     | .     | .     | K     | K     | K     | K    
+T 20 | .     | .     | .     | .     | .     | .     | K     | K     | K     | K    
+T 24 | .     | .     | .     | .     | .     | .     | K     | K     | K     | K    
+T 28 | .     | .     | .     | .     | .     | .     | K     | K     | K     | K    
+T 32 | .     | .     | .     | .     | .     | .     | K     | K     | K     | K    
+T == R pit6 left edge atk=fleche vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | K     | kF    | K     | K     | K     | K     | K     | K     | K     | K    
+T 4  | Kf    | Kf    | .     | .     | K     | .     | K     | K     | K     | K    
+T 8  | .     | Kf    | .     | .     | K     | .     | K     | K     | K     | K    
+T 12 | .     | .     | .     | .     | K     | .     | K     | K     | K     | K    
+T 16 | .     | .     | .     | .     | K     | .     | K     | K     | K     | K    
+T 20 | .     | .     | .     | .     | K     | .     | K     | K     | K     | K    
+T 24 | .     | .     | .     | .     | K     | .     | K     | K     | K     | K    
+T 28 | .     | .     | .     | .     | K     | .     | K     | K     | K     | K    
+T 32 | .     | .     | .     | .     | K     | .     | K     | K     | K     | K    
+T == R pit6 left edge atk=none vic=una (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | kF    | kF    | kF    | kF    | kF    | kF    | kF    | kF    | kF    | kF   
+T 4  | XF    | XF    | XF    | XF    | XF    | kfF   | kfF   | kfF   | Kf    | Kf   
+T 8  | XF    | XF    | XF    | XF    | XF    | kfF   | kfF   | kfF   | .     | .    
+T 12 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 16 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 20 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 24 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 28 | .     | .     | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 32 | .     | .     | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T == R pit6 left edge atk=none vic=mid (rows e = victim distance from the edge, cols gap/k)
+T e  | 32/13 | 32/17 | 40/13 | 40/17 | 40/21 | 48/17 | 48/21 | 48/25 | 56/21 | 56/25
+T 0  | kF    | kF    | kF    | kF    | kF    | kF    | kF    | kF    | kF    | kF   
+T 4  | XF    | XF    | XF    | XF    | XF    | kfF   | kfF   | kfF   | Kf    | Kf   
+T 8  | XF    | XF    | XF    | XF    | XF    | kfF   | kfF   | kfF   | .     | .    
+T 12 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 16 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 20 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 24 | XF    | XF    | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 28 | .     | .     | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T 32 | .     | .     | XF    | XF    | XF    | XF    | XF    | XF    | .     | .    
+T == O over pit4 atk=none vic=mid (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 572 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T == O over pit4 atk=none vic=hi (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 572 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T == O over pit4 atk=none vic=una (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 572 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T == O over pit4 atk=none vic=stabhi (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | kF | kF | kF | kF | kF | kF | kF | kF | kF
+T 572 | kF | kF | kF | kF | kF | kF | kF | kF | kF
+T == O over pit4 atk=fleche vic=mid (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 572 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T == O over pit4 atk=fleche vic=hi (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 572 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T == O over pit4 atk=fleche vic=una (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 572 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T == O over pit4 atk=fleche vic=stabhi (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | kF | kF | kF | kF | kF | kF | kF | kF | kF
+T 572 | kF | kF | kF | kF | kF | kF | kF | kF | kF
+T == O over pit4 atk=kick vic=mid (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 572 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T == O over pit4 atk=kick vic=hi (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 572 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T == O over pit4 atk=kick vic=una (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 572 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T == O over pit4 atk=kick vic=stabhi (rows victim x, cols k after the jump; run from 700, jump at x<=650)
+T vx  | 1  | 5  | 9  | 13 | 17 | 21 | 25 | 29 | 33
+T 548 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 556 | XF | XF | XF | XF | XF | XF | XF | XF | XF
+T 564 | kF | kF | kF | kF | kF | kF | kF | kF | kF
+T 572 | kF | kF | kF | kF | kF | kF | kF | kF | kF
+## DONE

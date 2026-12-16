@@ -1,0 +1,8 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# mode mine
+## T air throw mine
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# T aim=none (jump, hold attack 16 from k=1,5,..21; D = distance from the mine's right edge): D24:.,.,.,.,.,L40 D40:.,.,.,.,.,. D56:.,.,.,.,L44,. D72:.,.,.,.,.,. D88:.,.,.,L49,.,L65 D104:.,.,.,.,.,. D120:.,.,L55,.,L69,L79 D136:.,.,.,.,.,L87 D152:.,.,.,.,L82,. D168:.,L62,.,L75,.,. D184:.,.,.,.,.,. D200:.,.,.,L89,.,.
+# T aim=down (jump, hold attack 16 from k=1,5,..21; D = distance from the mine's right edge): D24:.,.,.,.,.,. D40:.,.,.,.,.,. D56:.,.,.,.,.,. D72:.,.,.,.,.,. D88:.,.,.,.,.,. D104:.,.,.,.,.,. D120:.,.,.,.,.,. D136:.,.,.,.,.,. D152:.,.,.,.,.,. D168:.,.,.,.,.,. D184:.,L100,.,.,.,. D200:.,.,L110,.,.,.
+# T aim=up (jump, hold attack 16 from k=1,5,..21; D = distance from the mine's right edge): D24:.,.,.,.,.,. D40:.,.,.,.,.,. D56:.,.,.,.,.,. D72:.,.,.,.,.,. D88:.,.,.,.,.,. D104:.,.,.,.,.,. D120:.,.,.,.,.,. D136:.,L72,.,.,.,. D152:.,.,.,.,.,. D168:.,.,L86,.,.,. D184:.,.,.,.,.,. D200:.,.,.,L105,.,.
+## DONE

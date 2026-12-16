@@ -1,0 +1,105 @@
+-- a18: crossing aerials with other systems. On maps/blank24: (W) a flying sword meets a jumper (nothing / air fleche / air kick),
+-- (J) jumping over a thrown sword, (C) kick-disarm-catch check, (I) invulnerable target. On maps/hzmine: (T) air throw lights the mine.
+-- On the default arena: (B) aerials at the room border as leader / non-leader.
+return function(lab)
+  local G, C, A = lab.include("common3").setup(lab)
+  local fl = lab.floor_y(792, 0)
+  local mode = (fl and fl > 300) and "blank" or ((G.gettile(680, 152) == 6) and "mine" or "arena")
+  lab.note("mode " .. mode)
+  local FY = (mode == "blank") and 351.85 or 143.85
+  local function swords() local r = {}; for _, th in ipairs(lab.things()) do if th.type == 2 then r[#r + 1] = th end end; return r end
+  if mode == "blank" then
+    ---------------------------------------------------------------- J jump over a thrown sword
+    lab.section("J jump over throws")
+    for _, aim in ipairs({ "", "up", "down" }) do
+      for _, D in ipairs({ 64, 96, 128, 160, 200 }) do
+        for _, p0armed in ipairs({ false, true }) do
+          -- dry run: release tick of p1's throw (p1 runs left 4 ticks, then holds attack 20)
+          local function setup()
+            lab.reset()
+            lab.place(0, { x = 700, facing = 1, sword = p0armed })
+            lab.place(1, { x = 700 + D, facing = -1, sword = true })
+            G.run(10)
+          end
+          local function p1in(t)
+            local x = t == 1 and "jump" or ""
+            if aim ~= "" and t >= 2 then x = G.join(x, aim) end
+            if t >= 3 and t < 20 then x = G.join(x, "attack") end
+            return x
+          end
+          setup()
+          local rel
+          G.run(60, nil, p1in, { each = function(t) if not rel and not C.armed(1) then rel = t end end })
+          local s = {}
+          local ok = {}
+          if not rel then lab.note(("J aim=%s D=%d: no throw released"):format(aim, D)); rel = -1000 end
+          for j = -12, 30 do
+            setup()
+            local dead0, caught
+            G.run(120, function(t) return t == rel + j and "jump" or "" end, p1in, { each = function(t)
+              if not dead0 and C.dead(0) then dead0 = t end
+              if not p0armed and C.armed(0) and not caught then caught = t end
+            end })
+            local c = dead0 and "x" or (caught and "c" or "o")
+            s[#s + 1] = c
+            if c ~= "x" then ok[#ok + 1] = j end
+          end
+          lab.note(("J aim=%s D=%d p0armed=%s release t%s: jump at release-12..+30: %s"):format(aim == "" and "mid" or aim, D, tostring(p0armed), tostring(rel), table.concat(s)))
+        end
+      end
+    end
+  elseif mode == "mine" then
+    ---------------------------------------------------------------- T air throw lights the mine
+    lab.section("T air throw mine")
+    for _, aim in ipairs({ "", "down", "up" }) do
+      local cells = {}
+      for D = 24, 200, 16 do
+        local row = {}
+        for k = 1, 21, 4 do
+          lab.reset()
+          lab.place(1, { x = 1040, facing = -1, sword = false })
+          lab.place(0, { x = 688 + D, facing = -1, sword = true })
+          G.run(10)
+          local lit
+          G.run(200, function(t)
+            local x = t == 1 and "jump" or ""
+            if aim ~= "" and t >= 2 then x = G.join(x, aim) end
+            if t >= k and t < k + 16 then x = G.join(x, "attack") end
+            return x
+          end, nil, { each = function(t) for _, th in ipairs(lab.things()) do if th.type == 4 then lit = lit or t end end end })
+          row[#row + 1] = lit and ("L" .. lit) or (C.dead(0) and "X" or ".")
+        end
+        cells[#cells + 1] = ("D%d:%s"):format(D, table.concat(row, ","))
+      end
+      lab.note(("T aim=%s (jump, hold attack 16 from k=1,5,..21; D = distance from the mine's right edge): %s"):format(aim == "" and "none" or aim, table.concat(cells, " ")))
+    end
+  else
+    ---------------------------------------------------------------- B border
+    lab.section("B border")
+    local P0, P1 = lab.ptr(0), lab.ptr(1)
+    for _, lead in ipairs({ "p0", "p1", "none" }) do
+      for _, e in ipairs({ 0, 4, 8, 16, 24 }) do
+        local res = {}
+        for _, gk in ipairs({ { 40, 13 }, { 40, 17 }, { 48, 21 }, { 56, 25 } }) do
+          lab.reset()
+          local vx = 1048 - e
+          lab.place(1, { x = vx, facing = -1, sword = false })
+          lab.place(0, { x = vx - gk[1], facing = 1, sword = false })
+          G.run(10)
+          local lp = lead == "p0" and P0 or (lead == "p1" and P1 or 0)
+          local hits = {}
+          local hp = 100
+          local c = G.trial(120, function(t)
+            lab.poke(0x541E0C, 0, "u32", lp)
+            local x = t == 1 and "jump" or ""
+            if t <= 36 then x = G.join(x, "right") end
+            if t == gk[2] then x = G.join(x, "attack") end
+            return x
+          end, nil, { each = function(t) if C.hp(1) < hp then hits[#hits + 1] = ("-%d@%d"):format(hp - C.hp(1), t); hp = C.hp(1) end end })
+          res[#res + 1] = ("%d/%d:%s[%s x1=%.0f room=%d]"):format(gk[1], gk[2], c, table.concat(hits, ","), lab.p(1).x, lab.p(1).room)
+        end
+        lab.note(("B leader=%s victim %d px from the right border x1048: %s"):format(lead, e, table.concat(res, " ")))
+      end
+    end
+  end
+end
