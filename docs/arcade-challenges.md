@@ -359,6 +359,16 @@ learnt.
 | BEHIND YOU | near a room's exit the spawn lands behind you | kill once, then be within 72 px of the exit when it returns, and leave | arriving neither early nor late |
 | THE CROSSING | entering a room puts the opponent 160 px ahead, frozen 30 ticks, safe 15 more | three short rooms in a row, a dummy in each | the throw started on the crossing tick (it kills on tick 46) and the hop over the body |
 
+Measured drill candidates from the glitch hunt (`research/tech/verified_glitches.md`):
+**THE LEDGE** (a spawn that appears 8 px from a drop is pushed off it by one strike
+while it is still safe; a stab 8 ticks or more after it appears, a punch or kick from 4
+on; the room the karate map starts in has such a spot, so the drill can be that room) and
+its other side, **HOLD ON** (you are the spawn: walk toward the leader from the first
+tick, or jump as you land, and you are never pushed in). For THE SALLE: **NO TRADES**
+(a dummy that answers every stab with a stab at another height one or two ticks later:
+both die and the GO is gone, so the lead is kept only by matching its height or stepping
+back; the cup fills when the GO has been held long enough).
+
 ### THE LONG RUN
 
 Whole matches on the game's own maps against the clock: from the first tick the buttons
@@ -375,6 +385,12 @@ Not for medals at first: a duel against a bot is a poor measure, a scripted dumm
 one. Bot 1 is the game's own behaviour (it turns and matches your blade's height, and
 never attacks); each further bot adds one answer from the catalogue (it punishes a missed
 stab; it stabs when you come into range; it throws; it presses in a bind).
+
+Bot 1 can carry a room with medals after all: **THE PERFECT GUARD**. No standing stab
+ever kills the game's own CPU, at any height or with any late change of height (0 of
+119 tries). Five things do: a jump attack (attack let go 20 ticks after the jump, from
+40 to 56 px), a jump over it with a stab on landing, a stab in the back from 20 px, a
+push into a pit, and fists that take its sword first. The room asks for all five.
 
 ## 5. Speedruns
 

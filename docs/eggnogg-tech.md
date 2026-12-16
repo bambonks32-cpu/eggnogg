@@ -85,8 +85,12 @@ A player hanging 24 px up cannot be reached by any standing stab, and only sword
 | Jump read | a jump toward a low stab kills the stabber on tick 7 to 10 | mid guard, jump toward 1 to 3 ticks before the stab comes | gap 16 to 24; on the same tick or later it fails | 4 |
 | Jump-over skewer | a jump over a high stab, then walking on with the sword at mid, kills the stabber | jump toward on the stab's tick or up to 3 ticks before it, keep holding toward | gap 16 to 26 (from 22 on the window narrows) | 3 |
 
-Trades: two stabs at different heights pressed within 2 ticks of each other kill both.
-Stabs at the same height never kill. A stab beats every unarmed strike it meets.
+Trades: two stabs at different heights pressed close together kill both: within 1 tick
+of each other at a gap of 30 px, 2 at 38, 3 at 46 (outside that the earlier press wins).
+Stabs at the same height never kill. A stab beats every unarmed strike it meets. After a
+double kill nobody has the GO: both come back 132 ticks later in the middle of the room,
+as at the start of a round. So a trade is a win for whoever was behind, and the leader's
+answer to a different height is to match it or step back, not to stab.
 
 Height: a step of one tile is a wall for the player below. None of its ground attacks
 (stabs, fleches, fists) ever touches the player on top; only a jump stab (gap 20 to 56)
@@ -189,6 +193,9 @@ infinite in the corner either: mashing jump gets out of every loop tried.
 | Hold through the countdown | whatever is held when the round starts acts on its first tick | hold | - | 1 |
 | Room-entry buffer | a spawn frozen by the leader's room change keeps its presses for its first free tick | press during the 30 frozen ticks | - | 1 |
 | Border speed | running into the edge of the screen keeps your full speed for the moment the way opens | hold toward the edge | - | 1 |
+| Ledge spawn kill | a spawn that appears 8 px from a drop is pushed off it by one strike while it is still safe: pits and water do not care about safe ticks | lead so that it appears at an edge (the room the karate map starts in: as the first player stand at x 1800 to 1832 and it appears at 1896, at the end of a floor over the water), then one stab, punch or kick toward the drop, or walk into it | a stab 8 ticks or more after it appears, a punch or kick from 4 on; a spawn 24 px from the edge never falls | 2 |
+| ... and the answer | a spawn that walks toward the leader, or jumps as it lands, is never pushed in | hold toward the leader from the first tick | - | 1 |
+| Border revive | a leader killed on the very tick its body crosses into the next room is back after 7 ticks instead of 120 (frozen 30, safe 15), 160 px behind the new leader: it loses the GO, not the two seconds | (the killer) stab a runner as it crosses any room border | 1 tick | 5 |
 
 ## 10. Hazards (`verified_hazards.md`)
 
@@ -225,8 +232,29 @@ boost, holding a direction during a mine jump (it lowers the jump to 40 to 45 px
   opponent is on the left.
 - A stab into a wall while moving freezes you 3 ticks and lasts 35 ticks instead of 23.
 - A wall jump followed by a throw back toward the wall kills the thrower.
-- Dying in the last room can leave the match stuck; swords vanish at room borders; a
-  player revived on the tick the leader crosses a border comes back early.
+- Swords vanish at the borders of the room in play. A throw toward the exit disappears
+  a few pixels before the border, so a throw at a runner who is about to cross is wasted,
+  and every sword left lying in the old room is gone the moment the leader crosses.
+- A leader killed on the tick it crosses a border (any border, not only the last one) is
+  back 7 ticks later (the row in section 9).
+- Dying in the last room before touching the pool leaves the match stuck: both dead, no
+  leader. It takes a hazard in the last room; none of the built-in maps has one.
+- Nobody walks on a roof. A body that comes down on the top row of a room from above is
+  pulled into the roof and pushed out below, into the room.
+- With 13 swords lying about, every new one (a throw, a sword dropped in death, a mine's
+  fuse) deletes the oldest. A throw never fails for lack of room. No built-in room has
+  that many swords.
+- Where no plain stone floor lies between 32 px behind the leader and the end of the
+  room, the respawn finds no place: the dead player appears in mid-air and, over a pit,
+  dies again every two seconds for as long as the leader stands there. Built-in maps have
+  no such spot; a map maker can build one, or has to avoid it.
+- No clips: two tiles that touch only at a corner let nothing through (0 of 4,312
+  bodies, 0 of 256 swords), and no sword crosses a wall one tile thick at any speed.
+- The built-in CPU opponent is a guard that matches your height and never walks or
+  attacks. No standing stab kills it, at any height or with any late change of height.
+  What does: a jump attack (attack let go 20 ticks after the jump, from 40 to 56 px), a
+  jump over it and a stab on landing, a stab in the back from 20 px, a push into a pit.
+  Low kicks and high punches take its sword.
 - A strike by the second player knocks the first 2 px less far than the other way round.
 
 ## 12. What kills you (traps to know)
@@ -236,3 +264,6 @@ boost, holding a direction during a mine jump (it lowers the jump to 40 to 45 px
 - Running into any sword that is not at your own guard height, however still it is held.
 - Throwing at a wall 12 to 80 px away.
 - A wall jump followed by a throw back toward the wall.
+- A throw in the air with a wall 1 to 8 px in front of your feet: the sword starts inside
+  the wall and kills you on the tick it leaves (from 12 px on it flies).
+- Standing still after a respawn next to a drop: one punch pushes you in, safe or not.
