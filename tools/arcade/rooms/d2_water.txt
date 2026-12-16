@@ -1,0 +1,26 @@
+# DANGER, mines (2): the mine long jump. Four tiles of water is one more than a jump
+# crosses; the blast throws you over if the direction is held from the jump press on (held
+# only from the blast on, the jump is higher and comes down in the water). The eggs draw
+# the way: the first jump lands on the mine and lights it, the second rides its blast.
+# The fuse is the clock: the run is won by touching the mine early. The fastest way
+# touches it at a run, jumps back for the first egg on that very tick and comes down on
+# the mine seven ticks before it blows.
+name: WATER FOUR
+tip: {right} + {jump} BEFORE THE 5TH BEEP
+wing: danger
+next: d2_wall
+sword: no
+route: right jump for 2, right for 28, wait until land, wait for 34, right jump for 2, right until land, right
+route2: right until col 5, left jump for 2, left for 14, right until land, right jump for 2, right until land, right
+---
+@@@@@@@@@@@@@@@
+@             @
+@             @
+@             @
+@             @
+@             @
+@      oo     @
+@   o o  o    @
+@ >         g @
+@@@@@mwwww@@@@@
+@@@@@@@@@@@@@@@

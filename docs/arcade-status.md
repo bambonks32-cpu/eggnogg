@@ -3,6 +3,26 @@
 Hand-off note, kept up to date while the work goes on (last update 2026-12-16).
 Read this first when picking the work up again.
 
+**Stopped on 2026-12-16** at the user's word ("send me the current mod and stop until i tell
+you to finish"). What was sent is a zip of commit `f8909bb`: nineteen rooms, every developer
+run replaying, all eleven regression tests passing, and started from the game's own menu in
+a clean copy with no test script. Saved after that and not in the zip:
+
+- WATER FOUR (`d2_water`): built, solved (120 ticks), played by hand. It has no door yet and
+  is reached only as FIFTH BEEP's next room. With it in, the developer runs were replayed
+  (20 of 20); the regression tests were not run again.
+- WALL OF FIRE: a draft in `tools/arcade/rooms/wip/` (the builder skips that folder), its
+  route still to be written. The measurements for both rooms and the exact next steps are in
+  `research/lab/rooms/NOTES.md`.
+- The sword duel research of session 2, filed as the agent left it and not yet worked into
+  `docs/eggnogg-tech.md` or the SALLE room designs.
+
+To pick up: WATER FOUR's door and WALL OF FIRE (the MINES set), then the regression tests,
+then the docs for set 9; after that the WATER set, the movement candidates, the dummy rooms.
+To make a zip again: `git archive <commit> mods/arcade maps/arcade_hall maps/arcade_foot
+maps/arcade_walls maps/arcade_range maps/arcade_danger`, add a readme, zip it into `dist/`
+(a packaging script is still to be written).
+
 ## The goal
 
 A single-player training arcade for the Yule mod competition (deadline 2027-01-24 06:59 UTC):
@@ -23,7 +43,7 @@ depth protocol, report format): hand it to any agent that continues an area.
 
 | Area | Report | State when stopped |
 | --- | --- | --- |
-| Sword duel | `verified_swords.md` | complete: 19 techniques, 11 passing demo scripts; open: stab against a flying sword, one-tile platform duel, built-in maps |
+| Sword duel | `verified_swords.md` | complete (two sessions; part 1 of the report is session 2, part 2 is session 1 with its 19 techniques and 11 demos). Session 2: the latch stab (up or down held one tick before the attack gives a full-height stab: it kills a middle guard from 40 px on tick 8); the fastest opener for every gap (up to 40 px a standing stab, tick 7; 60 to 80 px a fleche or the glide stab, ticks 23 to 33; from 100 px a flat throw, 38 to 66; across the screen a throw aimed up, 74); frame advantage (after a blocked stab the blocker is ahead by 31 ticks at gaps 16 to 20, down to 26 at gap 40; a whiff 22; a blocked fleche 10; a blocked jump-in 25); the guaranteed punishes (a high or low stab 9 to 13 ticks after a whiff at 50 px; a low stab 5 to 27 ticks into a stun the other player gave themselves; after a press disarm, run in and attack 39 to 43 ticks after contact); no safe pressure (a chain of stabs is not a frame trap); throws (a high stab sends a flat throw from 60 px back and kills the thrower; a slide passes under a flat throw from 60 to 100 px; a fleche always kills a thrower who aims up); ring-outs (a blocked stab pushes the blocker about 18 px); the built-in CPU (it copies the guard height within 2 or 3 ticks and never attacks; press disarm, stay high, go low and stab as the stun ends wins 20 of 20) and the full flip that beats any height copier; near a room's middle the bind winner depends on the half of the room. It corrects some numbers of session 1 and of the i-frames and map-runs reports. 13 passing demos, 12 drill designs with medal ticks (its section S13). Open: a latch before a fleche tap, maps 1 and 4, hazards, crawling or falling targets |
 | I-frames, hitboxes, hit rules | `verified_iframes.md` | complete for its scope (two sessions): on flat floor invulnerability, hurtboxes per posture, hit order, hitstop and buffers; then by environment and player slot: a step of one tile is a wall for the lower player (no ground attack reaches up, only jump stabs and air kicks), two tiles are a fortress, the step-down stab (a low stab from 8 px or less from the edge kills at gaps 24 to 46 on tick 10 or 11), tunnels change only jump attacks, walls change short jump attacks and stop the knock; frame advantage for every strike (blocked stab -25 to -30, punch +1 / -16, kick +9 / -17, air kick +22 / -4, blocked jump stab -13, blocked fleche -28); stun in depth (no safe tick, a stunned player cannot block, on open floor walking away beats every follow-up); the corner kick combo (the one true combo: a second strike pressed 10 to 24 ticks after an up kick, second hit on tick 27 at best) and no corner infinite (mashed jump escapes); block punish (a stab at another height 12 / 11 / 10 ticks after the block at gaps 20 / 26 / 36; fails at 30 and 40); a hurtbox timeline for 21 animations; thrown swords against every guard by distance; the bind winner by slot and position (the second player on the left always wins; the first player on the left wins up to the room's middle, then nobody for 16 px, then the second player on the right). Corrections to earlier reports: ducking dodges a flat throw only when it is pressed within about 100 px; a stab pressed early into a respawning body pushes it away (from 30 px only presses 5 to 7 or 11 to 12 ticks after it appears kill); "the left player wins binds" holds only in part of the room. 10 passing demos, 10 dummy drill designs with medal ticks; open list in its section 22 (jump height in a one-tile tunnel, longer wall hangs, follow-ups after a block at gaps 30 and 40, whether the bind switch follows the room or the camera, the advantage after a blocked throw) |
 | Cross-game ideas (Smash, Nidhogg, TowerFall, Mario) | `crossgame_hypotheses.md`, `verified_crossgame.md` | 18 confirmed (10 with demo scripts), 6 refuted; open list in `lab/crossgame/NOTES.md` |
 | Unarmed and body combat | `verified_unarmed.md` | complete (two sessions): punch/kick ranges, damage, stun and the exit tick, blocking and height mixups, hop-kick lock with its escape and the answer, jump-over cross-up (fastest kill against any guard, armed or not), unarmed against a sword, ring-outs (edge closer than the knock: punch 12, kick 26, hop 30, air kick 22 px), pushing, mine kicks, corpses, karate against swords maps; 10 demos, 13 dummy drills with medal ticks; not swept: strikes at ledges, walls and ceilings, player 1 unarmed against armed |
@@ -109,8 +129,8 @@ the maps `maps/arcade_<wing>/` and the room table `mods/arcade/lib/rooms.lua`;
 `tools/arcade/build_art.py` draws the mod's sheet and the maps' own tiles from text;
 `tools/arcade/solve.py` finds each room's developer run.
 
-Rooms built (developer run in ticks, found by the solver; all nineteen replay in a newly
-started game): FIRST STEPS: THE LINE 91, HURDLES 252, FIRST STEPS 202. EDGES: LEAP OF
+Rooms built (developer run in ticks, found by the solver; all twenty replay in a newly
+started game; the twentieth, WATER FOUR 120 of the MINES set, has no door yet): FIRST STEPS: THE LINE 91, HURDLES 252, FIRST STEPS 202. EDGES: LEAP OF
 FAITH 258, DOWNHILL 190, THERE AND BACK 224. WALL JUMP: WALL JUMP 101 111, THE WELL 307,
 THE TOWER 367. HIGH PLACES: THE DROP 131, FOUR TILES 131, UP AND OVER 216. THROW 101:
 SKEWER 49, RELOAD 178, HIGH AND LOW 90. SPIKES: SPIKE CARPET 264, THE JAWS 304, IRON

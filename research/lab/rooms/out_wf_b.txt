@@ -1,0 +1,80 @@
+enter hub true nil
+enter zz_probe true nil
+## touch (tick 26), brake j ticks with left, jump with left for a air ticks, then right
+j 0 a  2: from 15.12, dead in the air at col 18.42 h -0.9 (tick 63, blast-7) eggs ooo
+j 0 a  4: from 15.12, dead in the air at col 18.00 h -0.9 (tick 63, blast-7) eggs ooo
+j 0 a  6: from 15.12, dead in the air at col 17.63 h -0.9 (tick 63, blast-7) eggs ooo
+j 0 a  8: from 15.12, dead in the air at col 17.25 h -0.9 (tick 63, blast-7) eggs ooo
+j 0 a 10: from 15.12, dead in the air at col 16.83 h -0.9 (tick 63, blast-7) eggs ooo
+j 0 a 12: from 15.12, dead in the air at col 16.40 h -0.9 (tick 63, blast-7) eggs ooo
+j 0 a 14: from 15.12, dead in the air at col 16.05 h -0.9 (tick 63, blast-7) eggs oo.
+j 0 a 16: from 15.12 far 14.71 top 23.9, lands col 15.60 vx +1.51 on tick 63 (blast-7) eggs oo. | then lands col 20.36 on tick 112 top 39.5 eggs ...
+j 0 a 18: from 15.12 far 14.53 top 23.9, lands col 15.24 vx +1.45 on tick 63 (blast-7) eggs oo. | then dead at col 15.73 h 13.4 (air 7) top 13.4 eggs oo.
+j 0 a 20: from 15.12 far 14.35 top 23.9, lands col 14.89 vx +1.36 on tick 63 (blast-7) eggs oo. | then dead at col 15.36 h 13.4 (air 7) top 13.4 eggs oo.
+j 0 a 22: from 15.12 far 14.15 top 23.9, lands col 14.55 vx +1.25 on tick 63 (blast-7) eggs oo. | then dead at col 14.99 h 13.4 (air 7) top 13.4 eggs oo.
+j 0 a 24: from 15.12 far 13.96 top 23.9, lands col 14.22 vx +1.10 on tick 63 (blast-7) eggs oo. | then dead at col 18.42 h -2.4 (air 54) top 45.6 eggs .o.
+j 0 a 26: from 15.12 far 13.75 top 23.9, lands col 13.85 vx +0.82 on tick 63 (blast-7) eggs oo. | then dead at col 17.99 h -3.0 (air 54) top 45.0 eggs oo.
+j 0 a 28: from 15.12 far 13.54 top 23.9, lands col 13.58 vx +0.57 on tick 63 (blast-7) eggs oo. | then dead at col 16.73 h -0.9 (air 37) top 23.9 eggs oo.
+j 0 a 30: from 15.12 far 13.34 top 23.9, lands col 13.34 vx +0.25 on tick 63 (blast-7) eggs oo. | then dead at col 16.40 h -0.9 (air 37) top 23.9 eggs oo.
+j 1 a  2: from 15.27, dead in the air at col 18.41 h -0.9 (tick 64, blast-6) eggs ooo
+j 1 a  4: from 15.27, dead in the air at col 18.02 h -0.9 (tick 64, blast-6) eggs ooo
+j 1 a  6: from 15.27, dead in the air at col 17.57 h -0.9 (tick 64, blast-6) eggs ooo
+j 1 a  8: from 15.27, dead in the air at col 17.17 h -0.9 (tick 64, blast-6) eggs ooo
+j 1 a 10: from 15.27, dead in the air at col 16.74 h -0.9 (tick 64, blast-6) eggs ooo
+j 1 a 12: from 15.27, dead in the air at col 16.39 h -0.9 (tick 64, blast-6) eggs ooo
+j 1 a 14: from 15.27 far 14.88 top 23.9, lands col 15.94 vx +1.57 on tick 64 (blast-6) eggs oo. | then dead at col 16.04 h -0.1 (air 1) top 0.0 eggs oo.
+j 1 a 16: from 15.27 far 14.70 top 23.9, lands col 15.58 vx +1.51 on tick 64 (blast-6) eggs oo. | then dead at col 16.00 h 11.5 (air 6) top 11.5 eggs oo.
+j 1 a 18: from 15.27 far 14.51 top 23.9, lands col 15.22 vx +1.45 on tick 64 (blast-6) eggs oo. | then dead at col 15.63 h 11.5 (air 6) top 11.5 eggs oo.
+j 1 a 20: from 15.27 far 14.32 top 23.9, lands col 14.87 vx +1.36 on tick 64 (blast-6) eggs oo. | then dead at col 15.26 h 11.5 (air 6) top 11.5 eggs oo.
+j 1 a 22: from 15.27 far 14.13 top 23.9, lands col 14.53 vx +1.25 on tick 64 (blast-6) eggs oo. | then dead at col 14.90 h 11.5 (air 6) top 11.5 eggs oo.
+j 1 a 24: from 15.27 far 13.92 top 23.9, lands col 14.13 vx +1.02 on tick 64 (blast-6) eggs oo. | then dead at col 18.02 h -1.5 (air 52) top 43.7 eggs oo.
+j 1 a 26: from 15.27 far 13.72 top 23.9, lands col 13.82 vx +0.82 on tick 64 (blast-6) eggs oo. | then dead at col 17.68 h -2.2 (air 52) top 43.1 eggs oo.
+j 1 a 28: from 15.27 far 13.51 top 23.9, lands col 13.55 vx +0.57 on tick 64 (blast-6) eggs oo. | then dead at col 16.71 h -0.9 (air 37) top 23.9 eggs oo.
+j 1 a 30: from 15.27 far 13.31 top 23.9, lands col 13.31 vx +0.25 on tick 64 (blast-6) eggs oo. | then dead at col 16.37 h -0.9 (air 37) top 23.9 eggs oo.
+j 2 a  2: from 15.39, dead in the air at col 18.39 h -0.9 (tick 65, blast-5) eggs ooo
+j 2 a  4: from 15.39, dead in the air at col 17.96 h -0.9 (tick 65, blast-5) eggs ooo
+j 2 a  6: from 15.39, dead in the air at col 17.58 h -0.9 (tick 65, blast-5) eggs ooo
+j 2 a  8: from 15.39, dead in the air at col 17.16 h -0.9 (tick 65, blast-5) eggs ooo
+j 2 a 10: from 15.39, dead in the air at col 16.72 h -0.9 (tick 65, blast-5) eggs ooo
+j 2 a 12: from 15.39, dead in the air at col 16.37 h -0.9 (tick 65, blast-5) eggs ooo
+j 2 a 14: from 15.39 far 14.84 top 23.9, lands col 15.91 vx +1.57 on tick 65 (blast-5) eggs oo. | then dead at col 16.01 h -0.1 (air 1) top 0.0 eggs oo.
+j 2 a 16: from 15.39 far 14.66 top 23.9, lands col 15.55 vx +1.51 on tick 65 (blast-5) eggs oo. | then dead at col 15.89 h 9.5 (air 5) top 9.5 eggs oo.
+j 2 a 18: from 15.39 far 14.47 top 23.9, lands col 15.18 vx +1.45 on tick 65 (blast-5) eggs oo. | then dead at col 15.52 h 9.5 (air 5) top 9.5 eggs oo.
+j 2 a 20: from 15.39 far 14.28 top 23.9, lands col 14.83 vx +1.36 on tick 65 (blast-5) eggs oo. | then dead at col 15.15 h 9.5 (air 5) top 9.5 eggs oo.
+j 2 a 22: from 15.39 far 14.08 top 23.9, lands col 14.48 vx +1.25 on tick 65 (blast-5) eggs oo. | then dead at col 14.78 h 9.5 (air 5) top 9.5 eggs oo.
+j 2 a 24: from 15.39 far 13.88 top 23.9, lands col 14.08 vx +1.02 on tick 65 (blast-5) eggs oo. | then dead at col 17.68 h -1.5 (air 50) top 41.3 eggs oo.
+j 2 a 26: from 15.39 far 13.67 top 23.9, lands col 13.78 vx +0.82 on tick 65 (blast-5) eggs oo. | then dead at col 17.35 h -2.0 (air 50) top 40.7 eggs oo.
+j 2 a 28: from 15.39 far 13.47 top 23.9, lands col 13.50 vx +0.57 on tick 65 (blast-5) eggs oo. | then dead at col 16.66 h -0.9 (air 37) top 23.9 eggs oo.
+j 2 a 30: from 15.39 far 13.26 top 23.9, lands col 13.26 vx +0.25 on tick 65 (blast-5) eggs oo. | then dead at col 16.32 h -0.9 (air 37) top 23.9 eggs oo.
+j 3 a  2: from 15.48, dead in the air at col 18.32 h -0.9 (tick 66, blast-4) eggs ooo
+j 3 a  4: from 15.48, dead in the air at col 17.87 h -0.9 (tick 66, blast-4) eggs ooo
+j 3 a  6: from 15.48, dead in the air at col 17.46 h -0.9 (tick 66, blast-4) eggs ooo
+j 3 a  8: from 15.48, dead in the air at col 17.03 h -0.9 (tick 66, blast-4) eggs ooo
+j 3 a 10: from 15.48, dead in the air at col 16.68 h -0.9 (tick 66, blast-4) eggs ooo
+j 3 a 12: from 15.48, dead in the air at col 16.22 h -0.9 (tick 66, blast-4) eggs oo.
+j 3 a 14: from 15.48 far 14.79 top 23.9, lands col 15.86 vx +1.57 on tick 66 (blast-4) eggs oo. | then dead at col 16.14 h 7.4 (air 4) top 7.4 eggs oo.
+j 3 a 16: from 15.48 far 14.61 top 23.9, lands col 15.49 vx +1.51 on tick 66 (blast-4) eggs oo. | then dead at col 15.77 h 7.4 (air 4) top 7.4 eggs oo.
+j 3 a 18: from 15.48 far 14.42 top 23.9, lands col 15.13 vx +1.45 on tick 66 (blast-4) eggs oo. | then dead at col 15.39 h 7.4 (air 4) top 7.4 eggs oo.
+j 3 a 20: from 15.48 far 14.22 top 23.9, lands col 14.77 vx +1.36 on tick 66 (blast-4) eggs oo. | then dead at col 15.02 h 7.4 (air 4) top 7.4 eggs oo.
+j 3 a 22: from 15.48 far 14.02 top 23.9, lands col 14.35 vx +1.18 on tick 66 (blast-4) eggs oo. | then dead at col 14.57 h 7.4 (air 4) top 7.4 eggs oo.
+j 3 a 24: from 15.48 far 13.82 top 23.9, lands col 14.02 vx +1.02 on tick 66 (blast-4) eggs oo. | then dead at col 17.43 h -2.0 (air 48) top 38.5 eggs oo.
+j 3 a 26: from 15.48 far 13.61 top 23.9, lands col 13.72 vx +0.82 on tick 66 (blast-4) eggs oo. | then dead at col 17.11 h -2.3 (air 48) top 38.1 eggs oo.
+j 3 a 28: from 15.48 far 13.40 top 23.9, lands col 13.44 vx +0.57 on tick 66 (blast-4) eggs oo. | then dead at col 16.59 h -0.9 (air 37) top 23.9 eggs oo.
+j 3 a 30: from 15.48 far 13.20 top 23.9, lands col 13.20 vx +0.25 on tick 66 (blast-4) eggs oo. | then dead at col 16.25 h -0.9 (air 37) top 23.9 eggs oo.
+j 4 a  2: from 15.54, dead in the air at col 18.36 h -0.9 (tick 67, blast-3) eggs ooo
+j 4 a  4: from 15.54, dead in the air at col 17.90 h -0.9 (tick 67, blast-3) eggs ooo
+j 4 a  6: from 15.54, dead in the air at col 17.50 h -0.9 (tick 67, blast-3) eggs ooo
+j 4 a  8: from 15.54, dead in the air at col 17.06 h -0.9 (tick 67, blast-3) eggs ooo
+j 4 a 10: from 15.54, dead in the air at col 16.72 h -0.9 (tick 67, blast-3) eggs ooo
+j 4 a 12: from 15.54, dead in the air at col 16.26 h -0.9 (tick 67, blast-3) eggs ooo
+j 4 a 14: from 15.54 far 14.83 top 23.9, lands col 15.89 vx +1.57 on tick 67 (blast-3) eggs oo. | then dead at col 16.11 h 5.1 (air 3) top 5.1 eggs oo.
+j 4 a 16: from 15.54 far 14.64 top 23.9, lands col 15.52 vx +1.51 on tick 67 (blast-3) eggs oo. | then dead at col 15.73 h 5.1 (air 3) top 5.1 eggs oo.
+j 4 a 18: from 15.54 far 14.45 top 23.9, lands col 15.16 vx +1.45 on tick 67 (blast-3) eggs oo. | then dead at col 15.36 h 5.1 (air 3) top 5.1 eggs oo.
+j 4 a 20: from 15.54 far 14.26 top 23.9, lands col 14.80 vx +1.36 on tick 67 (blast-3) eggs oo. | then dead at col 14.99 h 5.1 (air 3) top 5.1 eggs oo.
+j 4 a 22: from 15.54 far 14.05 top 23.9, lands col 14.38 vx +1.18 on tick 67 (blast-3) eggs oo. | then dead at col 14.55 h 5.1 (air 3) top 5.1 eggs oo.
+j 4 a 24: from 15.54 far 13.85 top 23.9, lands col 14.05 vx +1.02 on tick 67 (blast-3) eggs oo. | then dead at col 17.07 h -0.4 (air 45) top 35.4 eggs oo.
+j 4 a 26: from 15.54 far 13.64 top 23.9, lands col 13.75 vx +0.82 on tick 67 (blast-3) eggs oo. | then dead at col 16.76 h -0.3 (air 45) top 35.2 eggs oo.
+j 4 a 28: from 15.54 far 13.44 top 23.9, lands col 13.47 vx +0.57 on tick 67 (blast-3) eggs oo. | then dead at col 16.63 h -0.9 (air 37) top 23.9 eggs oo.
+j 4 a 30: from 15.54 far 13.23 top 23.9, lands col 13.23 vx +0.25 on tick 67 (blast-3) eggs oo. | then dead at col 16.29 h -0.9 (air 37) top 23.9 eggs oo.
+## DONE
+## DONE

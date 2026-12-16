@@ -1,0 +1,21 @@
+# DANGER, mines (3): the mine and the wall. Five tiles is one more than wall jumps climb
+# (72 px is all a wall gives); a mine at its foot throws you up far enough for three kicks
+# to reach the top. Stand on the mine against the wall, jump before the fifth beep, then
+# kick up the wall while the blast still carries you.
+name: WALL OF FIRE
+tip: RIDE THE BLAST UP THE WALL
+wing: danger
+sword: no
+route: right for 59, right jump for 2, right until above 6.5, right jump for 2, right until above 5, right jump for 2, right until above 3.5, right jump for 2, right until land, right
+---
+@@@@@@@@@@@@@@@
+@             @
+@             @
+@          g  @
+@      o@@@@@@@
+@      o@@@@@@@
+@      o@@@@@@@
+@      o@@@@@@@
+@   >   @@@@@@@
+@@@@@@@m@@@@@@@
+@@@@@@@@@@@@@@@

@@ -1,0 +1,162 @@
+enter hub true nil
+enter zz_probe true nil
+start: col 12.50 (x 952.0 y 543.85), the mine's centre col 15.50
+running on: dead on tick 32 at col 16.02; the fuse was seen on tick 26
+standing on it: fuse seen on tick 3, gone on tick 47, dead on tick 47
+## standing on the mine at dx (px right of its centre), right held from the press; jump k ticks before the blast
+dx -7:
+   k  5: dead at col 15.21 h 11.5 (air 6, tick 47) top 11.5
+   k  6: dead at col 15.27 h 13.4 (air 7, tick 47) top 13.4
+   k  7: dead at col 19.47 h -2.0 (air 55, tick 94) top 46.8
+   k  8: dead at col 19.64 h -2.3 (air 56, tick 94) top 47.3
+   k  9: dead at col 19.73 h -0.3 (air 56, tick 93) top 47.4
+   k 10: dead at col 19.90 h -1.4 (air 57, tick 93) top 47.4
+   k 11: dead at col 19.99 h -0.4 (air 57, tick 92) top 46.9
+   k 12: lands col 20.15 on tick 92 (air 58) top 46.2 vx 1.42
+   k 13: lands col 20.24 on tick 91 (air 58) top 45.1 vx 1.43
+   k 14: dead at col 18.04 h -0.9 (air 37, tick 69) top 23.9
+dx -4:
+   k  5: dead at col 15.40 h 11.5 (air 6, tick 47) top 11.5
+   k  6: dead at col 15.46 h 13.4 (air 7, tick 47) top 13.4
+   k  7: dead at col 19.70 h -0.8 (air 54, tick 93) top 46.1
+   k  8: dead at col 19.86 h -1.4 (air 55, tick 93) top 46.4
+   k  9: lands col 20.02 on tick 93 (air 56) top 46.4 vx 1.42
+   k 10: lands col 20.10 on tick 92 (air 56) top 46.2 vx 1.43
+   k 11: lands col 20.18 on tick 91 (air 56) top 45.6 vx 1.45
+   k 12: lands col 20.34 on tick 91 (air 57) top 44.7 vx 1.43
+   k 13: dead at col 18.23 h -0.9 (air 37, tick 70) top 23.9
+   k 14: dead at col 18.23 h -0.9 (air 37, tick 69) top 23.9
+dx +0:
+   k  5: dead at col 15.65 h 11.5 (air 6, tick 47) top 11.5
+   k  6: dead at col 15.71 h 13.4 (air 7, tick 47) top 13.4
+   k  7: lands col 20.03 on tick 92 (air 53) top 44.5 vx 1.45
+   k  8: lands col 20.17 on tick 92 (air 54) top 44.7 vx 1.44
+   k  9: lands col 20.24 on tick 91 (air 54) top 44.5 vx 1.45
+   k 10: lands col 20.39 on tick 91 (air 55) top 44.3 vx 1.44
+   k 11: lands col 20.45 on tick 90 (air 55) top 43.6 vx 1.45
+   k 12: dead at col 18.48 h -0.9 (air 37, tick 71) top 23.9
+   k 13: dead at col 18.48 h -0.9 (air 37, tick 70) top 23.9
+   k 14: dead at col 18.48 h -0.9 (air 37, tick 69) top 23.9
+dx +2:
+   k  5: dead at col 15.78 h 11.5 (air 6, tick 47) top 11.5
+   k  6: dead at col 15.83 h 13.4 (air 7, tick 47) top 13.4
+   k  7: lands col 20.23 on tick 92 (air 53) top 43.5 vx 1.44
+   k  8: lands col 20.28 on tick 91 (air 53) top 43.7 vx 1.46
+   k  9: lands col 20.42 on tick 91 (air 54) top 43.5 vx 1.45
+   k 10: lands col 20.48 on tick 90 (air 54) top 43.2 vx 1.46
+   k 11: lands col 20.55 on tick 89 (air 54) top 42.5 vx 1.47
+   k 12: dead at col 18.60 h -0.9 (air 37, tick 71) top 23.9
+   k 13: dead at col 18.60 h -0.9 (air 37, tick 70) top 23.9
+   k 14: dead at col 18.60 h -0.9 (air 37, tick 69) top 23.9
+dx +4:
+   k  5: dead at col 15.90 h 11.5 (air 6, tick 47) top 11.5
+   k  6: dead at col 15.96 h 13.4 (air 7, tick 47) top 13.4
+   k  7: lands col 20.34 on tick 91 (air 52) top 42.5 vx 1.46
+   k  8: lands col 20.39 on tick 90 (air 52) top 42.6 vx 1.47
+   k  9: lands col 20.52 on tick 90 (air 53) top 42.5 vx 1.46
+   k 10: lands col 20.57 on tick 89 (air 53) top 42.1 vx 1.48
+   k 11: dead at col 18.73 h -0.9 (air 37, tick 72) top 23.9
+   k 12: dead at col 18.73 h -0.9 (air 37, tick 71) top 23.9
+   k 13: dead at col 18.73 h -0.9 (air 37, tick 70) top 23.9
+   k 14: dead at col 18.73 h -0.9 (air 37, tick 69) top 23.9
+dx +6:
+   k  5: dead at col 16.03 h 11.5 (air 6, tick 47) top 11.5
+   k  6: lands col 20.33 on tick 90 (air 50) top 40.9 vx 1.48
+   k  7: lands col 20.45 on tick 90 (air 51) top 41.4 vx 1.48
+   k  8: lands col 20.57 on tick 90 (air 52) top 41.6 vx 1.46
+   k  9: lands col 20.61 on tick 89 (air 52) top 41.4 vx 1.48
+   k 10: lands col 20.74 on tick 89 (air 53) top 41.1 vx 1.47
+   k 11: dead at col 18.85 h -0.9 (air 37, tick 72) top 23.9
+   k 12: dead at col 18.85 h -0.9 (air 37, tick 71) top 23.9
+   k 13: dead at col 18.85 h -0.9 (air 37, tick 70) top 23.9
+   k 14: dead at col 18.85 h -0.9 (air 37, tick 69) top 23.9
+dx +7:
+   k  5: dead at col 16.09 h 11.5 (air 6, tick 47) top 11.5
+   k  6: lands col 20.43 on tick 90 (air 50) top 40.4 vx 1.48
+   k  7: lands col 20.54 on tick 90 (air 51) top 40.9 vx 1.47
+   k  8: lands col 20.57 on tick 89 (air 51) top 41.0 vx 1.49
+   k  9: lands col 20.70 on tick 89 (air 52) top 41.0 vx 1.48
+   k 10: lands col 20.74 on tick 88 (air 52) top 40.6 vx 1.49
+   k 11: dead at col 18.91 h -0.9 (air 37, tick 72) top 23.9
+   k 12: dead at col 18.91 h -0.9 (air 37, tick 71) top 23.9
+   k 13: dead at col 18.91 h -0.9 (air 37, tick 70) top 23.9
+   k 14: dead at col 18.91 h -0.9 (air 37, tick 69) top 23.9
+## the same, the direction held only from the blast on
+dx +0:
+   k  6: dead at col 15.50 h 13.4 (air 7, tick 47) top 13.4
+   k  7: dead at col 19.44 h -0.3 (air 55, tick 94) top 47.7
+   k  8: dead at col 19.53 h -2.2 (air 57, tick 95) top 48.8
+   k  9: dead at col 19.54 h -1.0 (air 58, tick 95) top 49.9
+   k 10: dead at col 19.55 h -0.2 (air 59, tick 95) top 50.8
+   k 11: dead at col 19.65 h -2.5 (air 61, tick 96) top 51.6
+   k 12: dead at col 19.57 h -0.6 (air 61, tick 95) top 51.5
+   k 13: dead at col 19.37 h -2.6 (air 60, tick 93) top 47.9
+dx +4:
+   k  6: dead at col 15.75 h 13.4 (air 7, tick 47) top 13.4
+   k  7: dead at col 19.87 h -1.8 (air 55, tick 94) top 47.0
+   k  8: dead at col 19.87 h -0.8 (air 56, tick 94) top 48.1
+   k  9: dead at col 19.95 h -2.4 (air 58, tick 95) top 49.2
+   k 10: dead at col 19.96 h -1.7 (air 59, tick 95) top 50.1
+   k 11: dead at col 19.97 h -1.1 (air 60, tick 95) top 50.8
+   k 12: dead at col 19.97 h -2.2 (air 61, tick 95) top 50.6
+   k 13: dead at col 19.68 h -1.2 (air 59, tick 92) top 47.2
+dx +7:
+   k  6: dead at col 15.94 h 13.4 (air 7, tick 47) top 13.4
+   k  7: lands col 20.10 on tick 93 (air 54) top 46.0 vx 1.44
+   k  8: lands col 20.17 on tick 94 (air 56) top 47.2 vx 1.42
+   k  9: lands col 20.17 on tick 94 (air 57) top 48.4 vx 1.42
+   k 10: lands col 20.17 on tick 94 (air 58) top 49.2 vx 1.41
+   k 11: lands col 20.26 on tick 95 (air 60) top 49.9 vx 1.40
+   k 12: lands col 20.17 on tick 94 (air 60) top 49.0 vx 1.40
+   k 13: dead at col 17.58 h -0.9 (air 37, tick 70) top 23.9
+trace dx 4 k 9: lands col 20.52 on tick 90 (air 53) top 42.5 vx 1.46
+   1:15.75/0 2:15.76/3 3:15.78/5 4:15.82/7 5:15.86/10 6:15.90/12 7:15.96/13 8:16.01/15 9:16.08/17 10:16.15/18 11:16.27/21 12:16.37/24 13:16.46/26 14:16.56/28 15:16.65/30 16:16.75/32 17:16.85/34 18:16.95/35 19:17.05/37 20:17.15/38 21:17.26/39 22:17.36/40 23:17.46/41 24:17.56/41 25:17.67/42 26:17.77/42 27:17.88/42 28:17.98/42 29:18.08/42 30:18.19/42 31:18.29/42 32:18.40/41 33:18.50/40 34:18.61/40 35:18.71/39 36:18.82/37 37:18.93/36 38:19.03/35 39:19.14/33 40:19.24/31 41:19.35/29 42:19.45/27 43:19.56/25 44:19.67/23 45:19.77/20 46:19.88/18 47:19.98/15 48:20.07/12 49:20.17/9 50:20.26/7 51:20.35/4 52:20.43/1 53:20.52/0
+trace dx 0 k 10: lands col 20.39 on tick 91 (air 55) top 44.3 vx 1.44
+   1:15.50/0 2:15.51/3 3:15.53/5 4:15.57/7 5:15.61/10 6:15.65/12 7:15.71/13 8:15.76/15 9:15.83/17 10:15.90/18 11:15.97/19 12:16.08/23 13:16.17/25 14:16.27/27 15:16.36/29 16:16.45/32 17:16.55/33 18:16.65/35 19:16.75/37 20:16.85/38 21:16.95/39 22:17.05/41 23:17.15/42 24:17.25/42 25:17.35/43 26:17.45/44 27:17.56/44 28:17.66/44 29:17.76/44 30:17.87/44 31:17.97/44 32:18.08/44 33:18.18/43 34:18.29/42 35:18.39/42 36:18.50/41 37:18.60/39 38:18.71/38 39:18.81/37 40:18.92/35 41:19.02/34 42:19.13/32 43:19.24/30 44:19.34/27 45:19.45/25 46:19.55/23 47:19.66/20 48:19.76/17 49:19.86/15 50:19.95/12 51:20.04/9 52:20.13/6 53:20.22/4 54:20.30/1 55:20.39/0
+trace dx 7 k 7: lands col 20.54 on tick 90 (air 51) top 40.9 vx 1.47
+   1:15.94/0 2:15.95/3 3:15.97/5 4:16.00/7 5:16.04/10 6:16.09/12 7:16.14/13 8:16.20/15 9:16.33/19 10:16.42/21 11:16.51/24 12:16.60/26 13:16.70/28 14:16.79/30 15:16.89/32 16:16.99/33 17:17.08/35 18:17.18/36 19:17.28/37 20:17.38/38 21:17.49/39 22:17.59/40 23:17.69/40 24:17.79/41 25:17.90/41 26:18.00/41 27:18.10/41 28:18.21/41 29:18.31/40 30:18.42/40 31:18.52/39 32:18.62/38 33:18.73/37 34:18.83/36 35:18.94/35 36:19.05/34 37:19.15/32 38:19.26/30 39:19.36/28 40:19.47/26 41:19.57/24 42:19.68/22 43:19.78/20 44:19.89/17 45:19.99/14 46:20.09/12 47:20.19/9 48:20.28/6 49:20.37/3 50:20.45/1 51:20.54/0
+## the fuse burns: touch the mine, run left for a ticks, run back, jump when past col c
+a  8 c 14.4: lit 26, far 15.27, jump on 36 (blast-34) from col 15.56 vx -0.18: dead at col 18.49 h -0.9 (air 37, tick 72) top 23.9
+a  8 c 14.7: lit 26, far 15.27, jump on 36 (blast-34) from col 15.56 vx -0.18: dead at col 18.49 h -0.9 (air 37, tick 72) top 23.9
+a  8 c 15.0: lit 26, far 15.27, jump on 36 (blast-34) from col 15.56 vx -0.18: dead at col 18.49 h -0.9 (air 37, tick 72) top 23.9
+a  8 c 15.3: lit 26, far 15.27, jump on 36 (blast-34) from col 15.56 vx -0.18: dead at col 18.49 h -0.9 (air 37, tick 72) top 23.9
+a  8 c 15.6: lit 26, far 15.27, jump on 40 (blast-30) from col 15.60 vx 0.68: dead at col 18.80 h -0.9 (air 37, tick 76) top 23.9
+a  8 c 15.9: lit 26, far 15.27, jump on 45 (blast-25) from col 15.92 vx 1.44: dead at col 16.01 h -0.1 (air 1, tick 45) top 0.0
+a 10 c 14.4: lit 26, far 15.27, jump on 38 (blast-32) from col 15.47 vx -0.53: dead at col 18.31 h -0.9 (air 37, tick 74) top 23.9
+a 10 c 14.7: lit 26, far 15.27, jump on 38 (blast-32) from col 15.47 vx -0.53: dead at col 18.31 h -0.9 (air 37, tick 74) top 23.9
+a 10 c 15.0: lit 26, far 15.27, jump on 38 (blast-32) from col 15.47 vx -0.53: dead at col 18.31 h -0.9 (air 37, tick 74) top 23.9
+a 10 c 15.3: lit 26, far 15.27, jump on 38 (blast-32) from col 15.47 vx -0.53: dead at col 18.31 h -0.9 (air 37, tick 74) top 23.9
+a 10 c 15.6: lit 26, far 15.27, jump on 46 (blast-24) from col 15.63 vx 1.18: dead at col 18.98 h -0.9 (air 37, tick 82) top 23.9
+a 10 c 15.9: lit 26, far 15.27, jump on 50 (blast-20) from col 15.97 vx 1.64: dead at col 16.08 h -0.1 (air 1, tick 50) top 0.0
+a 12 c 14.4: lit 26, far 15.27, jump on 40 (blast-30) from col 15.33 vx -0.81: dead at col 18.03 h -0.9 (air 37, tick 76) top 23.9
+a 12 c 14.7: lit 26, far 15.27, jump on 40 (blast-30) from col 15.33 vx -0.81: dead at col 18.03 h -0.9 (air 37, tick 76) top 23.9
+a 12 c 15.0: lit 26, far 15.27, jump on 40 (blast-30) from col 15.33 vx -0.81: dead at col 18.03 h -0.9 (air 37, tick 76) top 23.9
+a 12 c 15.3: lit 26, far 15.27, jump on 40 (blast-30) from col 15.33 vx -0.81: dead at col 18.03 h -0.9 (air 37, tick 76) top 23.9
+a 12 c 15.6: lit 26, far 15.24, jump on 51 (blast-19) from col 15.61 vx 1.44: dead at col 19.03 h -0.9 (air 37, tick 87) top 23.9
+a 12 c 15.9: lit 26, far 15.24: dead on the way back at col 16.00 tick 54
+a 14 c 14.4: lit 26, far 15.16, jump on 42 (blast-28) from col 15.16 vx -1.04: dead at col 17.84 h -0.9 (air 37, tick 78) top 23.9
+a 14 c 14.7: lit 26, far 15.16, jump on 42 (blast-28) from col 15.16 vx -1.04: dead at col 17.84 h -0.9 (air 37, tick 78) top 23.9
+a 14 c 15.0: lit 26, far 15.16, jump on 42 (blast-28) from col 15.16 vx -1.04: dead at col 17.84 h -0.9 (air 37, tick 78) top 23.9
+a 14 c 15.3: lit 26, far 15.02, jump on 52 (blast-18) from col 15.30 vx 1.31: dead at col 18.69 h -0.9 (air 37, tick 88) top 23.9
+a 14 c 15.6: lit 26, far 15.02, jump on 56 (blast-14) from col 15.67 vx 1.73: dead at col 19.19 h -0.9 (air 37, tick 92) top 23.9
+a 14 c 15.9: lit 26, far 15.02: dead on the way back at col 16.01 tick 58
+a 16 c 14.4: lit 26, far 14.96, jump on 44 (blast-26) from col 14.96 vx -1.23: dead at col 17.51 h -0.9 (air 37, tick 80) top 23.9
+a 16 c 14.7: lit 26, far 14.96, jump on 44 (blast-26) from col 14.96 vx -1.23: dead at col 17.51 h -0.9 (air 37, tick 80) top 23.9
+a 16 c 15.0: lit 26, far 14.78, jump on 55 (blast-15) from col 15.07 vx 1.31: dead at col 18.46 h -0.9 (air 37, tick 91) top 23.9
+a 16 c 15.3: lit 26, far 14.78, jump on 58 (blast-12) from col 15.34 vx 1.64: dead at col 18.83 h -0.9 (air 37, tick 94) top 23.9
+a 16 c 15.6: lit 26, far 14.78, jump on 61 (blast-9) from col 15.66 vx 1.88: lands col 20.81 on tick 110 (air 50) top 38.1 vx 1.50
+a 16 c 15.9: lit 26, far 14.78: dead on the way back at col 16.02 tick 63
+a 18 c 14.4: lit 26, far 14.74, jump on 46 (blast-24) from col 14.74 vx -1.38: dead at col 19.05 h -2.6 (air 51, tick 96) top 24.6
+a 18 c 14.7: lit 26, far 14.74, jump on 46 (blast-24) from col 14.74 vx -1.38: dead at col 19.05 h -2.6 (air 51, tick 96) top 24.6
+a 18 c 15.0: lit 26, far 14.53, jump on 60 (blast-10) from col 15.08 vx 1.64: lands col 20.33 on tick 113 (air 54) top 43.3 vx 1.46
+a 18 c 15.3: lit 26, far 14.53, jump on 63 (blast-7) from col 15.40 vx 1.88: lands col 20.34 on tick 112 (air 50) top 40.6 vx 1.50
+a 18 c 15.6: lit 26, far 14.53, jump on 65 (blast-5) from col 15.64 vx 2.00: dead at col 16.14 h 11.5 (air 6, tick 70) top 11.5
+a 18 c 15.9: lit 26, far 14.53: dead on the way back at col 16.02 tick 67
+a 20 c 14.4: lit 26, far 14.50, jump on 48 (blast-22) from col 14.50 vx -1.50: dead at col 18.75 h -2.7 (air 53, tick 100) top 29.0
+a 20 c 14.7: lit 26, far 14.26, jump on 62 (blast-8) from col 14.77 vx 1.60: dead at col 19.75 h -1.8 (air 55, tick 116) top 46.2
+a 20 c 15.0: lit 26, far 14.26, jump on 65 (blast-5) from col 15.08 vx 1.85: dead at col 15.56 h 11.5 (air 6, tick 70) top 11.5
+a 20 c 15.3: lit 26, far 14.26, jump on 67 (blast-3) from col 15.32 vx 1.98: dead at col 15.66 h 7.4 (air 4, tick 70) top 7.4
+a 20 c 15.6: lit 26, far 14.26, jump on 70 (blast-0) from col 15.70 vx 2.12: dead at col 15.83 h 0.0 (air 1, tick 70) top 0.0
+a 20 c 15.9: lit 26, far 14.26: dead on the way back at col 15.83 tick 70
+## DONE
+## DONE
