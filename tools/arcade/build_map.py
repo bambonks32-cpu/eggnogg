@@ -96,6 +96,7 @@ NOT_PLAY = {"name", "tip", "wing", "next", "dev", "platinum", "gold", "silver", 
 NATIVE = set(" !#()*+-.12:=?@ACEFGHIKLNOPQSTWXYZ^_`cefilmqstuvwx|~")
 LAID = "*"                      # ... of which this one, in a chamber, is the mod's: a sword from the wing's armory
 TOLD = {"m"}                    # ... and these are listed for the mod as well (lib/things.lua)
+ROCK, STAIRS = "@", "U"         # the hall: what its floors end in, and the stairwell that every floor has one of
 
 # The wings and their looks. Colours are the game's palette slots. New wings go at the end.
 # `armory`: how many swords the wing keeps for its chambers (the most that lie in any one).
@@ -161,7 +162,9 @@ def read_chamber(path):
         title, _, rest = head[key].partition("=")
         ids, _, needs = rest.partition("|")
         sets.append({"name": title.strip(), "rooms": ids.split(), "needs": int(needs or 0)})
-    return {"id": name, "head": head, "grid": grid, "w": width, "h": len(grid), "wing": wing, "sets": sets,
+    # ... and its floors, from the ground up: "floorN: what the stairwell says of it"
+    floors = [head[key] for key in sorted((k for k in head if k.startswith("floor")), key=lambda k: int(k[5:]))]
+    return {"id": name, "head": head, "grid": grid, "w": width, "h": len(grid), "wing": wing, "sets": sets, "floors": floors,
             "routes": [routes[key] for key in sorted(routes)]}
 
 
@@ -181,7 +184,7 @@ def still_view(ch):
 
 
 def room_hash(ch, place):
-    play = ["%s:%s" % (k, v) for k, v in sorted(ch["head"].items()) if k not in NOT_PLAY and not k.startswith("set")]
+    play = ["%s:%s" % (k, v) for k, v in sorted(ch["head"].items()) if k not in NOT_PLAY and not k.startswith(("set", "floor"))]
     text = "\n".join(play + ["".join(row) for row in ch["grid"]] + ["@%s,%d,%d" % tuple(place[:3])] + ["rules %d" % RULES])
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
 
@@ -303,11 +306,23 @@ def main():
             entry = {"map": n + 1, "x": ox * CELL, "y": oy * CELL, "w": ch["w"] * CELL, "h": ch["h"] * CELL,
                      "hash": room_hash(ch, place), "marks": marks}
             for key, value in ch["head"].items():
-                if key != "wing" and not key.startswith("set"):
+                if key != "wing" and not key.startswith(("set", "floor")):
                     try: entry[key] = float(value) if "." in value else int(value)
                     except ValueError: entry[key] = value
             if ch["sets"]:
                 entry["sets"] = ch["sets"]
+            if ch["floors"]:
+                # a floor: what the stairwell says of it, and how far it goes (to the rock at its
+                # ends, one tile of which is part of it)
+                wells = sorted(((r, row.index(STAIRS)) for r, row in enumerate(ch["grid"]) if STAIRS in row), reverse=True)
+                if len(wells) != len(ch["floors"]) or sum(row.count(STAIRS) for row in ch["grid"]) != len(wells):
+                    sys.exit("%s: %d floors are named, each needs one stairwell (%s)" % (ch["id"], len(ch["floors"]), STAIRS))
+                entry["floors"] = []
+                for title, (r, c) in zip(ch["floors"], wells):
+                    row = ch["grid"][r]
+                    left = max(i for i in range(c) if row[i] == ROCK)
+                    right = min(i for i in range(c, len(row)) if row[i] == ROCK)
+                    entry["floors"].append({"name": title, "x": (ox + left) * CELL, "w": (right - left + 1) * CELL})
             view = still_view(ch)
             if view:
                 entry["view"] = {"x": int((ox + view[0]) * CELL), "y": (oy + view[1]) * CELL, "w": view[2] * CELL, "h": view[3] * CELL}

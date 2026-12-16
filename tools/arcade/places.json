@@ -8,7 +8,7 @@
   "f2_downhill": ["foot", 9, 24, 28, 12],
   "f2_leap": ["foot", 42, 25, 37, 8],
   "f2_shuttle": ["foot", 97, 9, 19, 10],
-  "hub": ["hall", 9, 9, 59, 11],
+  "hub": ["hall", 9, 9, 62, 21],
   "r1_reload": ["range", 29, 9, 16, 12],
   "r1_skewer": ["range", 9, 9, 15, 12],
   "w1_101": ["walls", 9, 9, 15, 10],

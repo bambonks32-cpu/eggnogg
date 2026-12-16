@@ -13,7 +13,8 @@
 --             better its colour
 --   the hall  its doors tick by like the entries of the game's menu, three
 --             notes to a set; steel rings where steel is: chains, padlocks, a
---             medal thrown up onto its plate
+--             medal thrown up onto its plate; its stairs are four steps up a
+--             chord, or down it
 --
 -- The synth's voices have one loudness, the game's, and add up when they
 -- sound together. So notes are played one after another, never as a chord: a
@@ -36,6 +37,7 @@ return function(game)
   local TITLE = { 0, 2, 4, 7, 9, 12, 14, 16 }         -- a card's name landing, letter by letter
   local MEDAL = { { 0, 4 }, { 0, 4, 7 }, { 0, 4, 7, 12 }, { 4, 7, 12, 16, 19 }, { 7, 12, 16, 19, 24 } }   -- bronze ... developer
   local DOORS = { 0, 2, 4 }                           -- the doors of a set
+  local FLIGHT = { 0, 4, 7, 12 }                      -- a flight of stairs, from its foot to its head
   local STEP = 4                          -- ticks from one note of a tune to the next
 
   local function note(semitones) return 2 ^ (semitones / 12) end
@@ -210,6 +212,18 @@ return function(game)
     now("thump", 900)
   end
   function S.opened() tune(0, MEDAL[3]) end
+
+  -- The player comes to the stairwell.
+  function S.well() now("pip", note(7), 10) end
+
+  -- ... and takes the stairs: four steps, each a foot on stone and its note.
+  function S.stairs(up)
+    for i = 1, #FLIGHT do
+      local k, wait = up and i or #FLIGHT + 1 - i, (i - 1) * 3
+      after(wait, "noise", 400 + 300 * k, 4)
+      after(wait + 1, "pip", note(FLIGHT[k]), i == #FLIGHT and 40 or 10)
+    end
+  end
 
   -- "NEW DOORS OPEN": a set's three doors, an octave up.
   function S.news() tune(0, { DOORS[1] + 12, DOORS[2] + 12, DOORS[3] + 12 }) end

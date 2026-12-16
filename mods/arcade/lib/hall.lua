@@ -1,8 +1,9 @@
--- The hall: the room without a clock that the Arcade starts in. A wall of
--- doors, one for every room, in sets of three under a sign with the set's
--- name. Over each door hangs what was won behind it: the medal's sword. A
--- set that is still shut has a chain and a padlock across its doors; it opens
--- at a number of medals of any colour.
+-- The hall: the room without a clock that the Arcade starts in. Floors of
+-- doors, one door for every room, in sets of three under a sign with the
+-- set's name. Over each door hangs what was won behind it: the medal's sword.
+-- A set that is still shut has a chain and a padlock across its doors; it
+-- opens at a number of medals of any colour. A stairwell at the same place on
+-- every floor leads up and down (lib/arcade.lua moves the player).
 --
 -- The doors, the plates over them and the signs are tiles of the hall's map
 -- (tools/arcade/build_art.py): the game draws them, under the player. What
@@ -16,7 +17,7 @@
 -- what it has shown (lib/store.lua), so neither is ever missed.
 
 return function(draw, art, hud, rooms, store, fx, sound)
-  local H = { doors = {}, sets = {}, medals = 0, near = nil }
+  local H = { doors = {}, sets = {}, stairs = {}, medals = 0, near = nil, at_stairs = nil }
 
   local DOOR_W, DOOR_H = 32, 64           -- a door with its plate, in pixels
   local PLATE_X, PLATE_Y = 17, 9          -- where a sword's cell goes on the plate, from the door's top left corner
@@ -26,7 +27,8 @@ return function(draw, art, hud, rooms, store, fx, sound)
   local LIGHT = { 0.93, 0.86, 0.72 }      -- the hall's own light colour (build_map.py), for what is written on its walls
   local DIM = { 0.42, 0.39, 0.34 }
   local WHITE = { 1, 1, 1 }
-  local UP_ARROW, SPARKLE = 0x90, 36      -- the game's font sheet; its misc sheet
+  local UP_ARROW, DOWN_ARROW, SPARKLE = 0x90, 0x91, 36     -- the game's font sheet; its misc sheet
+  local FLOOR_MID = 64                    -- a floor is one screen high: the view's middle is this far above its floor's top
   local POP = 7                           -- ticks a door's writing takes to come up
   local RATTLE = 24                       -- ticks a tried chain shakes
   local HANG_WAIT, HANG_FLY, HANG_GLOW = 18, 22, 30   -- a new medal: a beat, its flight up to the plate, its shine there
@@ -34,20 +36,33 @@ return function(draw, art, hud, rooms, store, fx, sound)
   local NEWS_WAIT = 20                    -- ticks of nothing happening before the hall says that doors have opened
 
   local by_id = {}
-  local near_since = 0                    -- the tick the player came to H.near
+  local near_since = 0                    -- the tick the player came to H.near, or to H.at_stairs
   local queue, act = {}, nil              -- what is still to be shown, and what is being shown
   local told, idle = false, 0             -- the news of this visit has been told (if there was any); ticks since anything happened
   local arrived = false                   -- the player has been seen in the hall since it was entered
+  local LANDS = 4                         -- ticks the game takes to stand a player on the floor they were put on
+  local landing = 0                       -- the stairs have just put the player on a floor: ticks of that still to go
 
-  -- the hall as it is built: the doors in their sets, from left to right
+  -- the hall as it is built: the doors in their sets, floor by floor from the
+  -- ground up and on each from left to right; a stairwell on every floor
   do
     local hub = rooms.hub
-    local function by_x(a, b) return a[1] < b[1] end
-    local marks, signs = {}, {}
+    local function in_order(a, b)
+      if a[2] ~= b[2] then return a[2] > b[2] end
+      return a[1] < b[1]
+    end
+    local marks, signs, wells = {}, {}, {}
     for i, m in ipairs(hub.marks.D or {}) do marks[i] = m end
     for i, m in ipairs(hub.marks.B or {}) do signs[i] = m end
-    table.sort(marks, by_x)
-    table.sort(signs, by_x)
+    for i, m in ipairs(hub.marks.U or {}) do wells[i] = m end
+    table.sort(marks, in_order)
+    table.sort(signs, in_order)
+    table.sort(wells, in_order)
+    for level, m in ipairs(wells) do
+      local f = hub.floors[level]
+      H.stairs[level] = { level = level, x = m[1], mid = m[1] + DOOR_W / 2, floor = m[2] + 16, top = m[2] + 16 - DOOR_H,
+        name = f.name, left = f.x, width = f.w }
+    end
     local n = 0
     for s, from in ipairs(hub.sets or {}) do
       local sign = signs[s]
@@ -65,19 +80,32 @@ return function(draw, art, hud, rooms, store, fx, sound)
     end
   end
 
+  -- The floor a player at height `y` is on: its stairwell's entry (`floor`: the
+  -- top of its floor; `left`, `width`: how far it goes, the rock at its ends
+  -- included). Nil in a hall without stairs.
+  function H.floor_at(y)
+    for level = #H.stairs, 1, -1 do
+      if H.stairs[level].floor >= y - 4 then return H.stairs[level] end
+    end
+    return H.stairs[1]
+  end
+
+  -- Where the view stands on that floor: its middle's height.
+  function H.view_y(floor) return floor.floor - FLOOR_MID end
+
   -- A room's door (where a player who leaves the room comes out).
   function H.door(id) return id and by_id[id] end
 
   -- Read what has been won (`times`: room -> best ticks, or nil): on entering the hall.
   function H.read(times, medal_for)
-    H.medals, H.near, queue, act, told, idle, arrived = 0, nil, {}, nil, false, 0, false
+    H.medals, H.near, H.at_stairs, queue, act, told, idle, arrived, landing = 0, nil, nil, {}, nil, false, 0, false, 0
     for _, d in ipairs(H.doors) do
       d.ticks = times(d.id)
       d.tier = d.ticks and medal_for(d.room, d.ticks) or 0
       d.shown = math.min(d.tier, tonumber(store.note("seen." .. d.id)) or 0)
       d.rattled, d.free = nil, false
       if d.tier > 0 then H.medals = H.medals + 1 end
-      if d.tier > d.shown then queue[#queue + 1] = { kind = "medal", door = d, x = d.mid, margin = 20 } end
+      if d.tier > d.shown then queue[#queue + 1] = { kind = "medal", door = d, x = d.mid, y = d.floor, margin = 20 } end
     end
     for _, set in ipairs(H.sets) do
       local enough = H.medals >= set.needs
@@ -86,7 +114,7 @@ return function(draw, art, hud, rooms, store, fx, sound)
       if enough and not set.open and set.doors[1] then
         local first, last = set.doors[1], set.doors[#set.doors]
         -- (it starts as the player comes to the set's nearest door: the others are in view by then, or nearly)
-        queue[#queue + 1] = { kind = "open", set = set, x = (first.mid + last.mid) / 2, margin = math.max(24, (last.mid - first.mid) / 2 - 8) }
+        queue[#queue + 1] = { kind = "open", set = set, x = (first.mid + last.mid) / 2, y = first.floor, margin = math.max(24, (last.mid - first.mid) / 2 - 8) }
       end
     end
   end
@@ -153,25 +181,40 @@ return function(draw, art, hud, rooms, store, fx, sound)
     end
   end
 
-  -- Every tick in the hall: the door the player stands at, if any, and what
-  -- is there to be shown where the player can see it.
+  -- The player has just been put at a stairwell (lib/arcade.lua): they are at
+  -- it from now on, also for the ticks the game takes to stand them on the
+  -- floor once it runs again.
+  function H.arrive(stairs, clock) H.near, H.at_stairs, near_since, landing = nil, stairs, clock, LANDS end
+
+  -- Every tick in the hall: the door the player stands at, if any, or the
+  -- stairwell (the second value), and what is there to be shown where the
+  -- player can see it.
   function H.update(p, clock, view)
-    local found
-    if p and p.grounded then
+    local found, well
+    if landing > 0 then
+      landing, well = landing - 1, H.at_stairs
+    elseif p and p.grounded then
       for _, d in ipairs(H.doors) do
         if math.abs(p.x - d.mid) <= REACH and math.abs(p.y - d.floor) < 6 then found = d break end
+      end
+      for _, s in ipairs(H.stairs) do
+        if not found and math.abs(p.x - s.mid) <= REACH and math.abs(p.y - s.floor) < 6 then well = s break end
       end
     end
     if found ~= H.near then
       H.near, near_since = found, clock
       if found and arrived then sound.door(found.place, found.set.open) end     -- (not for the door the player has just come out of)
     end
+    if well ~= H.at_stairs then
+      H.at_stairs, near_since = well, clock
+      if well and arrived then sound.well() end
+    end
     arrived = true
 
     if not act and view and fx.uncovered() then
-      local half = view.vw / view.zoom / 2
+      local half, tall = view.vw / view.zoom / 2, view.vh / view.zoom / 2
       for i, c in ipairs(queue) do
-        if math.abs(c.x - view.x) < half - c.margin then
+        if math.abs(c.x - view.x) < half - c.margin and math.abs(c.y - 32 - view.y) < tall then
           act = table.remove(queue, i)
           act.t = 0
           break
@@ -186,21 +229,24 @@ return function(draw, art, hud, rooms, store, fx, sound)
       idle = idle + 1
       if idle >= NEWS_WAIT then
         told = true
+        local here = H.floor_at(p.y)
         for _, c in ipairs(queue) do
           if c.kind == "open" then
-            fx.text(p.x, p.y - 38, "NEW DOORS OPEN", { life = 110, rise = 0.05 })      -- (between a door's arrow and its plate)
+            -- (between a door's arrow and its plate; with an arrow if it is on another floor)
+            local way = here and (c.y < here.floor and " \144" or c.y > here.floor and " \145") or ""
+            fx.text(math.max(p.x, view.x - view.vw / view.zoom / 2 + 68), p.y - 38, "NEW DOORS OPEN" .. way, { life = 110, rise = 0.05 })
             sound.news()
             break
           end
         end
       end
     end
-    return found
+    return found, well
   end
 
-  local function wtext(text, wx, wy, c, a, outline)
+  local function wtext(text, wx, wy, c, a, outline, align)
     local gx, gy = draw.w2g(wx, wy)
-    draw.gtext(text, gx, gy, 1, c[1], c[2], c[3], a or 1, 0.5, outline)
+    draw.gtext(text, gx, gy, 1, c[1], c[2], c[3], a or 1, align or 0.5, outline)
   end
 
   local function shake_of(d, clock)
@@ -210,9 +256,13 @@ return function(draw, art, hud, rooms, store, fx, sound)
   end
 
   function H.draw(A)
-    local clock = A.clock
+    local clock, v = A.clock, A.view
+    -- (the hall is several screens large: only what is near the view is drawn)
+    local function seen(x, y)
+      return not v or (math.abs(x - v.x) < v.vw / v.zoom / 2 + 64 and math.abs(y - v.y) < v.vh / v.zoom / 2 + 64)
+    end
     for _, set in ipairs(H.sets) do
-      if set.x then
+      if set.x and seen(set.x + SIGN_W / 2, set.y) then
         local c = set.open and LIGHT or DIM
         if set.lit and clock - set.lit < LIT and (clock - set.lit) % 8 < 4 then c = WHITE end
         wtext(set.name, set.x + SIGN_W / 2, set.y + 4, c, 1, false)
@@ -221,7 +271,9 @@ return function(draw, art, hud, rooms, store, fx, sound)
 
     for i, d in ipairs(H.doors) do
       local px, py = plate(d)
-      if d.set.open then
+      if not seen(d.mid, d.floor - 32) then
+        -- (out of sight)
+      elseif d.set.open then
         draw.sprite("arcade", hud.sword_cell(d.shown), px, py)
         if d.shown > 0 and (clock + i * 23) % 140 < 8 then draw.sprite("misc", SPARKLE, px + 4, py - 2) end
       elseif not d.free then
@@ -246,11 +298,37 @@ return function(draw, art, hud, rooms, store, fx, sound)
       end
     end
 
+    -- a stairwell's plate says where it leads
+    for _, s in ipairs(H.stairs) do
+      if seen(s.mid, s.floor - 32) then
+        local up, down = H.stairs[s.level + 1], H.stairs[s.level - 1]
+        local y = s.top + PLATE_Y
+        if up then draw.sprite("glyphs", UP_ARROW, s.mid - (down and 4 or 0), y, { r = LIGHT[1], g = LIGHT[2], b = LIGHT[3] }) end
+        if down then draw.sprite("glyphs", DOWN_ARROW, s.mid + (up and 4 or 0), y, { r = LIGHT[1], g = LIGHT[2], b = LIGHT[3] }) end
+      end
+    end
+
+    local k = math.min(1, (clock - near_since) / POP)
+    local rise = math.floor((1 - k) * (1 - k) * 4 + 0.5)
+
+    -- at the stairwell: the floors it leads to, and the buttons that go there
+    local s = H.at_stairs
+    if s then
+      local up, down = H.stairs[s.level + 1], H.stairs[s.level - 1]
+      local left = math.max(s.mid - 28, v and v.x - v.vw / v.zoom / 2 + 4 or s.mid - 28)
+      if up then wtext("\144 " .. up.name, left, s.top - (down and 21 or 16) + rise, LIGHT, k, nil, 0) end
+      if down then wtext("\145 " .. down.name, left, s.top - (up and 11 or 16) + rise, LIGHT, k, nil, 0) end
+      local p = A.player
+      if p then
+        local bob = math.floor(math.sin(clock / 9) * 1.5 + 0.5)
+        if up then draw.sprite("glyphs", UP_ARROW, p.x - (down and 5 or 0), p.y - 22 + bob) end
+        if down then draw.sprite("glyphs", DOWN_ARROW, p.x + (up and 5 or 0), p.y - 22 - bob) end
+      end
+    end
+
     -- at a door: what is behind it, and how to get in
     local d = H.near
     if not d then return end
-    local k = math.min(1, (clock - near_since) / POP)
-    local rise = math.floor((1 - k) * (1 - k) * 4 + 0.5)
     if d.set.open then
       wtext(d.room.name or d.id, d.mid, d.top - 21 + rise, LIGHT, k)
       if d.ticks then wtext(hud.time(d.ticks), d.mid, d.top - 11 + rise, LIGHT, k) end

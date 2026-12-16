@@ -108,8 +108,7 @@ Rooms built (developer run in ticks, found by the solver; all fifteen replay in 
 started game): FIRST STEPS: THE LINE 91, HURDLES 252, FIRST STEPS 202. EDGES: LEAP OF
 FAITH 258, DOWNHILL 190, THERE AND BACK 224. WALL JUMP: WALL JUMP 101 111, THE WELL 307,
 THE TOWER 367. HIGH PLACES: THE DROP 131, FOUR TILES 131, UP AND OVER 216. THROW 101:
-SKEWER 49, RELOAD 178. MINES: FIFTH BEEP 129. The last three have no doors in the hall
-yet (a test script enters them with `A.go(id)`, and SKEWER leads on to RELOAD).
+SKEWER 49, RELOAD 178. MINES: FIFTH BEEP 129. Every one has its door in the hall.
 
 What works, each checked in the game:
 
@@ -152,6 +151,21 @@ What works, each checked in the game:
   off); a set's chains break when the player first walks up to it with medals enough. What
   the hall has shown is kept in the mod's storage, so neither happens twice and neither is
   missed if the game was closed in between.
+- The hall has floors (27 doors and more do not fit one room). A floor is one screen high:
+  nine rows of air over its floor row, the next floor's slab right above. The ground floor
+  holds FOOTWORK and WALLS, the one above THE RANGE and DANGER (THROW 101 and MINES so far,
+  both at 8 medals for now). A stairwell (`U` in `hub.txt`, a tile like a door: an open arch
+  with a flight of steps) stands at the left end of every floor. UP there leads a floor up,
+  DOWN a floor down: the player is put at the other floor's stairwell at once and the game
+  is held for 14 ticks while the view glides there (fast at first, arriving softly), with
+  dust at both ends and four steps up or down a chord. The stairwell's plate shows the
+  arrows that lead somewhere; standing at it shows what the floors above and below hold
+  (the `floorN:` lines of `hub.txt`). The view stays on the player's floor and ends at the
+  rock that ends the floor (`floors` in `rooms.lua`, measured from the room file). A player
+  who leaves a room comes out of its door, on its floor. NEW DOORS OPEN has an arrow when
+  the set that waits is on another floor. Checked in the game: up, down, UP held all the
+  way to the stairwell (one flight), a locked and an opened set upstairs, medals and chains
+  shown on the floor they belong to.
 - The hall's doors, plates, signs and chains are not drawn by the mod: they are tiles of the
   hall's map with a sheet of their own (a v2 map's `tileset`, see MAP_FORMAT.md), so the
   game draws them behind the players. The mod draws only what changes (medal swords, chains
@@ -203,8 +217,8 @@ What works, each checked in the game:
   nobody can stand on the bottom row). The view leaves out half a cell of each side wall,
   the ceiling row, and the bottom row too in the 12-high case, and stands still. Before,
   such a room followed the player by a cell, which hid RELOAD's lower floor and its sword
-  at the start. The hall and three older rooms (FIRST STEPS, THE WELL, FIFTH BEEP) stand
-  still vertically by the same rule.
+  at the start. Three older rooms (FIRST STEPS, THE WELL, FIFTH BEEP) stand still
+  vertically by the same rule. (The hall's view stands on the player's floor instead.)
 - Developer runs are found by search, not played by hand (`tools/arcade/solve.py`, the
   search itself is `solve.lua` running inside the game). A room file carries a rough route
   (`route:` lines: "right until col 6, right jump for 2, right until land ..."); the solver
@@ -322,9 +336,8 @@ use `wait until land`); a step one tile wide is overshot (the player ends on the
 step's face); letting go of the direction at full speed slides 15 to 20 px; `dev.wait(n)`
 in a test script runs ticks with no buttons, it does not keep what `dev.set` set.
 
-Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): the hall's
-second floor with doors for sets 5 to 9 (the hall cannot take 27 doors in one room: several
-floors joined by stairwell doors); the other rooms of THE RANGE and DANGER (HIGH AND LOW,
+Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): the other
+rooms of THE RANGE and DANGER (HIGH AND LOW,
 the trick shots, OUT OF HAND, SPIKES, the two other mine rooms); a ghost's thrown swords
 (a ghost is only a body so far); dummy
 drills (with the spawn seed); bots; full-map speedruns; dares, hat-tricks, the cellar.
@@ -353,7 +366,9 @@ its flame is seen to touch (not everything in its kill radius); FIFTH BEEP as a 
 eggs over the mine instead of a ledge to reach; the order of THE RANGE (RELOAD moved up
 into THROW 101, set 7 renamed OUT OF HAND, THE FOUNTAIN dropped); RELOAD with two floors
 and one sword to pick up instead of four in a row; one-screen rooms with a still view
-that cuts into their ring of rock.
+that cuts into their ring of rock; the hall as floors of two wings each, joined by a
+stairwell at the left end (UP and DOWN there, no walking up steps), and sets 5 and 9
+opening at 8 medals.
 
 Open product questions for the user: the mod's name; whether an online leaderboard is wanted
 for the competition build (`mod.http` is GET-only and a server is needed) or shareable ghost

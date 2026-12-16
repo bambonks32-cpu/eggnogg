@@ -51,6 +51,8 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
   local MARKS = 32                        -- button marks the teacher leaves behind, at most
   local WATCH_WAITS, WATCH_NEAR = 30, 10  -- a ghost to be watched sets off when the view is this near its start (ticks at most; pixels)
   local TEACHER_STAYS = 50                -- ticks the teacher stands at the end of its run
+  local CLIMB = 14                        -- ticks the view takes up or down a flight of the hall's stairs
+  local DUST = { speed_lo = 0.3, speed_hi = 1.1, up = 0.5, life_lo = 9, life_hi = 18, arc_from = math.pi, arc_to = math.pi * 2 }
   local ATTACK, JUMP, RIGHT, LEFT, DOWN, UP, MENU = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40
 
   local wanted = false                    -- launched from the menu: a match on the hall's map has just been started
@@ -75,6 +77,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
   local checked = {}                      -- rooms whose saved run was looked up this session
   local unsaved                           -- the room whose new ghost is not in its file yet
   local save_ghost, teach                 -- (defined with the tapes and the teacher, below)
+  local climb                             -- on the hall's stairs: { from: the view's height as they were taken, t: ticks since, to: the stairwell they lead to }
 
   local function log(...) if A.log then A.log(...) end end
 
@@ -152,6 +155,9 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     local r = not A.whole_room and room.view or room
     local tx = fit(at.x + ahead * 20, r.x, r.w, vw / zoom)
     local ty = fit(at.y - 16, r.y, r.h, vh / zoom)
+    -- (the hall is a house of floors, each a screen high: the view stays on the player's)
+    local floor = A.room_id == "hub" and not A.whole_room and hall.floor_at(p.y)
+    if floor then tx, ty = fit(at.x + ahead * 20, floor.left, floor.width, vw / zoom), hall.view_y(floor) end
     if A.card.wanted then
       -- all of the card leaves a band of the picture free: the player stands in it
       ty = math.max(p.y + vh / 2 - hud.BAND_LOW, math.min(p.y + vh / 2 - hud.BAND_HIGH, ty))
@@ -159,8 +165,15 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
       -- the result is written over the upper part of the picture: the player stands under it
       ty = math.min(ty, p.y + vh / 2 - hud.RESULT_FEET)
     end
-    if snap then cam.x, cam.y = tx, ty
-    else cam.x, cam.y = cam.x + (tx - cam.x) * 0.1, cam.y + (ty - cam.y) * 0.1 end
+    if snap then
+      cam.x, cam.y = tx, ty
+    elseif climb then
+      -- up or down the stairs: a whole floor in a few ticks, arriving softly
+      local k = 1 - climb.t / CLIMB
+      cam.x, cam.y = cam.x + (tx - cam.x) * 0.1, ty + (climb.from - ty) * k * k
+    else
+      cam.x, cam.y = cam.x + (tx - cam.x) * 0.1, cam.y + (ty - cam.y) * 0.1
+    end
     cam.far = math.max(math.abs(tx - cam.x), math.abs(ty - cam.y))
     -- whole screen pixels, so the mod's drawings never shimmer against the game's
     local scale = draw.unit() * zoom
@@ -198,7 +211,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     things.reset(A.room)
     fx.clear()
     A.tick, A.result, A.since, A.prize = 0, nil, 0, nil
-    masks, poses, watch, A.watch = {}, {}, nil, nil
+    masks, poses, watch, A.watch, climb = {}, {}, nil, nil, nil
     released = false
     tier_shown = 5
     A.state = A.room_id == "hub" and "hub" or (first and "card" or "ready")
@@ -639,6 +652,21 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     end
   end
 
+  ---------------------------------------------------------------- the hall's stairs
+
+  -- From one stairwell to another floor's: the player stands there at once, and
+  -- the game is held still while the view follows (see the camera).
+  local function take_stairs(from, to)
+    local p = game.player(0)
+    fx.burst(p.x, from.floor - 1, 6, DUST)
+    game.place(0, { [0] = { x = to.mid, y = to.floor - FEET, facing = 1 } })
+    game.read()
+    hall.arrive(to, A.clock)
+    climb = { from = cam.y, t = 0, to = to }
+    sound.stairs(to.level > from.level)
+    hold()
+  end
+
   ---------------------------------------------------------------- per tick
 
   -- Requests from outside (keys bound in main.lua).
@@ -781,11 +809,26 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
       if buttons == 0 then released = true end
       if A.since > 45 or (released and A.since > 12 and buttons ~= 0) then A.retry() end
     elseif state == "hub" then
-      local door = hall.update(game.player(0), A.clock, A.view)
-      if bit.band(buttons, UP) == 0 then released = true
-      elseif released and door then
-        released = false
-        if door.set.open then A.go(door.id) else hall.refuse(door, A.clock) end
+      if climb and climb.t >= CLIMB then climb = nil end
+      if climb then
+        hold()
+        climb.t = climb.t + 1
+        if climb.t == CLIMB then fx.burst(climb.to.mid, climb.to.floor - 1, 5, DUST) end
+      else
+        -- up at a door goes in; up or down at the stairwell leads to the floor above or below
+        local door, stairs = hall.update(game.player(0), A.clock, A.view)
+        local up = bit.band(buttons, UP) ~= 0
+        if bit.band(buttons, UP + DOWN) == 0 then released = true
+        elseif released and door and up then
+          released = false
+          if door.set.open then A.go(door.id) else hall.refuse(door, A.clock) end
+        elseif released and stairs then
+          local to = hall.stairs[stairs.level + (up and 1 or -1)]
+          if to then
+            released = false
+            take_stairs(stairs, to)
+          end
+        end
       end
     end
 

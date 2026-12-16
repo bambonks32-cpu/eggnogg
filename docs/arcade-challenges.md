@@ -76,12 +76,19 @@ one (the developer's run, found by the solver from that route).
 
 ## 3. The hall
 
-A place you walk through, as in Duck Game: a wall of doors, **one door for every room**,
-in bays of three under a hanging sign with the set's name. The first room of a set is the
-skill alone ("101"), the second puts it under pressure, the third mixes it with what came
-before. Over each door a plate holds the medal won behind it (a grey sword until then).
+A place you walk through, as in Duck Game: a house of floors, each a wall of doors, **one
+door for every room**, in bays of three under a hanging sign with the set's name. The first
+room of a set is the skill alone ("101"), the second puts it under pressure, the third
+mixes it with what came before. Over each door a plate holds the medal won behind it (a
+grey sword until then).
 
 - UP at a door goes in. Standing at a door shows the room's name and your best time.
+- A floor is one screen high and holds one or two wings: FOOTWORK and WALLS on the ground
+  floor, THE RANGE and DANGER above them, then THE SALLE and FISTS, then THE CAMP, THE LONG
+  RUN and SPARRING. A **stairwell** stands at the left end of every floor, an open arch
+  with a flight of steps in it: UP there leads a floor up, DOWN a floor down. Its plate
+  shows the arrows that lead somewhere; standing at it shows what the floors above and
+  below hold. You are on the other floor at once and the view sweeps after you.
 - Leaving a room brings you back out of its door. A new medal is thrown up onto its plate
   in front of you; a better one knocks the old one off.
 - All three rooms of an open set are open: nobody is stuck behind one room. (The first
@@ -94,11 +101,12 @@ before. Over each door a plate holds the medal won behind it (a grey sword until
   when all three have silver. (Duck Game's Chancy challenges.)
 - Every set has a **hat-trick**: its three rooms in a row on one clock, no retry in
   between. One medal for the three together.
-- The **cellar** (stairs down at the end of the hall) holds the rooms that need a window
-  of one or two ticks. It opens with ten golds.
+- The **cellar** (down the stairwell from the ground floor) holds the rooms that need a
+  window of one or two ticks. It opens with ten golds.
 
-Built: the doors, plates, signs and chains of sets 1 to 4; dares, hat-tricks and the
-cellar are design. The doors, plates and signs are tiles of the hall's own map with a
+Built: two floors and the stairwell; the doors, plates, signs and chains of sets 1 to 5
+and 9 (a door for every room that exists; sets 5 and 9 ask for 8 medals for now); dares,
+hat-tricks and the cellar are design. The doors, plates and signs are tiles of the hall's own map with a
 sheet of their own (`tools/arcade/build_art.py`), so the game draws them behind the
 player; the mod draws only what changes (medals, chains, writing).
 
@@ -419,11 +427,14 @@ medals' swords the only colour, one art pixel per game pixel. What is felt, per 
 - **The hall's doors**: walking past them, each door ticks like an entry of the game's
   menu, three notes to a set, a shut set an octave lower. A shut door that is tried
   rattles its chain. Going through a door is the ring of the game's menu button.
+- **The stairs**: dust at your feet, four steps up a chord (down it on the way down), each
+  a foot on stone and its note; the view sweeps a floor in a quarter of a second and
+  settles softly; dust again where you arrive.
 - **A new medal**: back in the hall the sword is thrown from your hand up onto the plate
   over the room's door, with a ring and sparks and the medal's notes; a better one knocks
   the old one off.
 - **A set opens**: once the medals are enough, the hall says NEW DOORS OPEN (the three
-  door notes, an octave up) whenever you come in; the first time you walk up to the set,
+  door notes, an octave up; with an arrow if the set is on another floor) whenever you come in; the first time you walk up to the set,
   its chains shake and break, one door after the other, and its sign lights up.
 - **The card**: its bars slide, its letters and medal swords drop into place with a small
   bounce, the letters as quick rising ticks, the swords as five small rings (the medals
