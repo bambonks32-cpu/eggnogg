@@ -1,0 +1,82 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## H1 stab off a 1-tile drop: p0 at e px from the edge stabs; when can it act again (jump probe), vs flat
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H1 edge 0px: first jump t24; states 1Tg,2Ta,16Tg,24Sg
+# H1 edge 4px: first jump t24; states 1Tg,3Ta,17Tg,24Sg
+# H1 edge 8px: first jump t24; states 1Tg,5Ta,19Tg,24Sg
+# H1 edge 12px: first jump t24; states 1Tg,8Ta,22Tg,24Sg
+# H1 edge 16px: first jump t24; states 1Tg,13Ta,24Ja,27Sg
+# H1 edge 24px: first jump t24; states 1Tg,24Sg
+# H1 edge flat: first jump t24; states 1Tg,24Sg
+## H2 bind push: p0 holds toward in a mid-mid bind, pit e px behind p1; p1 holds nothing / pushes back / steps back
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H2 pit 4 px behind p1: none=K61f44 push=. back=K44f26
+# H2 pit 12 px behind p1: none=K61f44 push=. back=K44f26
+# H2 pit 20 px behind p1: none=K84f67 push=. back=K56f38
+# H2 pit 32 px behind p1: none=K107f90 push=. back=K67f49
+# H2 pit 48 px behind p1: none=K130f113 push=. back=K79f61
+## H3 chain mixup: p0 stab t1 mid (blocked), switch to h2 from t17, re-press t20 (stab 2 at t24); p1 behaviours
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H3 gap 20 chain to up: mid=b copyH=b stab20=X23 stabL20=X23 jumpB=b back=b
+# H3 gap 20 chain to down: mid=b copyH=b stab20=X23 stabL20=b jumpB=b back=b
+# H3 gap 26 chain to up: mid=b copyH=b stab20=X24 stabL20=X24 jumpB=b back=b
+# H3 gap 26 chain to down: mid=b copyH=b stab20=X24 stabL20=b jumpB=b back=b
+# H3 gap 30 chain to up: mid=b copyH=b stab20=b stabL20=b jumpB=b back=b
+# H3 gap 30 chain to down: mid=b copyH=b stab20=b stabL20=b jumpB=b back=b
+# H3 gap 36 chain to up: mid=b copyH=b stab20=X26 stabL20=X26 jumpB=K6 back=b
+# H3 gap 36 chain to down: mid=b copyH=b stab20=X26 stabL20=b jumpB=K6 back=b
+## H4 press bait: p0 holds up t1..b then mid; p1 holds down from 1+d and attacks at 3+d (a reversal attempt)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H4 bait up 1 ticks: d0=b d1=d0 d2=d0 d3=d0 d4=d0 d5=d0 d6=d0 d7=d0 d8=d0
+# H4 bait up 2 ticks: d0=b d1=d0 d2=d0 d3=d0 d4=d0 d5=d0 d6=d0 d7=d0 d8=d0
+# H4 bait up 3 ticks: d0=b d1=b d2=d0 d3=d0 d4=d0 d5=d0 d6=d0 d7=d0 d8=d0
+# H4 bait up 4 ticks: d0=b d1=b d2=d0 d3=d0 d4=d0 d5=d0 d6=d0 d7=d0 d8=d0
+# H4 bait up 6 ticks: d0=b d1=b d2=d0 d3=d0 d4=d0 d5=d0 d6=d0 d7=d0 d8=d0
+## H5 turn stab out of a run away: p0 runs left w ticks (from gap g), then right+attack on one tick; kill?
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H5 run away 6 ticks then turn-stab: g20(24)=b g25(29)=b g30(34)=b g35(39)=b g40(44)=. g45(49)=. g50(54)=. g55(59)=. g60(64)=. g65(69)=. g70(74)=.
+# H5 run away 12 ticks then turn-stab: g20(32)=b g25(37)=b g30(42)=. g35(47)=. g40(52)=. g45(57)=. g50(62)=. g55(67)=. g60(72)=. g65(77)=. g70(82)=.
+# H5 run away 20 ticks then turn-stab: g20(45)=. g25(50)=. g30(55)=. g35(60)=. g40(65)=. g45(70)=. g50(75)=. g55(80)=. g60(85)=. g65(90)=. g70(95)=.
+## H6 inputs held or pressed during a 30-tick stun (p1 offbalanced at t13): what comes out on exit
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H6 hold attack: p1 states 1S,13U,43S
+# H6 press attack late: p1 states 1S,13U,43S
+# H6 hold toward+attack: p1 states 1S,13U,43R
+# H6 press down+jump late: p1 states 1S,13U,43S,48D
+# H6 hold down+jump: p1 states 1S,13U,43S
+# H6 press jump late: p1 states 1S,13U,43J
+# H6 hold up: p1 states 1S,13U,43S
+## H7 same-tick mirrored actions: outcome with p0 left / p1 right, then sides swapped
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H7 fleche vs fleche g120: p0 left -> b | p0 right -> b
+# H7 high fleche vs low fleche g120: p0 left -> T32/32 | p0 right -> T32/32
+# H7 jump-in vs jump-in g60: p0 left -> . | p0 right -> .
+# H7 glide vs glide g120: p0 left -> . | p0 right -> .
+# H7 M vs H stab g43: p0 left -> T11/11 | p0 right -> T11/11
+# H7 walk-in H vs L g40: p0 left -> T16/16 | p0 right -> T16/16
+## H8 slide pickup into an instant stab: p0 unarmed runs, slide-picks a sword lying between, attack buffered on slide ticks 7-15
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H8 sword 40 px ahead, p1 40 px beyond (high guard): a4=.+arm a6=X70 a8=X70 a10=X70 a12=X70 a14=X70 a16=X70 a18=X72 a20=X74 a22=X76 a24=X79
+# H8 sword 60 px ahead, p1 40 px beyond (high guard): a4=. a6=X73 a8=X73 a10=X73 a12=X73 a14=X73 a16=X85 a18=X87 a20=X89 a22=X91 a24=X82
+## H9 trade with a thrown sword: p1 throws flat from 100 at t2; p0 runs in and stabs at t s
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H9 s10=X33d1 s12=X31d1 s14=X29d1 s16=X28d1 s18=X28d1 s20=X28d1 s22=X27d1 s24=X28d1 s26=X28d1 s28=X28d1 s30=X28d1 s32=X28d1 s34=X28d1 s36=X28d1 s38=X28d1 s40=X28d1
+## H10 empty jump-in from 50 (no attack): p0 stab height h at n; which n kill the jumper
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H10 stab M kills the empty jumper for n = 33
+# H10 stab up kills the empty jumper for n = 1-8,31-40
+# H10 stab down kills the empty jumper for n = 33
+## H12 fleche chain: run, tap at t10, re-tap attack at t10+r; when does the 2nd fleche start
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# H12 re-tap +20: 1R,10W,16T,62S,63R
+# H12 re-tap +22: 1R,10W,16T,62S,63R
+# H12 re-tap +24: 1R,10W,16T,62S,63R
+# H12 re-tap +26: 1R,10W,16T,62S,63R
+# H12 re-tap +28: 1R,10W,16T,62S,63R
+# H12 re-tap +30: 1R,10W,16T,39S,40T,63S,64R
+# H12 re-tap +32: 1R,10W,16T,39S,40R,42W,48T,71S,72R
+# H12 re-tap +34: 1R,10W,16T,39S,40R,44W,50T,73S,74R
+# H12 re-tap +36: 1R,10W,16T,39S,40R,46W,52T,75S,76R
+# H12 re-tap +38: 1R,10W,16T,39S,40R,48W,54T,77S,78R
+# H12 re-tap +40: 1R,10W,16T,39S,40R,50W,56T,79S,80R
+## DONE

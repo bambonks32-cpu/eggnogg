@@ -1,0 +1,89 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## B2a frame advantage: contact tick, first jump tick of p0 (attacker) and p1, first guard-change tick, advantage = p0 first - p1 first
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B2a blocked stab M gap 16                        outcome b      contact t1   p0 jump t33   p1 jump t2    adv(p1 ahead) 31   | guard move p0 t13 p1 t12
+# B2a blocked stab M gap 20                        outcome b      contact t1   p0 jump t33   p1 jump t2    adv(p1 ahead) 31   | guard move p0 t12 p1 t12
+# B2a blocked stab M gap 24                        outcome b      contact t2   p0 jump t33   p1 jump t3    adv(p1 ahead) 30   | guard move p0 t13 p1 t13
+# B2a blocked stab M gap 28                        outcome b      contact t3   p0 jump t33   p1 jump t4    adv(p1 ahead) 29   | guard move p0 t14 p1 t14
+# B2a blocked stab M gap 32                        outcome b      contact t4   p0 jump t33   p1 jump t5    adv(p1 ahead) 28   | guard move p0 t15 p1 t15
+# B2a blocked stab M gap 36                        outcome b      contact t5   p0 jump t33   p1 jump t6    adv(p1 ahead) 27   | guard move p0 t16 p1 t16
+# B2a blocked stab M gap 40                        outcome b      contact t6   p0 jump t33   p1 jump t7    adv(p1 ahead) 26   | guard move p0 t17 p1 t17
+# B2a blocked stab H gap 16                        outcome b      contact t1   p0 jump t33   p1 jump t2    adv(p1 ahead) 31   | guard move p0 t12 p1 t12
+# B2a blocked stab H gap 20                        outcome b      contact t1   p0 jump t33   p1 jump t2    adv(p1 ahead) 31   | guard move p0 t12 p1 t12
+# B2a blocked stab H gap 24                        outcome b      contact t2   p0 jump t33   p1 jump t3    adv(p1 ahead) 30   | guard move p0 t13 p1 t13
+# B2a blocked stab H gap 28                        outcome b      contact t3   p0 jump t33   p1 jump t4    adv(p1 ahead) 29   | guard move p0 t14 p1 t14
+# B2a blocked stab H gap 32                        outcome b      contact t4   p0 jump t33   p1 jump t5    adv(p1 ahead) 28   | guard move p0 t15 p1 t15
+# B2a blocked stab H gap 36                        outcome b      contact t7   p0 jump t33   p1 jump t8    adv(p1 ahead) 25   | guard move p0 t18 p1 t18
+# B2a blocked stab H gap 40                        outcome b      contact t6   p0 jump t33   p1 jump t7    adv(p1 ahead) 26   | guard move p0 t17 p1 t17
+# B2a blocked stab L gap 16                        outcome b      contact t1   p0 jump t33   p1 jump t2    adv(p1 ahead) 31   | guard move p0 t12 p1 t12
+# B2a blocked stab L gap 20                        outcome b      contact t1   p0 jump t33   p1 jump t2    adv(p1 ahead) 31   | guard move p0 t12 p1 t12
+# B2a blocked stab L gap 24                        outcome b      contact t2   p0 jump t33   p1 jump t3    adv(p1 ahead) 30   | guard move p0 t13 p1 t13
+# B2a blocked stab L gap 28                        outcome b      contact t3   p0 jump t33   p1 jump t4    adv(p1 ahead) 29   | guard move p0 t14 p1 t14
+# B2a blocked stab L gap 32                        outcome b      contact t4   p0 jump t33   p1 jump t5    adv(p1 ahead) 28   | guard move p0 t15 p1 t15
+# B2a blocked stab L gap 36                        outcome b      contact t7   p0 jump t33   p1 jump t8    adv(p1 ahead) 25   | guard move p0 t18 p1 t18
+# B2a blocked stab L gap 40                        outcome b      contact t6   p0 jump t33   p1 jump t7    adv(p1 ahead) 26   | guard move p0 t17 p1 t17
+# B2a whiffed stab gap 46                          outcome .      contact t1   p0 jump t24   p1 jump t2    adv(p1 ahead) 22   | guard move p0 t17 p1 t2
+# B2a whiffed stab gap 50                          outcome .      contact t1   p0 jump t24   p1 jump t2    adv(p1 ahead) 22   | guard move p0 t17 p1 t2
+# B2a whiffed stab gap 54                          outcome .      contact t1   p0 jump t24   p1 jump t2    adv(p1 ahead) 22   | guard move p0 t17 p1 t2
+# B2a whiffed stab gap 58                          outcome .      contact t1   p0 jump t24   p1 jump t2    adv(p1 ahead) 22   | guard move p0 t17 p1 t2
+# B2a press offbalance (up, attack t12) gap 20     outcome u1     contact t12  p0 jump t37   p1 jump t43   adv(p1 ahead) -6   | guard move p0 t23 p1 t43
+# B2a press disarm (up, attack t4) gap 20          outcome d1     contact t4   p0 jump t31   p1 jump t35   adv(p1 ahead) -4   | guard move p0 t22 p1 t35
+# B2a self-offbalance (mid stab into high) gap 20  outcome u0     contact t1   p0 jump t32   p1 jump t2    adv(p1 ahead) 30   | guard move p0 t32 p1 t12
+# B2a clash same tick M gap 30                     outcome b      contact t2   p0 jump t33   p1 jump t33   adv(p1 ahead) 0    | guard move p0 t14 p1 t13
+# B2a clash same tick H gap 30                     outcome b      contact t2   p0 jump t33   p1 jump t33   adv(p1 ahead) 0    | guard move p0 t14 p1 t19
+# B2a clash same tick L gap 30                     outcome b      contact t2   p0 jump t33   p1 jump t33   adv(p1 ahead) 0    | guard move p0 t14 p1 t19
+# B2a parry: p1 high->mid at press (gap 30)        outcome b      contact t3   p0 jump t33   p1 jump t4    adv(p1 ahead) 29   | guard move p0 t14 p1 t14
+# B2a blocked fleche (mid, run from 120, tap t32)  outcome b      contact t59  p0 jump t70   p1 jump t60   adv(p1 ahead) 10   | guard move p0 t70 p1 t70
+# B2a blocked jump-in (mid, gap 40, attack t24)    outcome b      contact t36  p0 jump t62   p1 jump t37   adv(p1 ahead) 25   | guard move p0 t47 p1 t47
+## B2a' mirror: p1 stabs (mid) into p0's mid guard
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B2a' blocked mid gap 20: contact t1, p0 (blocker) jump t2, p1 (attacker) jump t33
+# B2a' blocked mid gap 30: contact t3, p0 (blocker) jump t4, p1 (attacker) jump t24
+# B2a' blocked mid gap 40: contact t6, p0 (blocker) jump t7, p1 (attacker) jump t24
+## B2b bind (gap 20) attacker sequence x defender choice; outcome codes from p0's view (K = p1 died, X = p0 died, d1/d0 disarm, u1/u0 stun)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+T == bind OS, defender lag 0, p0left
+T atk\def      | mid      | holdH    | holdL    | Hpress3  | Lpress3  | midstab1 | stepback | jumpback | lateRev 
+T lowpress4    | d1       | b        | b        | b        | b        | u1       | d1       | .        | d1      
+T highpress4   | d1       | b        | b        | b        | b        | u1       | d1       | K5       | d1      
+T highpress9   | u1       | b        | b        | b        | b        | u1       | u1       | .        | d0      
+T midstab1     | b        | b        | b        | u0       | u0       | b        | b        | b        | u0      
+T stepback     | .        | .        | .        | d0       | d0       | b        | .        | .        | d0      
+T jumpback     | .        | .        | .        | X4       | .        | b        | .        | .        | .       
+T jumpfwdLow   | X10      | X10      | X10      | b        | b        | u1       | b        | .        | b       
+T low2press    | d1       | b        | b        | b        | b        | d1       | d1       | d1       | d1      
+T up1down3atk5 | d1       | b        | .        | b        | b        | u1       | d1       | .        | d1      
+T == bind OS, defender lag 0, p0right
+T atk\def      | mid      | holdH    | holdL    | Hpress3  | Lpress3  | midstab1 | stepback | jumpback | lateRev 
+T lowpress4    | d1       | b        | b        | b        | b        | u1       | d1       | .        | d1      
+T highpress4   | d1       | b        | b        | b        | b        | u1       | d1       | K5       | d1      
+T highpress9   | u1       | b        | b        | b        | b        | u1       | u1       | .        | d0      
+T midstab1     | b        | b        | b        | u0       | u0       | b        | b        | b        | u0      
+T stepback     | .        | .        | .        | d0       | d0       | b        | .        | .        | d0      
+T jumpback     | .        | .        | .        | X4       | .        | b        | .        | .        | .       
+T jumpfwdLow   | X10      | X10      | X10      | b        | b        | u1       | b        | .        | b       
+T low2press    | d1       | b        | b        | b        | b        | d1       | d1       | d1       | d1      
+T up1down3atk5 | d1       | b        | .        | b        | b        | u1       | d1       | .        | d1      
+T == bind OS, defender lag 3, p0left
+T atk\def      | mid      | holdH    | holdL    | Hpress3  | Lpress3  | midstab1 | stepback | jumpback | lateRev 
+T lowpress4    | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1      
+T highpress4   | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1      
+T highpress9   | u1       | b        | b        | b        | d0       | u1       | u1       | K10      | u0      
+T midstab1     | b        | b        | b        | u0       | u0       | b        | b        | b        | u0      
+T stepback     | .        | .        | .        | d0       | d0       | b        | .        | .        | d0      
+T jumpback     | .        | .        | .        | .        | .        | .        | .        | .        | .       
+T jumpfwdLow   | X10      | X10      | X10      | X69d0    | b        | X72      | b        | .        | X10     
+T low2press    | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1      
+T up1down3atk5 | d1       | .        | b        | b        | b        | d1       | d1       | d1       | d1      
+T == bind OS, defender lag 3, p0right
+T atk\def      | mid      | holdH    | holdL    | Hpress3  | Lpress3  | midstab1 | stepback | jumpback | lateRev 
+T lowpress4    | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1      
+T highpress4   | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1      
+T highpress9   | u1       | b        | b        | b        | d0       | u1       | u1       | K10      | u0      
+T midstab1     | b        | b        | b        | u0       | u0       | b        | b        | b        | u0      
+T stepback     | .        | .        | .        | d0       | d0       | b        | .        | .        | d0      
+T jumpback     | .        | .        | .        | .        | .        | .        | .        | .        | .       
+T jumpfwdLow   | X10      | X10      | X10      | X69d0    | b        | X72      | b        | .        | X10     
+T low2press    | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1       | d1      
+T up1down3atk5 | d1       | .        | b        | b        | b        | d1       | d1       | d1       | d1      
+## DONE

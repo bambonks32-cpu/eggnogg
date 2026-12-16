@@ -1,0 +1,84 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## D1 stab reach while walking: p0 walks dir for w ticks then mid stab (direction kept / released); p1 high guard, standing
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# D1 fwd w0 keepdir=true: farthest killing press gap 64.0
+# D1 fwd w4 keepdir=true: farthest killing press gap 57.1
+# D1 fwd w8 keepdir=true: farthest killing press gap 58.0
+# D1 fwd w16 keepdir=true: farthest killing press gap 41.9
+# D1 fwd w0 keepdir=false: farthest killing press gap 43.0
+# D1 fwd w4 keepdir=false: farthest killing press gap 45.2
+# D1 fwd w8 keepdir=false: farthest killing press gap 45.6
+# D1 fwd w16 keepdir=false: farthest killing press gap 45.8
+# D1 back w0 keepdir=true: farthest killing press gap 43.0
+# D1 back w4 keepdir=true: farthest killing press gap 39.8
+# D1 back w8 keepdir=true: farthest killing press gap 38.4
+# D1 back w16 keepdir=true: farthest killing press gap -1.0
+# D1 back w0 keepdir=false: farthest killing press gap 43.0
+# D1 back w4 keepdir=false: farthest killing press gap 39.8
+# D1 back w8 keepdir=false: farthest killing press gap 38.4
+# D1 back w16 keepdir=false: farthest killing press gap -1.0
+## D2 back-walk escape: p0 attack pressed t10 (stand stab / glide stab from a run / fleche); p1 holds away from 10+b. s=survives
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# D2 stab gap 30 (vs still high guard: K13): back-walk start b (rel. press) that survives: -12--8
+# D2 stab gap 36 (vs still high guard: K15): back-walk start b (rel. press) that survives: -12--3
+# D2 stab gap 40 (vs still high guard: K16): back-walk start b (rel. press) that survives: -12-1
+# D2 glide gap 60 (vs still high guard: .): back-walk start b (rel. press) that survives: -12-12
+# D2 glide gap 80 (vs still high guard: .): back-walk start b (rel. press) that survives: -12-12
+# D2 glide gap 100 (vs still high guard: .): back-walk start b (rel. press) that survives: -12-12
+# D2 glide gap 120 (vs still high guard: .): back-walk start b (rel. press) that survives: -12-12
+# D2 fleche gap 60 (vs still high guard: K75): back-walk start b (rel. press) that survives: -12-12
+# D2 fleche gap 80 (vs still high guard: K41): back-walk start b (rel. press) that survives: -12-12
+# D2 fleche gap 100 (vs still high guard: K59): back-walk start b (rel. press) that survives: -12-12
+# D2 fleche gap 120 (vs still high guard: K67): back-walk start b (rel. press) that survives: -12-12
+## D3 cross-up: p0 jumps over p1 (toward+jump t1, keep toward until landing); then p0 turns+stabs at tick a; p1 turns+stabs at n
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# D3 gap 16: jump lands t37, behind (x0-x1 = 31.6), p0 dead=false
+# D3 gap 16 p1 idle (row = p0 stab tick a; chars = p1 turn tick n=2..40 step 2): a31:b a33:b a35:b a37:b a39:b a41:b a43:X42 a45:X42
+# D3 gap 16 p1 turn (row = p0 stab tick a; chars = p1 turn tick n=2..40 step 2): a31:............XX..KKKK a33:............XX...KKK a35:........XXX.XXX....K a37:............X...KKK. a39:............XX...KKK a41:............XXX....K a43:X...........XXXX.... a45:XX......KKK.XXXX....
+# D3 gap 24: jump lands t37, behind (x0-x1 = 23.6), p0 dead=false
+# D3 gap 24 p1 idle (row = p0 stab tick a; chars = p1 turn tick n=2..40 step 2): a31:b a33:b a35:b a37:b a39:b a41:b a43:b a45:b
+# D3 gap 24 p1 turn (row = p0 stab tick a; chars = p1 turn tick n=2..40 step 2): a31:.XX...KKKKK...XKKKKK a33:.XX.....KKK...X.KKK. a35:.XX.......X..XXX.KKK a37:.......KKK...XXKKK.K a39:.X......KK....X.KKK. a41:.XX......K....XX.KKK a43:.XX.........X.XXX..K a45:.XXX........KKXXX...
+# D3 gap 32: jump lands t37, behind (x0-x1 = 15.6), p0 dead=false
+# D3 gap 32 p1 idle (row = p0 stab tick a; chars = p1 turn tick n=2..40 step 2): a31:b a33:b a35:X62 a37:X62 a39:X62 a41:X62 a43:X62 a45:K60
+# D3 gap 32 p1 turn (row = p0 stab tick a; chars = p1 turn tick n=2..40 step 2): a31:...XX.KKKKKKK.XXX.KK a33:...XX..KKKKKK.XXXX.K a35:X..XX...KKKKK..XXXKK a37:X.....KKKKKKK..XX.KK a39:X......KKKKKK..XXXKK a41:X.XXX...KKKKK..XXXKK a43:XXXXXX...KKKK..XXXKK a45:KXXXXX....KKK..XXX.K
+# D3 gap 40: jump lands t63, behind (x0-x1 = 50.8), p0 dead=false
+# D3 gap 40 p1 idle (row = p0 stab tick a; chars = p1 turn tick n=2..40 step 2): a57:X62 a59:X64 a61:X64 a63:b a65:X65 a67:X65 a69:X65 a71:X65
+# D3 gap 40 p1 turn (row = p0 stab tick a; chars = p1 turn tick n=2..40 step 2): a57:X................... a59:X................... a61:X..............X.... a63:......X........X.... a65:X..............X.... a67:X..............X.... a69:X.....X........X.... a71:X....XX........K....
+## D4 slide vs guards: p0 run from 120, slide at s (down+jump, keep right+down), attack at s+a (0 = none)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# D4 vs M, attack a=0: s6=. s10=. s14=. s18=. s22=. s26=. s30=. s34=. s38=. s42=. s46=.< s50=.<
+# D4 vs M, attack a=16: s6=X89 s10=X86 s14=X84 s18=X89 s22=X86 s26=X84 s30=. s34=b s38=b s42=K60 s46=T63/63 s50=K67
+# D4 vs M, attack a=20: s6=X93 s10=X90 s14=X86 s18=X90 s22=X87 s26=X84 s30=X102 s34=b s38=b s42=K63 s46=K67 s50=K71
+# D4 vs M, attack a=24: s6=X96 s10=X94 s14=X96 s18=X91 s22=X88 s26=. s30=b s34=b s38=K64 s42=T67/67 s46=K71 s50=.<
+# D4 vs up, attack a=0: s6=. s10=. s14=. s18=. s22=. s26=. s30=. s34=. s38=. s42=. s46=.< s50=.<
+# D4 vs up, attack a=16: s6=T91/91 s10=T88/88 s14=T86/86 s18=T91/91 s22=T89/89 s26=T86/86 s30=T83/83 s34=K56 s38=K58 s42=K60 s46=K63 s50=K67
+# D4 vs up, attack a=20: s6=T94/94 s10=T91/91 s14=T88/88 s18=T92/92 s22=T89/89 s26=K87 s30=K59 s34=K59 s38=K61 s42=K63 s46=K67 s50=K71
+# D4 vs up, attack a=24: s6=T98/98 s10=T95/95 s14=T98/98 s18=T93/93 s22=T90/90 s26=T87/87 s30=K60 s34=K62 s38=K64 s42=T67/67 s46=K71 s50=.<
+# D4 vs down, attack a=0: s6=. s10=. s14=. s18=. s22=. s26=. s30=. s34=. s38=X73 s42=X67 s46=X65 s50=X63
+# D4 vs down, attack a=16: s6=. s10=. s14=. s18=. s22=. s26=. s30=. s34=b s38=b s42=b s46=b s50=X63
+# D4 vs down, attack a=20: s6=. s10=. s14=. s18=. s22=. s26=. s30=b s34=b s38=b s42=b s46=X65 s50=X63
+# D4 vs down, attack a=24: s6=. s10=. s14=. s18=. s22=. s26=. s30=b s34=b s38=b s42=b s46=X65 s50=X63
+## D4b punishing a slide (p0 slides at t30 from 120, keeps right+down): p1 action at n
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# D4b p1 stabL: 20=. 22=. 24=. 26=. 28=. 30=. 32=. 34=. 36=. 38=. 40=. 42=. 44=X54 46=X54 48=X55 50=X57 52=X58 54=X59 56=X61 58=X63 60=X64
+# D4b p1 stabM: 20=. 22=. 24=. 26=. 28=. 30=. 32=. 34=. 36=. 38=. 40=. 42=. 44=. 46=. 48=. 50=. 52=. 54=. 56=. 58=. 60=.
+# D4b p1 guardL: 20=. 22=. 24=. 26=. 28=. 30=. 32=. 34=. 36=. 38=. 40=. 42=. 44=. 46=. 48=. 50=. 52=. 54=. 56=. 58=. 60=.
+# D4b p1 jump: 20=. 22=. 24=. 26=. 28=. 30=. 32=. 34=. 36=. 38=. 40=. 42=. 44=. 46=. 48=. 50=. 52=. 54=. 56=. 58=. 60=.
+# D4b p1 duck: 20=. 22=. 24=. 26=. 28=. 30=. 32=. 34=. 36=. 38=. 40=. 42=. 44=. 46=. 48=. 50=. 52=. 54=. 56=. 58=. 60=.
+## D5 leaving fencing range from gap 40: ticks until gap >= 58 and until the player can run/throw
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# D5 walk back: gap>=58 at t20, state at t5 S, final gap 176.4
+# D5 jump back: gap>=58 at t19, state at t5 J, final gap 174.1
+# D5 forced run back (down+left+jump): gap>=58 at t17, state at t5 R, final gap 187.0
+# D5 forced run fwd then: gap>=58 at tnil, state at t5 R, final gap 11.8
+## D6 runner with guard h runs into a still guard d (gap 120); and runner glide-stab on contact distance
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# D6 runner M: M=. up=K60 down=K60
+# D6 runner up: M=X60 up=. down=T61/61
+# D6 runner down: M=X60 up=T61/61 down=.
+## D7 back turned: p1 faces away, turns at n (holds toward p0); p0 mid stab at t5
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# D7 gap 20 (no turn: K6): n1=b n2=b n3=b n4=b n5=b n6=K6 n7=K6 n8=K6 n9=K6 n10=K6 n11=K6 n12=K6
+# D7 gap 30 (no turn: K8): n1=b n2=b n3=b n4=b n5=b n6=b n7=b n8=K8 n9=K8 n10=K8 n11=K8 n12=K8
+# D7 gap 40 (no turn: K11): n1=b n2=b n3=b n4=b n5=b n6=b n7=b n8=b n9=b n10=b n11=K11 n12=K11
+## DONE

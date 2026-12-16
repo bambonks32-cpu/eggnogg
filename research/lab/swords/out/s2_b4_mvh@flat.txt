@@ -1,0 +1,102 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## B4 attacker p0 mid stab vs pre-held up guard; rows = left x, cols = gap
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B4 p0 up xl 560: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 580: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 600: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 620: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 640: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 660: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 680: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 700: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 720: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 740: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 760: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 780: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 800: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 820: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 840: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 860: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 880: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 900: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 920: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 940: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 960: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 980: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 up xl 1000: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+## B4 attacker p1 mid stab vs pre-held up guard; rows = left x, cols = gap
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B4 p1 up xl 560: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 580: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 600: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 620: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 640: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 660: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 680: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 700: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 720: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 740: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 760: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 780: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 800: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 820: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 840: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 860: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 880: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 900: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 920: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 940: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 960: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 980: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 up xl 1000: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+## B4 attacker p0 mid stab vs pre-held down guard; rows = left x, cols = gap
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B4 p0 down xl 560: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 580: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 600: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 620: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 640: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 660: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 680: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 700: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 720: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 740: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 760: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 780: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 800: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 820: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 840: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 860: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 880: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 900: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 920: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 940: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 960: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 980: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+# B4 p0 down xl 1000: g22=u0 g26=u0 g30=K4 g34=K5 g38=K7 g42=K9
+## B4 attacker p1 mid stab vs pre-held down guard; rows = left x, cols = gap
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B4 p1 down xl 560: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 580: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 600: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 620: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 640: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 660: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 680: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 700: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 720: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 740: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 760: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 780: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 800: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 820: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 840: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 860: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 880: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 900: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 920: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 940: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 960: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 980: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+# B4 p1 down xl 1000: g22=u1 g26=u1 g30=X4 g34=X5 g38=X7 g42=X9
+## DONE

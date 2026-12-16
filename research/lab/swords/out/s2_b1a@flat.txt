@@ -1,0 +1,272 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## event blkM20
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT blkM20 : outcome b contact t1; first jump p0 t1 p1 t1; p1 ahead by 0
+T == blkM20 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0x | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 3x | 3x | 3x
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T SL     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0x | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4x | 4x | 4x
+T JL6    | 1  | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 4  | 4  | 4  | 4  | 4  | 2x | 4  | 4  | 4  | 4x | 4x | 4  | 4x | 5 
+T JL10   | 1  | 1x | 1x | 1x | 1x | 1x | 4  | 4  | 4  | 4  | 4  | 2x | 4  | 4  | 4  | 2x | 1x | 2x | 1x | 2x | 2x | 2x
+T JM10   | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 2  | 2  | 1  | 1x | 1x | 1x | 1x | 0x | 1x | 1x
+T W      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T T      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4 
+# GUAR blkM20 P0: 
+# NEAR blkM20 P0 (survivors in braces, punisher never died): 
+T == blkM20 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0x | 0x | 1  | 2x | 7  | 7  | 7  | 7  | 7  | 7  | 7  | 7  | 6x | 6x | 4x | 4x | 4  | 3  | 4 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 3  | 3  | 3  | 3  | 3  | 3 
+T SL     | 0x | 0x | 0x | 0x | 0x | 1  | 1x | 6  | 6  | 6  | 6  | 6  | 6  | 6  | 6  | 4x | 4x | 5x | 5x | 5  | 4  | 4 
+T JL6    | 2x | 2x | 2x | 1x | 7  | 7  | 7  | 7  | 7  | 7  | 6x | 5x | 5x | 4x | 5x | 5  | 4  | 4x | 4x | 5x | 4  | 3x
+T JL10   | 3  | 1x | 7  | 7  | 7  | 7  | 7  | 7  | 1x | 1x | 2x | 2x | 2x | 3x | 2x | 2x | 1x | 1x | 2x | 2x | 2x | 1x
+T JM10   | 4  | 2x | 2x | 2x | 2x | 2x | 2x | 1x | 2x | 2x | 2x | 2x | 2x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x
+T W      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 4  | 3  | 4  | 4  | 4  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 3 
+T T      | 4  | 3  | 4  | 4  | 2  | 4  | 4  | 4  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4  | 4  | 4  | 4  | 3  | 3 
+# GUAR blkM20 P1: 
+# NEAR blkM20 P1 (survivors in braces, punisher never died): SH@+15{H} SH@+17{H} SH@+19{H} SH@+21{H} SH@+23{H} SH@+25{H} SH@+27{H} SH@+29{H} SL@+15{L,du} SL@+17{L,du} SL@+19{L,du} SL@+21{L,du} SL@+23{L,du} SL@+25{L,du} SL@+27{L,du} SL@+29{L,du} JL6@+9{L} JL6@+11{L} JL6@+13{L} JL6@+15{L} JL6@+17{L} JL6@+19{L} JL10@+5{L} JL10@+7{L} JL10@+9{L} JL10@+11{L} JL10@+13{L} JL10@+15{L}
+## event blkM26
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT blkM26 : outcome b contact t2; first jump p0 t33 p1 t2; p1 ahead by 31
+T == blkM26 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 3x | 3x | 3x
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T SL     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4x | 4x | 4x
+T JL6    | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 3x | 3x | 3x | 3x | 4  | 2x | 2x | 4  | 4  | 4  | 4x | 4x | 4  | 4x
+T JL10   | 1x | 1x | 1x | 1x | 1x | 1x | 3x | 3x | 3x | 3x | 3x | 2x | 2x | 4  | 4  | 2x | 2x | 2x | 2x | 2x | 2x | 2x
+T JM10   | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 3  | 3  | 3  | 3  | 3  | 2  | 2  | 1  | 1x | 1x | 1x | 1x | 1x | 1x | 1x
+T W      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 3  | 3  | 3  | 3 
+T T      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+# GUAR blkM26 P0: 
+# NEAR blkM26 P0 (survivors in braces, punisher never died): 
+T == blkM26 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0x | 0x | 2  | 7  | 7  | 7  | 7  | 7  | 7  | 7  | 7  | 6x | 6x | 4x | 4x | 3x | 3x | 4x | 4x
+T SM     | 0  | 0  | 0  | 0  | 0  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T SL     | 0x | 0x | 0x | 0x | 0x | 1  | 6  | 6  | 6  | 6  | 6  | 6  | 6  | 6  | 4x | 4x | 5x | 5x | 4x | 4x | 4x | 4x
+T JL6    | 0  | 3x | 2x | 2x | 2x | 7  | 7  | 6  | 7  | 6x | 5x | 4x | 4x | 5x | 5x | 4  | 4  | 4x | 4  | 5  | 4  | 4 
+T JL10   | 2x | 2x | 2x | 7  | 7  | 7  | 7  | 5x | 4x | 5x | 6x | 4x | 3x | 3x | 3x | 2x | 2x | 2x | 3x | 2x | 2x | 2x
+T JM10   | 3x | 2x | 1x | 2x | 1x | 1x | 0x | 0x | 1x | 1x | 1x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x
+T W      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 4  | 4  | 4  | 4  | 4  | 3  | 4  | 4  | 4  | 4  | 3  | 3 
+T T      | 3  | 4  | 4  | 2  | 4  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 3  | 4  | 4  | 4  | 4  | 3  | 3 
+# GUAR blkM26 P1: 
+# NEAR blkM26 P1 (survivors in braces, punisher never died): SH@+13{H} SH@+15{H} SH@+17{H} SH@+19{H} SH@+21{H} SH@+23{H} SH@+25{H} SH@+27{H} SL@+13{L,du} SL@+15{L,du} SL@+17{L,du} SL@+19{L,du} SL@+21{L,du} SL@+23{L,du} SL@+25{L,du} SL@+27{L,du} JL6@+11{L} JL6@+13{L} JL6@+15{L,du} JL6@+17{L} JL10@+7{L} JL10@+9{L} JL10@+11{L} JL10@+13{L}
+## event blkM30
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT blkM30 : outcome b contact t3; first jump p0 t33 p1 t3; p1 ahead by 30
+T == blkM30 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1  | 1  | 0x | 0x | 0x | 0x | 0x | 0x | 0 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1  | 1  | 0x | 0x | 0x | 0x | 0x | 0x | 0 
+T JL6    | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 1x
+T JL10   | 0x | 0x | 0x | 0x | 0x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 1x | 1x | 2x
+T JM10   | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3x | 3x | 3x | 3  | 3  | 2  | 2  | 2  | 2x | 2x | 2x | 2 
+T W      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T T      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4  | 3  | 3  | 3 
+# GUAR blkM30 P0: 
+# NEAR blkM30 P0 (survivors in braces, punisher never died): 
+T == blkM30 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 1  | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 0 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0x | 0x | 0x | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 1  | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 0 
+T JL6    | 1x | 1x | 1x | 1x | 2x | 2x | 2x | 1x | 2x | 3x | 2x | 2x | 2x | 2x | 3x | 2x | 3x | 2x | 1x | 2x | 2x | 2x
+T JL10   | 1x | 6  | 2x | 2x | 2x | 2x | 1x | 2x | 3x | 3x | 3x | 2x | 2x | 2x | 2x | 3x | 3x | 3x | 2x | 2x | 2x | 2x
+T JM10   | 3x | 3x | 2x | 2x | 3  | 3  | 2  | 2  | 2  | 2x | 2x | 2x | 2x | 2x | 2x | 2  | 2  | 2  | 2  | 2  | 2  | 2x
+T W      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 3 
+T T      | 4  | 3  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4  | 3  | 3  | 3  | 3  | 4 
+# GUAR blkM30 P1: 
+# NEAR blkM30 P1 (survivors in braces, punisher never died): JL10@+3{L,du}
+## event blkM40
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT blkM40 : outcome b contact t6; first jump p0 t33 p1 t6; p1 ahead by 27
+T == blkM40 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1 
+T JL6    | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1x | 0x | 0x | 0x | 3x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 1x
+T JL10   | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1x | 0x | 3x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 1x | 1x | 2x
+T JM10   | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3x | 3x | 3x | 3x | 3x | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T W      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T T      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4  | 3  | 3 
+# GUAR blkM40 P0: 
+# NEAR blkM40 P0 (survivors in braces, punisher never died): 
+T == blkM40 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0  | 0  | 0  | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1  | 0x | 1 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0x | 0x | 0  | 0  | 0  | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1  | 0x | 1 
+T JL6    | 1x | 2x | 2x | 2x | 2x | 1x | 2x | 2x | 2x | 2x | 2x | 3x | 3x | 2x | 3x | 1x | 1x | 2x | 2x | 2x | 2x | 2x
+T JL10   | 1x | 1x | 6x | 2x | 1x | 2x | 3x | 3x | 2x | 2x | 2x | 2x | 3x | 3x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x
+T JM10   | 4x | 4x | 4  | 4  | 3  | 3  | 3  | 3  | 3  | 3x | 3x | 3x | 3x | 3x | 3  | 3  | 3  | 3  | 3  | 3  | 3x | 3x
+T W      | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 3  | 3  | 3  | 3 
+T T      | 3  | 3  | 3  | 4  | 4  | 4  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 3  | 3  | 4  | 4  | 4  | 4  | 4 
+# GUAR blkM40 P1: 
+# NEAR blkM40 P1 (survivors in braces, punisher never died): 
+## event blkH30
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT blkH30 : outcome b contact t3; first jump p0 t33 p1 t3; p1 ahead by 30
+T == blkH30 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0  | 0x | 0x | 0x | 0x | 0x | 0x
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1 
+T JL6    | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1x | 1x | 1x | 1x | 2x | 4x | 4x | 4x | 4x | 4x | 4x | 4x | 4x | 4x | 2x
+T JL10   | 0x | 0x | 0x | 0x | 0x | 1x | 1x | 1x | 1x | 1x | 4x | 4x | 4x | 4x | 4x | 4x | 4x | 4x | 4x | 2x | 2x | 3x
+T JM10   | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4x | 4x | 4x | 4  | 4  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T W      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4 
+T T      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 5  | 5  | 5  | 5  | 6  | 6  | 6 
+# GUAR blkH30 P0: 
+# NEAR blkH30 P0 (survivors in braces, punisher never died): T@+39{M,sa} T@+41{M,sa} T@+43{M,sa}
+T == blkH30 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0  | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 1  | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1 
+T SM     | 0  | 0  | 2  | 2  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0x | 0x | 0x | 4  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 1  | 0x | 0x | 0  | 0  | 0  | 0  | 0  | 0 
+T JL6    | 2x | 1x | 1x | 6  | 7  | 7  | 3x | 2x | 3x | 4x | 3x | 3x | 3x | 3x | 4x | 3x | 4x | 2x | 2x | 3x | 3x | 3x
+T JL10   | 1x | 6  | 7  | 7  | 3x | 7  | 2x | 3x | 4x | 4x | 4x | 3x | 3x | 3x | 3x | 4x | 3x | 3x | 3x | 3x | 3x | 3x
+T JM10   | 4x | 3x | 2x | 2x | 3  | 3  | 2  | 2  | 2  | 2x | 2x | 2x | 2x | 2x | 2x | 2  | 2  | 2  | 2  | 2  | 2  | 2x
+T W      | 5  | 5  | 5  | 5  | 5  | 5  | 5  | 5  | 5  | 4  | 4  | 5  | 5  | 5  | 5  | 5  | 4  | 4  | 5  | 5  | 5  | 4 
+T T      | 5  | 4  | 5  | 5  | 4  | 4  | 5  | 5  | 5  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 5  | 5  | 5  | 5  | 5  | 6 
+# GUAR blkH30 P1: 
+# NEAR blkH30 P1 (survivors in braces, punisher never died): JL6@+7{L,du} JL6@+9{L} JL6@+11{L} JL10@+3{L,du} JL10@+5{L} JL10@+7{L} JL10@+11{L} T@+43{M,sa}
+## event blkL30
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT blkL30 : outcome b contact t3; first jump p0 t33 p1 t3; p1 ahead by 30
+T == blkL30 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0  | 0x | 0x | 0x | 0x | 0x | 0x
+T JL6    | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1x | 1x | 1x | 1x | 1x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 1x
+T JL10   | 0x | 0x | 0x | 0x | 0x | 1x | 1x | 1x | 1x | 1x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 1x | 1x | 2x
+T JM10   | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4x | 4x | 4x | 4  | 4  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T W      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4 
+T T      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4 
+# GUAR blkL30 P0: 
+# NEAR blkL30 P0 (survivors in braces, punisher never died): 
+T == blkL30 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 4  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 1  | 0x | 0x | 0  | 0  | 0  | 0  | 0  | 0 
+T SM     | 0  | 0  | 1  | 1  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0x | 0x | 0x | 0  | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 1  | 0x | 1  | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1 
+T JL6    | 2x | 1x | 1x | 1x | 2x | 2x | 2x | 1x | 2x | 3x | 2x | 2x | 2x | 2x | 3x | 2x | 3x | 2x | 1x | 2x | 2x | 2x
+T JL10   | 1x | 1x | 2x | 2x | 2x | 2x | 1x | 2x | 3x | 3x | 3x | 2x | 2x | 2x | 2x | 3x | 3x | 3x | 2x | 2x | 2x | 2x
+T JM10   | 4x | 4x | 3x | 3x | 4  | 4  | 3  | 3  | 3  | 3x | 3x | 3x | 3x | 3x | 3x | 3  | 3  | 3  | 3  | 3  | 3  | 3x
+T W      | 5  | 5  | 5  | 5  | 5  | 5  | 5  | 5  | 5  | 4  | 4  | 5  | 5  | 5  | 5  | 5  | 4  | 4  | 5  | 5  | 5  | 4 
+T T      | 5  | 4  | 5  | 5  | 4  | 4  | 5  | 5  | 5  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4 
+# GUAR blkL30 P1: 
+# NEAR blkL30 P1 (survivors in braces, punisher never died): 
+## event blkH20
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT blkH20 : outcome b contact t1; first jump p0 t1 p1 t1; p1 ahead by 0
+T == blkH20 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 2  | 2  | 2  | 2 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2 
+T SL     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 4  | 4  | 4  | 4  | 4  | 2x | 2  | 4  | 4  | 4  | 4 
+T JL6    | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 5  | 5  | 5  | 5  | 5  | 4x | 4x | 5  | 5  | 5  | 5  | 5  | 5  | 5 
+T JL10   | 1x | 1x | 1x | 1x | 1x | 1x | 5  | 5  | 5  | 5  | 5  | 4x | 4x | 4x | 4x | 4x | 2x | 2x | 2x | 2x | 2x | 2x
+T JM10   | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 2  | 2  | 1  | 1x | 1x | 1x | 1x | 0x | 1x | 1x
+T W      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 2  | 2  | 2  | 2  | 3  | 3  | 3  | 3  | 3  | 3 
+T T      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 6  | 6  | 6  | 6  | 6  | 6 
+# GUAR blkH20 P0: 
+# NEAR blkH20 P0 (survivors in braces, punisher never died): T@+33{M,sa} T@+35{M,sa} T@+37{M,sa} T@+39{M,sa} T@+41{M,sa} T@+43{M,sa}
+T == blkH20 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0  | 0  | 0x | 0x | 2x | 2x | 2x | 2  | 2  | 6  | 6  | 6  | 6  | 5x | 5x | 3x | 3x | 3x | 2x | 3x
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 3  | 3  | 2  | 2  | 2x | 2x | 2x
+T SL     | 0x | 0x | 0x | 0x | 0x | 0x | 6  | 6  | 6  | 6  | 6  | 6  | 2x | 2x | 2  | 3  | 2  | 3x | 3x | 4x | 3x | 3x
+T JL6    | 2x | 7  | 7  | 6  | 7  | 7  | 7  | 7  | 7  | 7  | 6x | 5x | 5x | 5x | 6  | 5  | 4x | 4x | 4x | 5x | 4x | 3x
+T JL10   | 0x | 6  | 7  | 7  | 6  | 7  | 7  | 7  | 1x | 2x | 4x | 2x | 2x | 3x | 3x | 2x | 1x | 1x | 1x | 2x | 2x | 1x
+T JM10   | 5  | 2x | 2x | 2x | 2x | 2x | 2x | 1x | 2x | 2x | 2x | 2x | 2x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x
+T W      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 2  | 3  | 3  | 3  | 3  | 3  | 2  | 2x | 3x | 3x | 3x | 2x
+T T      | 5  | 4  | 5  | 5  | 4  | 5  | 5  | 5  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 5  | 5  | 4x | 4x | 5x | 5x | 5x
+# GUAR blkH20 P1: 
+# NEAR blkH20 P1 (survivors in braces, punisher never died): SH@+23{pas,H} SH@+25{pas,H} SH@+27{pas,H} SH@+29{pas,H} SL@+13{L,du} SL@+15{L,du} SL@+17{L,du} SL@+19{L,du} SL@+21{L,du} SL@+23{L,du} JL6@+3{L} JL6@+5{L} JL6@+7{L,du} JL6@+9{L} JL6@+11{L} JL6@+13{L} JL6@+15{L} JL6@+17{L} JL6@+19{L} JL6@+29{L,sa} JL10@+3{L,du} JL10@+5{L} JL10@+7{L} JL10@+9{L,du} JL10@+11{L} JL10@+13{L} JL10@+15{L}
+## event blkL20
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT blkL20 : outcome b contact t1; first jump p0 t1 p1 t1; p1 ahead by 0
+T == blkL20 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 5  | 5  | 5  | 5  | 5  | 3x | 3  | 3  | 3  | 3  | 3 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 2  | 2  | 1  | 1  | 1  | 1  | 1  | 2  | 2  | 2  | 2 
+T SL     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 3  | 3  | 3  | 3 
+T JL6    | 1  | 1  | 1x | 1x | 1x | 1x | 1x | 1x | 3  | 3  | 3  | 3  | 3  | 2x | 3  | 3x | 3x | 3x | 3x | 3x | 3x | 3x
+T JL10   | 1  | 1  | 1x | 1x | 1x | 1x | 3x | 3  | 3  | 3  | 3  | 2x | 3  | 3x | 3x | 2x | 1x | 1x | 1x | 1x | 1x | 1x
+T JM10   | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 3  | 3  | 1  | 1x | 1x | 1x | 1x | 0x | 1x | 1x
+T W      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 2  | 2  | 2  | 2  | 3  | 3  | 3  | 3  | 3  | 3 
+T T      | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4 
+# GUAR blkL20 P0: 
+# NEAR blkL20 P0 (survivors in braces, punisher never died): 
+T == blkL20 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0x | 0x | 0x | 0x | 0x | 0x | 7  | 7  | 7  | 7  | 7  | 7  | 3x | 3x | 3  | 4  | 4  | 2x | 2x | 3x | 2x | 3x
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 1  | 1  | 1  | 1  | 1  | 1  | 1  | 1  | 1  | 2  | 1  | 2  | 2  | 2x | 2x | 2x
+T SL     | 0x | 0x | 0  | 0  | 0x | 0x | 1x | 1x | 1x | 1  | 1  | 5  | 5  | 5  | 5  | 3x | 3x | 4x | 4x | 4x | 3x | 3x
+T JL6    | 2  | 2x | 3x | 2x | 2  | 2x | 6  | 2x | 6  | 6  | 5x | 4x | 4x | 3x | 4x | 4x | 3x | 3x | 3x | 4x | 3x | 2x
+T JL10   | 1x | 1x | 2x | 2  | 1x | 2x | 2x | 2x | 1x | 1x | 3x | 2x | 2x | 3x | 2x | 2x | 1x | 1x | 1x | 2x | 2x | 1x
+T JM10   | 5  | 2x | 2x | 2x | 2x | 2x | 2x | 1x | 2x | 2x | 2x | 2x | 2x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x
+T W      | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 2  | 1  | 3  | 2  | 3  | 3  | 3  | 3  | 3  | 2  | 2x | 3x | 2x | 3x | 2x
+T T      | 5  | 4  | 5  | 5  | 4  | 5  | 5  | 5  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 4  | 5  | 5x | 4x | 4x | 4x | 4x
+# GUAR blkL20 P1: 
+# NEAR blkL20 P1 (survivors in braces, punisher never died): SH@+13{H} SH@+15{H} SH@+17{H} SH@+19{H} SH@+21{H} SH@+23{H} JL6@+13{pas,L} JL6@+17{pas,L} JL6@+19{pas,L}
+## event whiff50
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT whiff50 : outcome . contact t1; first jump p0 t1 p1 t1; p1 ahead by 0
+T == whiff50 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1 
+T JL6    | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 2x | 1x | 1x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x
+T JL10   | 1x | 1x | 1x | 1x | 1x | 1x | 1x | 2x | 1x | 1x | 1x | 2x | 2x | 2x | 2x | 3x | 3x | 2x | 2x | 2x | 2x | 2x
+T JM10   | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 2  | 2  | 2x | 2x | 2x | 2x | 2  | 2  | 2  | 2  | 2 
+T W      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T T      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4  | 4  | 3  | 3 
+# GUAR whiff50 P0: 
+# NEAR whiff50 P0 (survivors in braces, punisher never died): 
+T == whiff50 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0  | 0x | 0x | 0x | G  | G  | G  | 0  | 0  | 1  | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0  | 0  | 0  | 0  | 1 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0  | 0x | 0x | 0x | G  | G  | G  | 0  | 0  | 1  | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 0  | 0  | 0  | 0  | 1 
+T JL6    | G  | 6  | 1x | 1x | 2x | 1x | 2x | 3x | 2x | 2x | 2x | 3x | 2x | 3x | 1x | 2x | 2x | 2x | 2x | 2x | 2x | 2x
+T JL10   | 0x | 7  | 3x | 2x | 2x | 1x | 3x | 4x | 2x | 2x | 2x | 2x | 3x | 3x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x
+T JM10   | 2  | 3  | 3  | 2  | 2  | 2  | 2x | 2x | 2x | 2x | 2x | 2x | 2  | 2  | 2  | 2  | 2  | 2x | 2x | 2x | 2x | 2x
+T W      | 4  | 2  | 2  | 4  | 4  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 3  | 3  | 3  | 3 
+T T      | 4  | 4  | 4  | 4  | 3  | 3  | 3  | 1  | 3  | 3  | 3  | 4  | 4  | 3  | 3  | 3  | 3  | 4  | 4  | 4  | 4  | 4 
+# GUAR whiff50 P1: SH@+9 SH@+11 SH@+13 SL@+9 SL@+11 SL@+13 JL6@+1
+# NEAR whiff50 P1 (survivors in braces, punisher never died): SH@+9{} SH@+11{} SH@+13{} SL@+9{} SL@+11{} SL@+13{} JL6@+1{} JL6@+3{L,du} JL10@+3{L}
+## event whiff56
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# EVENT whiff56 : outcome . contact t1; first jump p0 t1 p1 t1; p1 ahead by 0
+T == whiff56 punisher p0 (armed) vs p1 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1  | 1 
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1  | 1 
+T JL6    | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x
+T JL10   | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 3x | 3x | 2x | 2x | 1x | 1x | 2x
+T JM10   | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3x | 3x | 3x | 3  | 3  | 3  | 3  | 3 
+T W      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3 
+T T      | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4  | 4  | 3  | 3  | 3 
+# GUAR whiff56 P0: 
+# NEAR whiff56 P0 (survivors in braces, punisher never died): 
+T == whiff56 punisher p1 (armed) vs p0 (armed): columns = ticks after contact; cell = escapes killed of 8 (G all), x = punisher died in some
+T resp\n | 1  | 3  | 5  | 7  | 9  | 11 | 13 | 15 | 17 | 19 | 21 | 23 | 25 | 27 | 29 | 31 | 33 | 35 | 37 | 39 | 41 | 43
+T SH     | 0  | G  | G  | G  | G  | G  | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1  | 0x | 0x | 1  | 0x
+T SM     | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0  | 0 
+T SL     | 0  | G  | G  | G  | G  | G  | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 0x | 1  | 1  | 1  | 1  | 0x | 0x | 1  | 0x
+T JL6    | 1x | 1x | 1  | 2x | 3x | 3x | 2x | 2x | 2x | 2x | 3x | 2x | 2x | 1x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x
+T JL10   | 1x | 1x | 3x | 2x | 3x | 3x | 3x | 2x | 2x | 3x | 3x | 3x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x | 2x
+T JM10   | 4  | 4  | 3  | 3  | 3  | 3  | 3  | 3x | 3x | 3x | 3x | 3x | 3  | 3  | 3  | 3  | 3  | 3  | 3x | 3x | 3x | 3x
+T W      | 2  | 4  | 4  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 3  | 3  | 3  | 3  | 3  | 3 
+T T      | 4  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 3  | 4  | 4  | 3  | 3  | 4  | 4  | 4  | 3  | 4  | 4  | 4 
+# GUAR whiff56 P1: SH@+3 SH@+5 SH@+7 SH@+9 SH@+11 SL@+3 SL@+5 SL@+7 SL@+9 SL@+11
+# NEAR whiff56 P1 (survivors in braces, punisher never died): SH@+3{} SH@+5{} SH@+7{} SH@+9{} SH@+11{} SL@+3{} SL@+5{} SL@+7{} SL@+9{} SL@+11{}
+## DONE

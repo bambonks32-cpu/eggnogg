@@ -1,0 +1,20 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## B4b attacker p0 mid stab vs pre-held up guard; rows = left x, cols = gap
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B4b p0 up xl 755: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 756: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 757: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 758: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 759: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 760: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 761: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 762: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 763: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 764: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 765: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 766: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 767: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 768: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 769: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+# B4b p0 up xl 770: g27=K3 g28=K4 g29=K4 g30=K4 g31=K4 g32=K5 g33=K5
+## DONE

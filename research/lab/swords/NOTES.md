@@ -1,34 +1,33 @@
-# Sword-duel agent notes (instance 1) -- state at shutdown
+# Sword-duel agent notes
 
-## Done
-Report complete: research/verified_swords.md (summary table, frame data, 17 technique sections, myths,
-challenges, coverage, open questions). Unfinished items are listed under "Coverage -> Not done" there.
+## Session 2 (instance 3) -- running log
 
-## Scripts (all in lab/swords/v2/, run with: v2/run.sh <script.lua> <ENV>; output copied to v2/out_<name>@<ENV>.txt)
-- common.lua: shared helpers (C.duel, C.go recorder, C.oc outcome codes)
-- v01_frames: guard timeline, stab traces per guard/direction, repeat rate, fleche hold/release rule
-- v02_lock: stab chain trace (press during stab chains on tick 24)
-- v03_basics: chain window, reach tables vs unarmed/guards, stab-vs-stab trade tables (both sides), from behind
-- v04_press: bind range, bind outcome 3x3, fresh-press disarm window, reversal tables
-- v05_follow: follow-ups after press (disarm/offbalance) vs escapes; up/down side asymmetry; walk speed; forced run; hitstop
-- v06_fleche / v07_ftrace: fleche reach vs targets, vs counter-stab, air attack; traces of odd cells
-- v08_postures: duck/jump/slide targets, unarmed vs armed, static-blade approaches
-- v09_skewer: skewer 3x3 tables (4 configs), round-start strategies, copy-guard defence
-- v10_env: core interactions per placement; run with ENV=flat, walls, ledges, ceilings
-- v11_dbg: debug only
-- v12_misc: whiff punish, retreat/turn stab, point-blank fleche, stun details, offbalance punish, press push, hitstop buffer
-- v13_more: round-start sweep, disarm window vs gap (p0 and p1), fleche guard height, sword landing over 60 seeds
-- v14_xg: cross-game items XG-SWD-1 (jump-in), XG-SWD-2 (parry), XG-SWD-6 (landing attack)
-- tech/t01..t11 + tech_all.lua: one demo per technique, all print "RESULT ... ok" (tech/out_tech_all@flat.txt)
-- Predecessor s01..s06 + lib.lua in lab/swords/ (superseded, results agree)
+Rules: instance 3 only; one lab run at a time; write only in scratchpad. Session-1 notes are below.
 
-## In the middle of
-Nothing running. Last batch (v14) finished and is in the report.
+How to run (from lab/swords/):
+    ./s2_run.sh <s2_script.lua> <ENV|-> [timeout_s]     # output copied to lab/swords/out/<name>@<env>.txt
+Helpers: s2_common.lua = v2/common.lua + duel2 (symmetric about x 792), trial (early stop after a death),
+sched (input schedules), first_act (earliest actionable tick probe).
 
-## Exact next steps (not tested yet)
-1. Stab vs a flying thrown sword (deflect / reflect kill), XG-SWD-7.
-2. Crawling, squashed, falling and airborne-stunned targets vs each stab height.
-3. Duel on a one-tile platform (ENV=ledges plat1) and jump stabs under ceilings (v10 jumpstab test was mis-aimed).
-4. Built-in maps (script returning { map = 0..4 }), leader / room-border effects on duels.
-5. Presses while walking or while the opponent is mid-stab; presses across a 1-tile step.
-6. Explain from code why mid beats high/low in the skewer and the left-side rule in high-vs-low binds (update_sword_arm, E:22300-22330).
+Blocks (from the task): A openers, B frame advantage/punish, C sword vs flying swords, D movement,
+E environments, F height games, G CPU + built-in maps, H inventions, I drills.
+
+### Progress (session 2 finished; report rewritten)
+- All blocks A-I done and written up in research/verified_swords.md (part 1 = s2, part 2 = session 1 verbatim).
+- Scripts: s2_a1*/a2 (A), s2_b1*/b2/b3/b4* (B), s2_c1 (C), s2_d1 (D), s2_e1 (E), s2_f1/m1/m3 (F),
+  s2_g1/g2* (G), s2_h1 (H). Outputs in out/.
+- Demos: tech/s2_*.lua (13), tech/run_all.sh -> last run 13/13 WORKS.
+- Bugs found in my own harness: B2a' p1 t24 recovery (probe from post-trial state; B3 shows none);
+  G2 stab-vs-high cells had a rising guard; E flat p0 killMvsH30 = b contradicts B4 (suspect).
+
+### Next (open questions)
+- Room-half boundary per pixel (760..800); why mid stab into held guard self-stuns at <= 26.
+- waterR fast kill cause; map 2 x2512 X44; cross-up blade facing away still blocks.
+- C2 rerun with both throwers stopping; latch before a fleche tap; maps 1 and 4; hazards ENV.
+
+## Session 1 notes (instance 1) -- state at shutdown
+
+Report complete: research/verified_swords.md. Scripts in lab/swords/v2/ (v01..v14), demos tech/t01..t11.
+Exact next steps left by session 1 (now part of session 2's blocks): stab vs flying sword (C), crawling/falling
+targets, 1-tile platform duel (E), built-in maps (G), presses while walking / mid-stab / across a step (E,F),
+explaining the mid-skewer and bind side rule from code.

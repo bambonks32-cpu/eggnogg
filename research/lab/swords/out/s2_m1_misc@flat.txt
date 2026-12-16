@@ -1,0 +1,30 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## M1 up held from t1, attack at t=s, gap 40 vs mid: guard angle at the press and outcome
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# M1 s1 angle at press 0.0 -> b
+# M1 s2 angle at press -19.0 -> K8
+# M1 s3 angle at press -27.1 -> K9
+# M1 s4 angle at press -34.4 -> K10
+# M1 s5 angle at press -40.0 -> K11
+# M1 s6 angle at press -40.0 -> K12
+# M1b up released on the press tick s1 angle 0.0 -> b
+# M1b up released on the press tick s2 angle -19.0 -> K8
+# M1b up released on the press tick s3 angle -27.1 -> K9
+# M1b up released on the press tick s4 angle -34.4 -> K10
+# M1b up released on the press tick s5 angle -40.0 -> K11
+# M1b up released on the press tick s6 angle -40.0 -> K12
+## M1c trace: up from t1, attack t2, gap 40 vs mid
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# t1 st=S g0=-10.0 tip0=(784.9,142.60) g1=0.0 tip1=(799.1,143.85) dead1=false
+# t2 st=T g0=-19.0 tip0=(788.5,141.48) g1=0.0 tip1=(799.1,143.85) dead1=false
+# t3 st=T g0=-27.1 tip0=(793.2,140.46) g1=0.0 tip1=(799.1,143.85) dead1=false
+# t4 st=T g0=-34.4 tip0=(797.4,139.55) g1=0.0 tip1=(799.1,143.85) dead1=false
+# t5 st=T g0=-40.0 tip0=(801.0,138.85) g1=0.0 tip1=(799.1,143.85) dead1=false
+# t6 st=T g0=-40.0 tip0=(804.0,138.85) g1=0.0 tip1=(799.1,143.85) dead1=false
+# t7 st=T g0=-40.0 tip0=(806.3,138.85) g1=0.0 tip1=(799.1,143.85) dead1=false
+# t8 st=T g0=-40.0 tip0=(808.0,138.85) g1=0.0 tip1=(802.8,143.85) dead1=true
+# t9 st=T g0=-40.0 tip0=(808.0,138.85) g1=0.0 tip1=(802.8,143.85) dead1=true
+## M2 cross-up facing: p0 jumps over idle p1 from gap 24; facing of p1 each tick after p0 lands behind
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# M2 t:side(p0 right of p1 = >) p1facing: 25:>-1 26:>-1 27:>-1 28:>-1 29:>-1 30:>-1 31:>-1 32:>-1 33:>-1 34:>-1 35:>-1 36:>-1 37:>-1 38:>-1 39:>-1 40:>-1 41:>-1 42:>-1 43:>-1 44:>-1 45:>-1 46:>-1 47:>-1 48:>-1 49:>-1 50:>-1 51:>-1 52:>-1 53:>-1 54:>-1 55:>-1 56:>-1 57:>-1 58:>-1 59:>-1 60:>-1
+## DONE

@@ -1,0 +1,310 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## A2a long run-ins vs passive mid at 200/240
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# A2a gap 200 WSH best: s73 K91
+# A2a gap 200 GLH best: s84 K91
+# A2a gap 240 WSH best: s92 K110
+# A2a gap 240 GLH best: s103 K110
+## A2b defender answers: p1 mid until tick n, then the answer. s = defender survives, W = defender kills the attacker
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# OPENER gap 40 STH2 stand stab, up from t1, attack t2: vs passive mid -> K8 (visible sign t2)
+#   ANS gH: survive n=1-7 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-3 | wins n=none
+#   ANS sM: survive n=1 | wins n=none
+#   ANS sH: survive n=1-11 | wins n=none
+#   ANS sL: survive n=1 | wins n=none
+#   ANS jN: survive n=1,4-6 | wins n=none
+#   ANS jF: survive n=4-6 | wins n=none
+#   ANS jB: survive n=1-3 | wins n=none
+#   ANS du: survive n=1-7 | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 40 STL2 stand stab, down from t1, attack t2: vs passive mid -> K8 (visible sign t2)
+#   ANS gH: survive n=none | wins n=none
+#   ANS gL: survive n=1-7 | wins n=none
+#   ANS bk: survive n=1-3 | wins n=none
+#   ANS sM: survive n=1 | wins n=none
+#   ANS sH: survive n=1 | wins n=none
+#   ANS sL: survive n=1-11 | wins n=none
+#   ANS jN: survive n=1-6 | wins n=none
+#   ANS jF: survive n=1-6 | wins n=none
+#   ANS jB: survive n=1-6 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 40 STH5 stand stab, up from t1, attack t5: vs passive mid -> K11 (visible sign t5)
+#   ANS gH: survive n=1-10 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-6 | wins n=none
+#   ANS sM: survive n=1-2,4 | wins n=1-2,4
+#   ANS sH: survive n=1-14 | wins n=1
+#   ANS sL: survive n=1-2,4 | wins n=1-2,4
+#   ANS jN: survive n=1-4,7-9 | wins n=none
+#   ANS jF: survive n=1-3,7-9 | wins n=none
+#   ANS jB: survive n=1-6 | wins n=none
+#   ANS du: survive n=1-10 | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 40 FFH2 forced run (t1 right+down+jump) high fleche tap t2: vs passive mid -> K14 (visible sign t2)
+#   ANS gH: survive n=1-11 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-3 | wins n=none
+#   ANS sM: survive n=1-5 | wins n=1-5
+#   ANS sH: survive n=1-15 | wins n=1-2,12
+#   ANS sL: survive n=1-5 | wins n=1-5
+#   ANS jN: survive n=1-6,10-12 | wins n=10-12
+#   ANS jF: survive n=1-5,8-9 | wins n=none
+#   ANS jB: survive n=1-7 | wins n=none
+#   ANS du: survive n=1-13 | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 40 JIL jump toward t1 holding down, attack t10: vs passive mid -> K18 (visible sign t1)
+#   ANS gH: survive n=none | wins n=none
+#   ANS gL: survive n=1-17 | wins n=none
+#   ANS bk: survive n=1-16 | wins n=none
+#   ANS sM: survive n=1-13,15 | wins n=1-13,15
+#   ANS sH: survive n=1-13,15 | wins n=1-13,15
+#   ANS sL: survive n=1-20 | wins n=1,7-13
+#   ANS jN: survive n=1-15 | wins n=none
+#   ANS jF: survive n=1-15 | wins n=none
+#   ANS jB: survive n=1-16 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=1-4 | wins n=1-4
+# OPENER gap 60 WSH6 high fleche (right+up, tap t6): vs passive mid -> K23 (visible sign t6)
+#   ANS gH: survive n=1-22 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-19 | wins n=none
+#   ANS sM: survive n=9 | wins n=9
+#   ANS sH: survive n=2-25 | wins n=21
+#   ANS sL: survive n=9 | wins n=9
+#   ANS jN: survive n=1-3,9-16,19-21 | wins n=19-21
+#   ANS jF: survive n=1-15,19 | wins n=none
+#   ANS jB: survive n=1-19 | wins n=none
+#   ANS du: survive n=1-22 | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 60 WSL6 low fleche (right+down, tap t6): vs passive mid -> K23 (visible sign t6)
+#   ANS gH: survive n=none | wins n=none
+#   ANS gL: survive n=1-22 | wins n=none
+#   ANS bk: survive n=1-19 | wins n=none
+#   ANS sM: survive n=1-18 | wins n=1-18
+#   ANS sH: survive n=9 | wins n=9
+#   ANS sL: survive n=1-25 | wins n=21
+#   ANS jN: survive n=1-21 | wins n=1-8
+#   ANS jF: survive n=1-21 | wins n=none
+#   ANS jB: survive n=1-21 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=1-13 | wins n=2,5-13
+# OPENER gap 60 GLH15 high glide stab (run, t15 up+attack): vs passive mid -> K23 (visible sign t15)
+#   ANS gH: survive n=1-22 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-19 | wins n=none
+#   ANS sM: survive n=6-10,12-13 | wins n=6-10,12-13
+#   ANS sH: survive n=2-25 | wins n=none
+#   ANS sL: survive n=6-10,12-13 | wins n=6-10,12-13
+#   ANS jN: survive n=1-16,19-21 | wins n=none
+#   ANS jF: survive n=1-14,18-21 | wins n=none
+#   ANS jB: survive n=1-19 | wins n=none
+#   ANS du: survive n=1-22 | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 60 GLL15 low glide stab: vs passive mid -> K23 (visible sign t15)
+#   ANS gH: survive n=none | wins n=none
+#   ANS gL: survive n=1-22 | wins n=none
+#   ANS bk: survive n=1-19 | wins n=none
+#   ANS sM: survive n=6-10,12-13 | wins n=6-10,12-13
+#   ANS sH: survive n=6-10,12-13 | wins n=6-10,12-13
+#   ANS sL: survive n=2-25 | wins n=none
+#   ANS jN: survive n=1-21 | wins n=none
+#   ANS jF: survive n=1-21 | wins n=none
+#   ANS jB: survive n=1-21 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 60 THN2 run throw flat (attack held t2-18): vs passive mid -> K28d0 (visible sign t2)
+#   ANS gH: survive n=1-26 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=none | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=1-30 | wins n=1-4,6-30
+#   ANS sL: survive n=none | wins n=none
+#   ANS jN: survive n=1-21,24-26 | wins n=1-21,24-26
+#   ANS jF: survive n=1-20,23-26 | wins n=1-7,23,25-26
+#   ANS jB: survive n=9-22 | wins n=none
+#   ANS du: survive n=1-28 | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 80 WSH16 high fleche tap t16: vs passive mid -> K33 (visible sign t16)
+#   ANS gH: survive n=1-32 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-29 | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=1-35 | wins n=none
+#   ANS sL: survive n=none | wins n=none
+#   ANS jN: survive n=7-12,17-26,29-31 | wins n=11-12,29-31
+#   ANS jF: survive n=1-25,29 | wins n=none
+#   ANS jB: survive n=1-29 | wins n=none
+#   ANS du: survive n=1-32 | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 80 GLH26 high glide stab t26: vs passive mid -> K33 (visible sign t26)
+#   ANS gH: survive n=1-32 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-29 | wins n=none
+#   ANS sM: survive n=18-21,23-24 | wins n=18-21,23-24
+#   ANS sH: survive n=1-35 | wins n=none
+#   ANS sL: survive n=18-21,23-24 | wins n=18-21,23-24
+#   ANS jN: survive n=6-26,29-31 | wins n=none
+#   ANS jF: survive n=1-25,29-31 | wins n=none
+#   ANS jB: survive n=1-29 | wins n=none
+#   ANS du: survive n=1-32 | wins n=none
+#   ANS fw: survive n=1-3 | wins n=1-3
+# OPENER gap 80 THN2 run throw flat: vs passive mid -> K33d0 (visible sign t2)
+#   ANS gH: survive n=1-32 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=none | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=1-35 | wins n=1-8,10-13,15,18-29,32,34-35
+#   ANS sL: survive n=none | wins n=none
+#   ANS jN: survive n=1,5-27,29-32 | wins n=1,5-27,29-32
+#   ANS jF: survive n=1-25,28-32 | wins n=1-18,28-32
+#   ANS jB: survive n=12-27 | wins n=none
+#   ANS du: survive n=1-33 | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 100 THN2 run throw flat: vs passive mid -> K38d0 (visible sign t2)
+#   ANS gH: survive n=1-38 | wins n=1-38
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-9 | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=1-36,38-40 | wins n=1-21,23-36,38-40
+#   ANS sL: survive n=none | wins n=none
+#   ANS jN: survive n=3-5,9-33,35-37 | wins n=3-5,9-33,35-37
+#   ANS jF: survive n=1-31,35-37 | wins n=1-27,35-37
+#   ANS jB: survive n=1-3,19-33 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 100 WSH25 high fleche tap t25: vs passive mid -> K43 (visible sign t25)
+#   ANS gH: survive n=1-42 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-39 | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=1-45 | wins n=41
+#   ANS sL: survive n=none | wins n=none
+#   ANS jN: survive n=4-10,16-21,28-36,39-41 | wins n=4-10,21,39-41
+#   ANS jF: survive n=6-35,39-41 | wins n=none
+#   ANS jB: survive n=1-39 | wins n=none
+#   ANS du: survive n=1-42 | wins n=none
+#   ANS fw: survive n=1 | wins n=1
+# OPENER gap 100 GLH36 high glide stab t36: vs passive mid -> K43 (visible sign t36)
+#   ANS gH: survive n=1-42 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-39 | wins n=none
+#   ANS sM: survive n=28-31,33-34 | wins n=28-31,33-34
+#   ANS sH: survive n=1-45 | wins n=none
+#   ANS sL: survive n=28-31,33-34 | wins n=28-31,33-34
+#   ANS jN: survive n=5-10,16-36,39-41 | wins n=none
+#   ANS jF: survive n=6-35,39-41 | wins n=none
+#   ANS jB: survive n=1-39 | wins n=none
+#   ANS du: survive n=1-42 | wins n=none
+#   ANS fw: survive n=1-13 | wins n=1-13
+# OPENER gap 120 THN9 run throw flat from t9: vs passive mid -> K45d0 (visible sign t9)
+#   ANS gH: survive n=1-45 | wins n=1-45
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-13 | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=1-39,41-42,44-47 | wins n=1-25,27-39,41-42,44-47
+#   ANS sL: survive n=none | wins n=none
+#   ANS jN: survive n=10-12,16-40,42-44 | wins n=10-12,16-40,42-44
+#   ANS jF: survive n=1-4,9-40,42-44 | wins n=1-4,9-36,42-44
+#   ANS jB: survive n=1-7,25-41 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=none | wins n=none
+# OPENER gap 120 WSH36 high fleche tap t36: vs passive mid -> K52 (visible sign t36)
+#   ANS gH: survive n=1-51 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-47 | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=1-54 | wins n=none
+#   ANS sL: survive n=none | wins n=none
+#   ANS jN: survive n=14-19,27-32,34-45,49-50 | wins n=14-19,49-50
+#   ANS jF: survive n=1-10,16-44 | wins n=1-9
+#   ANS jB: survive n=1-47 | wins n=none
+#   ANS du: survive n=1-51 | wins n=none
+#   ANS fw: survive n=1-14 | wins n=1-14
+# OPENER gap 120 GLH45 high glide stab t45: vs passive mid -> K53 (visible sign t45)
+#   ANS gH: survive n=1-52 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-50 | wins n=none
+#   ANS sM: survive n=35-42 | wins n=35-42
+#   ANS sH: survive n=1-55 | wins n=none
+#   ANS sL: survive n=35-42 | wins n=35-42
+#   ANS jN: survive n=15-20,25-46,49-51 | wins n=none
+#   ANS jF: survive n=1-9,15-45,50-51 | wins n=1,3-7,9
+#   ANS jB: survive n=1-50 | wins n=none
+#   ANS du: survive n=1-52 | wins n=none
+#   ANS fw: survive n=1-13,15,17,19,21 | wins n=1-13,15,17,19,21
+# OPENER gap 160 THN3 run throw flat from t3: vs passive mid -> K53d0 (visible sign t3)
+#   ANS gH: survive n=none | wins n=none
+#   ANS gL: survive n=1-53 | wins n=1-53
+#   ANS bk: survive n=1-35 | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=none | wins n=none
+#   ANS sL: survive n=1-51,53-55 | wins n=1-51,53-55
+#   ANS jN: survive n=22-52 | wins n=22-52
+#   ANS jF: survive n=1-8,12-52 | wins n=1-8,12-52
+#   ANS jB: survive n=1-29,38-52 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=6-7,9-10,12-13,15-26,28-29 | wins n=6-7,9-10,12-13,15-26,28-29
+# OPENER gap 160 WSH54 high fleche tap t54: vs passive mid -> K72 (visible sign t54)
+#   ANS gH: survive n=1-71 | wins n=none
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=1-67 | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=1-74 | wins n=none
+#   ANS sL: survive n=none | wins n=none
+#   ANS jN: survive n=33-39,45-52,54-65,68-70 | wins n=none
+#   ANS jF: survive n=1-6,8,10,12-28,35-63,70 | wins n=1-6,8,10,12-27
+#   ANS jB: survive n=1-67 | wins n=none
+#   ANS du: survive n=1-71 | wins n=none
+#   ANS fw: survive n=1-30 | wins n=1-30
+# OPENER gap 200 THN3 run throw flat from t3: vs passive mid -> K66d0 (visible sign t3)
+#   ANS gH: survive n=none | wins n=none
+#   ANS gL: survive n=1-66 | wins n=none
+#   ANS bk: survive n=1-55 | wins n=none
+#   ANS sM: survive n=40-56,58-59,61-62 | wins n=none
+#   ANS sH: survive n=none | wins n=none
+#   ANS sL: survive n=1-56,58-59,61-62,64,66-68 | wins n=none
+#   ANS jN: survive n=34-65 | wins n=none
+#   ANS jF: survive n=2-3,20-65 | wins n=2-3,20-65
+#   ANS jB: survive n=1-65 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=1-3,5-6,8-9,30-33,35-36,38,40-41,43-44,46-56 | wins n=1-3,5-6,8-9,30-33,35-36,38,40-41,43-44,46-56
+# OPENER gap 200 THD2s21 run throw, down on wind-up ticks 14-15, from t21: vs passive mid -> K86d0 (visible sign t21)
+#   ANS gH: survive n=none | wins n=none
+#   ANS gL: survive n=1-85 | wins n=none
+#   ANS bk: survive n=1-80 | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=none | wins n=none
+#   ANS sL: survive n=1-73,75-76,78-88 | wins n=none
+#   ANS jN: survive n=57-85 | wins n=none
+#   ANS jF: survive n=2-5,7-10,12-13,15-18,20-21,23-26,37-85 | wins n=2-5,7-10,12-13,15-18,20-21,23-26,37-75
+#   ANS jB: survive n=1-85 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=1,3,5-6,8-11,13-16,18-21,23-24,26,28-29,31,52,55,57,59 | wins n=1,3,5-6,8-11,13-16,18-21,23-24,26,28-29,31,52,55,57,59
+# OPENER gap 240 THU1s5 run throw, up on the last wind-up tick, from t5: vs passive mid -> K74d0 (visible sign t5)
+#   ANS gH: survive n=1-74 | wins n=1-74
+#   ANS gL: survive n=none | wins n=none
+#   ANS bk: survive n=none | wins n=none
+#   ANS sM: survive n=56-65 | wins n=none
+#   ANS sH: survive n=1-53,56-65,70-76 | wins n=40-41,43,49,72,74-76
+#   ANS sL: survive n=56-65 | wins n=none
+#   ANS jN: survive n=39-41,44-69,71-73 | wins n=39,73
+#   ANS jF: survive n=1-33,37-40,46-66,69,72-73 | wins n=1-33,37-40,46-66,69,72-73
+#   ANS jB: survive n=58-69 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=1-56 | wins n=1-56
+# OPENER gap 240 THN12 run throw flat from t12: vs passive mid -> K80d0 (visible sign t12)
+#   ANS gH: survive n=none | wins n=none
+#   ANS gL: survive n=1-79 | wins n=none
+#   ANS bk: survive n=1-71 | wins n=none
+#   ANS sM: survive n=none | wins n=none
+#   ANS sH: survive n=none | wins n=none
+#   ANS sL: survive n=1-82 | wins n=none
+#   ANS jN: survive n=49-79 | wins n=none
+#   ANS jF: survive n=2-3,25-26,28-29,34-79 | wins n=2-3,25-26,28-29,34-79
+#   ANS jB: survive n=1-79 | wins n=none
+#   ANS du: survive n=none | wins n=none
+#   ANS fw: survive n=2-3,5-6,8-9,30-31,33-34,36,38-39,41-44,46-47,49-52,54-55 | wins n=2-3,5-6,8-9,30-31,33-34,36,38-39,41-44,46-47,49-52,54-55
+## DONE

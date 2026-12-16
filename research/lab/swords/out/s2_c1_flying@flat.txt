@@ -1,0 +1,157 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## C0 baselines: run throw from t2 (release t17) vs p1 guards; arrival/outcome
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# C0 gap 60 N: M=y28 H=B28 L=y28 U=K28d0
+# C0 gap 60 D2: M=B31 H=B31 L=y31 U=K32d0
+# C0 gap 60 U1: M=. H=. L=. U=d0
+# C0 gap 80 N: M=y33 H=B33 L=y33 U=K33d0
+# C0 gap 80 D2: M=B38 H=B38 L=y38 U=K39d0
+# C0 gap 80 U1: M=. H=. L=. U=d0
+# C0 gap 100 N: M=y38 H=B38 L=y38 U=K38d0
+# C0 gap 100 D2: M=B45 H=y45 L=B45 U=K46d0
+# C0 gap 100 U1: M=. H=. L=. U=d0
+# C0 gap 120 N: M=B43 H=y43 L=y43 U=K43d0
+# C0 gap 120 D2: M=y53 H=y53 L=B53 U=K54d0
+# C0 gap 120 U1: M=. H=. L=. U=d0
+# C0 gap 160 N: M=B54 H=y54 L=B54 U=K55d0
+# C0 gap 160 D2: M=x73 H=x73 L=B73 U=K75d0
+# C0 gap 160 U1: M=. H=. L=. U=d0
+# C0 gap 200 N: M=y68 H=y68 L=B68 U=K68d0
+# C0 gap 200 D2: M=. H=. L=. U=d0
+# C0 gap 200 U1: M=. H=. L=. U=d0
+## C1 defender stabs into the throw at tick k (height held from k-4). char per k=1..80: B block, R reflect kill, K thrower killed, x/y defender dead, T both, . nothing
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# C1 gap  60 N  stab M: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  60 N  stab H: BRRRRRRRRRRBBRRRRBBRRBRRBR.BBByyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  60 N  stab L: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  60 N  slide(k7..80): ........yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  60 N  fleche(k9..80): RRyRxRyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  60 D2 stab M: BBBBBBBBBRBBBBBBBBBBBBBByBByByBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap  60 D2 stab H: BBBBBBBBBRBBBBBBBBBBBBBByBByByBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap  60 D2 stab L: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap  60 D2 slide(k7..80): yyyyyyyyyyyyyyyyyyyyyyyyRyyyBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap  60 D2 fleche(k9..80): yyyyyyyyRRRRRRRyRyRyyyyyRyyyyRRRRRRRyyyyyyyyyBRRRRRRBBBBBBBBBBBBBBBBBBBB
+# C1 gap  60 U1 stab M: ................................................................................
+# C1 gap  60 U1 stab H: ................................................................................
+# C1 gap  60 U1 stab L: ................................................................................
+# C1 gap  60 U1 slide(k7..80): ........KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+# C1 gap  60 U1 fleche(k9..80): KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+# C1 gap  80 N  stab M: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  80 N  stab H: BBBBBBBBBBBBBBRRBBBBBBBBBBBBBBB.BBBByyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  80 N  stab L: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  80 N  slide(k7..80): ..........................yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  80 N  fleche(k9..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap  80 D2 stab M: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBByBByByBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap  80 D2 stab H: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBByBByByBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap  80 D2 stab L: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap  80 D2 slide(k7..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBByBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap  80 D2 fleche(k9..80): yRyRyRyRyRyyyyyyyyyyyyyyyyyyyyyyyyyRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+# C1 gap  80 U1 stab M: ................................................................................
+# C1 gap  80 U1 stab H: ................................................................................
+# C1 gap  80 U1 stab L: ................................................................................
+# C1 gap  80 U1 slide(k7..80): ..........................................................................
+# C1 gap  80 U1 fleche(k9..80): KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+# C1 gap 100 N  stab M: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 100 N  stab H: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBxBBBBByyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 100 N  stab L: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 100 N  slide(k7..80): ...............................yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 100 N  fleche(k9..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 100 D2 stab M: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBByByBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 100 D2 stab H: yyyyyyyyyyyyyyyyyyyyyBBBBBBBByyyyyyyyyyyyyyyyyyyyBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 100 D2 stab L: BBBBBBBBBBBBBBBBBBBByyyyyyyyyyyyyyyyyyyBByByBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 100 D2 slide(k7..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBRRBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 100 D2 fleche(k9..80): yyyTyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyRyRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+# C1 gap 100 U1 stab M: ................................................................................
+# C1 gap 100 U1 stab H: ................................................................................
+# C1 gap 100 U1 stab L: ................................................................................
+# C1 gap 100 U1 slide(k7..80): ..........................................................................
+# C1 gap 100 U1 fleche(k9..80): KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+# C1 gap 120 N  stab M: BBBBBBBBBBBBBBBBBBBBByyyyBBBBBBBBBBBBByBByBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 120 N  stab H: yyyyyyyyyyyyyyyyyBBBBBBBBBBBBBBBBBBBBByyyyyyBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 120 N  stab L: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 120 N  slide(k7..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBRRBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 120 N  fleche(k9..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+# C1 gap 120 D2 stab M: yyyyyyyyyyyyyyyyyyyyyyyyyyyyBBBBBBBByyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 120 D2 stab H: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 120 D2 stab L: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBByyyBBBByyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 120 D2 slide(k7..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 120 D2 fleche(k9..80): yyRyyRyyyyyyyyyyyRyRyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 120 U1 stab M: ................................................................................
+# C1 gap 120 U1 stab H: ................................................................................
+# C1 gap 120 U1 stab L: ................................................................................
+# C1 gap 120 U1 slide(k7..80): ..........................................................................
+# C1 gap 120 U1 fleche(k9..80): KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+# C1 gap 160 N  stab M: BBBBBBBBBBBBBBBBBBByyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 160 N  stab H: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 160 N  stab L: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBByBByByBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 160 N  slide(k7..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBBBBBBBBBBBBBBBBBBBBBBBBBB
+# C1 gap 160 N  fleche(k9..80): yyyyyyyyyyyyyyyRRRRyRRyRyyyyyKKyyyyyyyyyyyyyyyyyRRRRRRRRRRRRRRRRRRRRRRRB
+# C1 gap 160 D2 stab M: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxx
+# C1 gap 160 D2 stab H: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxx
+# C1 gap 160 D2 stab L: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.BBBBxxxx
+# C1 gap 160 D2 slide(k7..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# C1 gap 160 D2 fleche(k9..80): RRRRRRRRRRRRyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxx
+# C1 gap 160 U1 stab M: ................................................................................
+# C1 gap 160 U1 stab H: ................................................................................
+# C1 gap 160 U1 stab L: ................................................................................
+# C1 gap 160 U1 slide(k7..80): ..........................................................................
+# C1 gap 160 U1 fleche(k9..80): KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+# C1 gap 200 N  stab M: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyBBBBBBBBBBBBByyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 200 N  stab H: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 200 N  stab L: BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBByB.B.BBBByyyyyyyyy
+# C1 gap 200 N  slide(k7..80): yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 200 N  fleche(k9..80): RyyyyyyyyyyyyyyyyyyyyyyyyyyyyRyRyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+# C1 gap 200 D2 stab M: ................................................................................
+# C1 gap 200 D2 stab H: ................................................................................
+# C1 gap 200 D2 stab L: ................................................................................
+# C1 gap 200 D2 slide(k7..80): ..........................................................................
+# C1 gap 200 D2 fleche(k9..80): yyyRyRRyRyRyyyyyyyyyyyyyyyyyyyyxxxxxxxxxxxxxxxxxxxxxxxxx................
+# C1 gap 200 U1 stab M: ................................................................................
+# C1 gap 200 U1 stab H: ................................................................................
+# C1 gap 200 U1 stab L: ................................................................................
+# C1 gap 200 U1 slide(k7..80): ..........................................................................
+# C1 gap 200 U1 fleche(k9..80): KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK................
+## C2 two throws: p1 throws flat at p0 with offset o (p1 press = 2+o); cell = outcome
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# C2 gap 100 (o<0: p1 first by |o|): o-12=K58d0d1 o-10=K65d0d1 o-8=K61d0d1 o-6=X44d0d1 o-4=X44d0d1 o-2=K48d0d1 o0=K41d0d1 o2=K48d0d1 o4=K42d0d1 o6=K42d0d1 o8=K56d0d1 o10=d0d1 o12=K60d0d1
+# C2 gap 160 (o<0: p1 first by |o|): o-12=X55d0d1 o-10=K64d0d1 o-8=K63d0d1 o-6=K63d0d1 o-4=K61d0d1 o-2=K61d0d1 o0=K53d0d1 o2=K59d0d1 o4=K59d0d1 o6=K58d0d1 o8=K59d0d1 o10=K57d0d1 o12=K52d0d1
+# C2 gap 220 (o<0: p1 first by |o|): o-12=K68d0d1 o-10=d0d1 o-8=d0d1 o-6=d0d1 o-4=d0d1 o-2=d0d1 o0=K64d0d1 o2=d0d1 o4=d0d1 o6=d0d1 o8=K92d0d1 o10=K72d0d1 o12=K66d0d1
+## C3 throws from inside stab range: forced run (t1 down+right+jump) then attack held t2-18; and jump air throw
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# C3 forced-run throw vs M: 16=X5 20=X7 24=X28d0 28=X33d0 32=X36d0 36=X39d0 40=X41d0 44=X43d0 48=X45d0 52=X46d0 56=X48d0 60=X49d0
+# C3 jump air throw vs M: 16=X35d0 20=X38d0 24=X42d0 28=X45d0 32=X47d0 36=X49d0 40=X51d0 44=X53d0 48=X55d0 52=X56d0 56=X58d0 60=X60d0
+# C3 forced-run throw vs up: 16=X5 20=X19d0 24=X24d0 28=X33d0 32=X36d0 36=X39d0 40=X41d0 44=X43d0 48=X45d0 52=X46d0 56=X48d0 60=X49d0
+# C3 jump air throw vs up: 16=X37d0 20=X41d0 24=X44d0 28=X46d0 32=d0 36=d0 40=X52d0 44=X54d0 48=X56d0 52=X58d0 56=d0 60=X61d0
+# C3 forced-run throw vs down: 16=X5 20=X25d0 24=X32d0 28=K20d0 32=K21d0 36=K22d0 40=K23d0 44=K24d0 48=K25d0 52=K26d0 56=K27d0 60=K28d0
+# C3 jump air throw vs down: 16=X37d0 20=X41d0 24=X44d0 28=X46d0 32=d0 36=d0 40=X52d0 44=X54d0 48=X56d0 52=X58d0 56=d0 60=X61d0
+## C4 throw then follow in: p0 throws N (press t2, release t17), keeps running; p1 holds the guard that blocks
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# C4 gap 80 guard up, thrower slide at m: m18=d0 m22=d0 m26=d0 m30=d0+arm m34=d0+arm m38=d0+arm m42=d0+arm m46=d0+arm m50=d0 m54=d0 m58=d0 m62=d0 m66=d0 m70=d0
+# C4 gap 80 guard up, thrower attack at m: m18=d0 m22=d0 m26=X64d0 m30=X64d0 m34=X65d0 m38=X68d0 m42=X67d0 m46=X66d0 m50=X63d0 m54=X61d0 m58=X61d0 m62=d0d1 m66=d0d1 m70=d0d1
+# C4 gap 80 guard up, thrower jump at m: m18=d0 m22=d0 m26=X66d0 m30=X66d0 m34=K83d0+arm m38=K83d0+arm m42=d0 m46=X85d0 m50=X84d0 m54=X86d0+arm m58=X61d0 m62=d0 m66=d0 m70=X74d0
+# C4 gap 80 guard up, thrower stop at m: m18=d0 m22=d0 m26=d0 m30=d0 m34=d0 m38=d0 m42=d0 m46=X94d0 m50=X74d0 m54=X64d0 m58=X63d0 m62=d0 m66=X80d0 m70=X73d0
+# C4 gap 80 guard up, blocker stabs at n, thrower runin: n18=X72d0 n22=X72d0 n26=X72d0 n30=d0 n34=X72d0 n38=X72d0 n42=X71d0 n46=d0 n50=X62d0 n54=X62d0 n58=X64d0 n62=X66d0 n66=X68d0 n70=X71d0 n74=X75d0 n78=X79d0
+# C4 gap 80 guard up, blocker stabs at n, thrower stop: n18=d0 n22=d0 n26=d0 n30=d0 n34=d0 n38=d0 n42=d0 n46=d0 n50=d0 n54=d0 n58=d0 n62=d0 n66=d0 n70=d0 n74=d0 n78=d0
+# C4 gap 80 guard up, blocker stabs at n, thrower away: n18=d0 n22=d0 n26=d0 n30=d0 n34=d0 n38=d0 n42=d0 n46=d0 n50=d0 n54=d0 n58=d0 n62=d0 n66=d0 n70=d0 n74=d0 n78=d0
+# C4 gap 100 guard up, thrower slide at m: m18=X65d0 m22=X65d0 m26=X65d0 m30=d0+arm m34=d0+arm m38=d0+arm m42=d0+arm m46=d0+arm m50=X70d0 m54=d0+arm m58=d0+arm m62=d0 m66=X65d0 m70=X65d0
+# C4 gap 100 guard up, thrower attack at m: m18=X65d0 m22=X65d0 m26=X69d0 m30=X69d0 m34=X71d0 m38=X72d0 m42=X73d0 m46=X73d0 m50=X71d0 m54=X68d0 m58=X67d0 m62=X66d0 m66=X65d0 m70=X65d0
+# C4 gap 100 guard up, thrower jump at m: m18=X65d0 m22=X65d0 m26=X72d0 m30=X72d0 m34=X73d0 m38=K94d0+arm m42=d0 m46=X95d0 m50=X95d0 m54=X94d0 m58=X93d0 m62=X93d0+arm m66=X65d0 m70=X65d0
+# C4 gap 100 guard up, thrower stop at m: m18=d0 m22=d0 m26=d0 m30=d0 m34=d0 m38=d0 m42=d0 m46=d0 m50=X93d0 m54=X80d0 m58=X70d0 m62=X66d0 m66=X65d0 m70=X65d0
+# C4 gap 100 guard up, blocker stabs at n, thrower runin: n18=X60d0 n22=d0 n26=X60d0 n30=X62d0 n34=X61d0 n38=X65d0 n42=X65d0 n46=X65d0 n50=X65d0 n54=X65d0 n58=X65d0 n62=X65d0 n66=X65d0 n70=X65d0 n74=X65d0 n78=X65d0
+# C4 gap 100 guard up, blocker stabs at n, thrower stop: n18=d0 n22=d0 n26=d0 n30=d0 n34=d0 n38=d0 n42=d0 n46=d0 n50=d0 n54=d0 n58=d0 n62=d0 n66=d0 n70=d0 n74=d0 n78=d0
+# C4 gap 100 guard up, blocker stabs at n, thrower away: n18=d0 n22=d0 n26=d0 n30=d0 n34=d0 n38=d0 n42=d0 n46=d0 n50=d0 n54=d0 n58=d0 n62=d0 n66=d0 n70=d0 n74=d0 n78=d0
+# C4 gap 120 guard M, thrower slide at m: m18=X70d0 m22=X70d0 m26=X70d0 m30=d0 m34=d0 m38=d0 m42=d0+arm m46=d0+arm m50=d0+arm m54=d0+arm m58=d0+arm m62=d0+arm m66=d0+arm m70=d0+arm
+# C4 gap 120 guard M, thrower attack at m: m18=X70d0 m22=X70d0 m26=X75d0 m30=X75d0 m34=X76d0 m38=X98d0 m42=X100d0 m46=X101d0 m50=X100d0 m54=X76d0 m58=X76d0 m62=X103d0 m66=X100d0 m70=X70d0
+# C4 gap 120 guard M, thrower jump at m: m18=X70d0 m22=X70d0 m26=X99d0 m30=X99d0 m34=X99d0 m38=X101d0 m42=X102d0 m46=d0+arm m50=X102d0 m54=X102d0 m58=X102d0 m62=X101d0 m66=X100d0 m70=d0+arm
+# C4 gap 120 guard M, thrower stop at m: m18=d0 m22=d0 m26=d0 m30=d0 m34=d0 m38=d0 m42=d0 m46=d0 m50=d0 m54=d0 m58=d0 m62=X76d0 m66=X71d0 m70=X70d0
+# C4 gap 120 guard M, blocker stabs at n, thrower runin: n18=X67d0 n22=K38d0 n26=X70d0 n30=X66d0 n34=X67d0 n38=X67d0 n42=K44d0 n46=X70d0 n50=X70d0 n54=X70d0 n58=X70d0 n62=X70d0 n66=X70d0 n70=X70d0 n74=X70d0 n78=X70d0
+# C4 gap 120 guard M, blocker stabs at n, thrower stop: n18=d0 n22=K38d0 n26=d0 n30=d0 n34=d0 n38=d0 n42=K44d0 n46=d0 n50=d0 n54=d0 n58=d0 n62=d0 n66=d0 n70=d0 n74=d0 n78=d0
+# C4 gap 120 guard M, blocker stabs at n, thrower away: n18=d0 n22=K38d0 n26=d0 n30=d0 n34=d0 n38=d0 n42=K44d0 n46=d0 n50=d0 n54=d0 n58=d0 n62=d0 n66=d0 n70=d0 n74=d0 n78=d0
+# C4 gap 160 guard M, thrower slide at m: m18=X102d0 m22=X102d0 m26=X102d0 m30=d0 m34=d0 m38=d0 m42=d0 m46=d0 m50=d0 m54=d0 m58=d0+arm m62=d0+arm m66=d0+arm m70=d0+arm
+# C4 gap 160 guard M, thrower attack at m: m18=X102d0 m22=X102d0 m26=X108d0 m30=X108d0 m34=X110d0 m38=X113d0 m42=X114d0 m46=X115d0 m50=X115d0 m54=X114d0 m58=X114d0 m62=X114d0 m66=X114d0 m70=X113d0
+# C4 gap 160 guard M, thrower jump at m: m18=X102d0 m22=X102d0 m26=X113d0 m30=X113d0 m34=X114d0 m38=X115d0 m42=X116d0 m46=X117d0 m50=X117d0 m54=X117d0 m58=X118d0 m62=X118d0 m66=X117d0 m70=X117d0
+# C4 gap 160 guard M, thrower stop at m: m18=d0 m22=d0 m26=d0 m30=d0 m34=d0 m38=d0 m42=d0 m46=d0 m50=d0 m54=d0 m58=d0 m62=d0 m66=d0 m70=d0
+# C4 gap 160 guard M, blocker stabs at n, thrower runin: n18=X102d0 n22=K53d0 n26=K53d0 n30=K51d0 n34=K48d0 n38=K49d0 n42=K50d0 n46=K51d0 n50=K52d0 n54=X102d0 n58=X102d0 n62=X101d0 n66=X101d0 n70=X101d0 n74=X100d0 n78=d0
+# C4 gap 160 guard M, blocker stabs at n, thrower stop: n18=d0 n22=K53d0 n26=K53d0 n30=K51d0 n34=K48d0 n38=K49d0 n42=K50d0 n46=K51d0 n50=K52d0 n54=d0 n58=d0 n62=d0 n66=d0 n70=d0 n74=d0 n78=d0
+# C4 gap 160 guard M, blocker stabs at n, thrower away: n18=d0 n22=K53d0 n26=K53d0 n30=K51d0 n34=K48d0 n38=K49d0 n42=K50d0 n46=K51d0 n50=K52d0 n54=d0 n58=d0 n62=d0 n66=d0 n70=d0 n74=d0 n78=d0
+## DONE

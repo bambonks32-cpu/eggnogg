@@ -1,0 +1,27 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## M3 j = ticks of up before the press (press at t=j+1); after: keep/release/down; angle at press+0,+3,+6,+10 and outcome vs M/H/L at gap 40
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# M3 j0 keep    angles 0/0/-1/-6 : M=b up=K7 down=K7
+# M3 j0 release angles 0/0/0/0 : M=b up=K7 down=K7
+# M3 j0 down    angles 0/0/1/6 : M=b up=K7 down=K7
+# M3 j1 keep    angles -19/-40/-40 : M=K8 up=b down=K8
+# M3 j1 release angles -19/-40/-40 : M=K8 up=b down=K8
+# M3 j1 down    angles -19/-40/-40 : M=K8 up=b down=K8
+# M3 j2 keep    angles -27/-40/-40 : M=K9 up=b down=K9
+# M3 j2 release angles -27/-40/-40 : M=K9 up=b down=K9
+# M3 j2 down    angles -27/-40/-40 : M=K9 up=b down=K9
+# M3 j3 keep    angles -34/-40/-40 : M=K10 up=b down=K10
+# M3 j3 release angles -34/-40/-40 : M=K10 up=b down=K10
+# M3 j3 down    angles -34/-40/-40 : M=K10 up=b down=K10
+# M3 j4 keep    angles -40/-40/-40 : M=K11 up=b down=K11
+# M3 j4 release angles -40/-40/-40 : M=K11 up=b down=K11
+# M3 j4 down    angles -40/-40/-40 : M=K11 up=b down=K11
+## M3b same with down before the press (mirror) j=1,2
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# M3b j1 keep    : M=K8 up=K8 down=b
+# M3b j1 release : M=K8 up=K8 down=b
+# M3b j1 up      : M=K8 up=K8 down=b
+# M3b j2 keep    : M=K9 up=K9 down=b
+# M3b j2 release : M=K9 up=K9 down=b
+# M3b j2 up      : M=K9 up=K9 down=b
+## DONE

@@ -1,0 +1,32 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## B3 blocked mid stab: attacker slot a, attacker side (L/R), centre x cx, gap g -> contact, attacker first jump, defender first jump, outcome
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B3 atk p0 side L cx 620: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side L cx 700: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side L cx 760: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side L cx 792: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side L cx 830: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side L cx 880: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side L cx 960: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side R cx 620: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side R cx 700: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side R cx 760: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side R cx 792: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side R cx 830: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side R cx 880: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p0 side R cx 960: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side L cx 620: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side L cx 700: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side L cx 760: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side L cx 792: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side L cx 830: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side L cx 880: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side L cx 960: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side R cx 620: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side R cx 700: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side R cx 760: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side R cx 792: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side R cx 830: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side R cx 880: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+# B3 atk p1 side R cx 960: g20 b c1 atk t33 def t2 | g30 b c3 atk t33 def t4 | g40 b c6 atk t33 def t7
+## DONE

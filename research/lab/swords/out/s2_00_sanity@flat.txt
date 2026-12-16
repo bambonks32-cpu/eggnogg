@@ -1,0 +1,12 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+## duck hold
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# p1 duck: DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+## glide stab
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# 28:R 1.99 29:R 2.00 30:R 2.01 31:T 4.55 32:T 2.99 33:T 2.56 34:T 2.19 35:T 1.87 36:T 1.60 37:T 1.37 38:T 1.17 39:T 1.00 40:T 0.86 41:T 0.73 42:T 0.63 43:T 0.53 44:T 0.46 45:T 0.39 46:T 0.33 47:T -2.71 48:T -2.32 49:T -1.98 50:T -1.70
+## speed
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# 200 trials of 120 ticks: 1.67 s
+# 200 reset+save/load: 0.73 s
+## DONE
