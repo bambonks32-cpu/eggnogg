@@ -109,11 +109,12 @@ the maps `maps/arcade_<wing>/` and the room table `mods/arcade/lib/rooms.lua`;
 `tools/arcade/build_art.py` draws the mod's sheet and the maps' own tiles from text;
 `tools/arcade/solve.py` finds each room's developer run.
 
-Rooms built (developer run in ticks, found by the solver; all fifteen replay in a newly
+Rooms built (developer run in ticks, found by the solver; all sixteen replay in a newly
 started game): FIRST STEPS: THE LINE 91, HURDLES 252, FIRST STEPS 202. EDGES: LEAP OF
 FAITH 258, DOWNHILL 190, THERE AND BACK 224. WALL JUMP: WALL JUMP 101 111, THE WELL 307,
 THE TOWER 367. HIGH PLACES: THE DROP 131, FOUR TILES 131, UP AND OVER 216. THROW 101:
-SKEWER 49, RELOAD 178. MINES: FIFTH BEEP 129. Every one has its door in the hall.
+SKEWER 49, RELOAD 178, HIGH AND LOW 90. MINES: FIFTH BEEP 129. Every one has its door in
+the hall.
 
 What works, each checked in the game:
 
@@ -216,7 +217,21 @@ What works, each checked in the game:
   to its marks and puts the rest away (`game.place`, with `mod.game.sword_snapshot` and
   `apply_sword_snapshot`: moving a sword that exists keeps it drawn and working; one made
   in an empty slot is real but never drawn, so none is ever made). A sword thrown or left
-  lying is gone or back in place at the next try.
+  lying is gone or back in place at the next try. A room can also start with swords at
+  the player's feet and with the player off the middle of its cell (`pile: 2` and
+  `start: -3` in the room file, in pixels: a sword 2 px right of the start, the start 3 px
+  left of its cell's middle). HIGH AND LOW needs both: its eggs lie on the measured paths
+  of two throws, with 1.7 px to spare, and a throw creeps the thrower 2.9 px forward.
+- A throw after a throw (`research/lab/aim/NOTES.md`, measured for HIGH AND LOW): the
+  pickup can happen 20 ticks after a sword leaves at the earliest; down + jump pressed up
+  to 9 ticks before that and held is taken then, while a short tap before it comes out as a
+  jump; the next sword leaves 52 ticks after the last. A flat throw made straight after a
+  duck pickup leaves dead level and flies 5 to 7 px lower than the usual one (the
+  "duck-flat throw", new in the catalogue).
+- Eggs under the clock: in a room whose view stands still, an egg in the top two rows
+  between columns 5 and 9 would be hidden by the clock for the whole run. HIGH AND LOW's
+  first version had two. `build_map.py` now names every such egg when it builds (also
+  under the count of eggs and the best time in the top corners).
 - A room just larger than the screen does not scroll (`still_view` in `build_map.py`,
   `view` in `rooms.lua`): 16 cells wide instead of 15, or 11 high instead of 10 (12 where
   nobody can stand on the bottom row). The view leaves out half a cell of each side wall,
@@ -271,7 +286,10 @@ What works, each checked in the game:
 - Holding the menu button is seen as well as heard: from its tenth tick the cover that
   will close over the room leans in from its corner (`fx.lean`), and closes from where it
   leans when the hold is long enough; let go, it falls back open. Before a run, a line at
-  the foot of the picture says what the button does (MENU: AGAIN, HOLD: HALL).
+  the foot of the picture says what the button does (MENU: AGAIN, HOLD: HALL). It comes
+  only to a player who waits (half a second, then it fades in), so a quick retry never
+  sees it flash, and its shade is 11 px high: a player standing on the bottom row of the
+  picture (HIGH AND LOW, FIFTH BEEP) is clear of it.
 - Found while testing that: a hold that lasted until the hall was on the screen (about a
   second and a half) opened the game's pause menu there, because in the hall the button
   is handed to the game. It is now the game's only after it was let go once.
@@ -342,12 +360,11 @@ step's face); letting go of the direction at full speed slides 15 to 20 px; `dev
 in a test script runs ticks with no buttons, it does not keep what `dev.set` set.
 
 Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): the other
-rooms of THE RANGE and DANGER (HIGH AND LOW,
-the trick shots, OUT OF HAND, SPIKES, the two other mine rooms); a ghost's thrown swords
-(a ghost is only a body so far); dummy
+rooms of THE RANGE and DANGER (the trick shots, OUT OF HAND, SPIKES, the two other mine
+rooms); a ghost's thrown swords (a ghost is only a body so far); dummy
 drills (with the spawn seed); bots; full-map speedruns; dares, hat-tricks, the cellar.
-Small things seen and not yet done: the line MENU: AGAIN, HOLD: HALL has a shade that dims
-the legs of a player who starts on the bottom row.
+Small things seen and not yet done: in the hall a door's name can lie over the glow of the
+lamp next to it (the third door of a bay).
 For the hall: more of a room than a wall of doors (its walls are bare), and map particles
 (v2 maps can define their own, drawn by the game; the test game has the feature, not yet
 tried).
@@ -373,7 +390,9 @@ into THROW 101, set 7 renamed OUT OF HAND, THE FOUNTAIN dropped); RELOAD with tw
 and one sword to pick up instead of four in a row; one-screen rooms with a still view
 that cuts into their ring of rock; the hall as floors of two wings each, joined by a
 stairwell at the left end (UP and DOWN there, no walking up steps), and sets 5 and 9
-opening at 8 medals.
+opening at 8 medals; HIGH AND LOW with two fans of eggs (lob and high) and one spare
+sword instead of three fans and two; the hint about the MENU button shown only after
+half a second of waiting; a room's card showing up to 16 eggs (it stopped at 8).
 
 Open product questions for the user: the mod's name; whether an online leaderboard is wanted
 for the competition build (`mod.http` is GET-only and a server is needed) or shareable ghost

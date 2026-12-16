@@ -778,6 +778,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
       if A.state == "card" then teach() end
     elseif state == "ready" then
       -- the run starts on the first press after every button was let go
+      A.since = A.since + 1
       if buttons == 0 then released = true
       elseif released then A.state = "run" end
       if A.state == "ready" then hold() end

@@ -57,8 +57,12 @@ blasts pop eggs.
 Other lines of a chamber file: `name:` (on the card and in the hall), `tip:` (a few
 words shown while the teacher plays; `{jump}`, `{attack}`, `{up}`, `{down}`, `{left}`,
 `{right}` become the game's own pictures), `wing:`, `next:` (the
-room the result screen leads on to), `sword: no` (the player starts unarmed), and
-`dev:`, `platinum:`, `gold:`, `silver:`, `bronze:` to set a medal's time by hand.
+room the result screen leads on to), `sword: no` (the player starts unarmed),
+`start: -4` (the player starts so many pixels right of the middle of the start's cell;
+where a room is built on what a throw from the start hits, a pixel matters), `pile: -2 6`
+(swords lying at the start, so many pixels right of it: nearer to each other than `*`
+cells can be), and `dev:`, `platinum:`, `gold:`, `silver:`, `bronze:` to set a medal's
+time by hand.
 """
 import hashlib, io, json, math, os, re, shutil, sys
 
@@ -84,6 +88,10 @@ DEV_MARGIN = 0.04               # the developer medal: this close to the develop
 RULES = 2                       # raise when the mod changes what decides a run (lib/things.lua): runs saved before no longer count
 TIP_FITS = 28                   # letters of a room's tip that fit the screen (a picture counts as one)
 SCREEN = (15, 10)               # cells of a chamber that one screen shows
+# What is written at the top of the screen during a run (lib/hud.lua), in pixels of the
+# screen: left, top, right, bottom. An egg is 8 by 10 pixels.
+HUD = {"the clock": (80, 0, 160, 34), "the count of eggs": (0, 0, 38, 17), "the best time": (178, 0, 240, 17)}
+EGG, EGG_HALF = "o", (4, 5)
 NO_FOOTING = set("@wWXm")       # cells nobody stands in: under a row of only these, a row is never stood on
 PICTURES = {"up", "down", "left", "right", "jump", "attack"}     # ... and the pictures it may use (lib/hud.lua)
 
@@ -181,6 +189,21 @@ def still_view(ch):
     if 1 <= h - SCREEN[1] <= (1 if floor_shows else 2):
         y, h = 1, SCREEN[1]
     return [x, y, w, h] if (w, h) != (ch["w"], ch["h"]) else None
+
+
+def under_writing(ch, view):
+    """Says which eggs of a chamber lie under the writing at the top of the screen (HUD):
+    in a room whose view stands still they would stay hidden for the whole run."""
+    if view[2] > SCREEN[0] or view[3] > SCREEN[1]:
+        return
+    for r, row in enumerate(ch["grid"]):
+        for c, sym in enumerate(row):
+            x, y = (c + 0.5 - view[0]) * CELL, (r + 0.5 - view[1]) * CELL
+            if sym != EGG or y + EGG_HALF[1] <= 0:
+                continue
+            for name, (x0, y0, x1, y1) in HUD.items():
+                if x + EGG_HALF[0] > x0 and x - EGG_HALF[0] < x1 and y + EGG_HALF[1] > y0 and y - EGG_HALF[1] < y1:
+                    print("%s: the egg in column %d, row %d lies under %s" % (ch["id"], c, r, name))
 
 
 def room_hash(ch, place):
@@ -301,12 +324,19 @@ def main():
                     grid[oy + r][ox + c] = sym if native else " "
                     if sym in marked or sym in TOLD or not native:
                         marks.setdefault(sym, []).append([(ox + c) * CELL, (oy + r) * CELL])
+            # "start: 4": the player starts so many pixels right of the middle of the start's cell
+            # (left: a negative number); "pile: -2 6": swords lie at the start, so many pixels right of it
+            start = (marks.get(">") or marks.get("<") or [None])[0]
+            if start:
+                start[0] += int(ch["head"].get("start", 0))
+                for off in ch["head"].get("pile", "").split():
+                    marks.setdefault(LAID, []).append([start[0] + int(off), start[1]])
             if len(marks.get(LAID, [])) > armory:
                 sys.exit("%s: %d swords lie in it, the armory of wing %s holds %d" % (ch["id"], len(marks[LAID]), wing, armory))
             entry = {"map": n + 1, "x": ox * CELL, "y": oy * CELL, "w": ch["w"] * CELL, "h": ch["h"] * CELL,
                      "hash": room_hash(ch, place), "marks": marks}
             for key, value in ch["head"].items():
-                if key != "wing" and not key.startswith(("set", "floor")):
+                if key not in ("wing", "start", "pile") and not key.startswith(("set", "floor")):
                     try: entry[key] = float(value) if "." in value else int(value)
                     except ValueError: entry[key] = value
             if ch["sets"]:
@@ -326,6 +356,7 @@ def main():
             view = still_view(ch)
             if view:
                 entry["view"] = {"x": int((ox + view[0]) * CELL), "y": (oy + view[1]) * CELL, "w": view[2] * CELL, "h": view[3] * CELL}
+            under_writing(ch, view or [0, 0, ch["w"], ch["h"]])
             run = developer_run(ch["id"], entry["hash"])
             if run:
                 entry["solved"], entry["tape"] = run[:2]

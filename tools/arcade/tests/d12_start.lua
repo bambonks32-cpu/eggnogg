@@ -1,9 +1,9 @@
 -- Is a room's first tick the same whatever the player did before? Compares the
 -- saved first-tick state of one room after different ways of getting there.
--- The players must be the same, field by field. While the game stays on one map
--- the whole state is (A against B: IDENTICAL); after a match on another map the
--- game's particles and the colours a fade started from differ, nothing else:
--- the "PLAY" sums (the state without particles) show how little.
+-- The players must be the same, field by field ("A/B player 0: same"), and the
+-- "PLAY" sums (the state without particles and counters) of two entries from the
+-- same hall must be equal. The rest of the state differs in a few dozen bytes:
+-- the game's particles, a few counters, the colours a fade started from.
 return function(dev)
   local A, game = dev.arcade, dev.game
   local sum = dev.sum

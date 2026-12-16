@@ -467,3 +467,27 @@ D3 +63, disarm steal, room refill).
 - Fountain alternative timings on other ceilings.
 - Juggling two swords; throw-up stall.
 - Third throw in a boomerang loop; slide through a lit fuse (never armed, cause unknown).
+
+## 11. Addendum (2026-12-16): the reload on the spot and the duck-flat throw
+
+Measured afterwards with the Arcade's own harness (official API only) while building the
+room HIGH AND LOW; scripts, outputs and full tables in `research/lab/aim/` (`NOTES.md`).
+R = the tick a thrown sword leaves; one more sword lies at the thrower's feet.
+
+- **Reload on the spot.** The throw state lasts until R+14, and a duck is refused until
+  R+19: the first tick a pickup can happen is R+20. Down + jump pressed from R+11 to R+19
+  and held is taken on R+20 (the jump press is kept 9 more ticks; down has to be held when
+  it fires). A two-tick tap before R+19 picks up nothing and comes out as a jump. The next
+  sword leaves 33 ticks after a press on R+19: 52 ticks from throw to throw (section 3's
+  55 ticks is the slide route over swords lying 16 to 24 px apart).
+- **Duck-flat throw (new).** A throw with no aim made straight after a duck pickup leaves
+  at (4.000, +0.020) px a tick instead of (3.966, -0.971): dead level, sinking from the
+  first tick, 5 to 7 px lower over its whole flight. The cause is the duck (the same after
+  a lob and after a high throw; the duck leaves the aim low). It is gone when the throw
+  comes long after the duck (300 ticks: the usual vector), after a jump in between
+  (3.972, -0.862) or two ticks of up in the stance (3.968, -0.941). One tick of up on
+  tick 9 of the wind-up gives the usual flat throw back (3.967, -0.953); on ticks 10 to 14
+  it rises more with every tick (to 3.930, -1.419); on tick 15 it does nothing. Full up
+  and full down, held through the wind-up, are not changed by the duck.
+- Not measured: the same after a slide pickup or an air catch, and how long after the duck
+  the aim is back in the middle (between 33 and 300 ticks).

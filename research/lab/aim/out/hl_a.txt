@@ -1,0 +1,19 @@
+enter hub true nil
+enter r1_highlow true nil
+DUN | D: released t17 from x 54.9 |   duck t34: sword false, loose 3 | U: released t66 from x 57.4 |   duck t83: sword true, loose 2 | N: released t115 from x 61.4
+   left 7 of 13: 9,1 8,2 7,3 5,6 6,8 7,8 8,8   state run
+DNU | D: released t17 from x 54.9 |   duck t34: sword false, loose 3 | N: released t66 from x 57.4 |   duck t83: sword true, loose 2 | U: released t115 from x 61.4
+   left 3 of 13: 6,8 7,8 8,8   state run
+UDN | U: released t17 from x 54.9 |   duck t34: sword false, loose 3 | D: released t66 from x 57.4 |   duck t83: sword true, loose 2 | N: released t115 from x 61.4
+   left 9 of 13: 7,6 8,6 9,6 10,6 5,7 12,7 6,8 7,8 8,8   state run
+UND | U: released t17 from x 54.9 |   duck t34: sword false, loose 3 | N: released t66 from x 57.4 |   duck t83: sword true, loose 2 | D: released t115 from x 61.4
+   left 3 of 13: 6,8 7,8 8,8   state run
+NDU | N: released t17 from x 54.9 |   duck t34: sword false, loose 3 | D: released t66 from x 57.4 |   duck t83: sword true, loose 1 | U: released t115 from x 61.4
+   left 6 of 13: 7,6 8,6 9,6 10,6 5,7 12,7   state run
+NUD | N: released t17 from x 54.9 |   duck t34: sword false, loose 3 | U: released t66 from x 57.4 |   duck t83: sword true, loose 1 | D: released t115 from x 61.4
+   left 4 of 13: 9,1 8,2 7,3 5,6   state run
+alone N: popped 6,8 7,8 8,8
+alone U: popped 9,1 8,2 7,3 5,6
+alone D: popped 7,6 8,6 9,6 10,6 5,7 12,7
+## DONE
+## DONE

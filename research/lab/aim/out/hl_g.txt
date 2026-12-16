@@ -1,0 +1,16 @@
+enter hub true nil
+enter r1_highlow true nil
+held 12 ticks from release+3       press tick 20: armed on tick nil  states 444444444444222222222222222222
+held 12 ticks from release+7       press tick 24: armed on tick nil  states 444444442222222222222222222222
+held 12 ticks from release+9       press tick 26: armed on tick nil  states 444444222222222222222222222222
+held 12 ticks from release+11      press tick 28: armed on tick 37  states 444422222333333333333333111111
+held 12 ticks from release+13      press tick 30: armed on tick 37  states 442222233333333333333311111111
+held 12 ticks from release+15      press tick 32: armed on tick 37  states 222223333333333333331111111111
+held 12 ticks from release+17      press tick 34: armed on tick 37  states 222333333333333333111111111111
+held 12 ticks from release+18      press tick 35: armed on tick 37  states 223333333333333331111111111111
+held 12 ticks from release+19      press tick 36: armed on tick 37  states 233333333333333311111111111111
+held 12 ticks from release+21      press tick 38: armed on tick 38  states 333333333333333111111111111111
+tap of 2 ticks at release+9        press tick 26: armed on tick nil  states 444444000000000000000000000000
+tap of 2 ticks at release+13       press tick 30: armed on tick nil  states 440000000000000000000000000000
+tap of 2 ticks at release+17       press tick 34: armed on tick nil  states 220000000000000000000000000000
+## DONE

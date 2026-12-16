@@ -133,6 +133,9 @@ above it. Sketches use the room files' letters: `@` rock, `o` egg, `g` cup, `>` 
 A room whose idea has to be seen at a glance is one screen: at most 16 cells wide and 11
 high with its ring of rock (12 high when nobody can stand on its bottom row). The view then
 shows all of it and never moves. Larger rooms are courses: the view follows the player.
+In a one-screen room nothing to pop hangs under the writing at the top of the picture: the
+clock and the medal under it take the top 34 px between columns 5 and 9, the count of eggs
+and the best time the top corners (the builder names every egg that does).
 
 ### FOOTWORK (no sword): built
 
@@ -203,7 +206,7 @@ body is faster than the sword: a jump pops whatever it can reach.
 | --- | --- | --- | --- | --- |
 | SKEWER | the throw: run and hold attack | one screen: three eggs in a row over water, the cup behind you | attack on the second tick, and turning for the cup while the sword is still on its way (a flat throw pops eggs from 18 to 93 px out, then it dips) | 49 |
 | RELOAD | picking up: down and jump over a sword (standing: a duck; running: a slide that loses no speed) | one screen: two floors beside a pit of water, an egg across the pit from each, one sword lying downstairs | the slide over the sword instead of the duck, and the second throw from as near the cup as the egg allows | 178 |
-| HIGH AND LOW | aiming: up or down held through the wind-up (up: steep, 85 px high at 64 px out; down: a lob that peaks 44 px up at 90 px out and comes down at 175) | one spot to throw from with two swords at your feet, a wide pit, three fans of eggs: the flat row, the lob's arc, the steep diagonal | the order: the lob first (its last egg pops 80 ticks after the press), and the re-arms (a duck pickup throws again after 33 ticks) | design |
+| HIGH AND LOW | aiming: up or down held through the wind-up (up: steep, 96 px high at 62 px out; down: a lob that peaks 44 px up at 80 px out) | one screen: a ledge over water with one more sword at your feet, and two throws drawn in eggs: the lob's arc (6) and the steep diagonal (4) | the order (the lob first: 96 ticks by the taught way, 109 the other way round), the pickup pressed early and held (it happens 20 ticks after a sword leaves, 52 ticks from throw to throw), and reaching the cup on the tick the last egg pops | 90 |
 
 **Set 6: TRICK SHOTS**
 
@@ -227,6 +230,14 @@ tick-exact holds, so the 101 rooms only ask for flat, full up and full down. A s
 picked up takes a new press of attack to throw: a held one does nothing. The reload cycle
 of 55 ticks from throw to throw holds for swords lying 16 to 24 px apart. A boomerang at
 70 px is caught but too low to throw again from the same jump.
+
+Found while building HIGH AND LOW (`research/lab/aim/NOTES.md`): a flat throw made straight
+after a duck pickup is not the flat throw. The duck leaves the aim low, and the sword
+leaves dead level (4.00 px a tick, no rise) instead of rising a pixel a tick: it flies 5
+to 7 px lower and misses a row of eggs the usual throw pops. That is why the room has two
+fans and not a third, flat one, and it is a trick shot of its own for set 6 (one tick of
+up on the ninth tick of the wind-up gives the usual flight back). The full aims are not
+touched by it.
 
 Dare: **ONE SWORD** (HIGH AND LOW with no spares and a wall behind the eggs: every
 throw must come back). Dropped: **THE FOUNTAIN** (a sword on a mine is thrown up again

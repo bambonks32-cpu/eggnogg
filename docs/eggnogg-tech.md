@@ -111,6 +111,8 @@ and -4 blocked; a press that takes the sword +4.
 | Window shot | a throw through a hole one tile high | the right angle from a band 24 px wide | 24 px | 4 |
 | Wall return | throw at a wall and catch your own sword on the way back | wall 70 px away: jump 32 to 39 ticks after the press | 8 ticks | 3 |
 | Double throw | the fastest way to throw twice: 55 ticks between the two | throw, slide over a spare sword 16 px ahead, throw | - | 3 |
+| Reload on the spot | a second throw from a sword at your feet: 52 ticks between the two | down + jump pressed 11 to 19 ticks after the sword leaves and held (the pickup happens 20 ticks after it leaves), then direction, attack | a short tap before tick 19 becomes a jump | 2 |
+| Duck-flat throw | a flat throw straight after a duck pickup leaves dead level (4.00 px a tick, no rise): it flies 5 to 7 px lower than the usual flat throw, along the floor | duck pickup, then throw with no aim at once | gone after a jump or some ticks of up before the throw; one tick of up on the ninth tick of the wind-up gives the usual flight back; full up and full down are not changed | 3 |
 | Throw block | a guard at the height the sword arrives at knocks it down | face it, right height | per distance | 3 |
 | Jump reflect | an armed jump toward a flying sword deflects it; the jump goes on to kill the thrower | jump toward and hold toward | 80 px: jump ticks 5 to 25 | 3 |
 | Shoot-down | two swords within 8 px of each other collide; the faster one stops | throw into a throw | - | 4 |

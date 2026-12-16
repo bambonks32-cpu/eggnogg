@@ -15,7 +15,7 @@ set1: FIRST STEPS = f1_line f1_hurdles f1_steps
 set2: EDGES = f2_leap f2_downhill f2_shuttle
 set3: WALL JUMP = w1_101 w1_well w1_tower | 3
 set4: HIGH PLACES = w2_drop w2_four w2_over | 6
-set5: THROW 101 = r1_skewer r1_reload | 8
+set5: THROW 101 = r1_skewer r1_reload r1_highlow | 8
 set9: MINES = d2_fifth | 8
 ---
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -27,7 +27,7 @@ set9: MINES = d2_fifth | 8
 @                           @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @                           @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @                           @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-@ U     D   D        D      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+@ U     D   D   D    D      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 @          h  h         h  h         h  h         h  h       @
 @          h  h         h  h         h  h         h  h       @

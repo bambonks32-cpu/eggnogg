@@ -1,0 +1,27 @@
+# THE RANGE, throw 101 (3): aiming. Two throws drawn in eggs over the water: the lob
+# ({down} held) and the high one ({up} held). One more sword lies where you start.
+# (The eggs lie on the paths of throws made from there, measured in the game. A pixel
+# matters: the start is 3 px left of its cell's middle, and a throw creeps 2.9 px forward.
+# The pickup can happen 20 ticks after a sword leaves at the earliest; {down} + {jump} pressed
+# up to 9 ticks before that and held is taken then, a short tap before it becomes a jump.
+# The top two rows are left free between columns 5 and 9: the clock is written there.)
+name: HIGH AND LOW
+tip: {up} OR {down} AIMS THE THROW
+wing: range
+start: -3
+pile: 2
+route: right for 1, right attack down for 16, wait for 12, down jump for 8, wait for 15
+route: right for 1, right attack up for 16, wait for 17, left
+---
+@@@@@@@@@@@@@@@
+@             @
+@             @
+@       o     @
+@      o      @
+@     o       @
+@             @
+@    o oooo   @
+@    o      o @
+@ g>          @
+@@@@@wwwwwwwww@
+@@@@@@@@@@@@@@@

@@ -45,6 +45,9 @@ return function(draw, art)
   -- the room, so that it reads over any wall: the result's comes down over the upper part
   -- of the picture, a hint's stands at its foot.
   local SHADE, SHADE_WHOLE, SHADE_THINS = 0.74, 104, 16     -- how dark; how far down the result's is whole; and thinner over this many pixels more
+  -- A hint comes only to a player who waits (after so many ticks, over so many), and its
+  -- shade is low, so that a player standing on the bottom row of the picture is clear of it.
+  local HINT_WAITS, HINT_FADES, HINT_WHOLE, HINT_THINS = 30, 8, 11, 6
   local INK, LINE = { 0.02, 0.015, 0.05 }, { 0.36, 0.34, 0.4 }
   local LANDS = { -8, -6, -3, 0, 1, 0 }         -- a letter or a sword dropping into its place, tick by tick
   local PICTURES = { up = "\144", down = "\145", right = "\146", left = "\147", attack = "\148", jump = "\149" }
@@ -99,7 +102,7 @@ return function(draw, art)
     end
 
     local things = A.things
-    local eggs = math.min(things.total, 8)
+    local eggs = math.min(things.total, 16)
     local has_cup = things.goal ~= nil
     local width = eggs * 10 + (has_cup and (eggs > 0 and 30 or 12) or 0)
     local y = top + 29
@@ -218,13 +221,15 @@ return function(draw, art)
   end
 
   -- `from`: the edge of the picture a shade hangs from (0: the top) or stands on (the picture's height);
-  -- `whole`: how many pixels of it are fully dark; `k`: how far it is in (0..1).
-  local function shade(gw, from, whole, k)
+  -- `whole`: how many pixels of it are fully dark; `k`: how far it is in (0..1); `thins`: over
+  -- how many pixels more it thins out.
+  local function shade(gw, from, whole, k, thins)
+    thins = thins or SHADE_THINS
     local a, down = SHADE * k, from == 0 and 1 or -1
     draw.gbox(0, from == 0 and 0 or from - whole, gw, whole, INK[1], INK[2], INK[3], a)
-    for i = 1, SHADE_THINS / 2 do
+    for i = 1, thins / 2 do
       local y = from + down * (whole + i * 2) - (down > 0 and 2 or 0)
-      draw.gbox(0, y, gw, 2, INK[1], INK[2], INK[3], a * (1 - i / (SHADE_THINS / 2 + 1)))
+      draw.gbox(0, y, gw, 2, INK[1], INK[2], INK[3], a * (1 - i / (thins / 2 + 1)))
     end
   end
 
@@ -318,17 +323,18 @@ return function(draw, art)
       if tier > 0 then draw.gsprite("arcade", H.sword_cell(tier), gw - 14 - draw.gtext_width(text, 1), 10) end
     end
 
-    -- waiting for the first press: an arrow bobs over the player, and the one
-    -- button that is not for playing is explained (once the card's strip has gone)
+    -- waiting for the first press: an arrow bobs over the player, and to one who
+    -- goes on waiting the one button that is not for playing is explained
     if state == "ready" then
       local p = A.player
       if p then
         local bob = math.floor(math.sin(A.clock / 9) * 1.5 + 0.5)
         draw.sprite("glyphs", DOWN, p.x, p.y - 22 + bob)
       end
-      if A.card.thin <= 0 and A.card.whole <= 0 then
-        shade(gw, gh, 13, 0.8)
-        draw.gtext(MENU_HINT, mid, gh - 11, 1, 0.6, 0.6, 0.65, 1, 0.5)
+      local k = math.min(1, (A.since - HINT_WAITS) / HINT_FADES)
+      if k > 0 and A.card.thin <= 0 and A.card.whole <= 0 then
+        shade(gw, gh, HINT_WHOLE, 0.8 * k, HINT_THINS)
+        draw.gtext(MENU_HINT, mid, gh - 10, 1, 0.6, 0.6, 0.65, k, 0.5)
       end
     end
   end

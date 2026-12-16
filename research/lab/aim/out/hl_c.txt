@@ -1,0 +1,33 @@
+enter hub true nil
+enter r1_highlow true nil
+N                                  v 3.966 -0.971 at t17
+U                                  v 3.063 -5.071 at t17
+D                                  v 2.298 -2.608 at t17
+D, N                               v 2.298 -2.608 at t17 | + | v 4.000 0.020 at t69
+U, N                               v 3.063 -5.071 at t17 | + | v 4.000 0.020 at t69
+D, N, N                            v 2.298 -2.608 at t17 | + | v 4.000 0.020 at t69 | + | v 4.000 0.020 at t121
+U, N, N                            v 3.063 -5.071 at t17 | + | v 4.000 0.020 at t69 | + | v 4.000 0.020 at t121
+D, wait 300, N                     v 2.298 -2.608 at t17 | + | v 3.966 -0.971 at t369
+U, wait 300, N                     v 3.063 -5.071 at t17 | + | v 3.966 -0.971 at t369
+D, U                               v 2.298 -2.608 at t17 | + | v 3.063 -5.071 at t69
+U, D                               v 3.063 -5.071 at t17 | + | v 2.298 -2.608 at t69
+D, jump, N                         v 2.298 -2.608 at t17 | + | v 3.972 -0.862 at t91
+D, stab, N                         v 2.298 -2.608 at t17 | + | no throw
+D, up in the stance, N             v 2.298 -2.608 at t17 | + | v 3.968 -0.941 at t91
+D, N with up on wind-up tick 9     v 2.298 -2.608 at t17 | + | v 3.967 -0.953 at t69
+D, N with up on wind-up tick 10    v 2.298 -2.608 at t17 | + | v 3.962 -1.032 at t69
+D, N with up on wind-up tick 11    v 2.298 -2.608 at t17 | + | v 3.955 -1.117 at t69
+D, N with up on wind-up tick 12    v 2.298 -2.608 at t17 | + | v 3.948 -1.208 at t69
+D, N with up on wind-up tick 13    v 2.298 -2.608 at t17 | + | v 3.940 -1.311 at t69
+D, N with up on wind-up tick 14    v 2.298 -2.608 at t17 | + | v 3.930 -1.419 at t69
+D, N with up on wind-up tick 15    v 2.298 -2.608 at t17 | + | v 4.000 0.020 at t69
+U, N with down on wind-up tick 12  v 3.063 -5.071 at t17 | + | v 3.948 1.358 at t69
+U, N with down on wind-up tick 13  v 3.063 -5.071 at t17 | + | v 3.936 1.503 at t69
+U, N with down on wind-up tick 14  v 3.063 -5.071 at t17 | + | v 3.920 1.666 at t69
+U, N with down on wind-up tick 15  v 3.063 -5.071 at t17 | + | v 4.000 0.020 at t69
+N with up on wind-up tick 12       v 3.879 -1.875 at t17
+N with up on wind-up tick 13       v 3.866 -1.976 at t17
+N with up on wind-up tick 14       v 3.852 -2.082 at t17
+N with up on wind-up tick 15       v 3.966 -0.971 at t17
+## DONE
+## DONE
