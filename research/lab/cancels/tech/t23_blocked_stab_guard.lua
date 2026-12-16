@@ -1,0 +1,10 @@
+-- Blocked stab: the guard answers from tick 7 (block) instead of 17; the stab lasts 32 (stance 33)
+return function(lab) local D = lab.include("D").init(lab)
+  D.setup(760, 1, true, 800, -1, true)
+  local a = D.rec(40, function(t) return t == 1 and "attack" or nil end)
+  D.setup(760, 1, true, 800, -1, true)
+  local b = D.rec(40, function(t) return t == 1 and "attack" or "up" end)
+  local g = D.first(b, function(x, t) return math.abs(x.g - a[t].g) > 0.01 end, 2)
+  local st = D.first(a, function(x) return x.l == "s" end)
+  D.res("t23_blocked_stab_guard", g == 7 and st == 33, ("guard from %s, stance %s"):format(tostring(g), tostring(st)))
+end

@@ -1,4 +1,9 @@
-# Action cancel matrix (EGGNOGG+) -- PARTIAL (session stopped mid-work)
+# Action cancel matrix (EGGNOGG+) -- COMPLETE for the listed scope (sessions 1 and 2)
+
+Session 2 (instance 9) added sections 7-13: situations, environments, real freezes, things and hits, speed chains,
+invented probes, demos. Session 1 sections 1-6 are kept as they were (the "not analysed yet" notes in them are now
+answered in sections 7-8). Randomness: none of the session 2 trials depends on chance (no thrown-sword bounces, no AI);
+the lab's pinned seeds were used as saved and not changed, so no per-tick reseeding was needed.
 
 Author: cancel-matrix agent, instance 15. Scripts: `<scratch>/lab/cancels/` (framework `common.lua`, catalogue
 `actions.lua`, runner `go.sh script.lua [ENV]`). Outputs: `<scratch>/lab/cancels/out_<script>[@ENV].txt`.
@@ -166,3 +171,187 @@ Dead for 119 ticks (lab.kill of a non-leader, opponent far). Respawn on tick 120
 ## 6. Open questions / lab notes
 - The default arena has a block at x 608-624 and a step at x >= 960 in the middle room. Use ENV=flat for clean tests.
 - The lab's `st` column is the 0x78 sub-state. Read 0x158 for the state.
+
+
+---------------------------------------------------------------------------------------------------------------------
+# Session 2 (instance 9)
+
+Scripts in `<scratch>/lab/cancels/`: `n01_freeze` (flat), `n01b_room` (MAP=`map_rooms`, a copy of the spawns agent's
+five-room map), `n02_hits`, `n03_speed`, `n04a_throwledge` (ledges), `n04c_bounce`, `n04d_mine` (hazards), `n05_invent`
+(flat and ledges). Outputs: `out_<script>[@ENV].txt` in the same folder. Diff tools: `py/tdiff.py` (cell diff of two
+matrices), `py/colcmp.py` (two columns of every matrix). Timer note: the state timer 0x8C is 0 on the entry tick, so
+"stab tick n" = timer n-1.
+
+## 7. Summary table, session 2
+
+| # | Technique / fact | Effect | Input | Window | Diff | Use F/S | Status |
+|---|---|---|---|---|---|---|---|
+| 18 | Nothing beats running | over 600 px no cancel loop is faster than holding the direction | hold toward | - | 1 | 0/5 | confirmed (section 11) |
+| 19 | Throw-away sprint (armed) | throwing the sword then running unarmed covers 600 px in 271 ticks vs 286 armed | hold attack while running | any run tick | 2 | 0/4 | confirmed (agrees with verified_momentum) |
+| 20 | Kill hitstop buffer (real) | any press on the death tick+1..+7 fires on D+7, the first live tick | press during the 6 frozen ticks | D+1..D+7 | 1 | 3/2 | confirmed (agrees with verified_iframes) |
+| 21 | Room-entry buffer (real) | the frozen loser's attack fires as an air throw on E+30, jump on landing E+36, guard/direction act on E+30/E+36 | press during the freeze | E+1..E+30 (jump to E+36); presses while still dead (<=E) are lost unless still held at E+1 | 1 | 4/2 | confirmed |
+| 22 | Countdown hold | taps during the countdown are lost; anything held at the first live tick fires on it | hold | hold over the 1->0 tick | 1 | 2/3 | confirmed (agrees with spawns/iframes) |
+| 23 | Stun buffers asymmetric | during an unarmed stun a jump press (from 10 ticks before the exit) jumps on the exit tick; an attack press is dropped, attack works from exit+1 | jump in the last 10 stun ticks | punch stun: ticks 8-17 -> 17; kick stun: 26-35 -> 35 | 2 | 4/1 | confirmed |
+| 24 | Blocked-stab early guard | after your stab is blocked the guard answers from the block tick (7), not 17; buffer moves to 24-33 (fires 33) | hold up/down | from tick 7 | 1 | 4/1 | confirmed |
+| 25 | Fall attack lock | after leaving the ground without a jump (walk, run, slide off, placed in the air) attack is held back until fall tick 6 (wind-up/kick on tick 6); jump on fall ticks 1-6 is the coyote jump | attack in the air | fall ticks 1-5 buffered to 6 | 2 | 2/2 | confirmed |
+| 26 | Last-moment trade | vs a stab that kills you on tick D, your own stab pressed on D-2 trades (double KO), D-1 is too late; a jump on D-4 or earlier escapes a low stab | attack / jump | D-2 exact for the trade | 4 | 4/0 | confirmed (one setup: gap 36, low stab vs high guard) |
+| 27 | Two buffers: attack wins | with a jump and an attack both buffered in a stab or duck lock, the attack comes out and the jump is lost, whatever the order | - | - | - | 3/0 | confirmed |
+| 28 | Wall stab recoil | a stab into a wall lasts 35 ticks (stance 36); buffer 27-36; guard from tick 5. A kick into a wall: 25 ticks, buffer 17-26 | stab touching a wall | - | 1 | 2/0 | confirmed |
+| 29 | Blocked kick | a blocked unarmed kick is 2 ticks longer (attacker 0x0D freeze 2); everything shifts by 2 | - | - | - | 2/0 | confirmed |
+| 30 | Moves carried off ledges | a stab, fleche or throw wind-up keeps its state in the air: a fleche started up to ~60 px before a pit edge ends in the pit; a running throw still releases the sword on tick 16 in mid-air | attack near an edge | see 9.3 | 1 | 3/1 | confirmed |
+| 31 | Unarmed bounce eats attack | unarmed attack pressed on the exact head-bounce tick is lost (no kick); one tick later it kicks. Armed: an air throw on that tick works | - | 1 tick | - | 1/0 | confirmed |
+| 32 | Fencing range changes the matrix | within 58 px of a facing opponent "toward" walks in stance, so toward+attack = stab (never a fleche) and down+jump = duck (never a slide); "back" turns into a run only once 58 px away | - | |dx|<58 | 1 | 4/0 | confirmed (agrees with verified_momentum 2.2) |
+| 33 | Player 1 = player 0 | every P1 cell equals the P0 cell; only left+right differs because it always means "right" | - | - | - | - | confirmed |
+| 34 | Left+right / up+down | in every matrix left+right = right and up+down = down; exception: at a wall (run-into and wall jump) left+right is not the same as right | - | - | - | - | confirmed |
+
+## 8. Situations and environments: cells that differ from the flat base (m04, m05-m08, n04)
+
+Flat base = sections 2.5/2.6. Ticks are absolute ticks of the situation's own timeline.
+
+### 8.1 Stunned (unarmed, m04 stun_punch / stun_kick)
+- Punch stun: hit on tick 5, stunned 5-16, stance 17. Kick stun: stunned 8-34, stance 35.
+- Attack (all hold lengths, with any direction) pressed during the stun AND on the exit tick is dropped; it works from
+  exit+1 (18 / 36). Jump is buffered: presses on the last 10 stun ticks fire on the exit tick (17 / 35).
+- Directions: run starts on the exit tick (17 / 35). Guard (u/d) moves during the stun at once (g+0 from tick 4 / 7).
+- Duck: down+jump gives a duck 5 ticks after the exit (22 / 40), the stance duck lockout.
+### 8.2 Kill hitstop during your own stab (killstab_hitstop)
+- The killing stab lasts 29 ticks (23 + 6 frozen). Buffer rows 21-30 fire on 30; directions from 31; guard from 23.
+  A press made during the frozen ticks (8-13) has run out by the end of the stab: hitstop buffering only helps when you
+  are free (section 9.2).
+### 8.3 Respawn (respawn, lab.kill)
+- Dead 1-119, respawn in the air on 120, lands 127. A tap while dead is lost; a button held from death into tick 121
+  counts as a new press (attack -> air throw on 121; jump -> jump on landing 127). Jump presses 121-127 jump on 127.
+  Directions held: run on landing. Down+jump: duck 132 (lockout).
+### 8.4 Blocked / blocking (stab_blocked, blocking, U_punch_blocked, U_kick_blocked, NEAR_attack_mid)
+- Your stab blocked by a mid guard: stab state 1-32 (recoil), stance 33. Buffer 24-33 -> 33. Guard from tick 7 (#24).
+  Back: run only on 40.
+- While you block their stab: you can stab, jump or duck at once (no block-stun for the defender). Moving the guard
+  off mid on ticks 1-3 of their stab kills you (X7).
+- Blocked punch: identical to the base punch (the base punch was blocked too). Blocked kick: +2 ticks (#29).
+### 8.5 Squashed by a head bounce (squashed)
+- Squash 15-29: presses on 15-20 are lost; 21-28 fire on the exit tick 30 (agrees with verified_aerial 2.4).
+### 8.6 Duel range (NEAR_, gap 40) and player 1 (P1_): #32 and #33.
+- NEAR jump with toward held on ticks 7-15: you land on/over the opponent (J35 new jump = head bounce, ticks 14-15 die).
+### 8.7 Walls (m05, walls w6)
+- Cling (sub 4, y 120): attack -> air throw (armed) / air kick (unarmed) at once; jump -> wall jump at once; down ->
+  drop and stance 25 ticks later; up/down guard. Same armed and unarmed.
+- Wall jump flight: attack at once (air throw); jump only buffered to landing (34-40 -> 43).
+- Stab or kick touching the wall: #28.
+### 8.8 Ceilings (m06 c1, c2)
+- Only difference: a direction held on standing-jump ticks 1-5 under the c1/c2 spots keeps the jump state at 37
+  (landing later: head hits the ceiling). Stab, duck, idle: no difference. Note: the c1 jump still lasts 36 ticks in
+  the baseline, so the "inside" spot may not be fully under the 1-tile roof; not re-checked.
+### 8.9 Ledges and pits (m07, m08, n04a, n05 section 2)
+- Run off: coyote jump on fall ticks 1-6; attack locked to fall tick 6 (#25); after that nothing but air moves.
+- Slide off: the slide carries into the air; jump on air tick 1 does nothing, air ticks 2-6 jump (coyote, agrees with
+  verified_momentum); attack after the slide lock gives a slide stab that carries off the ledge; unarmed kick locked
+  to fall tick 6-7.
+- Stab at the edge (edge+7): the stab carries off and stays a stab in the air until 23, then falls; a buffered attack
+  (16-25) gives an air throw on 25.
+- Throw / fleche near the edge: section 9.3.
+### 8.10 Head bounce (n04c, n05 section 1)
+- No buffer survives the bounce: the jump buffer decays through it (trace: 9,8,7,6 across the bounce tick) and a
+  jump pressed 1-7 ticks before the bounce does nothing. A jump pressed on fall ticks 1-6 (before the bounce) is a
+  coyote jump in mid-air. Unarmed attack on the bounce tick: #31.
+### 8.11 Mine launch (n04d, jump 9 ticks before the blast)
+- Launched like a jump (state j): air throw / air kick at once on every tick, jump buffered to the landing (42-51 -> 51),
+  down+jump duck on landing+5. No cancel differs from a plain jump.
+
+## 9. Real freezes (n01, n01b)
+
+### 9.1 Room entry (MAP=map_rooms, P0 leader, P1 respawned frozen; E = entry tick)
+- Frozen E..E+29 in the air, first live tick E+30, lands E+36 (rows 3/33/39 in the matrix).
+- Attack (tap, any direction) pressed on E+1..E+30: air throw wind-up on E+30 (then fleche). Jump on E+1..E+36: jump on
+  landing E+36. Guard on E+30. Directions: run on landing E+36. Down+jump: duck E+41.
+- Pressed on E-2..E (still dead): lost, unless the button is still held on E+1 (a8/j10 rows 1-3 fire).
+### 9.2 Kill hitstop while free (p1 walks into p0's blade; death tick D)
+- Global freeze 6 set on D; frozen D+1..D+6; first live tick D+7. Any press on D+1..D+7 (attack, jump, duck, guard,
+  directions) acts on D+7. Armed and unarmed identical.
+### 9.3 Countdown (poked to 89, the game's own countdown then runs; first live tick 89)
+- Taps before 89: lost. Held through 89 (a3 from 87, a8 from 82, j10 from 80, a20 from 75, any held direction or
+  guard): acts on 89. A tap on 89 itself works. Unarmed: attack = kick, same ticks.
+### 9.4 Block freezes
+- Blocked kick: attacker 0x0D = 2 on tick 6 (frozen 6-7). Blocked stab: no freeze, recoil only (0x99).
+### 9.5 Moves near a ledge (n04a, ledges pit5)
+- Running throw (attack held 20) started d px before the edge: d <= 10 the wind-up runs off the edge and the player
+  dies in the pit in the throw state; the sword still leaves on wind-up tick 16 in every case. d >= 25: the wind-up
+  ends (run on 31) before the edge.
+- Fleche (tap): d 10..60 -> the fleche (stab 7-29) carries over the edge and you fall in; d >= 65 safe.
+
+## 10. Things and hits (n02)
+
+Codes: 0 p0 died, 1 p1 died, B both, n p0 stunned/offbalanced, m p1 stunned, b block/recoil only, . nothing.
+Rows = p0's action started on tick 1; columns = p1's press tick (gap 36 armed, 14 punch, 28 kick).
+- vs p1 mid stab: idle and walking forward always block; holding up/down from tick 1 dies to any stab pressed from
+  tick 2; your own mid stab always ends in a block; your high/low stab is blocked until p1 presses on 14, then you die
+  (guard locked until 17); a standing jump avoids it (p1 dies on 20-22: it lunges into your falling blade); duck dies
+  from tick -2.
+- vs p1 high or low stab: your stab (any height) blocked first, then p1's stab on 4..16 (22 for mid) offbalances you
+  (30-tick stun, 0x99=30); pressed on 4..8 it also disarms you and takes 25 HP (n05 section 3; this is the swords
+  agent's press offbalance/disarm). Walking forward kills p1 when p1 presses early (<=0) or late (>=20).
+- Unarmed: your kick/punch started first stuns p1 (m) when p1 presses before you; same tick: both stunned (N); later:
+  you are stunned (n) unless blocked. Duck and guard changes lose to strikes at the other height.
+- Press on the dying tick (low stab kills a high guard on tick 6): #26. Down+jump never escapes.
+- Air catch during a running jump (unarmed, sword spawned 5 px under the feet moving -1 px/tick): taken 1 tick later
+  on every air tick 1-36; the jump is unchanged (lands 37). Duck/slide pickups: see verified_pickups.
+- Respawn and room-entry presses: 8.3 and 9.1.
+
+## 11. Speed chains (n03_speed@flat; odometer: x wrapped by -352 px when > 980, flat floor is translation invariant)
+
+| method | standing start ticks to 200 / 400 / 600 px | flying start 600 px | avg px/tick |
+|---|---|---|---|
+| run, unarmed | 90 / 169 / 249 | 239 | 2.51 |
+| run, armed | 106 / 201 / 296 | 286 | 2.10 |
+| armed throw-away then run (best R) | - / - / 279 | 271 | 2.21 |
+| force-run opener (down+toward+jump) | 90 / 169 / 249 (same as run) | - | - |
+| hop-kick opener, then run (unarmed) | 96 / 176 / 255 | - | - |
+| slide loop (run 40, slide, release), unarmed best | 100 / 197 / 288 | 287 | 2.09 |
+| fleche chain (tap every 40 run ticks) | 113 / 216 / 324 | 311 | 1.93 |
+| unarmed kick-hop (jump, attack on air tick 36) | 109 / 217 / 318 | 318 | 1.89 |
+| unarmed running hop kick every 40 | 102 / 204 / 297 | 321 | 1.87 |
+| air fleche loop | - | 342 | 1.75 |
+| bunny hop | 138 / 266 / 397 | 388 | 1.55 |
+| landing-stab loop (jump, land-stab, jump on stab 24) | 207 / 431 / 629 | 625 | 0.96 |
+| glide-stab loop | 166 / 355 / 547 | 565 | 1.06 |
+
+Swept: fleche period 1-40; glide R 1-40 with run/jump ends and jump press 13-22; landing stab press 33-36 x jump
+13-22; slide R 8-40 x S 1-31 (armed and unarmed); landing slide R 1-30 x press 29-36 x S 1-21; hop buffer 0-10; air
+fleche R 1-31 x k 1-36; kick period 1-40; kick-hop R 1-31 x k 28-36; throw R 1-41. 278 policies.
+**Answer: nothing beats plain running.** Unarmed running is the fastest way over any distance; armed, the only gain
+is to throw the sword away (15 ticks over 600 px). Every stab-based loop is slow because a stab moves you back:
+stab ticks 17-23 have vx -2.7 .. -1.1 (net ~11 px per 23-tick stab even from 4.6). Jumps start at about half the run
+speed (vx 1.13 from an armed full run). Medal times should be set from plain running (table above).
+
+## 12. Invented probes (n05)
+- Bounce buffer, fall lock, recoil hit, two buffers: #25, #27, #31, 8.10, section 10.
+- Contact-flag ticks: attack on the landing tick = landing stab (1 tick); down+jump on the landing window = landing
+  slide; jump on the first airborne tick after running off = coyote jump; attack on that tick = locked (fall lock).
+- Surprises: fall attack lock (#25), unarmed bounce-tick attack loss (#31), held-through-death buttons counting as
+  fresh presses at respawn and room entry (8.3, 9.1), stun dropping attack but keeping jump (#23).
+
+## 13. Demos
+`<scratch>/lab/cancels/tech/t01..t29_*.lua` (helper `D.lua`), all print `DEMO <name> WORKS`. `tech/run_all.sh` runs
+them on instance 9 with the right ENV/MAP (t20 MAP=map_rooms, t21/t27 ledges, t26 walls, the rest flat). Last run:
+29/29 WORKS. t01-t17 cover session 1 rows 1-17 (t03 = poked freeze); t18-t29 session 2.
+Mod detection for the new rows: state id + timer (stun exit, stab length 29/32/35), has_sword, attack/jump buffers,
+contact flags (fall lock: ground flag 0 and no jump state entry by a jump), room change (entry), who died (trades).
+
+## 14. Coverage, session 2
+- Situations: stun (punch, kick), kill hitstop (own stab; free, armed and unarmed), respawn (ticks 105-140), blocked
+  stab / blocking / blocked punch / blocked kick, squashed, near duel (6 actions), player 1 (8 actions), room entry
+  (armed and unarmed loser), countdown (armed/unarmed). All 24 inputs per tick.
+- Environments: walls (cling, wall jump, run into, stab/kick at the wall; armed and unarmed), ceilings c1/c2 (6
+  actions), ledges (walk/run/glide/slide off, edge stab/duck), pits (running jump over, fall off), head bounce, mine
+  launch. Not done: shafts, water, spikes, platforms of 1 tile, end room, built-in maps, ceiling c3.
+- Hits: 12 actions x 3 armed stab heights x 18 press ticks; 12 x 4 unarmed strikes x 18. One gap each. Not done:
+  hits during fleche/throw/slide/air, gap sweeps.
+- Speed: flat floor only, 278 policies; no level geometry.
+
+## 15. Contradictions with neighbours
+- None found. Kill hitstop first live tick D+7 matches verified_iframes; countdown and room entry match verified_spawns
+  and verified_iframes; speed matches verified_momentum (bunny hop 1.53 vs their 1.51; throw-away gain).
+
+## 16. Open questions
+- The fall attack lock and stun attack drop were not read in the code (measured only).
+- Blade press / offbalance from the cancel side is the swords agent's area; only the recoil-hit case was probed.
+- Hit tables at other gaps and during air/slide/fleche; c3 and shafts matrices.

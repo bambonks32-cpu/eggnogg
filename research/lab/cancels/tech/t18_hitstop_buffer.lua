@@ -1,0 +1,10 @@
+-- Kill hitstop buffer (real): p1 walks into p0's blade (death tick D, world frozen 6 ticks); p0 taps jump on D+2 -> jumps on D+7 (first live tick)
+return function(lab) local D = lab.include("D").init(lab)
+  D.setup(640, 1, true, 680, -1, false)
+  local r = D.rec(40, nil, "left")
+  local d = D.first(r, function(x) return x.od end)
+  D.setup(640, 1, true, 680, -1, false)
+  r = D.rec(40, function(t) return t == d + 2 and "jump" or nil end, "left")
+  local j = D.first(r, function(x) return x.l == "j" end)
+  D.res("t18_hitstop_buffer", j == d + 7, ("p1 dead tick %s, p0 jump tick %s"):format(tostring(d), tostring(j)))
+end

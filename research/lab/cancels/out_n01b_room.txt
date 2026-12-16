@@ -1,0 +1,191 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# room entry E=32 (ticks of holding right after setup), leader=0
+# TR room t1 r0/X0 gfrz=0 f0d=0,0 inv=0,0 room=2 x0=1540.0 x1=1300.0 y1=138.0
+# TR room t32 r0/j0 gfrz=0 f0d=0,29 inv=0,15 room=3 x0=1586.9 x1=1752.0 y1=128.0
+# TR room t33 r0/j0 gfrz=0 f0d=0,28 inv=0,15 room=3 x0=1592.0 x1=1752.0 y1=128.0
+# TR room t34 r0/j0 gfrz=0 f0d=0,27 inv=0,15 room=3 x0=1594.0 x1=1752.0 y1=128.0
+# TR room t35 r0/j0 gfrz=0 f0d=0,26 inv=0,15 room=3 x0=1596.1 x1=1752.0 y1=128.0
+# TR room t36 s0/j0 gfrz=0 f0d=0,25 inv=0,15 room=3 x0=1598.1 x1=1752.0 y1=128.0
+# TR room t37 s0/j0 gfrz=0 f0d=0,24 inv=0,15 room=3 x0=1599.7 x1=1752.0 y1=128.0
+# TR room t38 s0/j0 gfrz=0 f0d=0,23 inv=0,15 room=3 x0=1601.0 x1=1752.0 y1=128.0
+# TR room t39 s0/j0 gfrz=0 f0d=0,22 inv=0,15 room=3 x0=1602.2 x1=1752.0 y1=128.0
+# TR room t40 s0/j0 gfrz=0 f0d=0,21 inv=0,15 room=3 x0=1603.1 x1=1752.0 y1=128.0
+# TR room t41 s0/j0 gfrz=0 f0d=0,20 inv=0,15 room=3 x0=1603.9 x1=1752.0 y1=128.0
+# TR room t42 s0/j0 gfrz=0 f0d=0,19 inv=0,15 room=3 x0=1604.6 x1=1752.0 y1=128.0
+# TR room t43 s0/j0 gfrz=0 f0d=0,18 inv=0,15 room=3 x0=1605.2 x1=1752.0 y1=128.0
+# TR room t44 s0/j0 gfrz=0 f0d=0,17 inv=0,15 room=3 x0=1605.7 x1=1752.0 y1=128.0
+# TR room t45 s0/j0 gfrz=0 f0d=0,16 inv=0,15 room=3 x0=1606.1 x1=1752.0 y1=128.0
+# TR room t46 s0/j0 gfrz=0 f0d=0,15 inv=0,15 room=3 x0=1606.5 x1=1752.0 y1=128.0
+# TR room t47 s0/j0 gfrz=0 f0d=0,14 inv=0,15 room=3 x0=1606.8 x1=1752.0 y1=128.0
+# TR room t48 s0/j0 gfrz=0 f0d=0,13 inv=0,15 room=3 x0=1607.1 x1=1752.0 y1=128.0
+# TR room t49 s0/j0 gfrz=0 f0d=0,12 inv=0,15 room=3 x0=1607.3 x1=1752.0 y1=128.0
+# TR room t50 s0/j0 gfrz=0 f0d=0,11 inv=0,15 room=3 x0=1607.5 x1=1752.0 y1=128.0
+# TR room t51 s0/j0 gfrz=0 f0d=0,10 inv=0,15 room=3 x0=1607.7 x1=1752.0 y1=128.0
+# TR room t52 s0/j0 gfrz=0 f0d=0,9 inv=0,15 room=3 x0=1607.8 x1=1752.0 y1=128.0
+# TR room t53 s0/j0 gfrz=0 f0d=0,8 inv=0,15 room=3 x0=1607.9 x1=1752.0 y1=128.0
+# TR room t54 s0/j0 gfrz=0 f0d=0,7 inv=0,15 room=3 x0=1608.0 x1=1752.0 y1=128.0
+# TR room t55 s0/j0 gfrz=0 f0d=0,6 inv=0,15 room=3 x0=1608.1 x1=1752.0 y1=128.0
+# TR room t56 s0/j0 gfrz=0 f0d=0,5 inv=0,15 room=3 x0=1608.2 x1=1752.0 y1=128.0
+# TR room t57 s0/j0 gfrz=0 f0d=0,4 inv=0,15 room=3 x0=1608.2 x1=1752.0 y1=128.0
+# TR room t58 s0/j0 gfrz=0 f0d=0,3 inv=0,15 room=3 x0=1608.3 x1=1752.0 y1=128.0
+# TR room t59 s0/j0 gfrz=0 f0d=0,2 inv=0,15 room=3 x0=1608.3 x1=1752.0 y1=128.0
+# TR room t60 s0/j0 gfrz=0 f0d=0,1 inv=0,15 room=3 x0=1608.4 x1=1752.0 y1=128.0
+# TR room t61 s0/j0 gfrz=0 f0d=0,0 inv=0,15 room=3 x0=1608.4 x1=1752.0 y1=128.0
+# TR room t62 s0/j0 gfrz=0 f0d=0,0 inv=0,14 room=3 x0=1608.4 x1=1752.0 y1=130.0
+# TR room t63 s0/j0 gfrz=0 f0d=0,0 inv=0,13 room=3 x0=1608.4 x1=1752.0 y1=132.1
+# TR room t64 s0/j0 gfrz=0 f0d=0,0 inv=0,12 room=3 x0=1608.5 x1=1752.0 y1=134.4
+# TR room t65 s0/j0 gfrz=0 f0d=0,0 inv=0,11 room=3 x0=1608.5 x1=1752.0 y1=136.9
+# TR room t66 s0/j0 gfrz=0 f0d=0,0 inv=0,10 room=3 x0=1608.5 x1=1752.0 y1=139.5
+# TR room t67 s0/j0 gfrz=0 f0d=0,0 inv=0,9 room=3 x0=1608.5 x1=1752.0 y1=142.3
+# TR room t68 s0/s0 gfrz=0 f0d=0,0 inv=0,8 room=3 x0=1608.5 x1=1752.0 y1=143.9
+# TR room t69 s0/s0 gfrz=0 f0d=0,0 inv=0,7 room=3 x0=1608.5 x1=1752.0 y1=143.9
+# TR room t70 s0/s0 gfrz=0 f0d=0,0 inv=0,6 room=3 x0=1608.5 x1=1752.0 y1=143.9
+# TR room t71 s0/s0 gfrz=0 f0d=0,0 inv=0,5 room=3 x0=1608.5 x1=1752.0 y1=143.9
+# TR room t72 s0/s0 gfrz=0 f0d=0,0 inv=0,4 room=3 x0=1608.5 x1=1752.0 y1=143.9
+# TR room t73 s0/s0 gfrz=0 f0d=0,0 inv=0,3 room=3 x0=1608.5 x1=1752.0 y1=143.9
+# TR room t74 s0/s0 gfrz=0 f0d=0,0 inv=0,2 room=3 x0=1608.5 x1=1752.0 y1=143.9
+# TR room t75 s0/s0 gfrz=0 f0d=0,0 inv=0,1 room=3 x0=1608.5 x1=1752.0 y1=143.9
+# TR room t76 s0/s0 gfrz=0 f0d=0,0 inv=0,0 room=3 x0=1608.6 x1=1752.0 y1=143.9
+# M room_entry_P1 | baseline: X1-2 j3-38 s39-92
+# T room_entry_P1 tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T room_entry_P1 1   .    .    t33  t33  .    j39  .    j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  .    
+# T room_entry_P1 2   .    t33  t33  t33  .    j39  .    j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  .    
+# T room_entry_P1 3   .    t33  t33  t33  .    j39  .    j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  .    
+# T room_entry_P1 4   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 5   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 6   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 7   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 8   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 9   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 10  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 11  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 12  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 13  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 14  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 15  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 16  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 17  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 18  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 19  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 20  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 21  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 22  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 23  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 24  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 25  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 26  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 27  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 28  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 29  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 30  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 31  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 32  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 33  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T room_entry_P1 34  t34  t34  t34  t34  j39  j39  t34  g34  g34  r39  r39  j39  j39  j39  g34  t34  t34  t34  t34  r39  r39  r39  g34  .    
+# T room_entry_P1 35  t35  t35  t35  t35  j39  j39  t35  g35  g35  r39  r39  j39  j39  j39  d44  t35  t35  t35  t35  r39  r39  r39  g35  .    
+# T room_entry_P1 36  t36  t36  t36  t36  j39  j39  t36  g36  g36  r39  r39  j39  j39  j39  d44  t36  t36  t36  t36  r39  r39  r39  g36  .    
+# T room_entry_P1 37  t37  t37  t37  t37  j39  j39  t37  g37  g37  r39  r39  j39  j39  j39  d44  t37  t37  t37  t37  r39  r39  r39  g37  .    
+# T room_entry_P1 38  t38  t38  t38  t38  j39  j39  t38  g38  g38  r39  r39  j39  j39  j39  d44  t38  t38  t38  t38  r39  r39  r39  g38  .    
+# T room_entry_P1 39  b39  b39  b39  b39  j39  j39  j39  g39  g39  r39  r39  j39  j39  j39  d44  b39  b39  b39  b39  r39  r39  r39  g39  .    
+# T room_entry_P1 40  b40  b40  b40  b40  j40  j40  b40  g40  g40  r40  r40  j40  j40  j40  d44  b40  b40  b40  b40  r40  r40  r40  g40  .    
+# T room_entry_P1 41  b41  b41  b41  b41  j41  j41  b41  g41  g41  r41  r41  j41  j41  j41  d44  b41  b41  b41  b41  r41  r41  r41  g41  .    
+# T room_entry_P1 42  b42  b42  b42  b42  j42  j42  b42  g42  g42  r42  r42  j42  j42  j42  d44  b42  b42  b42  b42  r42  r42  r42  g42  .    
+# T room_entry_P1 43  b43  b43  b43  b43  j43  j43  b43  g43  g43  r43  r43  j43  j43  j43  d44  b43  b43  b43  b43  r43  r43  r43  g43  .    
+# T room_entry_P1 44  b44  b44  b44  b44  j44  j44  b44  g44  g44  r44  r44  j44  j44  j44  d44  b44  b44  b44  b44  r44  r44  r44  g44  .    
+# T room_entry_P1 45  b45  b45  b45  b45  j45  j45  b45  g45  g45  r45  r45  j45  j45  j45  d45  b45  b45  b45  b45  r45  r45  r45  g45  .    
+# K room_entry_P1 a1: 1-3:. 4-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K room_entry_P1 a3: 1-1:. 2-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K room_entry_P1 a8: 1-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K room_entry_P1 a20: 1-33:t@33[t>b] 34-38:t+0[t>s] 39-45:b+0[b>s]
+# K room_entry_P1 j1: 1-3:. 4-39:j@39 40-45:j+0[j>s]
+# K room_entry_P1 j10: 1-39:j@39 40-45:j+0[j>s]
+# K room_entry_P1 ja: 1-3:. 4-33:t@33[t>b] 34-38:t+0[t>b>s] 39-39:j@39[j>t>b>j>s] 40-45:b+0[b>s]
+# K room_entry_P1 u: 1-3:j@39 4-33:g@33 34-45:g+0
+# K room_entry_P1 d: 1-3:j@39 4-33:g@33 34-45:g+0
+# K room_entry_P1 f: 1-3:j@39 4-39:r@39 40-45:r+0
+# K room_entry_P1 b: 1-3:j@39 4-39:r@39 40-45:r+0
+# K room_entry_P1 fj: 1-39:j@39 40-45:j+0[j>r]
+# K room_entry_P1 bj: 1-39:j@39 40-45:j+0[j>r]
+# K room_entry_P1 uj: 1-39:j@39 40-45:j+0[j>s]
+# K room_entry_P1 dj: 1-3:j@39 4-33:g@33 34-34:g@34 35-44:d@44 45-45:d@45
+# K room_entry_P1 fa: 1-3:j@39 4-33:t@33[t>b] 34-38:t+0[t>b>s>r] 39-45:b+0[b>s>r]
+# K room_entry_P1 ba: 1-3:j@39 4-33:t@33[t>b] 34-38:t+0[t>b>s>r] 39-45:b+0[b>s>r]
+# K room_entry_P1 ua: 1-3:j@39 4-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K room_entry_P1 da: 1-3:j@39 4-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K room_entry_P1 fdj: 1-3:j@39 4-39:r@39 40-45:r+0
+# K room_entry_P1 bdj: 1-3:j@39 4-39:r@39 40-45:r+0
+# K room_entry_P1 lr: 1-3:j@39 4-39:r@39 40-45:r+0
+# K room_entry_P1 ud: 1-3:j@39 4-33:g@33 34-45:g+0
+# K room_entry_P1 rel: 1-45:.
+# M U_room_entry_P1 | baseline: X1-2 j3-38 s39-92
+# T U_room_entry_P1 tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T U_room_entry_P1 1   .    .    t33  t33  .    j39  .    j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  .    
+# T U_room_entry_P1 2   .    t33  t33  t33  .    j39  .    j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  .    
+# T U_room_entry_P1 3   .    t33  t33  t33  .    j39  .    j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  j39  .    
+# T U_room_entry_P1 4   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 5   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 6   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 7   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 8   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 9   t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 10  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 11  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 12  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 13  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 14  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 15  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 16  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 17  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 18  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 19  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 20  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 21  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 22  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 23  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 24  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 25  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 26  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 27  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 28  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 29  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 30  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 31  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 32  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 33  t33  t33  t33  t33  j39  j39  t33  g33  g33  r39  r39  j39  j39  j39  g33  t33  t33  t33  t33  r39  r39  r39  g33  .    
+# T U_room_entry_P1 34  t34  t34  t34  t34  j39  j39  t34  g34  g34  r39  r39  j39  j39  j39  g34  t34  t34  t34  t34  r39  r39  r39  g34  .    
+# T U_room_entry_P1 35  t35  t35  t35  t35  j39  j39  t35  g35  g35  r39  r39  j39  j39  j39  d44  t35  t35  t35  t35  r39  r39  r39  g35  .    
+# T U_room_entry_P1 36  t36  t36  t36  t36  j39  j39  t36  g36  g36  r39  r39  j39  j39  j39  d44  t36  t36  t36  t36  r39  r39  r39  g36  .    
+# T U_room_entry_P1 37  t37  t37  t37  t37  j39  j39  t37  g37  g37  r39  r39  j39  j39  j39  d44  t37  t37  t37  t37  r39  r39  r39  g37  .    
+# T U_room_entry_P1 38  t38  t38  t38  t38  j39  j39  t38  g38  g38  r39  r39  j39  j39  j39  d44  t38  t38  t38  t38  r39  r39  r39  g38  .    
+# T U_room_entry_P1 39  b39  b39  b39  b39  j39  j39  j39  g39  g39  r39  r39  j39  j39  j39  d44  b39  b39  b39  b39  r39  r39  r39  g39  .    
+# T U_room_entry_P1 40  b40  b40  b40  b40  j40  j40  b40  g40  g40  r40  r40  j40  j40  j40  d44  b40  b40  b40  b40  r40  r40  r40  g40  .    
+# T U_room_entry_P1 41  b41  b41  b41  b41  j41  j41  b41  g41  g41  r41  r41  j41  j41  j41  d44  b41  b41  b41  b41  r41  r41  r41  g41  .    
+# T U_room_entry_P1 42  b42  b42  b42  b42  j42  j42  b42  g42  g42  r42  r42  j42  j42  j42  d44  b42  b42  b42  b42  r42  r42  r42  g42  .    
+# T U_room_entry_P1 43  b43  b43  b43  b43  j43  j43  b43  g43  g43  r43  r43  j43  j43  j43  d44  b43  b43  b43  b43  r43  r43  r43  g43  .    
+# T U_room_entry_P1 44  b44  b44  b44  b44  j44  j44  b44  g44  g44  r44  r44  j44  j44  j44  d44  b44  b44  b44  b44  r44  r44  r44  g44  .    
+# T U_room_entry_P1 45  b45  b45  b45  b45  j45  j45  b45  g45  g45  r45  r45  j45  j45  j45  d45  b45  b45  b45  b45  r45  r45  r45  g45  .    
+# K U_room_entry_P1 a1: 1-3:. 4-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K U_room_entry_P1 a3: 1-1:. 2-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K U_room_entry_P1 a8: 1-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K U_room_entry_P1 a20: 1-33:t@33[t>b] 34-38:t+0[t>s] 39-45:b+0[b>s]
+# K U_room_entry_P1 j1: 1-3:. 4-39:j@39 40-45:j+0[j>s]
+# K U_room_entry_P1 j10: 1-39:j@39 40-45:j+0[j>s]
+# K U_room_entry_P1 ja: 1-3:. 4-33:t@33[t>b] 34-38:t+0[t>b>s] 39-39:j@39[j>t>b>j>s] 40-45:b+0[b>s]
+# K U_room_entry_P1 u: 1-3:j@39 4-33:g@33 34-45:g+0
+# K U_room_entry_P1 d: 1-3:j@39 4-33:g@33 34-45:g+0
+# K U_room_entry_P1 f: 1-3:j@39 4-39:r@39 40-45:r+0
+# K U_room_entry_P1 b: 1-3:j@39 4-39:r@39 40-45:r+0
+# K U_room_entry_P1 fj: 1-39:j@39 40-45:j+0[j>r]
+# K U_room_entry_P1 bj: 1-39:j@39 40-45:j+0[j>r]
+# K U_room_entry_P1 uj: 1-39:j@39 40-45:j+0[j>s]
+# K U_room_entry_P1 dj: 1-3:j@39 4-33:g@33 34-34:g@34 35-44:d@44 45-45:d@45
+# K U_room_entry_P1 fa: 1-3:j@39 4-33:t@33[t>b] 34-38:t+0[t>b>s>r] 39-45:b+0[b>s>r]
+# K U_room_entry_P1 ba: 1-3:j@39 4-33:t@33[t>b] 34-38:t+0[t>b>s>r] 39-45:b+0[b>s>r]
+# K U_room_entry_P1 ua: 1-3:j@39 4-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K U_room_entry_P1 da: 1-3:j@39 4-33:t@33[t>b] 34-38:t+0[t>b>s] 39-45:b+0[b>s]
+# K U_room_entry_P1 fdj: 1-3:j@39 4-39:r@39 40-45:r+0
+# K U_room_entry_P1 bdj: 1-3:j@39 4-39:r@39 40-45:r+0
+# K U_room_entry_P1 lr: 1-3:j@39 4-39:r@39 40-45:r+0
+# K U_room_entry_P1 ud: 1-3:j@39 4-33:g@33 34-45:g+0
+# K U_room_entry_P1 rel: 1-45:.
+## DONE

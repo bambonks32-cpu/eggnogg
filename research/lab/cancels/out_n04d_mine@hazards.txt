@@ -1,0 +1,177 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# mine on x=584
+# MINE  blast/launch tick 46 path j1(vy0.15 vx0.00) s7(vy0.15 vx0.00) j37(vy-2.60 vx0.00) s93(vy0.15 vx0.00) X137(vy-5.00 vx0.00)
+# M mine_launch | baseline: j1-50 s51-94 X95-112
+# T mine_launch tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T mine_launch 1   t1   t1   t1   t1   .    .    t1   g1   g1   v1   v1   v1   v1   g1   g1   t1   t1   t1   t1   v1   v1   v1   g1   .    
+# T mine_launch 2   t2   t2   t2   t2   .    .    t2   g2   g2   j51  j51  j51  j51  g2   g2   t2   t2   t2   t2   j51  j51  j51  g2   .    
+# T mine_launch 3   t3   t3   t3   t3   .    .    t3   g3   g3   j51  j51  j51  j51  g3   g3   t3   t3   t3   t3   j51  j51  j51  g3   .    
+# T mine_launch 4   t4   t4   t4   t4   .    .    t4   g4   g4   j51  j51  j51  j51  g4   g4   t4   t4   t4   t4   j51  j51  j51  g4   .    
+# T mine_launch 5   t5   t5   t5   t5   .    .    t5   g5   g5   j51  j51  j51  j51  g5   g5   t5   t5   t5   t5   j51  j51  j51  g5   .    
+# T mine_launch 6   t6   t6   t6   t6   .    .    t6   g6   g6   j51  j51  j51  j51  g6   g6   t6   t6   t6   t6   j51  j51  j51  g6   .    
+# T mine_launch 7   t7   t7   t7   t7   .    .    t7   g7   g7   j51  j51  j51  j51  g7   g7   t7   t7   t7   t7   j51  j51  j51  g7   .    
+# T mine_launch 8   t8   t8   t8   t8   .    .    t8   g8   g8   j51  j51  j51  j51  g8   g8   t8   t8   t8   t8   j51  j51  j51  g8   .    
+# T mine_launch 9   t9   t9   t9   t9   .    .    t9   g9   g9   j51  j51  j51  j51  g9   g9   t9   t9   t9   t9   j51  j51  j51  g9   .    
+# T mine_launch 10  t10  t10  t10  t10  .    .    t10  g10  g10  j51  j51  j51  j51  g10  g10  t10  t10  t10  t10  j51  j51  j51  g10  .    
+# T mine_launch 11  t11  t11  t11  t11  .    .    t11  g11  g11  j51  j51  j51  j51  g11  g11  t11  t11  t11  t11  j51  j51  j51  g11  .    
+# T mine_launch 12  t12  t12  t12  t12  .    .    t12  g12  g12  j51  j51  j51  j51  g12  g12  t12  t12  t12  t12  j51  j51  j51  g12  .    
+# T mine_launch 13  t13  t13  t13  t13  .    .    t13  g13  g13  j51  j51  j51  j51  g13  g13  t13  t13  t13  t13  j51  j51  j51  g13  .    
+# T mine_launch 14  t14  t14  t14  t14  .    .    t14  g14  g14  j51  j51  j51  j51  g14  g14  t14  t14  t14  t14  j51  j51  j51  g14  .    
+# T mine_launch 15  t15  t15  t15  t15  .    .    t15  g15  g15  j51  j51  j51  j51  g15  g15  t15  t15  t15  t15  j51  J49  j51  g15  .    
+# T mine_launch 16  t16  t16  t16  t16  .    .    t16  g16  g16  j51  j51  j51  j51  g16  g16  t16  t16  t16  t16  j51  J49  j51  g16  .    
+# T mine_launch 17  t17  t17  t17  t17  .    .    t17  g17  g17  j51  j51  j51  j51  g17  g17  t17  t17  t17  t17  j51  J49  j51  g17  .    
+# T mine_launch 18  t18  t18  t18  t18  .    .    t18  g18  g18  j51  j51  j51  j51  g18  g18  t18  t18  t18  t18  j51  J49  j51  g18  .    
+# T mine_launch 19  t19  t19  t19  t19  .    .    t19  g19  g19  j51  j51  j51  j51  g19  g19  t19  t19  t19  t19  j51  J49  j51  g19  .    
+# T mine_launch 20  t20  t20  t20  t20  .    .    t20  g20  g20  j51  j51  j51  j51  g20  g20  t20  t20  t20  t20  j51  J49  j51  g20  .    
+# T mine_launch 21  t21  t21  t21  t21  .    .    t21  g21  g21  j51  j51  j51  j51  g21  g21  t21  t21  t21  t21  j51  J49  j51  g21  .    
+# T mine_launch 22  t22  t22  t22  t22  .    .    t22  g22  g22  j51  j51  j51  j51  g22  g22  t22  t22  t22  t22  j51  J49  j51  g22  .    
+# T mine_launch 23  t23  t23  t23  t23  .    .    t23  g23  g23  j51  j51  j51  j51  g23  g23  t23  t23  t23  t23  j51  j51  j51  g23  .    
+# T mine_launch 24  t24  t24  t24  t24  .    .    t24  g24  g24  j51  j51  j51  j51  g24  g24  t24  t24  t24  t24  j51  j51  j51  g24  .    
+# T mine_launch 25  t25  t25  t25  t25  .    .    t25  g25  g25  j51  j51  j51  j51  g25  g25  t25  t25  t25  t25  j51  j51  j51  g25  .    
+# T mine_launch 26  t26  t26  t26  t26  .    .    t26  g26  g26  j51  X51  j51  X51  g26  g26  t26  t26  t26  t26  j51  j51  j51  g26  .    
+# T mine_launch 27  t27  t27  t27  t27  .    .    t27  g27  g27  j51  j51  j51  j51  g27  g27  t27  t27  t27  t27  j51  j51  j51  g27  .    
+# T mine_launch 28  t28  t28  t28  t28  .    .    t28  g28  g28  j51  j51  j51  j51  g28  g28  t28  t28  t28  t28  j51  j51  j51  g28  .    
+# T mine_launch 29  t29  t29  t29  t29  .    .    t29  g29  g29  j51  j51  j51  j51  g29  g29  t29  t29  t29  t29  j51  j51  j51  g29  .    
+# T mine_launch 30  t30  t30  t30  t30  .    .    t30  g30  g30  j51  j51  j51  j51  g30  g30  t30  t30  t30  t30  j51  j51  j51  g30  .    
+# T mine_launch 31  t31  t31  t31  t31  .    .    t31  g31  g31  j51  j51  j51  j51  g31  g31  t31  t31  t31  t31  j51  j51  j51  g31  .    
+# T mine_launch 32  t32  t32  t32  t32  .    .    t32  g32  g32  j51  j51  j51  j51  g32  g32  t32  t32  t32  t32  j51  j51  j51  g32  .    
+# T mine_launch 33  t33  t33  t33  t33  .    .    t33  g33  g33  j51  j51  j51  j51  g33  g33  t33  t33  t33  t33  j51  j51  j51  g33  .    
+# T mine_launch 34  t34  t34  t34  t34  .    .    t34  g34  g34  j51  j51  j51  j51  g34  g34  t34  t34  t34  t34  j51  j51  j51  g34  .    
+# T mine_launch 35  t35  t35  t35  t35  .    .    t35  g35  g35  j51  j51  j51  j51  g35  g35  t35  t35  t35  t35  j51  j51  j51  g35  .    
+# T mine_launch 36  t36  t36  t36  t36  .    .    t36  g36  g36  j51  j51  j51  j51  g36  g36  t36  t36  t36  t36  j51  j51  j51  g36  .    
+# T mine_launch 37  t37  t37  t37  t37  .    .    t37  g37  g37  j51  j51  j51  j51  g37  g37  t37  t37  t37  t37  j51  j51  j51  g37  .    
+# T mine_launch 38  t38  t38  t38  t38  .    .    t38  g38  g38  j51  j51  j51  j51  g38  g38  t38  t38  t38  t38  j51  j51  j51  g38  .    
+# T mine_launch 39  t39  t39  t39  t39  .    .    t39  g39  g39  j51  j51  j51  j51  g39  g39  t39  t39  t39  t39  j51  j51  j51  g39  .    
+# T mine_launch 40  t40  t40  t40  t40  .    .    t40  g40  g40  j51  j51  j51  j51  g40  g40  t40  t40  t40  t40  j51  j51  j51  g40  .    
+# T mine_launch 41  t41  t41  t41  t41  .    .    t41  g41  g41  j51  j51  j51  j51  g41  g41  t41  t41  t41  t41  j51  j51  j51  g41  .    
+# T mine_launch 42  t42  t42  t42  t42  j51  j51  t42  g42  g42  j51  j51  j51  j51  j51  g42  t42  t42  t42  t42  j51  j51  j51  g42  .    
+# T mine_launch 43  t43  t43  t43  t43  j51  j51  t43  g43  g43  j51  j51  j51  j51  j51  g43  t43  t43  t43  t43  j51  j51  j51  g43  .    
+# T mine_launch 44  t44  t44  t44  t44  j51  j51  t44  g44  g44  j51  j51  j51  j51  j51  g44  t44  t44  t44  t44  j51  j51  j51  g44  .    
+# T mine_launch 45  t45  t45  t45  t45  j51  j51  t45  g45  g45  j51  j51  j51  j51  j51  g45  t45  t45  t45  t45  j51  j51  j51  g45  .    
+# T mine_launch 46  t46  t46  t46  t46  j51  j51  t46  g46  g46  j51  j51  j51  j51  j51  g46  t46  t46  t46  t46  j51  j51  j51  g46  .    
+# T mine_launch 47  t47  t47  t47  t47  j51  j51  t47  g47  g47  j51  j51  j51  j51  j51  d56  t47  t47  t47  t47  j51  j51  j51  g47  .    
+# T mine_launch 48  t48  t48  t48  t48  j51  j51  t48  g48  g48  j51  j51  j51  j51  j51  d56  t48  t48  t48  t48  j51  j51  j51  g48  .    
+# T mine_launch 49  t49  t49  t49  t49  j51  j51  t49  g49  g49  j51  j51  j51  j51  j51  d56  t49  t49  t49  t49  j51  j51  j51  g49  .    
+# T mine_launch 50  t50  t50  t50  t50  j51  j51  t50  g50  g50  r51  r51  j51  j51  j51  d56  t50  t50  t50  t50  r51  r51  r51  g50  .    
+# T mine_launch 51  b51  b51  b51  b51  j51  j51  j51  g51  g51  r51  r51  j51  j51  j51  d56  b51  b51  b51  b51  r51  r51  r51  g51  .    
+# T mine_launch 52  b52  b52  b52  b52  j52  j52  b52  g52  g52  r52  r52  j52  j52  j52  d56  b52  b52  b52  b52  r52  r52  r52  g52  .    
+# T mine_launch 53  b53  b53  b53  b53  j53  j53  b53  g53  g53  r53  r53  j53  j53  j53  d56  b53  b53  b53  b53  r53  r53  r53  g53  .    
+# T mine_launch 54  b54  b54  b54  b54  j54  j54  b54  g54  g54  r54  r54  j54  j54  j54  d56  b54  b54  b54  b54  r54  r54  r54  g54  .    
+# T mine_launch 55  b55  b55  b55  b55  j55  j55  b55  g55  g55  r55  r55  j55  j55  j55  d56  b55  b55  b55  b55  r55  r55  r55  g55  .    
+# T mine_launch 56  b56  b56  b56  b56  j56  j56  b56  g56  g56  r56  r56  j56  j56  j56  d56  b56  b56  b56  b56  r56  r56  r56  g56  .    
+# T mine_launch 57  b57  b57  b57  b57  j57  j57  b57  g57  g57  r57  r57  j57  j57  j57  d57  b57  b57  b57  b57  r57  r57  r57  g57  .    
+# T mine_launch 58  b58  b58  b58  b58  j58  j58  b58  g58  g58  r58  r58  j58  j58  j58  d58  b58  b58  b58  b58  r58  r58  r58  g58  .    
+# T mine_launch 59  b59  b59  b59  b59  j59  j59  b59  g59  g59  r59  r59  j59  j59  j59  d59  b59  b59  b59  b59  r59  r59  r59  g59  .    
+# T mine_launch 60  b60  b60  b60  b60  j60  j60  b60  g60  g60  r60  r60  j60  j60  j60  d60  b60  b60  b60  b60  r60  r60  r60  g60  .    
+# K mine_launch a1: 1-50:t+0[t>b>j] 51-60:b+0[b>s>X]
+# K mine_launch a3: 1-50:t+0[t>b>j] 51-60:b+0[b>s>X]
+# K mine_launch a8: 1-50:t+0[t>b>j] 51-60:b+0[b>s>X]
+# K mine_launch a20: 1-50:t+0[t>j] 51-60:b+0[b>s>X]
+# K mine_launch j1: 1-41:. 42-51:j@51[j>s] 52-60:j+0[j>s>X]
+# K mine_launch j10: 1-41:. 42-51:j@51[j>s] 52-60:j+0[j>s>X]
+# K mine_launch ja: 1-50:t+0[t>b>j] 51-51:j@51[j>t>b>j>s] 52-60:b+0[b>s>X]
+# K mine_launch u: 1-60:g+0
+# K mine_launch d: 1-60:g+0
+# K mine_launch f: 1-1:v@1 2-49:j@51 50-51:r@51 52-60:r+0
+# K mine_launch b: 1-1:v@1 2-25:j@51 26-26:X@51 27-49:j@51[j>r>s] 50-51:r@51[r>s] 52-60:r+0[r>s]
+# K mine_launch fj: 1-1:v@1 2-51:j@51 52-60:j+0[j>r]
+# K mine_launch bj: 1-1:v@1 2-25:j@51 26-26:X@51 27-51:j@51[j>r>s] 52-60:j+0
+# K mine_launch uj: 1-41:g+0 42-51:j@51[j>s] 52-60:j+0[j>s>X]
+# K mine_launch dj: 1-46:g+0 47-56:d@56[d>X] 57-60:d+0[d>X]
+# K mine_launch fa: 1-50:t+0[t>b>j] 51-60:b+0[b>s>r>j]
+# K mine_launch ba: 1-50:t+0[t>b>j] 51-60:b+0[b>s>X]
+# K mine_launch ua: 1-50:t+0[t>b>j] 51-60:b+0[b>s>X]
+# K mine_launch da: 1-50:t+0[t>b>j] 51-60:b+0[b>s>X]
+# K mine_launch fdj: 1-1:v@1 2-49:j@51 50-51:r@51[r>d>X] 52-60:r+0
+# K mine_launch bdj: 1-1:v@1 2-14:j@51 15-22:J@49 23-49:j@51[j>r>s] 50-51:r@51[r>d>X] 52-60:r+0[r>X]
+# K mine_launch lr: 1-1:v@1 2-49:j@51 50-51:r@51 52-60:r+0
+# K mine_launch ud: 1-60:g+0
+# K mine_launch rel: 1-60:.
+# MINE U_ blast/launch tick 46 path j1(vy0.15 vx0.00) s7(vy0.15 vx0.00) j37(vy-2.60 vx0.00) s93(vy0.15 vx0.00) X137(vy-5.00 vx0.00)
+# M U_mine_launch | baseline: j1-50 s251-94 X95-112
+# T U_mine_launch tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T U_mine_launch 1   k1   k1   k1   k1   .    .    k1   g1   g1   v1   v1   v1   v1   g1   g1   k1   k1   k1   k1   v1   v1   v1   g1   .    
+# T U_mine_launch 2   k2   k2   k2   k2   .    .    k2   g2   g2   j51  j51  j51  j51  g2   g2   k2   k2   k2   k2   j51  j51  j51  g2   .    
+# T U_mine_launch 3   k3   k3   k3   k3   .    .    k3   g3   g3   j51  j51  j51  j51  g3   g3   k3   k3   k3   k3   j51  j51  j51  g3   .    
+# T U_mine_launch 4   k4   k4   k4   k4   .    .    k4   g4   g4   j51  j51  j51  j51  g4   g4   k4   k4   k4   k4   j51  j51  j51  g4   .    
+# T U_mine_launch 5   k5   k5   k5   k5   .    .    k5   g5   g5   j51  j51  j51  j51  g5   g5   k5   k5   k5   k5   j51  j51  j51  g5   .    
+# T U_mine_launch 6   k6   k6   k6   k6   .    .    k6   g6   g6   j51  j51  j51  j51  g6   g6   k6   k6   k6   k6   j51  j51  j51  g6   .    
+# T U_mine_launch 7   k7   k7   k7   k7   .    .    k7   g7   g7   j51  j51  j51  j51  g7   g7   k7   k7   k7   k7   j51  j51  j51  g7   .    
+# T U_mine_launch 8   k8   k8   k8   k8   .    .    k8   g8   g8   j51  j51  j51  j51  g8   g8   k8   k8   k8   k8   j51  j51  j51  g8   .    
+# T U_mine_launch 9   k9   k9   k9   k9   .    .    k9   g9   g9   j51  j51  j51  j51  g9   g9   k9   k9   k9   k9   j51  j51  j51  g9   .    
+# T U_mine_launch 10  k10  k10  k10  k10  .    .    k10  g10  g10  j51  j51  j51  j51  g10  g10  k10  k10  k10  k10  j51  j51  j51  g10  .    
+# T U_mine_launch 11  k11  k11  k11  k11  .    .    k11  g11  g11  j51  j51  j51  j51  g11  g11  k11  k11  k11  k11  j51  j51  j51  g11  .    
+# T U_mine_launch 12  k12  k12  k12  k12  .    .    k12  g12  g12  j51  j51  j51  j51  g12  g12  k12  k12  k12  k12  j51  j51  j51  g12  .    
+# T U_mine_launch 13  k13  k13  k13  k13  .    .    k13  g13  g13  j51  j51  j51  j51  g13  g13  k13  k13  k13  k13  j51  j51  j51  g13  .    
+# T U_mine_launch 14  k14  k14  k14  k14  .    .    k14  g14  g14  j51  j51  j51  j51  g14  g14  k14  k14  k14  k14  j51  j51  j51  g14  .    
+# T U_mine_launch 15  k15  k15  k15  k15  .    .    k15  g15  g15  j51  j51  j51  j51  g15  g15  k15  k15  k15  k15  j51  j51  j51  g15  .    
+# T U_mine_launch 16  k16  k16  k16  k16  .    .    k16  g16  g16  j51  j51  j51  j51  g16  g16  k16  k16  k16  k16  j51  j51  j51  g16  .    
+# T U_mine_launch 17  k17  k17  k17  k17  .    .    k17  g17  g17  j51  j51  j51  j51  g17  g17  k17  k17  k17  k17  j51  j51  j51  g17  .    
+# T U_mine_launch 18  k18  k18  k18  k18  .    .    k18  g18  g18  j51  j51  j51  j51  g18  g18  k18  k18  k18  k18  j51  j51  j51  g18  .    
+# T U_mine_launch 19  k19  k19  k19  k19  .    .    k19  g19  g19  j51  j51  j51  j51  g19  g19  k19  k19  k19  k19  j51  j51  j51  g19  .    
+# T U_mine_launch 20  k20  k20  k20  k20  .    .    k20  g20  g20  j51  j51  j51  j51  g20  g20  k20  k20  k20  k20  j51  j51  j51  g20  .    
+# T U_mine_launch 21  k21  k21  k21  k21  .    .    k21  g21  g21  j51  j51  j51  j51  g21  g21  k21  k21  k21  k21  j51  j51  j51  g21  .    
+# T U_mine_launch 22  k22  k22  k22  k22  .    .    k22  g22  g22  j51  X51  j51  X51  g22  g22  k22  k22  k22  k22  j51  X51  j51  g22  .    
+# T U_mine_launch 23  k23  k23  k23  k23  .    .    k23  g23  g23  j51  X51  j51  X51  g23  g23  k23  k23  k23  k23  j51  X51  j51  g23  .    
+# T U_mine_launch 24  k24  k24  k24  k24  .    .    k24  g24  g24  j51  X51  j51  X51  g24  g24  k24  k24  k24  k24  j51  X51  j51  g24  .    
+# T U_mine_launch 25  k25  k25  k25  k25  .    .    k25  g25  g25  j51  X51  j51  X51  g25  g25  k25  k25  k25  k25  j51  X51  j51  g25  .    
+# T U_mine_launch 26  k26  k26  k26  k26  .    .    k26  g26  g26  j51  j51  j51  j51  g26  g26  k26  k26  k26  k26  j51  j51  j51  g26  .    
+# T U_mine_launch 27  k27  k27  k27  k27  .    .    k27  g27  g27  j51  j51  j51  j51  g27  g27  k27  k27  k27  k27  j51  j51  j51  g27  .    
+# T U_mine_launch 28  k28  k28  k28  k28  .    .    k28  g28  g28  j51  j51  j51  j51  g28  g28  k28  k28  k28  k28  j51  j51  j51  g28  .    
+# T U_mine_launch 29  k29  k29  k29  k29  .    .    k29  g29  g29  j51  j51  j51  j51  g29  g29  k29  k29  k29  k29  j51  j51  j51  g29  .    
+# T U_mine_launch 30  k30  k30  k30  k30  .    .    k30  g30  g30  j51  j51  j51  j51  g30  g30  k30  k30  k30  k30  j51  j51  j51  g30  .    
+# T U_mine_launch 31  k31  k31  k31  k31  .    .    k31  g31  g31  j51  j51  j51  j51  g31  g31  k31  k31  k31  k31  j51  j51  j51  g31  .    
+# T U_mine_launch 32  k32  k32  k32  k32  .    .    k32  g32  g32  j51  j51  j51  j51  g32  g32  k32  k32  k32  k32  j51  j51  j51  g32  .    
+# T U_mine_launch 33  k33  k33  k33  k33  .    .    k33  g33  g33  j51  j51  j51  j51  g33  g33  k33  k33  k33  k33  j51  j51  j51  g33  .    
+# T U_mine_launch 34  k34  k34  k34  k34  .    .    k34  g34  g34  j51  j51  j51  j51  g34  g34  k34  k34  k34  k34  j51  j51  j51  g34  .    
+# T U_mine_launch 35  k35  k35  k35  k35  .    .    k35  g35  g35  j51  j51  j51  j51  g35  g35  k35  k35  k35  k35  j51  j51  j51  g35  .    
+# T U_mine_launch 36  k36  k36  k36  k36  .    .    k36  g36  g36  j51  j51  j51  j51  g36  g36  k36  k36  k36  k36  j51  j51  j51  g36  .    
+# T U_mine_launch 37  k37  k37  k37  k37  .    .    k37  g37  g37  j51  j51  j51  j51  g37  g37  k37  k37  k37  k37  j51  j51  j51  g37  .    
+# T U_mine_launch 38  k38  k38  k38  k38  .    .    k38  g38  g38  j51  j51  j51  j51  g38  g38  k38  k38  k38  k38  j51  j51  j51  g38  .    
+# T U_mine_launch 39  k39  k39  k39  k39  .    .    k39  g39  g39  j51  j51  j51  j51  g39  g39  k39  k39  k39  k39  j51  j51  j51  g39  .    
+# T U_mine_launch 40  k40  k40  k40  k40  .    .    k40  g40  g40  j51  j51  j51  j51  g40  g40  k40  k40  k40  k40  j51  j51  j51  g40  .    
+# T U_mine_launch 41  k41  k41  k41  k41  .    .    k41  g41  g41  j51  j51  j51  j51  g41  g41  k41  k41  k41  k41  j51  j51  j51  g41  .    
+# T U_mine_launch 42  k42  k42  k42  k42  j51  j51  k42  g42  g42  j51  j51  j51  j51  j51  g42  k42  k42  k42  k42  j51  j51  j51  g42  .    
+# T U_mine_launch 43  k43  k43  k43  k43  j51  j51  k43  g43  g43  j51  j51  j51  j51  j51  g43  k43  k43  k43  k43  j51  j51  j51  g43  .    
+# T U_mine_launch 44  k44  k44  k44  k44  j51  j51  k44  g44  g44  j51  j51  j51  j51  j51  g44  k44  k44  k44  k44  j51  j51  j51  g44  .    
+# T U_mine_launch 45  k45  k45  k45  k45  j51  j51  k45  g45  g45  j51  j51  j51  j51  j51  g45  k45  k45  k45  k45  j51  j51  j51  g45  .    
+# T U_mine_launch 46  k46  k46  k46  k46  j51  j51  k46  g46  g46  j51  j51  j51  j51  j51  g46  k46  k46  k46  k46  j51  j51  j51  g46  .    
+# T U_mine_launch 47  k47  k47  k47  k47  j51  j51  k47  g47  g47  j51  j51  j51  j51  j51  d56  k47  k47  k47  k47  j51  j51  j51  g47  .    
+# T U_mine_launch 48  k48  k48  k48  k48  j51  j51  k48  g48  g48  j51  j51  j51  j51  j51  d56  k48  k48  k48  k48  j51  j51  j51  g48  .    
+# T U_mine_launch 49  k49  k49  k49  k49  j51  j51  k49  g49  g49  j51  j51  j51  j51  j51  d56  k49  k49  k49  k49  j51  j51  j51  g49  .    
+# T U_mine_launch 50  k50  k50  k50  k50  j51  j51  k50  g50  g50  r51  r51  j51  j51  j51  d56  k50  k50  k50  k50  r51  r51  r51  g50  .    
+# T U_mine_launch 51  k51  k51  k51  k51  j51  j51  j51  g51  g51  r51  r51  j51  j51  j51  d56  k51  k51  k51  k51  r51  r51  r51  g51  .    
+# T U_mine_launch 52  k52  k52  k52  k52  j52  j52  k52  g52  g52  r52  r52  j52  j52  j52  d56  k52  k52  k52  k52  r52  r52  r52  g52  .    
+# T U_mine_launch 53  k53  k53  k53  k53  j53  j53  k53  g53  g53  r53  r53  j53  j53  j53  d56  k53  k53  k53  k53  r53  r53  r53  g53  .    
+# T U_mine_launch 54  k54  k54  k54  k54  j54  j54  k54  g54  g54  r54  r54  j54  j54  j54  d56  k54  k54  k54  k54  r54  r54  r54  g54  .    
+# T U_mine_launch 55  k55  k55  k55  k55  j55  j55  k55  g55  g55  r55  r55  j55  j55  j55  d56  k55  k55  k55  k55  r55  r55  r55  g55  .    
+# T U_mine_launch 56  k56  k56  k56  k56  j56  j56  k56  g56  g56  r56  r56  j56  j56  j56  d56  k56  k56  k56  k56  r56  r56  r56  g56  .    
+# T U_mine_launch 57  k57  k57  k57  k57  j57  j57  k57  g57  g57  r57  r57  j57  j57  j57  d57  k57  k57  k57  k57  r57  r57  r57  g57  .    
+# T U_mine_launch 58  k58  k58  k58  k58  j58  j58  k58  g58  g58  r58  r58  j58  j58  j58  d58  k58  k58  k58  k58  r58  r58  r58  g58  .    
+# T U_mine_launch 59  k59  k59  k59  k59  j59  j59  k59  g59  g59  r59  r59  j59  j59  j59  d59  k59  k59  k59  k59  r59  r59  r59  g59  .    
+# T U_mine_launch 60  k60  k60  k60  k60  j60  j60  k60  g60  g60  r60  r60  j60  j60  j60  d60  k60  k60  k60  k60  r60  r60  r60  g60  .    
+# K U_mine_launch a1: 1-60:k+0[k>j]
+# K U_mine_launch a3: 1-60:k+0[k>j]
+# K U_mine_launch a8: 1-60:k+0[k>j]
+# K U_mine_launch a20: 1-60:k+0[k>j]
+# K U_mine_launch j1: 1-41:. 42-51:j@51[j>s] 52-60:j+0[j>s>X]
+# K U_mine_launch j10: 1-41:. 42-51:j@51[j>s] 52-60:j+0[j>s>X]
+# K U_mine_launch ja: 1-50:k+0[k>j] 51-51:j@51[j>k>s>X] 52-60:k+0[k>s>X]
+# K U_mine_launch u: 1-60:g+0
+# K U_mine_launch d: 1-60:g+0
+# K U_mine_launch f: 1-1:v@1 2-49:j@51 50-51:r@51 52-60:r+0
+# K U_mine_launch b: 1-1:v@1 2-21:j@51 22-25:X@51 26-49:j@51[j>X] 50-51:r@51[r>X] 52-60:r+0[r>X]
+# K U_mine_launch fj: 1-1:v@1 2-51:j@51 52-60:j+0[j>r]
+# K U_mine_launch bj: 1-1:v@1 2-21:j@51 22-25:X@51 26-51:j@51[j>X] 52-60:j+0
+# K U_mine_launch uj: 1-41:g+0 42-51:j@51[j>s] 52-60:j+0[j>s>X]
+# K U_mine_launch dj: 1-46:g+0 47-56:d@56[d>X] 57-60:d+0[d>X]
+# K U_mine_launch fa: 1-60:k+0[k>j]
+# K U_mine_launch ba: 1-60:k+0[k>j]
+# K U_mine_launch ua: 1-60:k+0[k>j]
+# K U_mine_launch da: 1-60:k+0[k>j]
+# K U_mine_launch fdj: 1-1:v@1 2-49:j@51 50-51:r@51[r>l>X] 52-60:r+0
+# K U_mine_launch bdj: 1-1:v@1 2-21:j@51 22-25:X@51 26-49:j@51[j>X] 50-51:r@51[r>l>X] 52-60:r+0[r>X]
+# K U_mine_launch lr: 1-1:v@1 2-49:j@51 50-51:r@51 52-60:r+0
+# K U_mine_launch ud: 1-60:g+0
+# K U_mine_launch rel: 1-60:.
+## DONE

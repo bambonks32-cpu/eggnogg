@@ -1,0 +1,204 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# sword kill: p1 dead on tick 20
+# TR bladewalk t1 j0/j0 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=640.0 x1=680.0 y1=143.9
+# TR bladewalk t5 s0/r0 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=640.0 x1=678.3 y1=143.9
+# TR bladewalk t20 s0/X0 gfrz=6 f0d=0,0 inv=0,0 room=1  x0=640.0 x1=653.9 y1=143.9
+# TR bladewalk t21 s0/X0 gfrz=5 f0d=0,0 inv=0,0 room=1  x0=640.0 x1=653.9 y1=143.9
+# TR bladewalk t22 s0/X0 gfrz=4 f0d=0,0 inv=0,0 room=1  x0=640.0 x1=653.9 y1=143.9
+# TR bladewalk t23 s0/X0 gfrz=3 f0d=0,0 inv=0,0 room=1  x0=640.0 x1=653.9 y1=143.9
+# TR bladewalk t24 s0/X0 gfrz=2 f0d=0,0 inv=0,0 room=1  x0=640.0 x1=653.9 y1=143.9
+# TR bladewalk t25 s0/X0 gfrz=1 f0d=0,0 inv=0,0 room=1  x0=640.0 x1=653.9 y1=143.9
+# TR bladewalk t26 s0/X0 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=640.0 x1=653.9 y1=143.9
+# M hitstop_free | baseline: s1-50
+# T hitstop_free tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T hitstop_free 1   b1   b1   b1   b1   j1   j1   b1   g1   g1   r11  r11  j1   j1   j1   d1   b1   b1   b1   b1   r1   r1   r11  g1   .    
+# T hitstop_free 2   b2   b2   b2   b2   j2   j2   b2   g2   g2   r11  r11  j2   j2   j2   d2   b2   b2   b2   b2   r2   r2   r11  g2   .    
+# T hitstop_free 3   b3   b3   b3   b3   j3   j3   b3   g3   g3   r11  r11  j3   j3   j3   d3   b3   b3   b3   b3   r3   r3   r11  g3   .    
+# T hitstop_free 4   b4   b4   b4   b4   j4   j4   b4   g4   g4   r11  r11  j4   j4   j4   d4   b4   b4   b4   b4   r4   r4   r11  g4   .    
+# T hitstop_free 5   b11  b11  b11  b11  j11  j11  b11  g11  g11  r11  r11  j11  j11  j11  d11  b11  b11  b11  b11  r11  r11  r11  g11  .    
+# T hitstop_free 6   b11  b11  b11  b11  j11  j11  b11  g11  g11  r11  r11  j11  j11  j11  d11  b11  b11  b11  b11  r11  r11  r11  g11  .    
+# T hitstop_free 7   b11  b11  b11  b11  j11  j11  b11  g11  g11  r11  r11  j11  j11  j11  d11  b11  b11  b11  b11  r11  r11  r11  g11  .    
+# T hitstop_free 8   b11  b11  b11  b11  j11  j11  b11  g11  g11  r11  r11  j11  j11  j11  d11  b11  b11  b11  b11  r11  r11  r11  g11  .    
+# T hitstop_free 9   b11  b11  b11  b11  j11  j11  b11  g11  g11  r11  r11  j11  j11  j11  d11  b11  b11  b11  b11  r11  r11  r11  g11  .    
+# T hitstop_free 10  b11  b11  b11  b11  j11  j11  b11  g11  g11  r11  r11  j11  j11  j11  d11  b11  b11  b11  b11  r11  r11  r11  g11  .    
+# T hitstop_free 11  b11  b11  b11  b11  j11  j11  b11  g11  g11  r11  r11  j11  j11  j11  d11  b11  b11  b11  b11  r11  r11  r11  g11  .    
+# T hitstop_free 12  b12  b12  b12  b12  j12  j12  b12  g12  g12  r12  r12  j12  j12  j12  d12  b12  b12  b12  b12  r12  r12  r12  g12  .    
+# T hitstop_free 13  b13  b13  b13  b13  j13  j13  b13  g13  g13  r13  r13  j13  j13  j13  d13  b13  b13  b13  b13  r13  r13  r13  g13  .    
+# T hitstop_free 14  b14  b14  b14  b14  j14  j14  b14  g14  g14  r14  r14  j14  j14  j14  d14  b14  b14  b14  b14  r14  r14  r14  g14  .    
+# T hitstop_free 15  b15  b15  b15  b15  j15  j15  b15  g15  g15  r15  r15  j15  j15  j15  d15  b15  b15  b15  b15  r15  r15  r15  g15  .    
+# T hitstop_free 16  b16  b16  b16  b16  j16  j16  b16  g16  g16  r16  r16  j16  j16  j16  d16  b16  b16  b16  b16  r16  r16  r16  g16  .    
+# T hitstop_free 17  b17  b17  b17  b17  j17  j17  b17  g17  g17  r17  r17  j17  j17  j17  d17  b17  b17  b17  b17  r17  r17  r17  g17  .    
+# T hitstop_free 18  b18  b18  b18  b18  j18  j18  b18  g18  g18  r18  r18  j18  j18  j18  d18  b18  b18  b18  b18  r18  r18  r18  g18  .    
+# K hitstop_free a1: 1-4:b+0[b>s] 5-11:b@11[b>s] 12-18:b+0[b>s]
+# K hitstop_free a3: 1-4:b+0[b>s] 5-11:b@11[b>s] 12-18:b+0[b>s]
+# K hitstop_free a8: 1-4:b+0[b>s] 5-11:b@11[b>s] 12-18:b+0[b>s]
+# K hitstop_free a20: 1-4:b+0[b>s] 5-11:b@11[b>s] 12-18:b+0[b>s]
+# K hitstop_free j1: 1-4:j+0 5-11:j@11 12-18:j+0
+# K hitstop_free j10: 1-4:j+0 5-11:j@11 12-18:j+0
+# K hitstop_free ja: 1-4:b+0[b>s] 5-11:b@11[b>s] 12-18:b+0[b>s]
+# K hitstop_free u: 1-4:g+0 5-11:g@11 12-18:g+0
+# K hitstop_free d: 1-4:g+0 5-11:g@11 12-18:g+0
+# K hitstop_free f: 1-11:r@11 12-18:r+0
+# K hitstop_free b: 1-11:r@11 12-18:r+0
+# K hitstop_free fj: 1-4:j+0 5-11:j@11 12-18:j+0
+# K hitstop_free bj: 1-4:j+0 5-11:j@11 12-18:j+0
+# K hitstop_free uj: 1-4:j+0 5-11:j@11 12-18:j+0
+# K hitstop_free dj: 1-4:d+0 5-11:d@11 12-18:d+0
+# K hitstop_free fa: 1-4:b+0[b>s] 5-11:b@11[b>s] 12-18:b+0[b>s>r]
+# K hitstop_free ba: 1-4:b+0[b>s] 5-11:b@11[b>s] 12-18:b+0[b>s>r]
+# K hitstop_free ua: 1-4:b+0[b>s] 5-11:b@11[b>s] 12-18:b+0[b>s]
+# K hitstop_free da: 1-4:b+0[b>s] 5-11:b@11[b>s] 12-18:b+0[b>s]
+# K hitstop_free fdj: 1-4:r+0 5-11:r@11 12-18:r+0
+# K hitstop_free bdj: 1-4:r+0 5-11:r@11 12-18:r+0
+# K hitstop_free lr: 1-11:r@11 12-18:r+0
+# K hitstop_free ud: 1-4:g+0 5-11:g@11 12-18:g+0
+# K hitstop_free rel: 1-18:.
+# M U_hitstop_free | baseline: s21-50
+# T U_hitstop_free tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T U_hitstop_free 1   k1   k1   k1   k1   j1   j1   k1   g1   g1   v1   v1   j1   j1   j1   d1   k1   k1   k1   k1   r1   r1   v1   g1   .    
+# T U_hitstop_free 2   p2   p2   p2   p2   j2   j2   p2   g2   g2   v2   v2   j2   j2   j2   d2   p2   p2   p2   p2   r2   r2   v2   g2   .    
+# T U_hitstop_free 3   p3   p3   p3   p3   j3   j3   p3   g3   g3   v3   v3   j3   j3   j3   d3   p3   p3   p3   p3   r3   r3   v3   g3   .    
+# T U_hitstop_free 4   p4   p4   p4   p4   j4   j4   p4   g4   g4   v4   v4   j4   j4   j4   d4   p4   p4   p4   p4   r4   r4   v4   g4   .    
+# T U_hitstop_free 5   p5   p5   p5   p5   j5   j5   p5   g5   g5   v5   v5   j5   j5   j5   d5   p5   p5   p5   p5   r5   r5   v5   g5   .    
+# T U_hitstop_free 6   p6   p6   p6   p6   j6   j6   p6   g6   g6   v6   v6   j6   j6   j6   d6   p6   p6   p6   p6   d6   d6   v6   g6   .    
+# T U_hitstop_free 7   p7   p7   p7   p7   j7   j7   p7   g7   g7   v7   v7   j7   j7   j7   d7   p7   p7   p7   p7   d7   d7   v7   g7   .    
+# T U_hitstop_free 8   p8   p8   p8   p8   j8   j8   p8   g8   g8   v8   v8   j8   j8   j8   d8   p8   p8   p8   p8   d8   d8   v8   g8   .    
+# T U_hitstop_free 9   p9   p9   p9   p9   j9   j9   p9   g9   g9   v9   v9   j9   j9   j9   d9   p9   p9   p9   p9   d9   d9   v9   g9   .    
+# T U_hitstop_free 10  p10  p10  p10  p10  j10  j10  p10  g10  g10  v10  v10  j10  j10  j10  d10  p10  p10  p10  p10  d10  d10  v10  g10  .    
+# T U_hitstop_free 11  p11  p11  p11  p11  j11  j11  p11  g11  g11  v11  v11  j11  j11  j11  d11  p11  p11  p11  p11  d11  d11  v11  g11  .    
+# T U_hitstop_free 12  p12  p12  p12  p12  j12  j12  p12  g12  g12  v12  v12  j12  j12  j12  d12  p12  p12  p12  p12  d12  d12  v12  g12  .    
+# T U_hitstop_free 13  p13  p13  p13  p13  j13  j13  p13  g13  g13  v13  v13  j13  j13  j13  d13  p13  p13  p13  p13  d13  d13  v13  g13  .    
+# T U_hitstop_free 14  p14  p14  p14  p14  j14  j14  p14  g14  g14  v14  v14  j14  j14  j14  d14  p14  p14  p14  p14  d14  d14  v14  g14  .    
+# T U_hitstop_free 15  p15  p15  p15  p15  j15  j15  p15  g15  g15  v15  v15  j15  j15  j15  d15  p15  p15  p15  p15  d15  d15  v15  g15  .    
+# T U_hitstop_free 16  p16  p16  p16  p16  j16  j16  p16  g16  g16  v16  v16  j16  j16  j16  d16  p16  p16  p16  p16  d16  d16  v16  g16  .    
+# T U_hitstop_free 17  p17  p17  p17  p17  j17  j17  p17  g17  g17  v17  v17  j17  j17  j17  d17  p17  p17  p17  p17  d17  d17  v17  g17  .    
+# T U_hitstop_free 18  p18  p18  p18  p18  j18  j18  p18  g18  g18  v18  v18  j18  j18  j18  d18  p18  p18  p18  p18  d18  d18  v18  g18  .    
+# K U_hitstop_free a1: 1-1:k@1[k>s] 2-18:p+0[p>s]
+# K U_hitstop_free a3: 1-1:k@1[k>s] 2-18:p+0[p>s]
+# K U_hitstop_free a8: 1-1:k@1[k>s] 2-18:p+0[p>s]
+# K U_hitstop_free a20: 1-1:k@1[k>s] 2-18:p+0[p>s]
+# K U_hitstop_free j1: 1-18:j+0
+# K U_hitstop_free j10: 1-18:j+0
+# K U_hitstop_free ja: 1-1:k@1[k>s] 2-18:p+0[p>s]
+# K U_hitstop_free u: 1-18:g+0
+# K U_hitstop_free d: 1-18:g+0
+# K U_hitstop_free f: 1-18:v+0
+# K U_hitstop_free b: 1-18:v+0
+# K U_hitstop_free fj: 1-18:j+0
+# K U_hitstop_free bj: 1-18:j+0
+# K U_hitstop_free uj: 1-18:j+0
+# K U_hitstop_free dj: 1-18:d+0
+# K U_hitstop_free fa: 1-1:k@1[k>s] 2-18:p+0[p>s]
+# K U_hitstop_free ba: 1-1:k@1[k>s] 2-18:p+0[p>s]
+# K U_hitstop_free ua: 1-1:k@1[k>s] 2-18:p+0[p>s]
+# K U_hitstop_free da: 1-1:k@1[k>s] 2-18:p+0[p>s]
+# K U_hitstop_free fdj: 1-5:r+0[r>s] 6-18:d+0
+# K U_hitstop_free bdj: 1-5:r+0 6-18:d+0
+# K U_hitstop_free lr: 1-18:v+0
+# K U_hitstop_free ud: 1-18:g+0
+# K U_hitstop_free rel: 1-18:.
+# TR countdown t1 j0/j0 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=700.0 x1=1000.0 y1=143.9
+# TR countdown t2 s0/s0 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=700.0 x1=1000.0 y1=143.9
+# TR countdown t89 r0/s0 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=700.0 x1=1000.0 y1=143.9
+# M countdown | baseline: j1-1 s2-122
+# T countdown tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T countdown 75  .    .    .    b89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 76  .    .    .    b89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 77  .    .    .    b89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 78  .    .    .    b89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 79  .    .    .    b89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 80  .    .    .    b89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 81  .    .    .    b89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 82  .    .    b89  b89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 83  .    .    b89  b89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 84  .    .    b89  b89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 85  .    .    b89  b89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 86  .    .    b89  b89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 87  .    b89  b89  b89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 88  .    b89  b89  b89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T countdown 89  b89  b89  b89  b89  j89  j89  b89  g89  g89  r89  r89  j89  j89  j89  d89  b89  b89  b89  b89  r89  r89  r89  g89  .    
+# T countdown 90  b90  b90  b90  b90  j90  j90  b90  g90  g90  r90  r90  j90  j90  j90  d90  b90  b90  b90  b90  r90  r90  r90  g90  .    
+# T countdown 91  b91  b91  b91  b91  j91  j91  b91  g91  g91  r91  r91  j91  j91  j91  d91  b91  b91  b91  b91  r91  r91  r91  g91  .    
+# T countdown 92  b92  b92  b92  b92  j92  j92  b92  g92  g92  r92  r92  j92  j92  j92  d92  b92  b92  b92  b92  r92  r92  r92  g92  .    
+# T countdown 93  b93  b93  b93  b93  j93  j93  b93  g93  g93  r93  r93  j93  j93  j93  d93  b93  b93  b93  b93  r93  r93  r93  g93  .    
+# T countdown 94  b94  b94  b94  b94  j94  j94  b94  g94  g94  r94  r94  j94  j94  j94  d94  b94  b94  b94  b94  r94  r94  r94  g94  .    
+# T countdown 95  b95  b95  b95  b95  j95  j95  b95  g95  g95  r95  r95  j95  j95  j95  d95  b95  b95  b95  b95  r95  r95  r95  g95  .    
+# K countdown a1: 75-88:. 89-95:b+0[b>s]
+# K countdown a3: 75-86:. 87-89:b@89 90-95:b+0[b>s]
+# K countdown a8: 75-81:. 82-89:b@89 90-95:b+0[b>s]
+# K countdown a20: 75-89:b@89 90-95:b+0[b>s]
+# K countdown j1: 75-88:. 89-95:j+0
+# K countdown j10: 75-79:. 80-89:j@89 90-95:j+0
+# K countdown ja: 75-88:. 89-95:b+0[b>s]
+# K countdown u: 75-89:g@89 90-95:g+0
+# K countdown d: 75-89:g@89 90-95:g+0
+# K countdown f: 75-89:r@89 90-95:r+0
+# K countdown b: 75-89:r@89 90-95:r+0
+# K countdown fj: 75-88:r@89 89-95:j+0
+# K countdown bj: 75-88:r@89 89-95:j+0
+# K countdown uj: 75-88:g@89 89-95:j+0
+# K countdown dj: 75-88:g@89 89-95:d+0
+# K countdown fa: 75-88:r@89 89-95:b+0[b>s>r]
+# K countdown ba: 75-88:r@89 89-95:b+0[b>s>r]
+# K countdown ua: 75-88:g@89 89-95:b+0[b>s]
+# K countdown da: 75-88:g@89 89-95:b+0[b>s]
+# K countdown fdj: 75-89:r@89 90-95:r+0
+# K countdown bdj: 75-89:r@89 90-95:r+0
+# K countdown lr: 75-89:r@89 90-95:r+0
+# K countdown ud: 75-89:g@89 90-95:g+0
+# K countdown rel: 75-95:.
+# M U_countdown | baseline: j1-1 s22-122
+# T U_countdown tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T U_countdown 75  .    .    .    k89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 76  .    .    .    k89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 77  .    .    .    k89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 78  .    .    .    k89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 79  .    .    .    k89  .    .    .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 80  .    .    .    k89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 81  .    .    .    k89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 82  .    .    k89  k89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 83  .    .    k89  k89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 84  .    .    k89  k89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 85  .    .    k89  k89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 86  .    .    k89  k89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 87  .    k89  k89  k89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 88  .    k89  k89  k89  .    j89  .    g89  g89  r89  r89  r89  r89  g89  g89  r89  r89  g89  g89  r89  r89  r89  g89  .    
+# T U_countdown 89  k89  k89  k89  k89  j89  j89  k89  g89  g89  r89  r89  j89  j89  j89  d89  k89  k89  k89  k89  r89  r89  r89  g89  .    
+# T U_countdown 90  k90  k90  k90  k90  j90  j90  k90  g90  g90  r90  r90  j90  j90  j90  d90  k90  k90  k90  k90  r90  r90  r90  g90  .    
+# T U_countdown 91  k91  k91  k91  k91  j91  j91  k91  g91  g91  r91  r91  j91  j91  j91  d91  k91  k91  k91  k91  r91  r91  r91  g91  .    
+# T U_countdown 92  k92  k92  k92  k92  j92  j92  k92  g92  g92  r92  r92  j92  j92  j92  d92  k92  k92  k92  k92  r92  r92  r92  g92  .    
+# T U_countdown 93  k93  k93  k93  k93  j93  j93  k93  g93  g93  r93  r93  j93  j93  j93  d93  k93  k93  k93  k93  r93  r93  r93  g93  .    
+# T U_countdown 94  k94  k94  k94  k94  j94  j94  k94  g94  g94  r94  r94  j94  j94  j94  d94  k94  k94  k94  k94  r94  r94  r94  g94  .    
+# T U_countdown 95  k95  k95  k95  k95  j95  j95  k95  g95  g95  r95  r95  j95  j95  j95  d95  k95  k95  k95  k95  r95  r95  r95  g95  .    
+# K U_countdown a1: 75-88:. 89-95:k+0[k>s]
+# K U_countdown a3: 75-86:. 87-89:k@89[k>s] 90-95:k+0[k>s]
+# K U_countdown a8: 75-81:. 82-89:k@89 90-95:k+0[k>s]
+# K U_countdown a20: 75-89:k@89 90-95:k+0[k>s]
+# K U_countdown j1: 75-88:. 89-95:j+0
+# K U_countdown j10: 75-79:. 80-89:j@89 90-95:j+0
+# K U_countdown ja: 75-88:. 89-95:k+0[k>s]
+# K U_countdown u: 75-89:g@89 90-95:g+0
+# K U_countdown d: 75-89:g@89 90-95:g+0
+# K U_countdown f: 75-89:r@89 90-95:r+0
+# K U_countdown b: 75-89:r@89 90-95:r+0
+# K U_countdown fj: 75-88:r@89 89-95:j+0
+# K U_countdown bj: 75-88:r@89 89-95:j+0
+# K U_countdown uj: 75-88:g@89 89-95:j+0
+# K U_countdown dj: 75-88:g@89 89-95:d+0
+# K U_countdown fa: 75-88:r@89 89-95:k+0[k>s>r]
+# K U_countdown ba: 75-88:r@89 89-95:k+0[k>s>r]
+# K U_countdown ua: 75-88:g@89 89-95:k+0[k>s]
+# K U_countdown da: 75-88:g@89 89-95:k+0[k>s]
+# K U_countdown fdj: 75-89:r@89 90-95:r+0
+# K U_countdown bdj: 75-89:r@89 90-95:r+0
+# K U_countdown lr: 75-89:r@89 90-95:r+0
+# K U_countdown ud: 75-89:g@89 90-95:g+0
+# K U_countdown rel: 75-95:.
+# TR kickblock t1 k0/s2 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=760.0 x1=788.0 y1=143.9
+# TR kickblock t6 k0/s2 gfrz=0 f0d=2,0 inv=0,0 room=1  x0=769.6 x1=788.0 y1=143.9
+# TR kickblock t7 k0/s2 gfrz=0 f0d=1,0 inv=0,0 room=1  x0=769.6 x1=788.0 y1=143.9
+# TR kickblock t8 k0/s2 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=769.6 x1=790.2 y1=143.9
+# TR kickblock t25 s2/s2 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=762.5 x1=801.7 y1=143.9
+# TR stabblock t1 b0/s0 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=760.0 x1=800.0 y1=143.9
+# TR stabblock t33 s0/s0 gfrz=0 f0d=0,0 inv=0,0 room=1  x0=755.5 x1=809.0 y1=143.9
+## DONE

@@ -1,0 +1,146 @@
+# lab ready after 90 ticks, state blob 164624 bytes
+# BOUNCE j0@1(vy1.15) s0@43(vy0.15)
+# M headbounce | baseline: j1-42 s43-87
+# T headbounce tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T headbounce 1   t7   t7   t7   t7   v1   v1   t2   g1   g1   r17  r17  v1   v1   v1   v1   t7   t7   t7   t7   v1   v1   r17  g1   .    
+# T headbounce 2   t7   t7   t7   t7   v2   v2   t3   g2   g2   r17  v2   v2   v2   v2   v2   t7   t7   t7   t7   v2   v2   r17  g2   .    
+# T headbounce 3   t7   t7   t7   t7   v3   v3   t4   g3   g3   r17  v3   v3   v3   v3   v3   t7   t7   t7   t7   v3   v3   r17  g3   .    
+# T headbounce 4   t7   t7   t7   t7   j43  j43  t5   g4   g4   r17  r43  j43  j43  j43  j43  t7   t7   t7   t7   j43  j43  r17  g4   .    
+# T headbounce 5   t7   t7   t7   t7   j43  j43  t6   g5   g5   r43  r43  j43  j43  j43  j43  t7   t7   t7   t7   j43  j43  r43  g5   .    
+# T headbounce 6   t7   t7   t7   t7   j43  j43  t7   g6   g6   r43  r43  j43  j43  j43  j43  t7   t7   t7   t7   j43  j43  r43  g6   .    
+# T headbounce 7   t7   t7   t7   t7   .    .    t7   g7   g7   r43  r43  r43  r43  g7   g7   t7   t7   t7   t7   r43  r43  r43  g7   .    
+# T headbounce 8   t8   t8   t8   t8   .    .    t8   g8   g8   r43  r43  r43  r43  g8   g8   t8   t8   t8   t8   r43  r43  r43  g8   .    
+# T headbounce 9   t9   t9   t9   t9   .    .    t9   g9   g9   r43  r43  r43  r43  g9   g9   t9   t9   t9   t9   r43  r43  r43  g9   .    
+# T headbounce 10  t10  t10  t10  t10  .    .    t10  g10  g10  r43  r43  r43  r43  g10  g10  t10  t10  t10  t10  r43  J17  r43  g10  .    
+# T headbounce 11  t11  t11  t11  t11  .    .    t11  g11  g11  r43  r43  r43  r43  g11  g11  t11  t11  t11  t11  r43  r43  r43  g11  .    
+# T headbounce 12  t12  t12  t12  t12  .    .    t12  g12  g12  r43  r43  r43  r43  g12  g12  t12  t12  t12  t12  r43  r43  r43  g12  .    
+# T headbounce 13  t13  t13  t13  t13  .    .    t13  g13  g13  r43  r43  r43  r43  g13  g13  t13  t13  t13  t13  r43  r43  r43  g13  .    
+# T headbounce 14  t14  t14  t14  t14  .    .    t14  g14  g14  r43  r43  r43  r43  g14  g14  t14  t14  t14  t14  r43  r43  r43  g14  .    
+# T headbounce 15  t15  t15  t15  t15  .    .    t15  g15  g15  r43  j43  r43  j43  g15  g15  t15  t15  t15  t15  r43  j43  r43  g15  .    
+# T headbounce 16  t16  t16  t16  t16  .    .    t16  g16  g16  r43  j43  r43  j43  g16  g16  t16  t16  t16  t16  r43  j43  r43  g16  .    
+# T headbounce 17  t17  t17  t17  t17  .    .    t17  g17  g17  r43  j43  r43  j43  g17  g17  t17  t17  t17  t17  r43  j43  r43  g17  .    
+# T headbounce 18  t18  t18  t18  t18  .    .    t18  g18  g18  r43  j43  r43  j43  g18  g18  t18  t18  t18  t18  r43  j43  r43  g18  .    
+# T headbounce 19  t19  t19  t19  t19  .    .    t19  g19  g19  r43  j43  r43  j43  g19  g19  t19  t19  t19  t19  r43  j43  r43  g19  .    
+# T headbounce 20  t20  t20  t20  t20  .    .    t20  g20  g20  r43  j43  r43  j43  g20  g20  t20  t20  t20  t20  r43  J37  r43  g20  .    
+# T headbounce 21  t21  t21  t21  t21  .    .    t21  g21  g21  r43  j43  r43  j43  g21  g21  t21  t21  t21  t21  r43  J37  r43  g21  .    
+# T headbounce 22  t22  t22  t22  t22  .    .    t22  g22  g22  r43  j43  r43  j43  g22  g22  t22  t22  t22  t22  r43  J37  r43  g22  .    
+# T headbounce 23  t23  t23  t23  t23  .    .    t23  g23  g23  r43  j43  r43  j43  g23  g23  t23  t23  t23  t23  r43  J37  r43  g23  .    
+# T headbounce 24  t24  t24  t24  t24  .    .    t24  g24  g24  r43  j43  r43  j43  g24  g24  t24  t24  t24  t24  r43  J37  r43  g24  .    
+# T headbounce 25  t25  t25  t25  t25  .    .    t25  g25  g25  r43  j43  r43  j43  g25  g25  t25  t25  t25  t25  r43  J37  r43  g25  .    
+# T headbounce 26  t26  t26  t26  t26  .    .    t26  g26  g26  r43  r43  r43  r43  g26  g26  t26  t26  t26  t26  r43  J37  r43  g26  .    
+# T headbounce 27  t27  t27  t27  t27  .    .    t27  g27  g27  r43  r43  r43  r43  g27  g27  t27  t27  t27  t27  r43  J37  r43  g27  .    
+# T headbounce 28  t28  t28  t28  t28  .    .    t28  g28  g28  r43  J41  r43  J41  g28  g28  t28  t28  t28  t28  r43  J37  r43  g28  .    
+# T headbounce 29  t29  t29  t29  t29  .    .    t29  g29  g29  r43  J41  r43  J41  g29  g29  t29  t29  t29  t29  r43  J37  r43  g29  .    
+# T headbounce 30  t30  t30  t30  t30  .    .    t30  g30  g30  r43  J41  r43  J41  g30  g30  t30  t30  t30  t30  r43  J38  r43  g30  .    
+# T headbounce 31  t31  t31  t31  t31  .    .    t31  g31  g31  r43  J41  r43  J41  g31  g31  t31  t31  t31  t31  r43  J38  r43  g31  .    
+# T headbounce 32  t32  t32  t32  t32  .    .    t32  g32  g32  r43  J41  r43  J41  g32  g32  t32  t32  t32  t32  r43  J39  r43  g32  .    
+# T headbounce 33  t33  t33  t33  t33  .    .    t33  g33  g33  r43  J41  r43  J41  g33  g33  t33  t33  t33  t33  r43  J40  r43  g33  .    
+# T headbounce 34  t34  t34  t34  t34  j43  j43  t34  g34  g34  r43  J41  j43  J41  j43  g34  t34  t34  t34  t34  r43  J41  r43  g34  .    
+# T headbounce 35  t35  t35  t35  t35  j43  j43  t35  g35  g35  r43  J41  j43  J41  j43  g35  t35  t35  t35  t35  r43  J42  r43  g35  .    
+# T headbounce 36  t36  t36  t36  t36  j43  j43  t36  g36  g36  r43  J41  j43  J41  j43  g36  t36  t36  t36  t36  r43  j43  r43  g36  .    
+# T headbounce 37  t37  t37  t37  t37  j43  j43  t37  g37  g37  r43  J41  j43  J41  j43  g37  t37  t37  t37  t37  r43  r43  r43  g37  .    
+# T headbounce 38  t38  t38  t38  t38  j43  j43  t38  g38  g38  r43  J42  j43  J42  j43  g38  t38  t38  t38  t38  r43  r43  r43  g38  .    
+# T headbounce 39  t39  t39  t39  t39  j43  j43  t39  g39  g39  r43  j43  j43  j43  j43  d48  t39  t39  t39  t39  r43  r43  r43  g39  .    
+# T headbounce 40  t40  t40  t40  t40  j43  j43  t40  g40  g40  r43  r43  j43  j43  j43  d48  t40  t40  t40  t40  r43  r43  r43  g40  .    
+# T headbounce 41  t41  t41  t41  t41  j43  j43  t41  g41  g41  r43  r43  j43  j43  j43  d48  t41  t41  t41  t41  r43  r43  r43  g41  .    
+# T headbounce 42  t42  t42  t42  t42  j43  j43  t42  g42  g42  r43  r43  j43  j43  j43  d48  t42  t42  t42  t42  r43  r43  r43  g42  .    
+# T headbounce 43  b43  b43  b43  b43  j43  j43  j43  g43  g43  r43  r43  j43  j43  j43  d48  b43  b43  b43  b43  r43  r43  r43  g43  .    
+# T headbounce 44  b44  b44  b44  b44  j44  j44  b44  g44  g44  r44  r44  j44  j44  j44  d48  b44  b44  b44  b44  r44  r44  r44  g44  .    
+# T headbounce 45  b45  b45  b45  b45  j45  j45  b45  g45  g45  r45  r45  j45  j45  j45  d48  b45  b45  b45  b45  r45  r45  r45  g45  .    
+# K headbounce a1: 1-7:t@7[t>b>s] 8-42:t+0[t>b>s] 43-45:b+0[b>s]
+# K headbounce a3: 1-7:t@7[t>b>s] 8-42:t+0[t>b>s] 43-45:b+0[b>s]
+# K headbounce a8: 1-7:t@7[t>b>s] 8-42:t+0[t>b>s] 43-45:b+0[b>s]
+# K headbounce a20: 1-7:t@7[t>b] 8-42:t+0[t>s] 43-45:b+0[b>s]
+# K headbounce j1: 1-3:v+0 4-6:j@43 7-33:. 34-43:j@43 44-45:j+0[j>s]
+# K headbounce j10: 1-3:v+0 4-6:j@43 7-33:. 34-43:j@43 44-45:j+0[j>s]
+# K headbounce ja: 1-6:t+1[t>b>j] 7-42:t+0[t>b>s] 43-43:j@43[j>t>b>j>s] 44-45:b+0[b>s]
+# K headbounce u: 1-45:g+0
+# K headbounce d: 1-45:g+0
+# K headbounce f: 1-4:r@17 5-43:r@43 44-45:r+0
+# K headbounce b: 1-1:r@17 2-3:v+0 4-14:r@43 15-25:j@43 26-27:r@43 28-37:J@41[j>r] 38-38:J@42[j>r] 39-39:j@43[j>r] 40-43:r@43 44-45:r+0
+# K headbounce fj: 1-3:v+0 4-6:j@43 7-33:r@43 34-43:j@43 44-45:j+0[j>r]
+# K headbounce bj: 1-3:v+0 4-6:j@43 7-14:r@43 15-25:j@43 26-27:r@43 28-37:J@41[j>r] 38-38:J@42 39-43:j@43 44-45:j+0
+# K headbounce uj: 1-3:v+0 4-6:j@43 7-33:g+0 34-43:j@43 44-45:j+0[j>s]
+# K headbounce dj: 1-3:v+0 4-6:j@43 7-38:g+0 39-45:d@48
+# K headbounce fa: 1-7:t@7[t>b>s>r] 8-42:t+0[t>b>s>r] 43-45:b+0[b>s>r]
+# K headbounce ba: 1-7:t@7[t>b>s>r] 8-42:t+0[t>b>s>r] 43-45:b+0[b>s>r]
+# K headbounce ua: 1-7:t@7[t>b>s] 8-42:t+0[t>b>s] 43-45:b+0[b>s]
+# K headbounce da: 1-7:t@7[t>b>s] 8-42:t+0[t>b>s] 43-45:b+0[b>s]
+# K headbounce fdj: 1-3:v+0 4-6:j@43 7-43:r@43 44-45:r+0
+# K headbounce bdj: 1-3:v+0 4-6:j@43 7-9:r@43 10-10:J@17[j>r] 11-14:r@43 15-19:j@43 20-29:J@37[j>r] 30-31:J@38[j>r] 32-35:J+7[j>r] 36-36:j@43[j>r] 37-43:r@43 44-45:r+0
+# K headbounce lr: 1-4:r@17 5-43:r@43 44-45:r+0
+# K headbounce ud: 1-45:g+0
+# K headbounce rel: 1-45:.
+# BOUNCE U_j0@1(vy1.15) s2@43(vy0.15)
+# M U_headbounce | baseline: j1-42 s243-87
+# T U_headbounce tk  a1   a3   a8   a20  j1   j10  ja   u    d    f    b    fj   bj   uj   dj   fa   ba   ua   da   fdj  bdj  lr   ud   rel  
+# T U_headbounce 1   k7   k7   k7   k7   v1   v1   k2   g1   g1   r17  r17  v1   v1   v1   v1   k7   k7   k7   k7   v1   v1   r17  g1   .    
+# T U_headbounce 2   k7   k7   k7   k7   v2   v2   k3   g2   g2   r17  v2   v2   v2   v2   v2   k7   k7   k7   k7   v2   v2   r17  g2   .    
+# T U_headbounce 3   k7   k7   k7   k7   v3   v3   k4   g3   g3   r17  v3   v3   v3   v3   v3   k7   k7   k7   k7   v3   v3   r17  g3   .    
+# T U_headbounce 4   k7   k7   k7   k7   j43  j43  k5   g4   g4   r17  r43  j43  j43  j43  j43  k7   k7   k7   k7   j43  j43  r17  g4   .    
+# T U_headbounce 5   k7   k7   k7   k7   j43  j43  k6   g5   g5   r43  r43  j43  j43  j43  j43  k7   k7   k7   k7   j43  j43  r43  g5   .    
+# T U_headbounce 6   k7   k7   k7   k7   j43  j43  k7   g6   g6   r43  r43  j43  j43  j43  j43  k7   k7   k7   k7   j43  j43  r43  g6   .    
+# T U_headbounce 7   k7   k7   k7   k7   .    .    k7   g7   g7   r43  r43  r43  r43  g7   g7   k7   k7   k7   k7   r43  r43  r43  g7   .    
+# T U_headbounce 8   k8   k8   k8   k8   .    .    k8   g8   g8   r43  r43  r43  r43  g8   g8   k8   k8   k8   k8   r43  r43  r43  g8   .    
+# T U_headbounce 9   k9   k9   k9   k9   .    .    k9   g9   g9   r43  r43  r43  r43  g9   g9   k9   k9   k9   k9   r43  r43  r43  g9   .    
+# T U_headbounce 10  k10  k10  k10  k10  .    .    k10  g10  g10  r43  r43  r43  r43  g10  g10  k10  k10  k10  k10  r43  r43  r43  g10  .    
+# T U_headbounce 11  k11  k11  k11  k11  .    .    k11  g11  g11  r43  r43  r43  r43  g11  g11  k11  k11  k11  k11  r43  r43  r43  g11  .    
+# T U_headbounce 12  k12  k12  k12  k12  .    .    k12  g12  g12  r43  r43  r43  r43  g12  g12  k12  k12  k12  k12  r43  r43  r43  g12  .    
+# T U_headbounce 13  k13  k13  k13  k13  .    .    k13  g13  g13  r43  r43  r43  r43  g13  g13  k13  k13  k13  k13  r43  r43  r43  g13  .    
+# T U_headbounce 14  J14  J14  J14  J14  .    .    J14  g14  g14  r43  r43  r43  r43  g14  g14  J14  J14  J14  J14  r43  r43  r43  g14  .    
+# T U_headbounce 15  k15  k15  k15  k15  .    .    k15  g15  g15  r43  j43  r43  j43  g15  g15  k15  k15  k15  k15  r43  j43  r43  g15  .    
+# T U_headbounce 16  k16  k16  k16  k16  .    .    k16  g16  g16  r43  j43  r43  j43  g16  g16  k16  k16  k16  k16  r43  j43  r43  g16  .    
+# T U_headbounce 17  k17  k17  k17  k17  .    .    k17  g17  g17  r43  j43  r43  j43  g17  g17  k17  k17  k17  k17  r43  j43  r43  g17  .    
+# T U_headbounce 18  k18  k18  k18  k18  .    .    k18  g18  g18  r43  j43  r43  j43  g18  g18  k18  k18  k18  k18  r43  j43  r43  g18  .    
+# T U_headbounce 19  k19  k19  k19  k19  .    .    k19  g19  g19  r43  j43  r43  j43  g19  g19  k19  k19  k19  k19  r43  j43  r43  g19  .    
+# T U_headbounce 20  k20  k20  k20  k20  .    .    k20  g20  g20  r43  j43  r43  j43  g20  g20  k20  k20  k20  k20  r43  j43  r43  g20  .    
+# T U_headbounce 21  k21  k21  k21  k21  .    .    k21  g21  g21  r43  j43  r43  j43  g21  g21  k21  k21  k21  k21  r43  j43  r43  g21  .    
+# T U_headbounce 22  k22  k22  k22  k22  .    .    k22  g22  g22  r43  j43  r43  j43  g22  g22  k22  k22  k22  k22  r43  j43  r43  g22  .    
+# T U_headbounce 23  k23  k23  k23  k23  .    .    k23  g23  g23  r43  j43  r43  j43  g23  g23  k23  k23  k23  k23  r43  j43  r43  g23  .    
+# T U_headbounce 24  k24  k24  k24  k24  .    .    k24  g24  g24  r43  j43  r43  j43  g24  g24  k24  k24  k24  k24  r43  j43  r43  g24  .    
+# T U_headbounce 25  k25  k25  k25  k25  .    .    k25  g25  g25  r43  j43  r43  j43  g25  g25  k25  k25  k25  k25  r43  j43  r43  g25  .    
+# T U_headbounce 26  k26  k26  k26  k26  .    .    k26  g26  g26  r43  r43  r43  r43  g26  g26  k26  k26  k26  k26  r43  r43  r43  g26  .    
+# T U_headbounce 27  k27  k27  k27  k27  .    .    k27  g27  g27  r43  r43  r43  r43  g27  g27  k27  k27  k27  k27  r43  r43  r43  g27  .    
+# T U_headbounce 28  k28  k28  k28  k28  .    .    k28  g28  g28  r43  r43  r43  r43  g28  g28  k28  k28  k28  k28  r43  r43  r43  g28  .    
+# T U_headbounce 29  k29  k29  k29  k29  .    .    k29  g29  g29  r43  r43  r43  r43  g29  g29  k29  k29  k29  k29  r43  r43  r43  g29  .    
+# T U_headbounce 30  k30  k30  k30  k30  .    .    k30  g30  g30  r43  r43  r43  r43  g30  g30  k30  k30  k30  k30  r43  r43  r43  g30  .    
+# T U_headbounce 31  k31  k31  k31  k31  .    .    k31  g31  g31  r43  r43  r43  r43  g31  g31  k31  k31  k31  k31  r43  r43  r43  g31  .    
+# T U_headbounce 32  k32  k32  k32  k32  .    .    k32  g32  g32  r43  r43  r43  r43  g32  g32  k32  k32  k32  k32  r43  r43  r43  g32  .    
+# T U_headbounce 33  k33  k33  k33  k33  .    .    k33  g33  g33  r43  r43  r43  r43  g33  g33  k33  k33  k33  k33  r43  r43  r43  g33  .    
+# T U_headbounce 34  k34  k34  k34  k34  j43  j43  k34  g34  g34  r43  r43  j43  j43  j43  g34  k34  k34  k34  k34  r43  r43  r43  g34  .    
+# T U_headbounce 35  k35  k35  k35  k35  j43  j43  k35  g35  g35  r43  r43  j43  j43  j43  g35  k35  k35  k35  k35  r43  r43  r43  g35  .    
+# T U_headbounce 36  k36  k36  k36  k36  j43  j43  k36  g36  g36  r43  r43  j43  j43  j43  g36  k36  k36  k36  k36  r43  r43  r43  g36  .    
+# T U_headbounce 37  k37  k37  k37  k37  j43  j43  k37  g37  g37  r43  r43  j43  j43  j43  g37  k37  k37  k37  k37  r43  r43  r43  g37  .    
+# T U_headbounce 38  k38  k38  k38  k38  j43  j43  k38  g38  g38  r43  r43  j43  j43  j43  g38  k38  k38  k38  k38  r43  r43  r43  g38  .    
+# T U_headbounce 39  k39  k39  k39  k39  j43  j43  k39  g39  g39  r43  r43  j43  j43  j43  d48  k39  k39  k39  k39  r43  r43  r43  g39  .    
+# T U_headbounce 40  k40  k40  k40  k40  j43  j43  k40  g40  g40  r43  r43  j43  j43  j43  d48  k40  k40  k40  k40  r43  r43  r43  g40  .    
+# T U_headbounce 41  k41  k41  k41  k41  j43  j43  k41  g41  g41  r43  r43  j43  j43  j43  d48  k41  k41  k41  k41  r43  r43  r43  g41  .    
+# T U_headbounce 42  k42  k42  k42  k42  j43  j43  k42  g42  g42  r43  r43  j43  j43  j43  d48  k42  k42  k42  k42  r43  r43  r43  g42  .    
+# T U_headbounce 43  p43  p43  p43  p43  j43  j43  j43  g43  g43  r43  r43  j43  j43  j43  d48  k43  k43  p43  p43  r43  r43  r43  g43  .    
+# T U_headbounce 44  p44  p44  p44  p44  j44  j44  p44  g44  g44  r44  r44  j44  j44  j44  d48  p44  p44  p44  p44  r44  r44  r44  g44  .    
+# T U_headbounce 45  p45  p45  p45  p45  j45  j45  p45  g45  g45  r45  r45  j45  j45  j45  d48  p45  p45  p45  p45  r45  r45  r45  g45  .    
+# K U_headbounce a1: 1-7:k@7[k>s] 8-13:k+0[k>s] 14-14:J@14[j>s] 15-42:k+0[k>s] 43-45:p+0[p>s]
+# K U_headbounce a3: 1-7:k@7[k>s] 8-13:k+0[k>s] 14-14:J@14[j>s] 15-42:k+0[k>s] 43-45:p+0[p>s]
+# K U_headbounce a8: 1-7:k@7[k>s] 8-13:k+0[k>s] 14-14:J@14[j>s] 15-42:k+0[k>s] 43-45:p+0[p>s]
+# K U_headbounce a20: 1-7:k@7[k>s] 8-13:k+0[k>s] 14-14:J@14[j>s] 15-42:k+0[k>s] 43-45:p+0[p>s]
+# K U_headbounce j1: 1-3:v+0 4-6:j@43 7-33:. 34-43:j@43 44-45:j+0[j>s]
+# K U_headbounce j10: 1-3:v+0 4-6:j@43 7-33:. 34-43:j@43 44-45:j+0[j>s]
+# K U_headbounce ja: 1-6:k+1 7-13:k+0[k>j] 14-14:J@14[j>s] 15-42:k+0[k>s] 43-43:j@43[j>k>s] 44-45:p+0[p>s]
+# K U_headbounce u: 1-45:g+0
+# K U_headbounce d: 1-45:g+0
+# K U_headbounce f: 1-4:r@17 5-43:r@43 44-45:r+0
+# K U_headbounce b: 1-1:r@17 2-3:v+0 4-14:r@43 15-25:j@43 26-43:r@43[r>s] 44-45:r+0[r>s]
+# K U_headbounce fj: 1-3:v+0 4-6:j@43 7-33:r@43 34-43:j@43 44-45:j+0[j>r]
+# K U_headbounce bj: 1-3:v+0 4-6:j@43 7-14:r@43 15-25:j@43 26-33:r@43[r>s] 34-43:j@43 44-45:j+0[j>r]
+# K U_headbounce uj: 1-3:v+0 4-6:j@43 7-33:g+0 34-43:j@43 44-45:j+0[j>s]
+# K U_headbounce dj: 1-3:v+0 4-6:j@43 7-38:g+0 39-45:d@48
+# K U_headbounce fa: 1-7:k@7[k>s>r] 8-13:k+0[k>s>r] 14-14:J@14[j>r] 15-43:k+0[k>s>r] 44-45:p+0[p>s>r]
+# K U_headbounce ba: 1-7:k@7[k>s>r] 8-13:k+0[k>s>r>s] 14-14:J@14[j>r] 15-43:k+0[k>s>r] 44-45:p+0[p>s]
+# K U_headbounce ua: 1-7:k@7[k>s] 8-13:k+0[k>s] 14-14:J@14[j>s] 15-42:k+0[k>s] 43-45:p+0[p>s]
+# K U_headbounce da: 1-7:k@7[k>s] 8-13:k+0[k>s] 14-14:J@14[j>s] 15-42:k+0[k>s] 43-45:p+0[p>s]
+# K U_headbounce fdj: 1-3:v+0 4-6:j@43 7-43:r@43 44-45:r+0
+# K U_headbounce bdj: 1-3:v+0 4-6:j@43 7-14:r@43 15-25:j@43 26-43:r@43[r>s] 44-45:r+0[r>s]
+# K U_headbounce lr: 1-4:r@17 5-43:r@43 44-45:r+0
+# K U_headbounce ud: 1-45:g+0
+# K U_headbounce rel: 1-45:.
+## DONE
