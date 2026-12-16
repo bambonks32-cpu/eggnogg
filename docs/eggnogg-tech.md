@@ -80,9 +80,23 @@ A player hanging 24 px up cannot be reached by any standing stab, and only sword
 | Pit push | a block, press or disarm next to a pit sends the victim in | any of them with the pit behind the victim | gap 20 to 30 | 2 |
 | Slide under a guard | passes a mid or high guard; an armed slider kills on the way at 14 to 20 px | slide | dies to a low guard | 3 |
 | Fast runner | an unarmed runner at full speed slips past an idle high or low guard | run from 80 px or more | mid guard always kills | 2 |
+| Block punish | kills a stabber whose mid stab you blocked, while it is still in its 32 ticks of recoil | hold down or up and stab, 12 ticks or more after the block at a gap of 20 px (11 at 26, 10 at 36) | up to 30 ticks after the block; at gaps of 30 and 40 the block pushes the stabber out of reach | 2 |
+| Step-down stab | from the top of a one-tile step, a low stab carries you off the edge and kills a standing player below on tick 10 or 11 | stand 8 px or less from the edge, hold down, attack | gap 24 to 46; from 24 px back it never connects | 2 |
+| Jump read | a jump toward a low stab kills the stabber on tick 7 to 10 | mid guard, jump toward 1 to 3 ticks before the stab comes | gap 16 to 24; on the same tick or later it fails | 4 |
+| Jump-over skewer | a jump over a high stab, then walking on with the sword at mid, kills the stabber | jump toward on the stab's tick or up to 3 ticks before it, keep holding toward | gap 16 to 26 (from 22 on the window narrows) | 3 |
 
 Trades: two stabs at different heights pressed within 2 ticks of each other kill both.
-Stabs at the same height never kill.
+Stabs at the same height never kill. A stab beats every unarmed strike it meets.
+
+Height: a step of one tile is a wall for the player below. None of its ground attacks
+(stabs, fleches, fists) ever touches the player on top; only a jump stab (gap 20 to 56)
+or an air kick does. With two tiles of height nothing reaches up at all. Low ceilings
+change only jump attacks: a tunnel one tile high still fits a standing player.
+
+Who acts first (ticks after the contact, measured; minus = the attacker is slower):
+blocked stab -25 to -30, blocked fleche -28, blocked jump stab -13; punch +1 on hit and
+-16 blocked; kick +9 on hit and -17 blocked; hop kick +10 and -16; air kick +22 on hit
+and -4 blocked; a press that takes the sword +4.
 
 ## 5. Thrown swords (`verified_things.md`)
 
@@ -102,8 +116,12 @@ Stabs at the same height never kill.
 | Shoot-down | two swords within 8 px of each other collide; the faster one stops | throw into a throw | - | 4 |
 | Sword on a mine | a sword that lands on a mine is launched again and again; swords lying near a blast fly off and kill | bounce a sword onto a mine | no fixed cycle: 62 to 231 ticks under an open sky, 97 to 101 under a ceiling 112 px up; the launched sword cannot be caught in the air | 2 |
 
-A neutral throw kills an unarmed standing target at 70 to 200 px (in 29 to 66 ticks). Your
-own throw kills you off a wall 12 to 80 px in front of you.
+A neutral throw kills an unarmed standing target at 70 to 200 px (in 29 to 66 ticks); a
+flat throw out of a run kills one from 42 to 246 px. Ducking dodges a flat throw only when
+it is pressed within about 100 px, a jump within about 114 px: further out the sword has
+sunk into the box. Armed guards block a flat throw in bands of distance (mid at 114 to 138
+and 174 to 198 px, high at 66 to 114, low from 138 on). Your own throw kills you off a wall
+12 to 80 px in front of you.
 
 ## 6. Picking up and catching (`verified_pickups.md`)
 
@@ -136,8 +154,13 @@ Punch: 12 damage, 12 ticks of stun. Kick: 25 damage, 27 ticks. Both double from 
 | Edge save | survive a kick toward a pit | walk into the kick (your own speed is added to the knock), or a buffered jump back | - | 3 |
 | Air kick | 25 damage and disarms a mid or low guard | jump toward, attack 13 to 31 ticks later | gap 32 to 52 | 2 |
 | Slide cross-up | slide through and punch from behind for double damage | slide, then back + attack | - | 2 |
+| Corner kick combo | with the victim's back to a wall, a second strike after an up kick cannot be blocked or escaped: the only true combo in the game | hold up, kick; then toward + attack 10 to 24 ticks after the hit | 15 ticks; the second hit lands on tick 27 at best | 2 |
+| Air kick chain | an air kick that hits a mid guard, then hop kicks from the landing on: kills most answers by tick 127 | jump toward from 44 px, attack on air tick 14, then hop kicks | passive mid guard, mashed jump and mashed attack survive | 3 |
 
-An unarmed player who runs away is never caught on open ground.
+An unarmed player who runs away is never caught on open ground. A stunned player has no
+safe tick and cannot block, yet on open floor nothing is guaranteed after a hit: walking
+away beats every follow-up (a kicked victim slides 55 px, out of reach). There is no
+infinite in the corner either: mashing jump gets out of every loop tried.
 
 ## 8. In the air (`verified_aerial.md`, `verified_crossgame.md`; flat ground so far)
 
@@ -157,7 +180,7 @@ An unarmed player who runs away is never caught on open ground.
 | Fact or technique | What it does | How | Window | Diff. |
 | --- | --- | --- | --- | --- |
 | Respawn place | the dead player comes back 64 to 96 px in front of the leader; the spot is decided by the game's random numbers at the death | - | - | - |
-| First-tick kill | a stab pressed up to 14 ticks early, or a sword simply held in the spawn, kills on the first tick the spawn can be hurt | stab at a gap of 16 px, 1 to 9 ticks after it appears | 9 ticks | 3 |
+| Meaty respawn stab | a stab whose tip arrives as the spawn's safe ticks end kills it one tick later (16 ticks after it appeared); so does a sword simply held out while walking in | from a gap of 30 px, stab 5 to 7 or 11 to 12 ticks after it appears | 5 ticks of 14; a stab pressed earlier pushes the safe body away and misses, and from 16 px no press kills | 3 |
 | Lethal while safe | a fresh spawn's own sword kills during its 15 safe ticks | (the spawn) stab or run at the camper | - | 2 |
 | Freeze buffer | a press during the 6 frozen ticks of a kill comes out on the first tick after | press during the freeze | 7 ticks | 1 |
 | Hold through respawn | jump held through your own respawn jumps on the landing tick; attack held throws at once | hold | - | 1 |
@@ -192,7 +215,10 @@ boost, holding a direction during a mine jump (it lowers the jump to 40 to 45 px
 
 ## 11. Oddities and bugs (`verified_glitches.md`, `verified_walls.md`, `verified_swords.md`)
 
-- In a bind of high against low, only the stab of the player on the left stuns.
+- In a bind of high against low only one player's stab stuns; the other's is blocked.
+  With the second player on the left it is always the left one. With the first player
+  on the left it is the first player in the left half of the room, nobody for a strip of
+  16 px at the middle, and the second player (on the right) in the right half.
 - Holding left and right together runs right, but an attack then faces left if the
   opponent is on the left.
 - A stab into a wall while moving freezes you 3 ticks and lasts 35 ticks instead of 23.

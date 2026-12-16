@@ -1,37 +1,78 @@
-# Verified: invulnerability, hitboxes, hit resolution, hitstop, buffers (EGGNOGG+)
+# Verified: invulnerability, hitboxes, hit resolution, hitstop, stun, frame advantage (EGGNOGG+)
 
-Status: PARTIAL (stopped by shutdown). Sections 1-9 measured. NOT TESTED YET: environment depth (walls, steps, low ceiling; script t11_env.lua written, never run), swapped attacker P1 in the attack x posture table, victims facing away, stun buffers with a real (unblocked) stun, throw range sweep, demo scripts in tech/. Agent instance 7.
-Scripts: `/tmp/claude-0/-home-user-eggnogg/3ee48153-4d43-5b06-8e6e-24cc9bd4dadc/scratchpad/lab/iframes/` (`t01`..`t10`,
-helpers `common.lua`, `postures.lua`, own 5-room map `map_ifr/`, demos in `tech/`).
-Outputs: `/home/user/eggnogg/.game/inst/7/out/<script>[@ENV].txt`.
+Status: COMPLETE for the scope in the coverage table (section 21); open items in section 22. Session 1 measured the
+flat-floor basics (sections 2-11, kept, with corrections marked **[corrected s2]**). Session 2 (same instance 7) added
+environments, height differences, both player slots, frame advantage, stun and wake-up, hurtbox timelines, thrown
+swords, new techniques and dummy drill designs (sections 12-20).
+Scripts: `/tmp/claude-0/-home-user-eggnogg/3ee48153-4d43-5b06-8e6e-24cc9bd4dadc/scratchpad/lab/iframes/` (session 1:
+`t01`..`t11`, `common.lua`, `postures.lua`, `map_ifr/`; session 2: `e02`..`e09`, helpers `c2.lua`, analysers `summ.py`
+`cmp.py` `boxrun.py`, maps `maps/geo_*` built by `maps/build.py`, runner `run_geo.sh <script> <geo>`).
+Outputs: session 1 in `/home/user/eggnogg/.game/inst/7/out/`; session 2 copies in `<that folder>/out/<script>@<geo>.txt`.
+Demos: `<that folder>/tech/d01..d10_*.lua`, `tech/run_all.sh` prints WORKS / FAILS per demo (all 10 WORKS).
 
-**Conventions.** `x, y` = the player position the game and Yule report (`y` = 143.85 when standing on a floor whose
-top is at 144). `dx, dy` are offsets from that point; negative `dy` = higher; `+dx` = in front (the way the player
-faces). "Tick T" counts from 1 = the first tick of a `lab.run`. "K" = the victim died, "R" = the attacker died,
-"X" = both (double KO). "Death tick" = the first tick the state is 8 (dead).
+**Conventions.** `x, y` = player feet as reported by the game (`y` = 143.85 on a floor whose top is 144). `gap` = |x
+difference| at the attack press. "Tick T" counts from 1 = the first tick of a `lab.run` (for attacks, the press tick
+unless stated). Outcome letters in tables, from the point of view of the attack named first: **K** victim died, **R**
+attacker died, **X** both died, **D** victim disarmed, **H** victim damaged (unarmed hit), **S** victim stunned or
+offbalanced, **h/d/s** the same for the attacker, **B** blocked (victim got the block recoil), **.** nothing, blank =
+placement impossible. In range cells "K24-46" = kills at gaps 24..46 (step 2 for stabs, 4 for runs/jumps).
+Victim codes: **sA mid/high/low** armed standing with that guard held, **sU** unarmed standing (mid guard), **sU up**
+unarmed holding up, **dA/dU** ducking armed/unarmed. Attack codes: **stab M/H/L** standing stab with that guard held
+for 22 ticks first; **fleche M/H/L** run from 150 px back, tap attack when the gap reaches the value; **jstab kN**
+standing jump toward, attack on air tick N (**jstabL** with down held: the Nidhogg divekick); **walk M/H/L** walk in
+with the sword held at that height (no press: the held tip); **fist M/U/D** unarmed attack with that aim (punch at
+gap <= 22, kick beyond); **hop** run in and attack (hop kick); **akick kN** jump toward and kick on air tick N.
+Coined words: **first actionable tick** = the first tick on which a fresh jump or attack press acts on that same tick;
+**advantage** = victim's first actionable tick minus the attacker's (positive = attacker acts first); **true combo** =
+a second hit the victim cannot avoid with any input; **meaty** = an attack timed so its active part starts exactly when
+the opponent becomes hittable; **corner** = victim's back against a wall.
 
 ## 1. Summary table
 
-| # | Technique / fact | One-line effect | Input | Window (ticks) | Diff 1-5 | Use fight/speed | Status |
+Rows 1-18 session 1 (flat), rows 19-40 session 2. Use = fight / speedrun, 1-5.
+
+| # | Technique / fact | One-line effect | Input | Window (ticks / px) | Diff 1-5 | Use | Status |
 |---|---|---|---|---|---|---|---|
-| 1 | Respawn invulnerability | 15 ticks immune to all attacks, mines, spike balls; not to spikes, water, pits | (automatic) | respawn tick R .. R+14; first vulnerable tick R+15 | - | 5/1 | confirmed |
-| 2 | Room-entry freeze + invulnerability | the respawned opponent is frozen 30 ticks, then invulnerable 15 more | (automatic) | entry E .. E+43; first vulnerable tick E+44 | - | 5/3 | confirmed |
-| 3 | Invulnerable but lethal | during its invulnerability a player's held sword, stab, and thrown sword still kill | stand / stab / run at the attacker | whole invulnerability | 2 | 5/1 | confirmed |
-| 4 | Kill hitstop | every death freezes the whole world 6 ticks (12 for a double KO) | - | 6 | - | 3/2 | confirmed |
-| 5 | Hitstop buffer | any jump/attack/direction pressed during the hitstop comes out on the first live tick | press during freeze | all 6 frozen ticks + the first live tick | 1 | 3/2 | confirmed |
-| 6 | Freeze buffers do not decay | a press during a freeze stays valid for 10 live ticks after it | press during freeze | freeze + 9 live ticks | 2 | 3/2 | confirmed |
-| 7 | Hold through respawn | jump held through the respawn jumps on the landing tick; attack held gives a throw on R+1 | hold | press any time before R+1 | 1 | 4/2 | confirmed |
-| 8 | Hold through countdown | anything held through the countdown acts on the first live tick (presses during it are lost) | hold | hold before tick 90 | 1 | 2/4 | confirmed |
-| 9 | Room-entry buffer | the frozen player's presses fire on the first live tick (attack = air throw, jump = on landing) | press during freeze | E+1 .. E+35 | 1 | 4/2 | confirmed |
-| 10 | Held sword is lethal | the tip of a sword held in stance, running or in the air kills whoever walks, runs, jumps or slides into it | none | always | 1 | 5/1 | confirmed |
-| 11 | Same-height clash | stab vs stab at the same height never kills; different heights within 2 ticks = double KO | stab | +-2 ticks trade, 3 ticks lead wins | 3 | 5/1 | confirmed |
-| 12 | Sword kills resolve first | a loose/thrown sword kill is applied on the contact tick, a stab/held-tip kill one tick later | - | 1 tick | - | 4/1 | confirmed |
-| 13 | Posthumous throw | a sword released before the thrower dies still flies and kills | throw | released >= 0 ticks before death | 2 | 4/1 | confirmed |
-| 14 | Duck under high | ducking dodges every high stab and most thrown swords | down+jump | duck box y-3..y+7 | 2 | 5/1 | confirmed |
-| 15 | Slide under mid/high | sliding dodges mid and high stabs, all mid throws, jump stabs and held tips at mid | run, down+jump | slide box y+1..y+7 | 2 | 5/2 | confirmed |
-| 16 | Unarmed slide eats swords | an unarmed slider picks up any loose sword it touches instead of dying | run, down+jump | whole slide | 2 | 4/1 | confirmed |
-| 17 | Airborne unarmed catch | an unarmed player in the air catches swords in the lower half of its box | jump | box rows y-0..y+7 | 3 | 3/1 | confirmed (things agent owns the details) |
-| 18 | Kill on the first vulnerable tick | a stab pressed up to 14 ticks early, or a sword parked in the box, kills exactly at R+15 / E+44 | stab at gap 16 | press R+1 .. R+9 kills on R+15 (unarmed victim) | 3 | 4/1 | confirmed |
+| 1 | Respawn invulnerability | 15 ticks immune to all attacks, mines, spike balls; not to spikes, water, pits | (automatic) | R .. R+14; first vulnerable tick R+15 | - | 5/1 | confirmed |
+| 2 | Room-entry freeze + invulnerability | the respawned opponent is frozen 30 ticks, then invulnerable 15 more | (automatic) | E .. E+43; first vulnerable E+44 | - | 5/3 | confirmed |
+| 3 | Invulnerable but lethal | an invulnerable player's held sword, stab and thrown sword still kill | stand / stab / run at the attacker | whole invulnerability | 2 | 5/1 | confirmed |
+| 4 | Kill hitstop | every death freezes the world 6 ticks (12 for a double KO) | - | 6 | - | 3/2 | confirmed |
+| 5 | Hitstop buffer | a press during the hitstop comes out on the first live tick | press during freeze | 6 frozen ticks + first live tick | 1 | 3/2 | confirmed |
+| 6 | Freeze buffers do not decay | a press during a freeze stays valid 10 live ticks after it | press during freeze | freeze + 9 live ticks | 2 | 3/2 | confirmed |
+| 7 | Hold through respawn | jump held through the respawn jumps on landing; attack held throws on R+1 | hold | any time before R+1 | 1 | 4/2 | confirmed |
+| 8 | Hold through countdown | anything held acts on the first live tick | hold | hold before tick 90 | 1 | 2/4 | confirmed |
+| 9 | Room-entry buffer | the frozen player's presses fire on the first live tick | press during freeze | E+1 .. E+35 | 1 | 4/2 | confirmed |
+| 10 | Held sword is lethal | a held tip kills whoever walks, runs, jumps or slides into it | none | always | 1 | 5/1 | confirmed |
+| 11 | Same-height clash | stab vs stab at the same height never kills; other heights within 2 ticks = double KO | stab | +-2 trade, 3 lead wins | 3 | 5/1 | confirmed |
+| 12 | Sword kills resolve first | a loose/thrown sword kill applies on the contact tick, a stab kill one tick later | - | 1 tick | - | 4/1 | confirmed |
+| 13 | Posthumous throw | a sword released before the thrower dies still kills | throw | release >= 0 ticks before death | 2 | 4/1 | confirmed |
+| 14 | Duck under high | ducking dodges every high stab, and flat running throws pressed within ~100 px **[corrected s2]** | down+jump | duck box y-3..y+7 | 2 | 5/1 | confirmed |
+| 15 | Slide under mid/high | sliding dodges mid and high stabs, mid throws, jump stabs, held tips at mid | run, down+jump | slide box y+1..y+7 | 2 | 5/2 | confirmed |
+| 16 | Unarmed slide eats swords | an unarmed slider picks up any loose sword it touches | run, down+jump | whole slide | 2 | 4/1 | confirmed |
+| 17 | Airborne unarmed catch | an unarmed jumper catches swords in the lower half of its box | jump | rows y-0..y+7 | 3 | 3/1 | confirmed |
+| 18 | Meaty stab on the first vulnerable tick **[corrected s2]** | a stab whose tip ARRIVES at R+15 kills on R+16; a tip that arrives earlier pushes the invulnerable body away and misses | gap 30, stab pressed R+5..R+7 or R+11..R+12 | 5 ticks of 14 | 3 | 4/1 | confirmed (d08) |
+| 19 | Height wall (1 step) | 16 px of height: no ground attack of the LOWER player ever touches the upper one; only jump stabs and air kicks | - | any gap | - | 5/1 | confirmed (e02 up1) |
+| 20 | Step-down stab | the UPPER player's low stab from <= 8 px of the step edge carries it off the edge and kills a standing lower player | down held, attack | gap 24-46 (kill tick 10-11) | 2 | 5/1 | confirmed (d01) |
+| 21 | Two steps = fortress | 32 px of height: the lower player cannot hit the upper one at all (armed or unarmed); the upper one wins by fleche or jump stab | - | - | - | 5/1 | confirmed (e02 up2) |
+| 22 | Tunnels change only jumps | under a 1-, 2- or 3-tile ceiling every ground attack is identical to flat; a 1-tile ceiling cuts jump attacks to almost nothing | - | - | - | 3/1 | confirmed (e02 t1-t3) |
+| 23 | Wall changes jumps and pushes | a wall behind either player changes no ground stab, walk-in or fist cell; it changes short-gap jump stabs / air kicks / hop kicks and long fleches, and stops knockback (corner) | - | - | - | 3/1 | confirmed (e02 wall, 35/133 rows differ) |
+| 24 | Corner kick combo (true combo) | victim's back to a wall: after an up-kick hit, a second strike pressed h+10..h+24 lands before the victim can act, whatever it does | toward+attack again | 15 ticks; second hit on tick 27 at best | 2 | 5/1 | confirmed (d02, e06, e09) |
+| 25 | Stunned players cannot block | a strike that lands during the stun hits even at the guarded height | - | stun ticks | - | 5/1 | confirmed (e06 wall A) |
+| 26 | No corner infinite | no single attack policy kills all 9 victim strategies; mashing jump escapes every corner loop tried | - | - | - | 3/1 | confirmed negative (e08 L) |
+| 27 | Air kick +22 | an air kick that hits leaves the kicker 22 ticks ahead | jump toward, kick on air tick 14 | - | 2 | 4/1 | confirmed (e03) |
+| 28 | Air kick -> hop chain | air kick then hop kicks re-pressed from landing kill a victim holding up, down, toward or ducking by tick 127-137 | see 16.3 | press from landing | 3 | 4/1 | confirmed (d06; passive mid / mash jump / mash attack survive) |
+| 29 | Blocked stab is -25..-30 | the stabber acts on tick 33, the blocker on contact+1 | - | - | - | 5/1 | confirmed (e03) |
+| 30 | Block punish | after blocking a mid stab, a stab at another height kills the stabber | hold down/up, attack at contact+12 (gap 20) / +11 (26) / +10 (36) or later | to contact+30 at least | 2 | 5/1 | confirmed (d05, e09); fails at gaps 30 and 40 |
+| 31 | Bind side rule **[corrects verified_swords #9]** | in a high-vs-low bind only one side's stab offbalances; it is the left player's in the left half of the room, with player 0 on the left at x 1328-1336 nobody's does, and from x 1344 player 1's (right) does | stab at the other height in a bind | gap 8-26 | 3 | 4/1 | confirmed (e07, e07b, d04) |
+| 32 | Hits from behind unblockable | every stab, jump stab and walk-in tip kills a back at every guard; unarmed blows vs an armed back disarm (never kill, never die) | - | stabs 8-42, jump stabs 20-72 | 1 | 5/1 | confirmed (e05 C) |
+| 33 | Sword beats fists in trades | an armed stab beats every unarmed strike pressed -6..+6 ticks around it at 12-44 px | - | - | - | 4/1 | confirmed (e05 B) |
+| 34 | Jump read vs low stab | jumping toward 1-3 ticks BEFORE a low stab at gap 16-24 kills the stabber on tick 7-10 | jump+toward | 3 ticks | 4 | 3/1 | confirmed (d10, e09) |
+| 35 | Jump-over skewer vs high stab | jumping toward at press-3..press+0 clears a high stab at 16-24 px; walking on into the high guard kills (t57-60) | jump+toward, keep holding toward | 2-12 ticks by gap | 2 | 3/1 | confirmed (d03, e09) |
+| 36 | No hidden i-frames | stun, landing, turning, ducking, sliding, wall hang, squash: never invulnerable; only respawn/room entry/death protect | - | - | - | 5/1 | confirmed (e04) |
+| 37 | Squash shrinks the box | head-bounce squash: box top y-5 for 15 ticks (it also cannot block, verified_crossgame) | - | 15 ticks | - | 3/1 | confirmed (e04) |
+| 38 | Thrown-sword table | flat running throws kill standing players at 40-250 px; armed guards block in distance bands; up/down throws hit only at 170-260 px | hold attack while running | see 19 | 2 | 4/1 | confirmed (e06d) |
+| 39 | Player slot = player slot | P1 as attacker equals P0 in all 133 attack x victim rows on 7 maps except the bind rule and a few unarmed-into-armed-tip cells | - | - | - | 3/1 | confirmed (e02, e05) |
+| 40 | Frame advantage table | startup / active / recovery / advantage for every attack | - | section 13 | - | 5/1 | measured (e03) |
 
 ## 2. Invulnerability (i-frame) table
 
@@ -59,7 +100,7 @@ Attacks against the respawned player, by the tick the attack starts (victim unar
 
 | attack | start ticks that kill | death tick | note |
 |---|---|---|---|
-| stab, gap 16 (press on start+1) | 120..142 all kill | 136 (hit on 135) for starts 120..128, i.e. presses R+1..R+9; later presses kill 7-8 ticks after the press | the stab's lethal phase (23 ticks) is long enough to sit in the victim until R+15 |
+| stab, gap 16 (press on start+1) | 120..142 all kill | 136 (hit on 135) for starts 120..128, i.e. presses R+1..R+9; later presses kill 7-8 ticks after the press | the stab's lethal phase (23 ticks) is long enough to sit in the victim until R+15. **[corrected s2]** t07 A placed the attacker at the airborne victim's height; with both players on the ground (d08) an early tip pushes the invulnerable body away: at gap 16 no press kills, at gap 30 only presses R+5..7 / R+11..12 kill on R+16 (16.8) |
 | held tip, attacker walking in | 123.. | 136 | walking into a just-respawned player with your sword out kills it on R+15 |
 | loose sword lying in the box (moving) | 128..134 | 135 (same-tick death: sword kills resolve at once) | a sword passing through earlier (120..127) just flies through |
 | punch (up aim), gap 12 | 126.. | no kill; first damage on tick 135 (-12 HP) | punches during invulnerability do no damage at all |
@@ -230,7 +271,7 @@ Jump and attack presses set a 10-tick buffer; it decays at the end of each tick 
 | Room-entry freeze (30 ticks) | kept, no decay | attack → air throw wind-up on E+30; direction → moves on E+30; jump → jumps on landing E+36 | E+1 (a press 35 ticks earlier still fires) | t07 C1 |
 | Respawn (corpse → R) | **lost** (cmd and buffers cleared at R) | hold jump → jump on landing R+7; hold attack → throw wind-up on R+1; hold up → respawn with vy -2 (hop) instead of +2 | hold before R; a new press from R+1 | t06 C |
 | Round-start countdown | **lost** (input stage off) | anything held → acts on the first live tick (tick 90 of the countdown) | hold before | t06 D |
-| Stun (punch 12, kick 27) | NOT TESTED YET (my t06 E punch was blocked, so no stun happened; code says the attack buffer is cleared every stun tick, the jump buffer is not) | - | - | t06 E (invalid setup) |
+| Stun (punch 12, kick 27) | **[measured s2]** jump pressed in the last 10 stun ticks fires on the exit tick; attack presses during the stun are dropped; the held direction sets the guard during the stun | jump or walk away on exit (punch: acts h+13, kick h+28) | last 10 stun ticks (jump) | e03, e06 B (section 14) |
 | Attacker's own block/hit freeze (0x0D = 1-2 ticks) | kept | - | - | t06 E |
 
 Measured detail, hitstop (t06 A): victim died on tick 6; frozen ticks 7..12; presses on any tick 7..13 produced the
@@ -239,6 +280,8 @@ jump / stab on tick 13. Buffer frozen (t08 D): a press on frozen tick 8 still ju
 press+9.
 
 ## 7. Frame data and constants
+
+Session 2 attack-by-attack frame data and advantage: section 13.
 
 | quantity | value |
 |---|---|
@@ -265,7 +308,7 @@ press+9.
 ## 9. Challenge ideas (first set)
 - **Dodge school**: the dummy stabs high, mid, low in random order; survive 10 stabs using only duck and slide.
 - **First vulnerable tick**: the dummy respawns in front of you; kill it on its first vulnerable tick (R+15) — gold
-  for the exact tick, silver within 3.
+  for the exact tick, silver within 3. **[corrected s2]** on the ground the best measured death is R+16 (hit on R+15) from gap 30 with a press on R+5..7 or R+11..12; see drill D4.
 - **Room-entry ambush**: enter the room and kill the frozen opponent the moment it can die (E+44).
 - **Don't touch the ghost**: a just-respawned dummy walks at you with its sword out; survive 15 ticks without
   trading (you cannot hurt it, it can hurt you).
@@ -274,18 +317,408 @@ press+9.
 - **Posthumous**: throw, then get killed — your sword must still take the dummy with you.
 - **Clash rhythm**: match the dummy's stab height every time for 10 stabs (no kills on either side).
 
-## 10. Coverage (so far)
-- Respawn/room-entry timings: flat floor and the steps of map_ifr; both leaders; armed and unarmed victims.
-- Hurtboxes: 23 postures on flat floor (centre room of map_ifr), 2 sword directions, dx -14..14, dy -44..+6.
-- Attack x posture: flat floor only (ENV=flat), attacker P0 only, victim facing the attacker only.
-- Trades: flat floor, both armed, 9 aim pairs, gaps 16..44, offsets -3..+3.
-- Hazards vs invulnerability: ENV=hazards and ENV=pits, poked invulnerability.
-- NOT TESTED YET: walls, steps/platforms (height differences), low ceilings (t11_env.lua is ready: run with MAP=map_ifr), swapped attacker (P1) for the posture table, victims facing away, the code-based prediction that players one tile (16 px) apart in height cannot stab each other (tip dy +-5 vs box -9..+7).
 
-## 11. Open questions and lab problems
+**[added s2]** Thrown swords by range (3 aims x 8 postures x 42-282 px): section 19; ducking dodges flat throws only when pressed within ~100 px.
+
+## 10. Coverage (session 1)
+Superseded by section 21.
+
+## 11. Lab problems (session 1; still valid)
 - `lab.place(i, {x=...})` without `y` searches the floor from y=0, which is solid in the arena and all envs: the
   player is put at y=0 and falls ~100 px. Workaround: pass `from_y` (my `C.put`). README example is affected.
 - In the 3-room arena the outer rooms are end rooms: entering one is a win condition, so the room-entry respawn never
   happens there. Room-entry tests need 5+ rooms (my `map_ifr`).
 - `lab.spawn_sword` sets the sword's 0x89 to 15 (harmless for 15 ticks); poke 0 for an immediately lethal sword.
 - `lab.kill` gives no hitstop; natural deaths do.
+
+- (s2) `MAP=<dir>` output files are not suffixed by map; `run_geo.sh` copies each run to `out/<script>@<geo>.txt`.
+- (s2) Stance duck lockout: a duck pressed in the first ticks after placement turns into a jump; press down+jump at tick 10 or later.
+
+## 12. Environments (session 2; e02_geo on 7 maps, both player slots)
+
+### 12.1 Method
+Maps `maps/geo_*` are 5-room maps whose centre room (x 1056..1584) holds one feature; everything else is flat:
+`flat`; `up1` / `up2` (floor raised 1 / 2 tiles from x 1392); `wall` (solid wall, face at x 1472, full height);
+`t1` / `t2` / `t3` (ceiling 1 / 2 / 3 tiles above the floor from x 1376 to the room's end). For each map and each
+placement (below) the script ran 19 attacks x 7 victim postures x the gap sweep (stabs 8-60 step 2, runs and jumps
+16-80 step 4, fists 6-40 step 2), with player 0 as attacker in every placement and player 1 as attacker in every
+placement (flat, wall, tunnels) or the first placement (steps): about 60,000 trials. Each victim faced the attacker
+and held its guard; each attacker held its aim 22 ticks before the press. Placements: flat `L`/`R` (attacker left /
+right); steps: victim on top 8 or 24 px from the edge and attacker below (`vic up e8/e24`), or the reverse
+(`att up e8/e24`); wall: victim's back on the wall (`vic wall w0`), 8 px off it (`w8`), attacker's back on it
+(`att wall w0`); tunnels: both inside, victim inside 8 px from the mouth and attacker outside, and the reverse.
+Raw rows: `out/e02_geo@<map>.txt` (one line per attack x victim with one letter per gap); tables below were made with
+`summ.py`, differences with `cmp.py`.
+
+### 12.2 Flat reference (attacker player 0 on the left; player 1 and the right side give the same table, 17.1)
+
+| attack | sA mid | sA high | sA low | sU | sU up | dA | dU |
+|---|---|---|---|---|---|---|---|
+| stab M | B | B | B | K8-40 | K8-40 | K8-42 | K8-40 |
+| stab H | S8-26 K28-42 | B | B8-26 K28-42 | K8-40 | K8-40 | . | . |
+| stab L | S8-26 K28-42 | B8-26 K28-42 | B | K8-40 | K8-40 | K8-42 | K8-40 |
+| fleche M | B, R24-28 | K16-72 | K16-72 | K16-80 | K16-80 | K16-80 | K16-80 |
+| fleche H | K32-72 R16-28 | B | K28-72 | K16-80 | K16-80 | . | . |
+| fleche L | K32-72 R16-64 | K28-72 | B | K16-80 | K16-80 | . | . |
+| jstab k6 | . | K44-72 | K32-72 | K20-72 | K20-72 | K20-64 | K20-60 |
+| jstab k12 | B, R36-40 | K56-68 R28-36 | K44-68 | K24-64 | K24-64 | K20-60 | K20-56 |
+| jstab k18 | K40-56 B | K64-68 R36-44 | K32-68 | K32-68 | K32-68 | K28-64 | K28-60 |
+| jstabL k12 | R56-64 B | K64-68 X48-60 | B | K24-64 | K24-64 | K20-80 | K20-80 |
+| walk M | B | K42-62 | K42-62 | K14-62 | K14-62 | K14-62 | K14-62 |
+| walk H | R30-62 | B | X30-62 | K14-62 | K14-62 | . | . |
+| walk L | R30-62 | X30-62 | B | K14-62 | K14-62 | K14-62 | K14-62 |
+| fist M | D, R12-20 | D, R12 | D, R12 | B | B | H | H |
+| fist U | H, R12-24 | D, R12 | H, R12-16 | H | B | H | . |
+| fist D | H, R12-24 | H, R12-16 | D, R12 | H | H | H | H |
+| hop | D/H, R16-64 | D, R16-64 | H, R16-64 | B/H | B | H | H |
+| akick k8 | R32-72 | R32-72 | R32-72 | . | . | . | . |
+| akick k14 | D, R56-72 | D, R40-72 | D, R56-72 | H | B | . | . |
+
+Reading: in the bind range (gap 8-26) a stab at another height offbalances (S) or is blocked (B) depending on the
+bind rule (17.2); beyond it, it kills to gap 42. A high stab and a high fleche never touch a ducker. Kill ticks per
+cell are in the raw rows (field "K a..b").
+
+### 12.3 Walls and corners
+A wall right behind the victim (0 or 8 px) or right behind the attacker changes **no ground stab, walk-in or fist
+cell**. What changes (35 of 133 rows with the victim's back on the wall, 20 at 8 px): jump stabs and air kicks at short
+gaps (the attacker cannot sail past a cornered victim, so it lands on its blade or hits it: e.g. jstab k6 vs sA low
+`...KKK` becomes `KK.KKK`, akick k14 vs sU hits from gap 20 instead of 32), a few hop-kick cells, fleche cells at long
+range, and the block letter (a cornered victim cannot be pushed, so the recoil flag is not set). Knockback against a
+wall is what matters: it keeps an unarmed victim in reach and creates the corner combo (16.1). A blocked stab against a
+cornered defender: push -3.7 px instead of 14.6 (verified_swords 3.17, not re-measured).
+Ring-outs: no pit maps in this session; see verified_unarmed 8 and verified_swords 3.17 (edge kill distances).
+
+### 12.4 Low ceilings (tunnels 1, 2 and 3 tiles high)
+- Players are 16 px tall, so **a 1-tile (16 px) tunnel fits a standing player**: nobody is forced to duck or crawl.
+- t2 and t3: all 133 rows identical to flat (a standing jump rises about 23 px and fits under 32 px).
+- t1: every ground row identical to flat; only jump stabs and air kicks change (the jump hits the ceiling at once):
+
+| attack (t1, both inside) | sA mid | sA high | sA low | sU | sU up | dA | dU |
+|---|---|---|---|---|---|---|---|
+| jstab k6 | . | K20-24 | K20-24 | K20-24 | K20-24 | K20-24 | K20 |
+| jstab k12 | K20-32 | R20-24 B | K20-32 | K24-32 | . | K20 | . |
+| jstab k18 | R32-36 B | K40-76 R20-36 | K32-76 X20-28 | K20-72 | K20-72 | K20-52 | K20-52 |
+| jstabL k12 | K20-24 B | R20-24 B | K20-32 | K24-32 | K24-32 | K20-80 | K20-80 |
+| akick k8 | R32-72 D | R20-68 D | R32-68 D | H | B | D | H |
+| akick k14 | R40-72 D | R20-72 D | R40-72 D | H | B | D | H |
+- So in a 1-tile tunnel a jump stab on air tick 6 reaches only 20-24 px (flat 20-72), and air kicks hit an unarmed
+  standing player at all gaps (they come out low and fast). Attacker inside / victim outside and the reverse: same
+  as flat for ground attacks; jump-stab cells for these placements are in `out/e02_geo@t1.txt` (not summarised).
+- Not measured: the jump height and duration under a 1-tile ceiling (inferred from the cells only).
+
+### 12.5 Height differences (steps of 1 and 2 tiles)
+One step (16 px), attacker player 0; `vic up e8` = victim on top 8 px from the edge, attacker on the floor; `att up e8`
+= attacker on top 8 px from the edge, victim on the floor:
+
+| attack | lower attacks upper (vic up e8): sA mid / sU | upper attacks lower (att up e8): sA mid / sA low / sU / dU |
+|---|---|---|
+| stab M / H / L | . / . (never, any gap, any guard) | M: K34-46 / K24-46 / K34-52 / K34-50; L: K24-46 / K24-46 / K26-48 / K34-48; H: mostly R or . |
+| fleche M/H/L | . / . | kills from 20-48 (M/L), 20-80 vs unarmed |
+| walk-in tip | . / . | walk off the edge into the lower: M K34-38 vs sA mid, K34-62 vs sU |
+| jump stab k6..k18 | K24-48 vs sA mid/low, K20-56 vs sU (the only way up) | K24-72 |
+| fists, hop | . (never) | unarmed upper walks off into the armed lower's tip: R; vs unarmed lower: nothing |
+| air kick | disarms the armed upper (D), hits the unarmed upper (H), often dies on the blade (R) | upper unarmed dies on the armed lower's tip (R36-72) |
+
+- The upper player's ground stab only touches the lower one when the lunge carries it **off the edge**: from 24 px
+  back from the edge no ground stab ever connects (all cells "."), from 8 px it kills on tick 10-26 (step-down stab,
+  16.7). At 2 steps (32 px) the step-down stab kills only unarmed victims (K48-52 from 8 px); against an armed lower player the upper one falls onto its tip and dies (R38-52), so up there the jump stab is the tool (K32-72).
+- Two steps (32 px, `up2`): **the lower player cannot touch the upper player with anything** (every lower-attacker
+  cell is "." or R: the lower jumper dies on the upper blade). The upper player kills with fleche (K24-80), jump stabs
+  (K28-72) and walking off with the sword out (K34-62).
+- Full tables: `out/tab_up1.md`, `out/tab_up2.md` (generated from `out/e02_geo@up1.txt`, `@up2.txt`).
+
+**Stairs-duel table** (who can kill whom, armed / unarmed):
+
+| height difference | lower armed | lower unarmed | upper armed | upper unarmed |
+|---|---|---|---|---|
+| 0 (flat) | everything (12.2) | | | |
+| 16 px (1 step) | jump stabs only (k6-k18, 20-56 px) | air kick: disarm / 25 dmg, often dies on the upper blade | step-down stab (<= 8 px from the edge, gap 24-46), fleche, jump stab, walk off | nothing safe vs an armed lower (walks into its tip) |
+| 32 px (2 steps) | nothing | nothing | fleche 24-80, jump stab 28-72, walk off 34-62 | nothing vs armed lower |
+Advantage: the **upper** player, always; the lower player's only answer to one step is the jump stab.
+
+## 13. Frame data (session 2 e03 measured unless cited; flat; ticks from the press = tick 1)
+
+First actionable = first tick on which a fresh jump (or attack) press by that player acts on the same tick, searched
+from the tick after contact. Contact = first tick the victim was touched (hp drop, stun, block recoil, disarm).
+
+| attack | first hit tick (startup) | active ticks | whiff: attacker first actionable | on hit | on block | evidence |
+|---|---|---|---|---|---|---|
+| stab (M/H/L, standing) | t2 at gap <= 22 ... t9 at gap 41 | t1-t16 (verified_swords 2.2) | 24 (jump) / 25 (attack) | kill (death on hit+1) | attacker 33, blocker contact+1: **-30** (gap 20), **-28** (30), **-25** (40); H/L at 30: -26/-27 | e03, swords 2.2 |
+| stab into an opposite-height bind (offbalances) | t2 | - | - | **+6** (attacker 26, victim 32) | - | e03 |
+| stab into a bind that offbalances YOU | - | - | - | **-29** (attacker 32, victim 3) | - | e03 |
+| press disarm (up 4 ticks, then attack, gap 20) | contact t6 | - | - | **+4** and the victim is unarmed | - | e03 |
+| fleche (run tap) | wind-up 6 ticks, then stab; kills 16-80 px | stab ticks 7-29 | 30 (verified_cancels 2.5) | kill | **-28** (attacker contact+29, blocker contact+1) | e03, cancels |
+| jump stab (air tick 12) | lands t37 | air stab | landing tick (jump on landing) | kill | **-13** (attacker 51, blocker 38) | e03 |
+| punch | t2-t5 by gap | t2-t8 (verified_unarmed 3.2) | 14 (vs a ducker) | **+1** (attacker 15, victim 16) | **-16** | e03 |
+| standing kick | t3-t10 by gap | t3-t11 | 23 | **+9** (25 vs 34), but the victim slides to ~55 px | **-17** | e03 |
+| hop kick | ~5 ticks after the press | - | not measured | **+10** | **-16** | e03 |
+| air kick (jump toward, kick on air tick 14, gap 44) | contact t33-34 | until landing (t39) | landing | **+22** (39 vs 61) | **-4** (39 vs 35) | e03 |
+| kick into an armed mid guard (gap 30) | t7 | - | - | disarm, **+12** | - | e03 |
+| air kick into an armed mid guard | t33 | - | - | disarm, **+25** | - | e03 |
+| punch into an armed high guard (gap 16) | t2 | - | - | 0 (both act on 15) | - | e03 |
+| thrown sword blocked | - | - | throw ends 31 (cancels) | kill | NOT MEASURED (the e03 setup failed: the thrower ran onto the blocker's blade) | - |
+
+Derived (all measured in the sections cited):
+- **True combos**: only where the victim stays in reach while stunned: corner kick -> strike (16.1). On open floor a
+  kick's +9 is wasted by the 55 px slide (e06 A: no follow-up ever reached, 216 trials); a punch's +1 gives nothing
+  guaranteed (the victim can block the next strike by holding its height, e06 A/B).
+- **Locks**: the hop-kick chain (verified_unarmed 5) and the air kick -> hop chain (16.3) beat most but not all victim
+  strategies; mashing jump escapes both.
+- **Punishes**: blocked stab -> other-height stab from contact+10..+12 (16.4, 15+ tick window); blocked punch ->
+  counter on k = 3..17 (verified_unarmed 3.4); blocked kick -> counter-kick k = 10-11 (verified_unarmed 3.4); whiffed stab
+  -> stab windows by gap (verified_swords 3.11); self-offbalanced stabber -> low stab 5..33 ticks into its stun
+  (verified_swords 3.10).
+
+## 14. Stun in depth (session 2; real unblocked hits)
+
+Opener used: unarmed up-aimed punch at gap 14 (hit tick h = 3, stun from 4) or kick at gap 28 (h = 6, stun from 7),
+victim unarmed with a mid guard. This replaces session 1's invalid stun test (its punch had been blocked).
+
+- **Hittable on every tick**: yes. The hurtbox during stun is the normal standing box (sprites 53, then 54 with the top
+  at y-7) and no tick of the stun is invulnerable (e04 "U kicked"). A strike that lands during the stun **cannot be
+  blocked** even at the guarded height (e06 wall A: follow-ups at the victim's own held height hit for presses
+  h+10..h+25 and are blocked from h+26 on, when they land after the stun).
+- **Buffers in stun** (agrees with verified_cancels 8.1 and verified_unarmed 4.2): jump pressed in the last 10 stun
+  ticks fires on the exit tick; attack is dropped during the stun and on the exit tick; the guard follows the held
+  direction during the stun.
+- **Wake-up tick** (first actionable, e03): punch hit -> victim jumps on 16 = h+13, attacks on 17 = h+14; kick hit ->
+  34 = h+28 / 35 = h+29.
+- **Wake-up matrix, open floor after a punch** (e06 B; follow-up pressed at h+4..h+24 step 2; A = follow-up hits,
+  V = victim hits first, T = trade, . = nothing hits):
+
+| victim's wake-up option | punch U | punch D | kick-distance U | hop kick | air kick |
+|---|---|---|---|---|---|
+| keep mid guard | AAAAAAAAAAA | AAAAAAAAAAA | AAAAAAAAAAA | AAAA....... | ........... |
+| hold up | ........... | AAAAAAAAAAA | ........... | ........... | ........... |
+| hold down | AAAAAAAAAAA | ........... | AAAAAAAAAAA | AAAAAAAAAAA | ........... |
+| jump (buffered to exit) | AAAAAA..... | ........... | AAAAAA..... | AAAA....... | .AAAAAAAAAA |
+| jump away | .....A..... | ........... | ........... | ........... | ........... |
+| jump toward | AAAAAA..... | ........... | AAAAAA..... | AAAA....... | AAAAAAAAAAA |
+| walk away | ........... | ........... | ........... | ........... | ........... |
+| attack up at exit+1 | TTTTTTTVAAA | TTTTTTTVVVA | TTTTTTVVAA. | TTTTTTVVAAA | .....VVV... |
+| attack mid at exit+1 | TTTTTTTVVVV | TTTTTTTVAAA | TTTTTTVVVVV | TTTTTTVVAAA | ......VVVVV |
+| duck | ........... | AAAAAAAAAAA | ........... | ....AAAAAAA | ........... |
+
+  Reading: after a punch nothing is guaranteed on open floor. **Walking away beats every follow-up**; jumping away is
+  almost as good; holding the follow-up's height blocks it; attacking out of the stun trades with early follow-ups.
+  After a **kick** on open floor no follow-up reaches at all (every cell "." except air kicks against jumpers and the
+  victim's own counter-attacks when the attacker walks in, e06 B kick rows).
+- **Wake-up matrix in the corner after a kick** (e06 wall B): punch U, punch D, kick U and hop kick pressed between
+  h+10 and h+24 hit **every** one of the 10 wake-up options (rows all `A` in that range); only presses at h+4..h+8 (lost
+  in the kick's recovery) let an attacking victim hit first. This is the corner combo (16.1).
+- **Invulnerability elsewhere**: none in getting up from a duck or slide, landing, turning, ducking, sliding, wall
+  hanging (2 ticks measured), squash or dying (dead players ignore hits; that is not a tick a living player can use).
+  Only respawn, room entry, death and the win state protect (section 2, e04).
+
+## 15. Hurtbox timelines and posture dodges (session 2 e04; flat floor of geo_wall)
+
+Method: for each tick k of an animation, a lethal loose sword is placed at (victim x, victim y + dy), dy -14..+6 step
+2, moving the way the victim faces (from behind, so no guard can block), and the victim is checked 2 ticks later
+(the 2 ticks include the victim's own motion: a rising player meets swords 5 px higher). `#` = killed, `c` = caught,
+`.` = survived; the row string lists dy -14, -12, ..., +6. Standing reference `...########` (box y-9..y+7).
+
+| animation | ticks (from its first input) | rows | box | note |
+|---|---|---|---|---|
+| armed standing jump | 1 / 2-15 / 16-25 / 26-36 / land 37 | `##########.` -> `..#########` -> `...########` -> `....#######` | normal size, moves with the body | no change of size in the air |
+| unarmed jump | 1-36 | `.#####ccccc` ... | upper rows kill, lower rows catch | catches loose swords below the waist |
+| duck (armed, unarmed) | 1-17 (held) | `......#####` | y-3..y+7 | full box again 2 ticks before standing |
+| slide | from the slide tick to the end | `........###` | y+1..y+7 | |
+| turn while running | tick 24 of 30 | `...##....##` | normal | the guard flips with the facing: a sword now coming from the front is blocked at mid; not a dodge |
+| standing stab (M), fleche, throw release | stab ticks 1-14 | `....#######` | top y-7 (2 px lower) | the lunge moves the body 19 px forward: walking into a held tip while lunging kills you |
+| throw wind-up | wind-up ticks 1-15 | `...########` | normal | no sword-out flag: stance tips kill a winding-up thrower within 20 px (verified_swords 2.3) |
+| unarmed kick (sprite 36) | 1-20 | `....#######` | top y-7 | |
+| hop kick (sprite 60) | 1-3 / 4-6 / 7-17 / 18 | bottom row lifted, then top y-7, then y-5 | | |
+| air kick (sprite 18) | 1-28 | normal, no catch rows | | |
+| stunned (kicked) | 1-13 / 14-26 | normal / top y-7 | | no invulnerable tick |
+| squashed (head bounce, sprite 35) | 15 ticks | `.....######` | top y-5 | |
+| falling 40 px and landing | until landing | normal; no landing squat | | |
+| respawn | R .. R+14 | `...........` | invulnerable | first vulnerable R+15 |
+| wall cling | 2 ticks measured | normal | | longer hang NOT MEASURED |
+
+Posture dodges that make an attack miss (flat, e02 + e05 + session 1 section 5):
+
+| posture | dodges | does not dodge |
+|---|---|---|
+| duck (y-3) | stab H at every gap, fleche H, high stab-vs-duck trades (e05: a duck pressed 0-6 ticks before a high stab at 20-40 px is never hit) | stab M, stab L, fleche M, jump stabs, flat throws pressed beyond ~100 px |
+| slide (y+1) | stab M/H, mid throws, jump stabs, held tips at mid (session 1) | stab L, low held tips |
+| jump (airborne >= 4 ticks before the strike) | every standing strike (verified_unarmed), stab M/H/L if the jump leaves before the stab press at 30 px | jump stabs, air kicks, low stab read (16.5) |
+| squash | nothing (the box shrinks to y-5 but a squashed player cannot block: verified_crossgame) | |
+| turning | nothing (the guard turns at once) | |
+
+## 16. Techniques found or measured in session 2
+
+### 16.1 Corner kick combo (true combo) [d02, e06 wall A/B, e09 M1]
+- What: with the victim's back to a wall, an up-kick hit leaves it stunned in reach; a second strike pressed 10-24
+  ticks after the hit lands before the stun ends, so it cannot be blocked or escaped by any input.
+- Recipe: unarmed vs unarmed, victim at the wall (x = wall face - 5), attacker 28 px away, both idle. Hold up 2+
+  ticks, tap attack (kick, hit on tick 6 = h). Hold up+toward from h+4, press attack at h+10..h+24.
+- Window: presses h+10..h+19 all give the second hit on **tick 27**; h+20..h+26 give 28..33; h+6..h+9 are lost (no
+  second strike). The victim exits on h+28 = 34.
+- Numbers: 25 + 12 (punch range at the wall) = 37 damage; hold toward at the press to get a kick (25) instead.
+- Counterplay: none once hit; avoid being kicked in the corner. It is NOT an infinite (16.2).
+- Mod detection: victim state stun (sprite 53/54) and the attacker's second strike state start before the victim's
+  stun ends; victim x within 8 px of a wall contact flag (co 04/08).
+
+### 16.2 No corner infinite (negative) [e08 L]
+Attacker policies (mash up-kick/punch, mash mid, mash down, mash hop, alternate up/down every 24 ticks) against 9
+victim strategies (passive, hold up, hold down, mash jump, mash attack, mash up+attack, hold toward, mash jump toward,
+mash duck), corner and open floor, 400 ticks each. Every policy kills some strategies (corner: tick 111 at best) and
+none kills all; **mashing jump survives every policy** (hp 51-75 left). Alternating heights is the strongest
+(kills 5 of 9 in the corner, at ticks 172-317).
+
+### 16.3 Air kick -> hop chain [d06, e08 M]
+- Running-jump air kick (jump toward from gap 44, attack on air tick 14) hits a mid guard on tick 33 and leaves the
+  kicker +22. Hop kicks pressed every 2 ticks from the landing (tick 39) kill a victim that holds up, holds down,
+  holds toward, mashes up+attack or mashes duck by **tick 127** (hop presses from landing+0; landing+2 to +12 give
+  127-137). Passive mid, mash jump and mash attack survive (hp 1-51). A strong unarmed drill, not a true combo.
+
+### 16.4 Block punish [d05, e08 P, e09 M2]
+- After blocking a mid stab with a mid guard, hold down (or up) and stab: the stabber is still in its 32-tick blocked
+  recoil and dies. Earliest kill: press at contact+12 at gap 20 (death tick 18), contact+11 at gap 26 (19), contact+10
+  at gap 36 (22); every later press up to contact+30 also kills (death 1 tick later per tick of delay).
+- Earlier presses at gap 20: contact+2..+9 offbalance the stabber instead (still in the bind), contact+10 disarms it.
+- Fails: at gaps 30 and 40 the block push leaves the stabber out of reach (all trials "nothing"); a same-height stab
+  or a jump stab is always blocked; walking in with a low guard is suicide (mid skewer).
+- Mod detection: block recoil (0x99 negative is not in the API; use: the attacker's stab state lasting past tick 23 and
+  both alive) followed by a stab death of the original attacker.
+
+### 16.5 Jump read against a low stab [d10, e09 M3]
+- Against a low stab pressed on t5 at gap 16-24, a mid-guarded defender that jumps toward on t2..t4 (1-3 ticks
+  **before** the press) kills the stabber on tick 7-10. On the same tick or later it does not (late kills after
+  landing only). It is a read, not a reaction.
+
+### 16.6 Jump-over skewer against a high stab [d03, e09 M3, e08 J]
+- Standing still, a mid guard is offbalanced by a high stab in the bind (gap <= 26). Jumping toward at t2..t5 (gap 20,
+  stab on t5; wider at 16 and 24) clears the stab; landing and walking on (toward held) into the stabber's high guard
+  kills it with the mid tip on tick 57-60. At gap 22 and 26 only jumps on t2..t5 / t4..t5 work.
+
+### 16.7 Step-down stab [d01, e02 up1/up2]
+- From the top of a 1-tile step, standing <= 8 px from the edge, a low stab (down held 22 ticks first) kills a
+  standing player below at gap 24-46 on tick 10-11 (unarmed victim 26-48, ducking 34-48); a mid stab at 34-46.
+  The lunge carries the stabber off the edge. From 24 px back it never connects. The lower player can never answer
+  with a ground attack (12.5).
+
+### 16.8 Meaty stab on the respawn [d08] (corrects session 1 item 18)
+- A stab into a still-invulnerable body pushes the body (players collide) instead of passing through; once the
+  invulnerability ends the tip is no longer inside. Respawned player moved to gap 30: stab presses R+1..R+4 never
+  kill; R+5..R+7 and R+11..R+12 kill on **R+16** (hit on R+15, the first vulnerable tick); R+8..R+10 and R+13..R+14
+  kill on R+17..R+19. At gap 16 no press kills (the body is pushed out of reach).
+- Session 1's "a stab pressed up to 14 ticks early kills exactly at R+15" was measured with the attacker placed in
+  mid-air at the victim's height (t07 A) and does not hold for a grounded stab.
+
+## 17. Player roles, update order, binds, trades, facing (session 2)
+
+### 17.1 Player slot and side
+- e02 ran every placement with player 0 attacking and with player 1 attacking. Player 0 on the left and on the right
+  gives the same 133 rows on flat. Player 1 as attacker differs from player 0 in 15-21 of 133 rows per map; every
+  difference is one of: the bind rule (17.2), an unarmed striker walking into an armed tip (R cells that move by one
+  gap step), and a few jump-stab cells at the range edge (one step). No slot has a general advantage.
+- Same-tick unlike trades (e05 B; stab vs punch / kick / hop / air kick, offsets -6..+6 ticks, gaps 12-44, both slots):
+  the armed stab wins every cell where either side touches. Exceptions: an air kick that left the ground >= 0 ticks
+  before a stab pressed at gap 30 is not hit (the jumper passes over the tip), and a mid stab vs a jump pressed
+  1-3 ticks after it at gap 30 loses to the jumper's held tip on the way down.
+- Same-height stab clash at equal ticks: no death for either slot (session 1 4.3, re-checked in e05 A both slots).
+
+### 17.2 Bind side rule (e07, e07b) [corrects verified_swords #9]
+- Setup: both armed, gap 16-26, one holds high, the other low; one stabs. Result per (who stabs, which side, room x).
+- e07b output (left player at bx = 1240..1440, step 8; gap 20; S = the stabber offbalanced the other, B = blocked):
+
+| left player x | player 0 left, stabs | player 1 right, stabs | player 1 left, stabs | player 0 right, stabs |
+|---|---|---|---|---|
+| 1240..1320 | **S** | B | **S** | B |
+| 1328..1336 | B | B | **S** | B |
+| 1344..1440 | B | **S** | **S** | B |
+
+- Rule: in each bind at most one player's stab offbalances; the other's is blocked. With player 1 on the left, the
+  left player (player 1) always wins. With player 0 on the left, player 0 wins while it stands at x <= 1320 (room
+  centre), nobody wins at 1328-1336, and player 1 (right) wins from 1344 on. The winner's blade reads +27 in the guard
+  field 0xC0 (the loser's -27/-40), which a mod can read before the stab. Camera x was logged; whether the switch
+  follows the camera or the room is open (22).
+- So "the left player wins the bind" (verified_swords #9) holds only in the left half of the room or when player 1
+  is on the left. A mod drill should place the dummy so the rule is known, or detect who offbalanced whom.
+- Mid stab into any bind is blocked (12.2 rows `stab M`). Offbalance follow-up: a stab after offbalancing the bound
+  defender (e09 M4) did NOT kill in any timing tried (negative).
+
+### 17.3 Facing away and cross-ups (e05 C)
+- A victim facing away has no guard against the attacker: stabs kill at gap 8-42 at every guard, jump stabs 20-72,
+  walking in with the tip out kills; unarmed blows against an armed back disarm everywhere and never kill the
+  striker (the back has no tip toward it).
+- Cross-up: a jump over the victim lands behind it; the victim turns to face on its next input and the guard flips
+  the same tick (15: turning has no gap), so a cross-up only works if the attack lands before the victim presses
+  toward. Not built into a drill.
+
+## 18. Myths and negative results (session 2)
+- "A one-step height difference is too small to matter": false; the lower player's ground attacks never reach (12.5).
+- "Low ceilings make crouching necessary": false; 16 px tunnels fit a standing player and change only jumps (12.4).
+- "Walls change nothing but pushes": almost; they also change short-range jump attacks (12.3) [corrects my summary
+  draft].
+- "The corner is an infinite": false (16.2).
+- "A stunned player is invulnerable for some ticks": false; and it cannot block either (14).
+- "Hitting a kicked victim again on open floor is a combo": false; the victim slides out of reach (14).
+- "Stab pressed early into a respawning body waits for the first vulnerable tick": false on the ground (16.8).
+- "Ducking dodges most thrown swords": only against throws pressed within ~100 px; farther flat throws drop into the
+  duck box (19) [corrects session 1 item 14].
+- "The left player wins binds": only in part of the room (17.2) [corrects verified_swords #9].
+- "Offbalance then stab is a guaranteed kill": not observed (17.2).
+- "An unarmed player can fight from below a step": no; it dies on the armed upper player's tip (12.5).
+
+## 19. Thrown swords (e06d, flat; thrower runs from far left holding attack, release pressed at the listed gap)
+
+Press gaps 42, 54, ..., 282 (21 steps of 12). Letters: K victim killed, B blocked, R thrower killed, . miss.
+
+| aim | sA mid | sA high | sA low | sU | dA (duck) | dU | jump (unarmed) | jump (armed) |
+|---|---|---|---|---|---|---|---|---|
+| flat | `KKKKKKBBBKKBBBKKKK...` | `RRBBBBBKKKKKKKKKKK...` | `KKKKKKKKBBBBBBBBBB...` | `KKKKKKKKKKKKKKKKKK...` | `......KKKKKKKKKKKK...` | `......KKKKKKKKKKKK...` | `.......KKKKKKKKKKK...` | `.......KKKKBBBKKKK...` |
+| up | `...........KBK.......` | `...........KKB.......` | `...........KBK.......` | `...........KKK.......` | `...........KK........` | `...........KK........` | `...........KKK.......` | `...........KBK.......` |
+| down | `...........KKBBKKKB..` | `...........KBKBBBBB..` | `...........KKBKKKKK..` | `............KKKKKKK..` | (see raw) | (see raw) | (see raw) | (see raw) |
+
+- A flat running throw kills a standing unarmed player from 42 to 246 px. Armed guards block in bands that depend on
+  where the sword is in its arc: mid guard blocks at 114-138 and 174-198, high guard from 66-114 (inside it dies or
+  the thrower runs onto its tip), low guard from 138 on.
+- **Duck and jump dodge only near throws**: ducking dodges press gaps <= 102, a jump <= 114; beyond, the sword has
+  dropped into the box. [corrected s2: session 1 item 14 said ducking dodges most throws]
+- Up and down throws reach only 174-198 (up) and 174-258 (down) px.
+- Not measured: the block advantage of a blocked thrown sword (the e03 setup failed).
+
+## 20. Dummy drill designs with measured medal ticks
+
+Each drill: setup -> what the player does -> how the mod detects success with the official API -> medal ticks.
+All ticks are from the drill's first tick unless stated.
+
+| # | drill (mode) | setup | success detection | gold / silver / bronze | evidence |
+|---|---|---|---|---|---|
+| D1 | **Corner kick-kick** (FISTS) | dummy unarmed, back to a wall, player 28 px away | dummy hp loss twice while its state stays stun between the hits | 2nd hit tick 27 (press h+10..h+19) / 28-30 / 31-33 | e09 M1, d02 |
+| D2 | **Block and punish** (THE SALLE) | dummy stabs mid on t5 from gap 20 / 26 / 36; player holds mid | dummy dies by stab after a block | death 18 / 19 / 22 (gap 20 / 26 / 36) = gold; +1..+3 silver; +4..+12 bronze | e09 M2, d05 |
+| D3 | **Step-down stab** (THE SALLE) | player on a 1-tile step 8 px from the edge, dummy below 24-46 px away | dummy death by stab | death tick 10 gold, 11 silver, any kill bronze | d01, e02 up1 |
+| D4 | **Meaty respawn** (THE SALLE) | dummy respawns 30 px away | dummy death on R+16 | R+16 gold (press R+5..7 or R+11..12), R+17-19 silver, later bronze | d08 |
+| D5 | **Air kick chain** (FISTS) | dummy holds up / down / toward at random, player 44 px away | dummy dead | tick 127 gold, <= 137 silver, any kill bronze | e08 M, d06 |
+| D6 | **Jump the low stab** (THE SALLE) | dummy low-stabs on t5 from gap 16-24 | dummy death before tick 12 | death 7 gold (gap 16-20 jump t2), 8-9 silver, 10 bronze | e09 M3, d10 |
+| D7 | **Duck the throw** (THE SALLE) | dummy runs in from 100 px and throws flat | player alive 60 ticks after the release with state duck at release | survive = pass; press duck <= 6 ticks before release = gold | d07, e06d |
+| D8 | **Stairs duel** (THE SALLE) | player below a 1-tile step, dummy on top guarding mid | dummy death | only jump stabs work: kill by tick 30 gold | e02 up1 |
+| D9 | **Wake-up guess** (FISTS, defence) | dummy punches the player (stun), then follows up at a random height or walks in | player survives / blocks | walk away or match height = pass (14 matrix) | e06 B |
+| D10 | **Bind side** (THE SALLE) | player in a high/low bind on the room's left vs right half | player offbalances the dummy | pass/fail; teaches the rule in 17.2 | e07b, d04 |
+
+## 21. Coverage
+
+| area | covered | not covered |
+|---|---|---|
+| Invulnerability windows | respawn, room entry, death, win; hazards (s1); every other state scanned per tick (e04) | wall cling beyond 2 ticks |
+| Hurtboxes | 23 postures (s1) + 21 animation timelines (e04) | crawl timeline in tunnels |
+| Attack x posture | 19 attacks x 7 postures x gaps on 7 maps, both slots, both sides | pits / hazards maps, other rooms than the centre |
+| Heights | 16 and 32 px steps, victim or attacker on top, 8 and 24 px from the edge | slopes (none in the tile set seen), drops of 3+ tiles |
+| Walls | victim at 0 / 8 px, attacker at 0 px | both players in a 1-tile-wide pit |
+| Ceilings | 1, 2, 3 tiles; both inside, mouth in/out | jump height under 1 tile measured directly |
+| Frame data | 16 scenarios (13) | thrown sword blocked, fleche whiff, hop whiff |
+| Stun | punch and kick stun, open floor and corner, 10 wake-up options x 5 follow-ups | stun from other sources (offbalance stun recovery measured in verified_swords) |
+| Trades / order | same and unlike trades, both slots, facing away | three-way scenarios |
+| Thrown swords | 3 aims x 8 postures x 21 ranges | standing (non-running) throws by range, throws at steps |
+
+## 22. Open questions
+- Jump height and air time under a 1-tile ceiling (inferred only from 12.4 cells).
+- Wall cling longer than 2 ticks: is any tick protected (expected no).
+- Block punish at gaps 30 and 40: is there any follow-up that reaches (walk + stab, fleche)?
+- Bind side rule: does the x = 1328 switch move with the room (test in other rooms) and what code decides it.
+- Advantage of a blocked thrown sword (e03 setup to be fixed: thrower must stop before the blocker's tip).
+- Offbalance follow-up (17.2): why the stab after a bind offbalance never killed.
+- Session 1 2.1 row "stab gap 16, presses R+1..R+9 kill on R+16" vs d08 (no kill at gap 16 on the ground): the two
+  setups differ (t07 A placed the attacker in the air); one clean rerun with both on the ground would settle it.

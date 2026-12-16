@@ -293,6 +293,23 @@ mark after each death, with a short flash while it cannot be hurt.
 Dare: **BLINDFOLD** (HIGH, MID, LOW with the dummies' guards changing on a beat you have
 to count).
 
+Measured since, each with its medal ticks (`research/tech/verified_iframes.md`, section
+20); candidates for the sets above or for a set of their own, HEIGHT:
+
+- **BLOCK, THEN STAB**: the dummy stabs at mid on tick 5. Block it, then stab at another
+  height while it recoils (32 ticks): dead on tick 18 from 20 px, 19 from 26, 22 from 36
+  (the stab pressed 12, 11, 10 ticks after the block). From 30 and 40 px the block
+  pushes it out of reach, so the room chooses its distance.
+- **THE STEP**: you on a step one tile high, the dummy below. A low stab from within
+  8 px of the edge carries you off it and kills on tick 10; from 24 px back nothing ever
+  connects.
+- **FROM BELOW**: the dummy on the step, at mid guard. No stab, fleche or fist reaches
+  up a tile: only the jump stab does (attack on air ticks 6 to 18, from 20 to 56 px).
+  With two tiles nothing reaches at all, which is worth one picture in the room.
+- **JUMP THE LOW STAB**: the dummy stabs low on tick 5 from 16 to 24 px. A jump toward
+  it 1 to 3 ticks before kills on tick 7; on the same tick or later it does not. A read
+  on a beat, not a reaction.
+
 ### FISTS (no sword)
 
 **Set 13: KARATE**
@@ -302,6 +319,12 @@ to count).
 | PUNCH, KICK | a punch at 22 px or less, a kick beyond; from behind they count double | an unarmed dummy | the cross-up: over its head and two hop kicks into its back: dead on tick 64 |
 | RING OUT | a struck body slides a fixed way: 12 px from a punch, 26 from a kick, 30 from a hop kick | dummies standing near edges, nearer and further | choosing the strike whose slide reaches the edge |
 | STEAL | a punch at 10 to 30 px knocks the sword out of an idle hand | an armed dummy at rest; eggs high up that only a thrown sword reaches | punch, jump for the sword (ticks 6 to 45), throw from the same jump |
+
+Measured since: **CORNERED**. The dummy stands with its back to a wall, 28 px away. An up
+kick, then a second strike pressed 10 to 19 ticks after the hit lands on tick 27, whatever
+the dummy does: the one true combo in the game (on open floor a kicked body slides 55 px,
+out of reach, and walking away beats every follow-up). Gold is the second hit on tick 27,
+silver 28 to 30, bronze 31 to 33.
 
 **Set 14: IN THE AIR**
 
@@ -321,7 +344,7 @@ learnt.
 
 | Room | The idea | The room | Tight part |
 | --- | --- | --- | --- |
-| FIRST TICK | killing on the first tick the spawn can be hurt | kill the dummy three times | a stab 1 to 9 ticks after it appears, from 16 px |
+| FIRST TICK | killing on the first tick the spawn can be hurt | kill the dummy three times | from 30 px, a stab 5 to 7 or 11 to 12 ticks after it appears: dead 16 ticks after it appeared. A stab pressed earlier pushes the safe body away and misses, and from 16 px no press kills |
 | BEHIND YOU | near a room's exit the spawn lands behind you | kill once, then be within 72 px of the exit when it returns, and leave | arriving neither early nor late |
 | THE CROSSING | entering a room puts the opponent 160 px ahead, frozen 30 ticks, safe 15 more | three short rooms in a row, a dummy in each | the throw started on the crossing tick (it kills on tick 46) and the hop over the body |
 

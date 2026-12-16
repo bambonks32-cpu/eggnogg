@@ -1,0 +1,23 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+## grid
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# G stab up vs down bx 1150 | p0La:S(27/40) p0Lv:S(27/40) p0Ra:B(-40/-27) p0Rv:B(-40/-27) p1La:S(27/40) p1Lv:S(27/40) p1Ra:B(-40/-27) p1Rv:B(-40/-27)
+# G stab up vs down bx 1250 | p0La:S(27/40) p0Lv:S(27/40) p0Ra:B(-40/-27) p0Rv:B(-40/-27) p1La:S(27/40) p1Lv:S(27/40) p1Ra:B(-40/-27) p1Rv:B(-40/-27)
+# G stab up vs down bx 1320 | p0La:S(27/40) p0Lv:S(27/40) p0Ra:B(-40/-27) p0Rv:B(-40/-27) p1La:S(27/40) p1Lv:S(27/40) p1Ra:B(-40/-27) p1Rv:B(-40/-27)
+# G stab up vs down bx 1400 | p0La:B(-40/-27) p0Lv:B(-40/-27) p0Ra:B(-40/-27) p0Rv:B(-40/-27) p1La:S(27/40) p1Lv:S(27/40) p1Ra:S(27/40) p1Rv:S(27/40)
+# G stab up vs down bx 1500 | p0La:B(-40/-27) p0Lv:B(-40/-27) p0Ra:B(-40/-27) p0Rv:B(-40/-27) p1La:S(27/40) p1Lv:S(27/40) p1Ra:S(27/40) p1Rv:S(27/40)
+# G stab down vs up bx 1150 | p0La:S(-27/-40) p0Lv:S(-27/-40) p0Ra:B(40/27) p0Rv:B(40/27) p1La:S(-27/-40) p1Lv:S(-27/-40) p1Ra:B(40/27) p1Rv:B(40/27)
+# G stab down vs up bx 1250 | p0La:S(-27/-40) p0Lv:S(-27/-40) p0Ra:B(40/27) p0Rv:B(40/27) p1La:S(-27/-40) p1Lv:S(-27/-40) p1Ra:B(40/27) p1Rv:B(40/27)
+# G stab down vs up bx 1320 | p0La:S(-27/-40) p0Lv:S(-27/-40) p0Ra:B(40/27) p0Rv:B(40/27) p1La:S(-27/-40) p1Lv:S(-27/-40) p1Ra:B(40/27) p1Rv:B(40/27)
+# G stab down vs up bx 1400 | p0La:B(40/27) p0Lv:B(40/27) p0Ra:B(40/27) p0Rv:B(40/27) p1La:S(-27/-40) p1Lv:S(-27/-40) p1Ra:S(-27/-40) p1Rv:S(-27/-40)
+# G stab down vs up bx 1500 | p0La:B(40/27) p0Lv:B(40/27) p0Ra:B(40/27) p0Rv:B(40/27) p1La:S(-27/-40) p1Lv:S(-27/-40) p1Ra:S(-27/-40) p1Rv:S(-27/-40)
+# P pre 6 | p0L:D(22/40) p0R:B(-40/-25) p1L:D(25/40) p1R:B(-40/-22)
+# P pre 10 | p0L:D(27/39) p0R:B(-39/-26) p1L:D(26/39) p1R:B(-39/-27)
+# P pre 14 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27)
+# P pre 22 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27)
+# P pre 40 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27)
+# Q gap 10 (H>L,L>H) | p0L:SS p0R:BB p1L:SS p1R:BB
+# Q gap 16 (H>L,L>H) | p0L:SS p0R:BB p1L:SS p1R:BB
+# Q gap 22 (H>L,L>H) | p0L:SS p0R:BB p1L:SS p1R:BB
+# Q gap 26 (H>L,L>H) | p0L:SS p0R:BB p1L:SS p1R:BB
+## DONE

@@ -1,0 +1,821 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+## A standing jump
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A standing jump                              k1  ##########. | jump   sp29 inv0  y143.9 x1300.0 sw1 f-1
+# B A standing jump                              k2  .#########. | jump   sp29 inv0  y141.3 x1300.0 sw1 f-1
+# B A standing jump                              k3  .#########. | jump   sp29 inv0  y138.8 x1300.0 sw1 f-1
+# B A standing jump                              k4  .#########. | jump   sp29 inv0  y136.5 x1300.0 sw1 f-1
+# B A standing jump                              k5  .#########. | jump   sp29 inv0  y134.4 x1300.0 sw1 f-1
+# B A standing jump                              k6  .#########. | jump   sp29 inv0  y132.4 x1300.0 sw1 f-1
+# B A standing jump                              k7  .#########. | jump   sp29 inv0  y130.5 x1300.0 sw1 f-1
+# B A standing jump                              k8  .#########. | jump   sp29 inv0  y128.8 x1300.0 sw1 f-1
+# B A standing jump                              k9  ..########. | jump   sp29 inv0  y127.3 x1300.0 sw1 f-1
+# B A standing jump                              k10 ..########. | jump   sp29 inv0  y125.8 x1300.0 sw1 f-1
+# B A standing jump                              k11 ..########. | jump   sp29 inv0  y124.6 x1300.0 sw1 f-1
+# B A standing jump                              k12 ..########. | jump   sp29 inv0  y123.5 x1300.0 sw1 f-1
+# B A standing jump                              k13 ..######### | jump   sp29 inv0  y122.6 x1300.0 sw1 f-1
+# B A standing jump                              k14 ..######### | jump   sp29 inv0  y121.8 x1300.0 sw1 f-1
+# B A standing jump                              k15 ..######### | jump   sp29 inv0  y121.1 x1300.0 sw1 f-1
+# B A standing jump                              k16 ...######## | jump   sp29 inv0  y120.6 x1300.0 sw1 f-1
+# B A standing jump                              k17 ...######## | jump   sp29 inv0  y120.3 x1300.0 sw1 f-1
+# B A standing jump                              k18 ...######## | jump   sp29 inv0  y120.1 x1300.0 sw1 f-1
+# B A standing jump                              k19 ...######## | jump   sp29 inv0  y120.0 x1300.0 sw1 f-1
+# B A standing jump                              k20 ...######## | jump   sp30 inv0  y120.1 x1300.0 sw1 f-1
+# B A standing jump                              k21 ...######## | jump   sp30 inv0  y120.3 x1300.0 sw1 f-1
+# B A standing jump                              k22 ...######## | jump   sp30 inv0  y120.8 x1300.0 sw1 f-1
+# B A standing jump                              k23 ...######## | jump   sp30 inv0  y121.3 x1300.0 sw1 f-1
+# B A standing jump                              k24 ...######## | jump   sp30 inv0  y122.0 x1300.0 sw1 f-1
+# B A standing jump                              k25 ...######## | jump   sp30 inv0  y122.8 x1300.0 sw1 f-1
+# B A standing jump                              k26 ....####### | jump   sp30 inv0  y123.8 x1300.0 sw1 f-1
+# B A standing jump                              k27 ....####### | jump   sp30 inv0  y125.0 x1300.0 sw1 f-1
+# B A standing jump                              k28 ....####### | jump   sp30 inv0  y126.3 x1300.0 sw1 f-1
+# B A standing jump                              k29 ....####### | jump   sp30 inv0  y127.8 x1300.0 sw1 f-1
+# B A standing jump                              k30 ....####### | jump   sp30 inv0  y129.4 x1300.0 sw1 f-1
+# B A standing jump                              k31 ....####### | jump   sp30 inv0  y131.1 x1300.0 sw1 f-1
+# B A standing jump                              k32 ....####### | jump   sp30 inv0  y133.0 x1300.0 sw1 f-1
+# B A standing jump                              k33 ....####### | jump   sp30 inv0  y135.1 x1300.0 sw1 f-1
+# B A standing jump                              k34 ....####### | jump   sp30 inv0  y137.3 x1300.0 sw1 f-1
+# B A standing jump                              k35 ....####### | jump   sp30 inv0  y139.6 x1300.0 sw1 f-1
+# B A standing jump                              k36 ....####### | jump   sp30 inv0  y142.1 x1300.0 sw1 f-1
+# B A standing jump                              k37 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A standing jump                              k38 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A standing jump                              k39 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A standing jump                              k40 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A standing jump                              k41 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A standing jump                              k42 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+## A running jump (run 20, jump)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A running jump (run 20, jump)                k1  ...######## | run    sp9  inv0  y143.9 x1400.0 sw1 f-1
+# B A running jump (run 20, jump)                k2  ...######## | run    sp9  inv0  y143.9 x1399.8 sw1 f-1
+# B A running jump (run 20, jump)                k3  ...######## | run    sp9  inv0  y143.9 x1399.4 sw1 f-1
+# B A running jump (run 20, jump)                k4  ...######## | run    sp9  inv0  y143.9 x1398.8 sw1 f-1
+# B A running jump (run 20, jump)                k5  ...######## | run    sp9  inv0  y143.9 x1398.1 sw1 f-1
+# B A running jump (run 20, jump)                k6  ...######## | run    sp9  inv0  y143.9 x1397.2 sw1 f-1
+# B A running jump (run 20, jump)                k7  ...######## | run    sp9  inv0  y143.9 x1396.3 sw1 f-1
+# B A running jump (run 20, jump)                k8  ...######## | run    sp9  inv0  y143.9 x1395.2 sw1 f-1
+# B A running jump (run 20, jump)                k9  ...######## | run    sp9  inv0  y143.9 x1394.0 sw1 f-1
+# B A running jump (run 20, jump)                k10 ...######## | run    sp10 inv0  y143.9 x1392.7 sw1 f-1
+# B A running jump (run 20, jump)                k11 ...######## | run    sp10 inv0  y143.9 x1391.3 sw1 f-1
+# B A running jump (run 20, jump)                k12 ...######## | run    sp10 inv0  y143.9 x1389.9 sw1 f-1
+# B A running jump (run 20, jump)                k13 ...######## | run    sp10 inv0  y143.9 x1388.4 sw1 f-1
+# B A running jump (run 20, jump)                k14 ...######## | run    sp10 inv0  y143.9 x1386.8 sw1 f-1
+# B A running jump (run 20, jump)                k15 ...######## | run    sp8  inv0  y143.9 x1385.2 sw1 f-1
+# B A running jump (run 20, jump)                k16 ...######## | run    sp8  inv0  y143.9 x1383.5 sw1 f-1
+# B A running jump (run 20, jump)                k17 ...######## | run    sp8  inv0  y143.9 x1381.8 sw1 f-1
+# B A running jump (run 20, jump)                k18 ...######## | run    sp8  inv0  y143.9 x1380.0 sw1 f-1
+# B A running jump (run 20, jump)                k19 ..######### | run    sp8  inv0  y143.9 x1378.3 sw1 f-1
+# B A running jump (run 20, jump)                k20 ##########. | jump   sp29 inv0  y143.9 x1376.4 sw1 f-1
+# B A running jump (run 20, jump)                k21 .#########. | jump   sp29 inv0  y141.3 x1375.4 sw1 f-1
+# B A running jump (run 20, jump)                k22 .#########. | jump   sp29 inv0  y138.8 x1374.4 sw1 f-1
+# B A running jump (run 20, jump)                k23 .#########. | jump   sp29 inv0  y136.5 x1373.2 sw1 f-1
+# B A running jump (run 20, jump)                k24 .#########. | jump   sp29 inv0  y134.4 x1372.0 sw1 f-1
+# B A running jump (run 20, jump)                k25 .#########. | jump   sp29 inv0  y132.4 x1370.7 sw1 f-1
+# B A running jump (run 20, jump)                k26 .#########. | jump   sp29 inv0  y130.5 x1369.4 sw1 f-1
+# B A running jump (run 20, jump)                k27 .#########. | jump   sp29 inv0  y128.8 x1368.1 sw1 f-1
+# B A running jump (run 20, jump)                k28 ..########. | jump   sp29 inv0  y127.3 x1366.7 sw1 f-1
+# B A running jump (run 20, jump)                k29 ..########. | jump   sp29 inv0  y125.8 x1365.2 sw1 f-1
+# B A running jump (run 20, jump)                k30 ..########. | jump   sp29 inv0  y124.6 x1363.8 sw1 f-1
+# B A running jump (run 20, jump)                k31 ..########. | jump   sp29 inv0  y123.5 x1362.3 sw1 f-1
+# B A running jump (run 20, jump)                k32 ..######### | jump   sp29 inv0  y122.6 x1360.8 sw1 f-1
+# B A running jump (run 20, jump)                k33 ..######### | jump   sp29 inv0  y121.8 x1359.3 sw1 f-1
+# B A running jump (run 20, jump)                k34 ..######### | jump   sp29 inv0  y121.1 x1357.7 sw1 f-1
+# B A running jump (run 20, jump)                k35 ...######## | jump   sp29 inv0  y120.6 x1356.2 sw1 f-1
+# B A running jump (run 20, jump)                k36 ...######## | jump   sp29 inv0  y120.3 x1354.6 sw1 f-1
+# B A running jump (run 20, jump)                k37 ...######## | jump   sp29 inv0  y120.1 x1353.0 sw1 f-1
+# B A running jump (run 20, jump)                k38 ...######## | jump   sp29 inv0  y120.0 x1351.4 sw1 f-1
+# B A running jump (run 20, jump)                k39 ...######## | jump   sp30 inv0  y120.1 x1349.8 sw1 f-1
+# B A running jump (run 20, jump)                k40 ...######## | jump   sp30 inv0  y120.3 x1348.2 sw1 f-1
+# B A running jump (run 20, jump)                k41 ...######## | jump   sp30 inv0  y120.8 x1346.5 sw1 f-1
+# B A running jump (run 20, jump)                k42 ...######## | jump   sp30 inv0  y121.3 x1344.9 sw1 f-1
+# B A running jump (run 20, jump)                k43 ...######## | jump   sp30 inv0  y122.0 x1343.2 sw1 f-1
+# B A running jump (run 20, jump)                k44 ...######## | jump   sp30 inv0  y122.8 x1341.6 sw1 f-1
+# B A running jump (run 20, jump)                k45 ....####### | jump   sp30 inv0  y123.8 x1339.9 sw1 f-1
+# B A running jump (run 20, jump)                k46 ....####### | jump   sp30 inv0  y125.0 x1338.3 sw1 f-1
+# B A running jump (run 20, jump)                k47 ....####### | jump   sp30 inv0  y126.3 x1336.6 sw1 f-1
+# B A running jump (run 20, jump)                k48 ....####### | jump   sp30 inv0  y127.8 x1334.9 sw1 f-1
+# B A running jump (run 20, jump)                k49 ....####### | jump   sp30 inv0  y129.4 x1333.3 sw1 f-1
+# B A running jump (run 20, jump)                k50 ....####### | jump   sp30 inv0  y131.1 x1331.6 sw1 f-1
+## U standing jump
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B U standing jump                              k1  ######ccccc | jump   sp8  inv0  y143.9 x1300.0 sw0 f-1
+# B U standing jump                              k2  .#####ccccc | jump   sp8  inv0  y141.3 x1300.0 sw0 f-1
+# B U standing jump                              k3  .#####ccccc | jump   sp8  inv0  y138.8 x1300.0 sw0 f-1
+# B U standing jump                              k4  .#####ccccc | jump   sp8  inv0  y136.5 x1300.0 sw0 f-1
+# B U standing jump                              k5  .######cccc | jump   sp8  inv0  y134.4 x1300.0 sw0 f-1
+# B U standing jump                              k6  .######cccc | jump   sp8  inv0  y132.4 x1300.0 sw0 f-1
+# B U standing jump                              k7  .######cccc | jump   sp8  inv0  y130.5 x1300.0 sw0 f-1
+# B U standing jump                              k8  .######cccc | jump   sp8  inv0  y128.8 x1300.0 sw0 f-1
+# B U standing jump                              k9  ..#####cccc | jump   sp8  inv0  y127.3 x1300.0 sw0 f-1
+# B U standing jump                              k10 ..#####cccc | jump   sp8  inv0  y125.8 x1300.0 sw0 f-1
+# B U standing jump                              k11 ..#####cccc | jump   sp8  inv0  y124.6 x1300.0 sw0 f-1
+# B U standing jump                              k12 ..#####cccc | jump   sp8  inv0  y123.5 x1300.0 sw0 f-1
+# B U standing jump                              k13 ..#####cccc | jump   sp8  inv0  y122.6 x1300.0 sw0 f-1
+# B U standing jump                              k14 ..#####cccc | jump   sp8  inv0  y121.8 x1300.0 sw0 f-1
+# B U standing jump                              k15 ..#####cccc | jump   sp8  inv0  y121.1 x1300.0 sw0 f-1
+# B U standing jump                              k16 ...####cccc | jump   sp8  inv0  y120.6 x1300.0 sw0 f-1
+# B U standing jump                              k17 ...####cccc | jump   sp8  inv0  y120.3 x1300.0 sw0 f-1
+# B U standing jump                              k18 ...####cccc | jump   sp8  inv0  y120.1 x1300.0 sw0 f-1
+# B U standing jump                              k19 ...#####ccc | jump   sp8  inv0  y120.0 x1300.0 sw0 f-1
+# B U standing jump                              k20 ...#####ccc | jump   sp9  inv0  y120.1 x1300.0 sw0 f-1
+# B U standing jump                              k21 ...#####ccc | jump   sp9  inv0  y120.3 x1300.0 sw0 f-1
+# B U standing jump                              k22 ...#####ccc | jump   sp9  inv0  y120.8 x1300.0 sw0 f-1
+# B U standing jump                              k23 ...#####ccc | jump   sp9  inv0  y121.3 x1300.0 sw0 f-1
+# B U standing jump                              k24 ...#####ccc | jump   sp9  inv0  y122.0 x1300.0 sw0 f-1
+# B U standing jump                              k25 ...#####ccc | jump   sp9  inv0  y122.8 x1300.0 sw0 f-1
+# B U standing jump                              k26 ....####ccc | jump   sp9  inv0  y123.8 x1300.0 sw0 f-1
+# B U standing jump                              k27 ....####ccc | jump   sp9  inv0  y125.0 x1300.0 sw0 f-1
+# B U standing jump                              k28 ....####ccc | jump   sp9  inv0  y126.3 x1300.0 sw0 f-1
+# B U standing jump                              k29 ....####ccc | jump   sp9  inv0  y127.8 x1300.0 sw0 f-1
+# B U standing jump                              k30 ....####ccc | jump   sp9  inv0  y129.4 x1300.0 sw0 f-1
+# B U standing jump                              k31 ....####ccc | jump   sp9  inv0  y131.1 x1300.0 sw0 f-1
+# B U standing jump                              k32 ....#####cc | jump   sp9  inv0  y133.0 x1300.0 sw0 f-1
+# B U standing jump                              k33 ....#####cc | jump   sp9  inv0  y135.1 x1300.0 sw0 f-1
+# B U standing jump                              k34 ....#####cc | jump   sp9  inv0  y137.3 x1300.0 sw0 f-1
+# B U standing jump                              k35 ....#####cc | jump   sp9  inv0  y139.6 x1300.0 sw0 f-1
+# B U standing jump                              k36 ....####### | jump   sp9  inv0  y142.1 x1300.0 sw0 f-1
+# B U standing jump                              k37 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U standing jump                              k38 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U standing jump                              k39 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U standing jump                              k40 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U standing jump                              k41 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U standing jump                              k42 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+## A duck (down+jump t1, release t20)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A duck (down+jump t1, release t20)           k1  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k2  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k3  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k4  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k5  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k6  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k7  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k8  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k9  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k10 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k11 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k12 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k13 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k14 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k15 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k16 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k17 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k18 ...######## | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k19 ...######## | duck   sp11 inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k20 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k21 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k22 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k23 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k24 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k25 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k26 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k27 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k28 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k29 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A duck (down+jump t1, release t20)           k30 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+## U duck (down+jump t1, release t20)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B U duck (down+jump t1, release t20)           k1  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k2  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k3  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k4  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k5  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k6  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k7  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k8  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k9  ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k10 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k11 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k12 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k13 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k14 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k15 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k16 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k17 ......##### | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k18 ...######## | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k19 ...######## | duck   sp11 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k20 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k21 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k22 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k23 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k24 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k25 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k26 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k27 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k28 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k29 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+# B U duck (down+jump t1, release t20)           k30 ...######## | stance sp25 inv0  y143.9 x1300.0 sw0 f-1
+## A slide (run 20, slide t20)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A slide (run 20, slide t20)                  k1  ...######## | run    sp9  inv0  y143.9 x1450.0 sw1 f-1
+# B A slide (run 20, slide t20)                  k2  ...######## | run    sp9  inv0  y143.9 x1449.8 sw1 f-1
+# B A slide (run 20, slide t20)                  k3  ...######## | run    sp9  inv0  y143.9 x1449.4 sw1 f-1
+# B A slide (run 20, slide t20)                  k4  ...######## | run    sp9  inv0  y143.9 x1448.8 sw1 f-1
+# B A slide (run 20, slide t20)                  k5  ...######## | run    sp9  inv0  y143.9 x1448.1 sw1 f-1
+# B A slide (run 20, slide t20)                  k6  ...######## | run    sp9  inv0  y143.9 x1447.2 sw1 f-1
+# B A slide (run 20, slide t20)                  k7  ...######## | run    sp9  inv0  y143.9 x1446.3 sw1 f-1
+# B A slide (run 20, slide t20)                  k8  ...######## | run    sp9  inv0  y143.9 x1445.2 sw1 f-1
+# B A slide (run 20, slide t20)                  k9  ...######## | run    sp9  inv0  y143.9 x1444.0 sw1 f-1
+# B A slide (run 20, slide t20)                  k10 ...######## | run    sp10 inv0  y143.9 x1442.7 sw1 f-1
+# B A slide (run 20, slide t20)                  k11 ...######## | run    sp10 inv0  y143.9 x1441.3 sw1 f-1
+# B A slide (run 20, slide t20)                  k12 ...######## | run    sp10 inv0  y143.9 x1439.9 sw1 f-1
+# B A slide (run 20, slide t20)                  k13 ...######## | run    sp10 inv0  y143.9 x1438.4 sw1 f-1
+# B A slide (run 20, slide t20)                  k14 ...######## | run    sp10 inv0  y143.9 x1436.8 sw1 f-1
+# B A slide (run 20, slide t20)                  k15 ...######## | run    sp8  inv0  y143.9 x1435.2 sw1 f-1
+# B A slide (run 20, slide t20)                  k16 ...######## | run    sp8  inv0  y143.9 x1433.5 sw1 f-1
+# B A slide (run 20, slide t20)                  k17 ...######## | run    sp8  inv0  y143.9 x1431.8 sw1 f-1
+# B A slide (run 20, slide t20)                  k18 ...######## | run    sp8  inv0  y143.9 x1430.0 sw1 f-1
+# B A slide (run 20, slide t20)                  k19 ........### | run    sp8  inv0  y143.9 x1428.3 sw1 f-1
+# B A slide (run 20, slide t20)                  k20 ........### | duck   sp12 inv0  y143.9 x1426.4 sw1 f-1
+# B A slide (run 20, slide t20)                  k21 ........### | duck   sp12 inv0  y143.9 x1424.7 sw1 f-1
+# B A slide (run 20, slide t20)                  k22 ........### | duck   sp12 inv0  y143.9 x1422.9 sw1 f-1
+# B A slide (run 20, slide t20)                  k23 ........### | duck   sp12 inv0  y143.9 x1421.3 sw1 f-1
+# B A slide (run 20, slide t20)                  k24 ........### | duck   sp12 inv0  y143.9 x1419.6 sw1 f-1
+# B A slide (run 20, slide t20)                  k25 ........### | duck   sp12 inv0  y143.9 x1418.0 sw1 f-1
+# B A slide (run 20, slide t20)                  k26 ........### | duck   sp12 inv0  y143.9 x1416.5 sw1 f-1
+# B A slide (run 20, slide t20)                  k27 ........### | duck   sp12 inv0  y143.9 x1414.9 sw1 f-1
+# B A slide (run 20, slide t20)                  k28 ........### | duck   sp12 inv0  y143.9 x1413.5 sw1 f-1
+# B A slide (run 20, slide t20)                  k29 ........### | duck   sp12 inv0  y143.9 x1412.0 sw1 f-1
+# B A slide (run 20, slide t20)                  k30 ........### | duck   sp12 inv0  y143.9 x1410.6 sw1 f-1
+# B A slide (run 20, slide t20)                  k31 ........### | duck   sp12 inv0  y143.9 x1409.2 sw1 f-1
+# B A slide (run 20, slide t20)                  k32 ........### | duck   sp12 inv0  y143.9 x1407.9 sw1 f-1
+# B A slide (run 20, slide t20)                  k33 ........### | duck   sp12 inv0  y143.9 x1406.6 sw1 f-1
+# B A slide (run 20, slide t20)                  k34 ........### | duck   sp12 inv0  y143.9 x1405.3 sw1 f-1
+# B A slide (run 20, slide t20)                  k35 ........### | duck   sp12 inv0  y143.9 x1404.1 sw1 f-1
+# B A slide (run 20, slide t20)                  k36 ........### | duck   sp12 inv0  y143.9 x1402.9 sw1 f-1
+# B A slide (run 20, slide t20)                  k37 ........### | duck   sp12 inv0  y143.9 x1401.7 sw1 f-1
+# B A slide (run 20, slide t20)                  k38 ........### | duck   sp12 inv0  y143.9 x1400.5 sw1 f-1
+# B A slide (run 20, slide t20)                  k39 ........### | duck   sp12 inv0  y143.9 x1399.4 sw1 f-1
+# B A slide (run 20, slide t20)                  k40 ........### | duck   sp12 inv0  y143.9 x1398.3 sw1 f-1
+## A turn (run left 20, then right)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A turn (run left 20, then right)             k1  ...######## | run    sp9  inv0  y143.9 x1450.0 sw1 f-1
+# B A turn (run left 20, then right)             k2  ...######## | run    sp9  inv0  y143.9 x1449.8 sw1 f-1
+# B A turn (run left 20, then right)             k3  ...######## | run    sp9  inv0  y143.9 x1449.4 sw1 f-1
+# B A turn (run left 20, then right)             k4  ...######## | run    sp9  inv0  y143.9 x1448.8 sw1 f-1
+# B A turn (run left 20, then right)             k5  ...######## | run    sp9  inv0  y143.9 x1448.1 sw1 f-1
+# B A turn (run left 20, then right)             k6  ...######## | run    sp9  inv0  y143.9 x1447.2 sw1 f-1
+# B A turn (run left 20, then right)             k7  ...######## | run    sp9  inv0  y143.9 x1446.3 sw1 f-1
+# B A turn (run left 20, then right)             k8  ...######## | run    sp9  inv0  y143.9 x1445.2 sw1 f-1
+# B A turn (run left 20, then right)             k9  ...######## | run    sp9  inv0  y143.9 x1444.0 sw1 f-1
+# B A turn (run left 20, then right)             k10 ...######## | run    sp10 inv0  y143.9 x1442.7 sw1 f-1
+# B A turn (run left 20, then right)             k11 ...######## | run    sp10 inv0  y143.9 x1441.3 sw1 f-1
+# B A turn (run left 20, then right)             k12 ...######## | run    sp10 inv0  y143.9 x1439.9 sw1 f-1
+# B A turn (run left 20, then right)             k13 ...######## | run    sp10 inv0  y143.9 x1438.4 sw1 f-1
+# B A turn (run left 20, then right)             k14 ...######## | run    sp10 inv0  y143.9 x1436.8 sw1 f-1
+# B A turn (run left 20, then right)             k15 ...######## | run    sp8  inv0  y143.9 x1435.2 sw1 f-1
+# B A turn (run left 20, then right)             k16 ...######## | run    sp8  inv0  y143.9 x1433.5 sw1 f-1
+# B A turn (run left 20, then right)             k17 ...######## | run    sp8  inv0  y143.9 x1431.8 sw1 f-1
+# B A turn (run left 20, then right)             k18 ...######## | run    sp8  inv0  y143.9 x1430.0 sw1 f-1
+# B A turn (run left 20, then right)             k19 ...######## | run    sp8  inv0  y143.9 x1428.3 sw1 f-1
+# B A turn (run left 20, then right)             k20 ...######## | run    sp9  inv0  y143.9 x1426.4 sw1 f-1
+# B A turn (run left 20, then right)             k21 ...######## | run    sp9  inv0  y143.9 x1425.0 sw1 f-1
+# B A turn (run left 20, then right)             k22 ...######## | run    sp9  inv0  y143.9 x1423.9 sw1 f-1
+# B A turn (run left 20, then right)             k23 ...######## | run    sp9  inv0  y143.9 x1423.2 sw1 f-1
+# B A turn (run left 20, then right)             k24 ...##....## | run    sp9  inv0  y143.9 x1422.7 sw1 f-1
+# B A turn (run left 20, then right)             k25 ...######## | run    sp9  inv0  y143.9 x1422.5 sw1 f1
+# B A turn (run left 20, then right)             k26 ...######## | run    sp9  inv0  y143.9 x1422.5 sw1 f1
+# B A turn (run left 20, then right)             k27 ...######## | run    sp9  inv0  y143.9 x1422.7 sw1 f1
+# B A turn (run left 20, then right)             k28 ...######## | run    sp9  inv0  y143.9 x1423.1 sw1 f1
+# B A turn (run left 20, then right)             k29 ...######## | run    sp9  inv0  y143.9 x1423.7 sw1 f1
+# B A turn (run left 20, then right)             k30 ...######## | run    sp9  inv0  y143.9 x1424.4 sw1 f1
+## A stab mid
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A stab mid                                   k1  ....####### | stab   sp3  inv0  y143.9 x1300.0 sw1 f-1
+# B A stab mid                                   k2  ....####### | stab   sp3  inv0  y143.9 x1297.0 sw1 f-1
+# B A stab mid                                   k3  ....####### | stab   sp3  inv0  y143.9 x1294.4 sw1 f-1
+# B A stab mid                                   k4  ....####### | stab   sp3  inv0  y143.9 x1292.2 sw1 f-1
+# B A stab mid                                   k5  ....####### | stab   sp3  inv0  y143.9 x1290.4 sw1 f-1
+# B A stab mid                                   k6  ....####### | stab   sp3  inv0  y143.9 x1288.8 sw1 f-1
+# B A stab mid                                   k7  ....####### | stab   sp3  inv0  y143.9 x1287.4 sw1 f-1
+# B A stab mid                                   k8  ....####### | stab   sp3  inv0  y143.9 x1286.2 sw1 f-1
+# B A stab mid                                   k9  ....####### | stab   sp3  inv0  y143.9 x1285.2 sw1 f-1
+# B A stab mid                                   k10 ....####### | stab   sp3  inv0  y143.9 x1284.4 sw1 f-1
+# B A stab mid                                   k11 ....####### | stab   sp3  inv0  y143.9 x1283.6 sw1 f-1
+# B A stab mid                                   k12 ....####### | stab   sp3  inv0  y143.9 x1283.0 sw1 f-1
+# B A stab mid                                   k13 ....####### | stab   sp3  inv0  y143.9 x1282.5 sw1 f-1
+# B A stab mid                                   k14 ....####### | stab   sp3  inv0  y143.9 x1282.0 sw1 f-1
+# B A stab mid                                   k15 ...######## | stab   sp3  inv0  y143.9 x1281.6 sw1 f-1
+# B A stab mid                                   k16 ...######## | stab   sp3  inv0  y143.9 x1281.3 sw1 f-1
+# B A stab mid                                   k17 ...######## | stab   sp1  inv0  y143.9 x1281.0 sw1 f-1
+# B A stab mid                                   k18 ...######## | stab   sp1  inv0  y143.9 x1283.8 sw1 f-1
+# B A stab mid                                   k19 ...######## | stab   sp0  inv0  y143.9 x1286.1 sw1 f-1
+# B A stab mid                                   k20 ...######## | stab   sp0  inv0  y143.9 x1288.1 sw1 f-1
+# B A stab mid                                   k21 ...######## | stab   sp0  inv0  y143.9 x1289.8 sw1 f-1
+# B A stab mid                                   k22 ...######## | stab   sp0  inv0  y143.9 x1291.3 sw1 f-1
+# B A stab mid                                   k23 ...######## | stab   sp0  inv0  y143.9 x1292.6 sw1 f-1
+# B A stab mid                                   k24 ...######## | stance sp1  inv0  y143.9 x1293.7 sw1 f-1
+# B A stab mid                                   k25 ...######## | stance sp1  inv0  y143.9 x1294.4 sw1 f-1
+# B A stab mid                                   k26 ...######## | stance sp1  inv0  y143.9 x1295.1 sw1 f-1
+## A stab high
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A stab high                                  k1  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A stab high                                  k2  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A stab high                                  k3  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A stab high                                  k4  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A stab high                                  k5  ....####### | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A stab high                                  k6  ....####### | stab   sp3  inv0  y143.9 x1300.0 sw1 f-1
+# B A stab high                                  k7  ....####### | stab   sp3  inv0  y143.9 x1297.0 sw1 f-1
+# B A stab high                                  k8  ....####### | stab   sp3  inv0  y143.9 x1294.4 sw1 f-1
+# B A stab high                                  k9  ....####### | stab   sp3  inv0  y143.9 x1292.2 sw1 f-1
+# B A stab high                                  k10 ....####### | stab   sp3  inv0  y143.9 x1290.4 sw1 f-1
+# B A stab high                                  k11 ....####### | stab   sp3  inv0  y143.9 x1288.8 sw1 f-1
+# B A stab high                                  k12 ....####### | stab   sp3  inv0  y143.9 x1287.4 sw1 f-1
+# B A stab high                                  k13 ....####### | stab   sp3  inv0  y143.9 x1286.2 sw1 f-1
+# B A stab high                                  k14 ....####### | stab   sp3  inv0  y143.9 x1285.2 sw1 f-1
+# B A stab high                                  k15 ....####### | stab   sp3  inv0  y143.9 x1284.4 sw1 f-1
+# B A stab high                                  k16 ....####### | stab   sp3  inv0  y143.9 x1283.6 sw1 f-1
+# B A stab high                                  k17 ....####### | stab   sp3  inv0  y143.9 x1283.0 sw1 f-1
+# B A stab high                                  k18 ....####### | stab   sp3  inv0  y143.9 x1282.5 sw1 f-1
+# B A stab high                                  k19 ....####### | stab   sp3  inv0  y143.9 x1282.0 sw1 f-1
+# B A stab high                                  k20 ...######## | stab   sp3  inv0  y143.9 x1281.6 sw1 f-1
+# B A stab high                                  k21 ...######## | stab   sp3  inv0  y143.9 x1281.3 sw1 f-1
+# B A stab high                                  k22 ...######## | stab   sp1  inv0  y143.9 x1281.0 sw1 f-1
+# B A stab high                                  k23 ...######## | stab   sp1  inv0  y143.9 x1283.8 sw1 f-1
+# B A stab high                                  k24 ...######## | stab   sp0  inv0  y143.9 x1286.1 sw1 f-1
+# B A stab high                                  k25 ...######## | stab   sp0  inv0  y143.9 x1288.1 sw1 f-1
+# B A stab high                                  k26 ...######## | stab   sp0  inv0  y143.9 x1289.8 sw1 f-1
+## A fleche (run 20)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A fleche (run 20)                            k1  ...######## | run    sp9  inv0  y143.9 x1450.0 sw1 f-1
+# B A fleche (run 20)                            k2  ...######## | run    sp9  inv0  y143.9 x1449.8 sw1 f-1
+# B A fleche (run 20)                            k3  ...######## | run    sp9  inv0  y143.9 x1449.4 sw1 f-1
+# B A fleche (run 20)                            k4  ...######## | run    sp9  inv0  y143.9 x1448.8 sw1 f-1
+# B A fleche (run 20)                            k5  ...######## | run    sp9  inv0  y143.9 x1448.1 sw1 f-1
+# B A fleche (run 20)                            k6  ...######## | run    sp9  inv0  y143.9 x1447.2 sw1 f-1
+# B A fleche (run 20)                            k7  ...######## | run    sp9  inv0  y143.9 x1446.3 sw1 f-1
+# B A fleche (run 20)                            k8  ...######## | run    sp9  inv0  y143.9 x1445.2 sw1 f-1
+# B A fleche (run 20)                            k9  ...######## | run    sp9  inv0  y143.9 x1444.0 sw1 f-1
+# B A fleche (run 20)                            k10 ...######## | run    sp10 inv0  y143.9 x1442.7 sw1 f-1
+# B A fleche (run 20)                            k11 ...######## | run    sp10 inv0  y143.9 x1441.3 sw1 f-1
+# B A fleche (run 20)                            k12 ...######## | run    sp10 inv0  y143.9 x1439.9 sw1 f-1
+# B A fleche (run 20)                            k13 ...######## | run    sp10 inv0  y143.9 x1438.4 sw1 f-1
+# B A fleche (run 20)                            k14 ...######## | run    sp10 inv0  y143.9 x1436.8 sw1 f-1
+# B A fleche (run 20)                            k15 ...######## | run    sp8  inv0  y143.9 x1435.2 sw1 f-1
+# B A fleche (run 20)                            k16 ...######## | run    sp8  inv0  y143.9 x1433.5 sw1 f-1
+# B A fleche (run 20)                            k17 ...######## | run    sp8  inv0  y143.9 x1431.8 sw1 f-1
+# B A fleche (run 20)                            k18 ...######## | run    sp8  inv0  y143.9 x1430.0 sw1 f-1
+# B A fleche (run 20)                            k19 ...######## | run    sp8  inv0  y143.9 x1428.3 sw1 f-1
+# B A fleche (run 20)                            k20 ...######## | throw  sp16 inv0  y143.9 x1426.4 sw1 f-1
+# B A fleche (run 20)                            k21 ...######## | throw  sp16 inv0  y143.9 x1424.8 sw1 f-1
+# B A fleche (run 20)                            k22 ...######## | throw  sp16 inv0  y143.9 x1423.3 sw1 f-1
+# B A fleche (run 20)                            k23 ...######## | throw  sp16 inv0  y143.9 x1421.9 sw1 f-1
+# B A fleche (run 20)                            k24 ...######## | throw  sp16 inv0  y143.9 x1420.7 sw1 f-1
+# B A fleche (run 20)                            k25 ....####### | throw  sp16 inv0  y143.9 x1419.6 sw1 f-1
+# B A fleche (run 20)                            k26 ...######## | stab   sp5  inv0  y143.9 x1418.7 sw1 f-1
+# B A fleche (run 20)                            k27 ....####### | stab   sp5  inv0  y143.3 x1415.6 sw1 f-1
+# B A fleche (run 20)                            k28 ....####### | stab   sp5  inv0  y142.8 x1412.5 sw1 f-1
+# B A fleche (run 20)                            k29 ....####### | stab   sp5  inv0  y142.5 x1409.4 sw1 f-1
+# B A fleche (run 20)                            k30 ....####### | stab   sp5  inv0  y142.4 x1406.3 sw1 f-1
+# B A fleche (run 20)                            k31 ....####### | stab   sp5  inv0  y142.4 x1403.2 sw1 f-1
+# B A fleche (run 20)                            k32 ....####### | stab   sp5  inv0  y142.5 x1400.1 sw1 f-1
+# B A fleche (run 20)                            k33 ....####### | stab   sp5  inv0  y142.8 x1397.1 sw1 f-1
+# B A fleche (run 20)                            k34 ....####### | stab   sp5  inv0  y143.3 x1394.0 sw1 f-1
+# B A fleche (run 20)                            k35 ....####### | stab   sp5  inv0  y143.9 x1390.9 sw1 f-1
+# B A fleche (run 20)                            k36 ....####### | stab   sp5  inv0  y143.9 x1387.8 sw1 f-1
+# B A fleche (run 20)                            k37 ....####### | stab   sp5  inv0  y143.9 x1385.0 sw1 f-1
+# B A fleche (run 20)                            k38 ....####### | stab   sp5  inv0  y143.9 x1382.5 sw1 f-1
+# B A fleche (run 20)                            k39 ....####### | stab   sp5  inv0  y143.9 x1380.3 sw1 f-1
+# B A fleche (run 20)                            k40 ...######## | stab   sp5  inv0  y143.9 x1378.2 sw1 f-1
+# B A fleche (run 20)                            k41 ...######## | stab   sp5  inv0  y143.9 x1376.4 sw1 f-1
+# B A fleche (run 20)                            k42 ...######## | stab   sp1  inv0  y143.9 x1374.8 sw1 f-1
+# B A fleche (run 20)                            k43 ...######## | stab   sp1  inv0  y143.9 x1373.3 sw1 f-1
+# B A fleche (run 20)                            k44 ...######## | stab   sp0  inv0  y143.9 x1372.0 sw1 f-1
+# B A fleche (run 20)                            k45 ...######## | stab   sp0  inv0  y143.9 x1370.8 sw1 f-1
+# B A fleche (run 20)                            k46 ...######## | stab   sp0  inv0  y143.9 x1369.8 sw1 f-1
+# B A fleche (run 20)                            k47 ...######## | stab   sp0  inv0  y143.9 x1369.0 sw1 f-1
+# B A fleche (run 20)                            k48 ...######## | stab   sp0  inv0  y143.9 x1368.3 sw1 f-1
+# B A fleche (run 20)                            k49 ...######## | stance sp1  inv0  y143.9 x1367.7 sw1 f-1
+# B A fleche (run 20)                            k50 ...######## | run    sp9  inv0  y143.9 x1367.0 sw1 f-1
+# B A fleche (run 20)                            k51 ...######## | run    sp9  inv0  y143.9 x1366.3 sw1 f-1
+# B A fleche (run 20)                            k52 ...######## | run    sp9  inv0  y143.9 x1365.5 sw1 f-1
+## A throw (run 20, hold)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A throw (run 20, hold)                       k1  ...######## | run    sp9  inv0  y143.9 x1450.0 sw1 f-1
+# B A throw (run 20, hold)                       k2  ...######## | run    sp9  inv0  y143.9 x1449.8 sw1 f-1
+# B A throw (run 20, hold)                       k3  ...######## | run    sp9  inv0  y143.9 x1449.4 sw1 f-1
+# B A throw (run 20, hold)                       k4  ...######## | run    sp9  inv0  y143.9 x1448.8 sw1 f-1
+# B A throw (run 20, hold)                       k5  ...######## | run    sp9  inv0  y143.9 x1448.1 sw1 f-1
+# B A throw (run 20, hold)                       k6  ...######## | run    sp9  inv0  y143.9 x1447.2 sw1 f-1
+# B A throw (run 20, hold)                       k7  ...######## | run    sp9  inv0  y143.9 x1446.3 sw1 f-1
+# B A throw (run 20, hold)                       k8  ...######## | run    sp9  inv0  y143.9 x1445.2 sw1 f-1
+# B A throw (run 20, hold)                       k9  ...######## | run    sp9  inv0  y143.9 x1444.0 sw1 f-1
+# B A throw (run 20, hold)                       k10 ...######## | run    sp10 inv0  y143.9 x1442.7 sw1 f-1
+# B A throw (run 20, hold)                       k11 ...######## | run    sp10 inv0  y143.9 x1441.3 sw1 f-1
+# B A throw (run 20, hold)                       k12 ...######## | run    sp10 inv0  y143.9 x1439.9 sw1 f-1
+# B A throw (run 20, hold)                       k13 ...######## | run    sp10 inv0  y143.9 x1438.4 sw1 f-1
+# B A throw (run 20, hold)                       k14 ...######## | run    sp10 inv0  y143.9 x1436.8 sw1 f-1
+# B A throw (run 20, hold)                       k15 ...######## | run    sp8  inv0  y143.9 x1435.2 sw1 f-1
+# B A throw (run 20, hold)                       k16 ...######## | run    sp8  inv0  y143.9 x1433.5 sw1 f-1
+# B A throw (run 20, hold)                       k17 ...######## | run    sp8  inv0  y143.9 x1431.8 sw1 f-1
+# B A throw (run 20, hold)                       k18 ...######## | run    sp8  inv0  y143.9 x1430.0 sw1 f-1
+# B A throw (run 20, hold)                       k19 ...######## | run    sp8  inv0  y143.9 x1428.3 sw1 f-1
+# B A throw (run 20, hold)                       k20 ...######## | throw  sp16 inv0  y143.9 x1426.4 sw1 f-1
+# B A throw (run 20, hold)                       k21 ...######## | throw  sp16 inv0  y143.9 x1424.8 sw1 f-1
+# B A throw (run 20, hold)                       k22 ...######## | throw  sp16 inv0  y143.9 x1423.3 sw1 f-1
+# B A throw (run 20, hold)                       k23 ...######## | throw  sp16 inv0  y143.9 x1421.9 sw1 f-1
+# B A throw (run 20, hold)                       k24 ...######## | throw  sp16 inv0  y143.9 x1420.7 sw1 f-1
+# B A throw (run 20, hold)                       k25 ...######## | throw  sp16 inv0  y143.9 x1419.6 sw1 f-1
+# B A throw (run 20, hold)                       k26 ...######## | throw  sp16 inv0  y143.9 x1418.7 sw1 f-1
+# B A throw (run 20, hold)                       k27 ...######## | throw  sp16 inv0  y143.9 x1417.8 sw1 f-1
+# B A throw (run 20, hold)                       k28 ...######## | throw  sp16 inv0  y143.9 x1417.0 sw1 f-1
+# B A throw (run 20, hold)                       k29 ...######## | throw  sp16 inv0  y143.9 x1416.3 sw1 f-1
+# B A throw (run 20, hold)                       k30 ...######## | throw  sp16 inv0  y143.9 x1415.6 sw1 f-1
+# B A throw (run 20, hold)                       k31 ...######## | throw  sp16 inv0  y143.9 x1415.1 sw1 f-1
+# B A throw (run 20, hold)                       k32 ...######## | throw  sp16 inv0  y143.9 x1414.5 sw1 f-1
+# B A throw (run 20, hold)                       k33 ...######## | throw  sp16 inv0  y143.9 x1414.1 sw1 f-1
+# B A throw (run 20, hold)                       k34 ...######## | throw  sp16 inv0  y143.9 x1413.6 sw1 f-1
+# B A throw (run 20, hold)                       k35 ....####### | throw  sp16 inv0  y143.9 x1413.3 sw0 f-1
+# B A throw (run 20, hold)                       k36 ....####### | throw  sp17 inv0  y143.9 x1412.9 sw0 f-1
+# B A throw (run 20, hold)                       k37 ....####### | throw  sp17 inv0  y143.9 x1412.6 sw0 f-1
+# B A throw (run 20, hold)                       k38 ....####### | throw  sp17 inv0  y143.9 x1412.3 sw0 f-1
+# B A throw (run 20, hold)                       k39 ....####### | throw  sp17 inv0  y143.9 x1412.1 sw0 f-1
+# B A throw (run 20, hold)                       k40 ....####### | throw  sp17 inv0  y143.9 x1411.9 sw0 f-1
+# B A throw (run 20, hold)                       k41 ....####### | throw  sp17 inv0  y143.9 x1411.7 sw0 f-1
+# B A throw (run 20, hold)                       k42 ....####### | throw  sp17 inv0  y143.9 x1411.5 sw0 f-1
+# B A throw (run 20, hold)                       k43 ....####### | throw  sp17 inv0  y143.9 x1411.3 sw0 f-1
+# B A throw (run 20, hold)                       k44 ....####### | throw  sp17 inv0  y143.9 x1411.2 sw0 f-1
+# B A throw (run 20, hold)                       k45 ....####### | throw  sp17 inv0  y143.9 x1411.0 sw0 f-1
+# B A throw (run 20, hold)                       k46 ....####### | throw  sp17 inv0  y143.9 x1410.9 sw0 f-1
+# B A throw (run 20, hold)                       k47 ....####### | throw  sp17 inv0  y143.9 x1410.8 sw0 f-1
+# B A throw (run 20, hold)                       k48 ...######## | throw  sp17 inv0  y143.9 x1410.8 sw0 f-1
+# B A throw (run 20, hold)                       k49 ...######## | throw  sp17 inv0  y143.9 x1410.8 sw0 f-1
+# B A throw (run 20, hold)                       k50 ...######## | run    sp9  inv0  y143.9 x1410.8 sw0 f-1
+# B A throw (run 20, hold)                       k51 ...######## | run    sp9  inv0  y143.9 x1410.6 sw0 f-1
+# B A throw (run 20, hold)                       k52 ...######## | run    sp9  inv0  y143.9 x1410.1 sw0 f-1
+## U punch
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B U punch                                      k1  ....####### | kick   sp36 inv0  y143.9 x1300.0 sw0 f-1
+# B U punch                                      k2  ....####### | kick   sp36 inv0  y143.9 x1297.4 sw0 f-1
+# B U punch                                      k3  ....####### | kick   sp36 inv0  y143.9 x1295.2 sw0 f-1
+# B U punch                                      k4  ....####### | kick   sp36 inv0  y143.9 x1293.4 sw0 f-1
+# B U punch                                      k5  ....####### | kick   sp36 inv0  y143.9 x1291.8 sw0 f-1
+# B U punch                                      k6  ....####### | kick   sp36 inv0  y143.9 x1290.4 sw0 f-1
+# B U punch                                      k7  ....####### | kick   sp36 inv0  y143.9 x1289.2 sw0 f-1
+# B U punch                                      k8  ....####### | kick   sp36 inv0  y143.9 x1288.2 sw0 f-1
+# B U punch                                      k9  ....####### | kick   sp36 inv0  y143.9 x1287.4 sw0 f-1
+# B U punch                                      k10 ....####### | kick   sp36 inv0  y143.9 x1286.6 sw0 f-1
+# B U punch                                      k11 ....####### | kick   sp36 inv0  y143.9 x1286.0 sw0 f-1
+# B U punch                                      k12 ....####### | kick   sp36 inv0  y143.9 x1285.5 sw0 f-1
+# B U punch                                      k13 ....####### | kick   sp36 inv0  y143.9 x1285.0 sw0 f-1
+# B U punch                                      k14 ....####### | kick   sp36 inv0  y143.9 x1286.7 sw0 f-1
+# B U punch                                      k15 ....####### | kick   sp36 inv0  y143.9 x1288.2 sw0 f-1
+# B U punch                                      k16 ....####### | kick   sp36 inv0  y143.9 x1289.4 sw0 f-1
+# B U punch                                      k17 ....####### | kick   sp36 inv0  y143.9 x1290.5 sw0 f-1
+# B U punch                                      k18 ....####### | kick   sp36 inv0  y143.9 x1291.4 sw0 f-1
+# B U punch                                      k19 ....####### | kick   sp36 inv0  y143.9 x1292.2 sw0 f-1
+# B U punch                                      k20 ....####### | kick   sp36 inv0  y143.9 x1292.9 sw0 f-1
+# B U punch                                      k21 ...######## | kick   sp36 inv0  y143.9 x1293.4 sw0 f-1
+# B U punch                                      k22 ...######## | kick   sp36 inv0  y143.9 x1293.9 sw0 f-1
+## U kick
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B U kick                                       k1  ....####### | kick   sp36 inv0  y143.9 x1300.0 sw0 f-1
+# B U kick                                       k2  ....####### | kick   sp36 inv0  y143.9 x1297.4 sw0 f-1
+# B U kick                                       k3  ....####### | kick   sp36 inv0  y143.9 x1295.2 sw0 f-1
+# B U kick                                       k4  ....####### | kick   sp36 inv0  y143.9 x1293.4 sw0 f-1
+# B U kick                                       k5  ....####### | kick   sp36 inv0  y143.9 x1291.8 sw0 f-1
+# B U kick                                       k6  ....####### | kick   sp36 inv0  y143.9 x1290.4 sw0 f-1
+# B U kick                                       k7  ....####### | kick   sp36 inv0  y143.9 x1289.2 sw0 f-1
+# B U kick                                       k8  ....####### | kick   sp36 inv0  y143.9 x1288.2 sw0 f-1
+# B U kick                                       k9  ....####### | kick   sp36 inv0  y143.9 x1287.4 sw0 f-1
+# B U kick                                       k10 ....####### | kick   sp36 inv0  y143.9 x1286.6 sw0 f-1
+# B U kick                                       k11 ....####### | kick   sp36 inv0  y143.9 x1286.0 sw0 f-1
+# B U kick                                       k12 ....####### | kick   sp36 inv0  y143.9 x1285.5 sw0 f-1
+# B U kick                                       k13 ....####### | kick   sp36 inv0  y143.9 x1285.0 sw0 f-1
+# B U kick                                       k14 ....####### | kick   sp36 inv0  y143.9 x1286.7 sw0 f-1
+# B U kick                                       k15 ....####### | kick   sp36 inv0  y143.9 x1288.2 sw0 f-1
+# B U kick                                       k16 ....####### | kick   sp36 inv0  y143.9 x1289.4 sw0 f-1
+# B U kick                                       k17 ....####### | kick   sp36 inv0  y143.9 x1290.5 sw0 f-1
+# B U kick                                       k18 ....####### | kick   sp36 inv0  y143.9 x1291.4 sw0 f-1
+# B U kick                                       k19 ....####### | kick   sp36 inv0  y143.9 x1292.2 sw0 f-1
+# B U kick                                       k20 ....####### | kick   sp36 inv0  y143.9 x1292.9 sw0 f-1
+# B U kick                                       k21 ...######## | kick   sp36 inv0  y143.9 x1293.4 sw0 f-1
+# B U kick                                       k22 ...######## | kick   sp36 inv0  y143.9 x1293.9 sw0 f-1
+# B U kick                                       k23 ...######## | stance sp25 inv0  y143.9 x1294.3 sw0 f-1
+# B U kick                                       k24 ...######## | stance sp25 inv0  y143.9 x1294.6 sw0 f-1
+# B U kick                                       k25 ...######## | stance sp25 inv0  y143.9 x1294.9 sw0 f-1
+# B U kick                                       k26 ...######## | stance sp25 inv0  y143.9 x1295.1 sw0 f-1
+## U hop kick (run 20)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B U hop kick (run 20)                          k1  ...######## | run    sp9  inv0  y143.9 x1450.0 sw0 f-1
+# B U hop kick (run 20)                          k2  ...######## | run    sp9  inv0  y143.9 x1449.7 sw0 f-1
+# B U hop kick (run 20)                          k3  ...######## | run    sp9  inv0  y143.9 x1449.3 sw0 f-1
+# B U hop kick (run 20)                          k4  ...######## | run    sp9  inv0  y143.9 x1448.6 sw0 f-1
+# B U hop kick (run 20)                          k5  ...######## | run    sp9  inv0  y143.9 x1447.7 sw0 f-1
+# B U hop kick (run 20)                          k6  ...######## | run    sp9  inv0  y143.9 x1446.7 sw0 f-1
+# B U hop kick (run 20)                          k7  ...######## | run    sp9  inv0  y143.9 x1445.5 sw0 f-1
+# B U hop kick (run 20)                          k8  ...######## | run    sp9  inv0  y143.9 x1444.2 sw0 f-1
+# B U hop kick (run 20)                          k9  ...######## | run    sp10 inv0  y143.9 x1442.8 sw0 f-1
+# B U hop kick (run 20)                          k10 ...######## | run    sp10 inv0  y143.9 x1441.2 sw0 f-1
+# B U hop kick (run 20)                          k11 ...######## | run    sp10 inv0  y143.9 x1439.6 sw0 f-1
+# B U hop kick (run 20)                          k12 ...######## | run    sp10 inv0  y143.9 x1437.8 sw0 f-1
+# B U hop kick (run 20)                          k13 ...######## | run    sp10 inv0  y143.9 x1436.0 sw0 f-1
+# B U hop kick (run 20)                          k14 ...######## | run    sp8  inv0  y143.9 x1434.2 sw0 f-1
+# B U hop kick (run 20)                          k15 ...######## | run    sp8  inv0  y143.9 x1432.2 sw0 f-1
+# B U hop kick (run 20)                          k16 ...######## | run    sp8  inv0  y143.9 x1430.2 sw0 f-1
+# B U hop kick (run 20)                          k17 ...######## | run    sp8  inv0  y143.9 x1428.2 sw0 f-1
+# B U hop kick (run 20)                          k18 ...######## | run    sp9  inv0  y143.9 x1426.1 sw0 f-1
+# B U hop kick (run 20)                          k19 ...######## | run    sp9  inv0  y143.9 x1423.9 sw0 f-1
+# B U hop kick (run 20)                          k20 ...#######. | kick   sp60 inv0  y143.9 x1421.7 sw0 f-1
+# B U hop kick (run 20)                          k21 ...#######. | kick   sp60 inv0  y142.5 x1419.8 sw0 f-1
+# B U hop kick (run 20)                          k22 ...#######. | kick   sp60 inv0  y141.3 x1418.0 sw0 f-1
+# B U hop kick (run 20)                          k23 ...######## | kick   sp60 inv0  y140.3 x1416.2 sw0 f-1
+# B U hop kick (run 20)                          k24 ...######## | kick   sp60 inv0  y139.4 x1414.4 sw0 f-1
+# B U hop kick (run 20)                          k25 ...######## | kick   sp60 inv0  y138.6 x1412.7 sw0 f-1
+# B U hop kick (run 20)                          k26 ....####### | kick   sp60 inv0  y138.0 x1411.1 sw0 f-1
+# B U hop kick (run 20)                          k27 ....####### | kick   sp60 inv0  y137.6 x1409.4 sw0 f-1
+# B U hop kick (run 20)                          k28 ....####### | kick   sp60 inv0  y137.3 x1407.9 sw0 f-1
+# B U hop kick (run 20)                          k29 ....####### | kick   sp60 inv0  y137.1 x1406.3 sw0 f-1
+# B U hop kick (run 20)                          k30 ....####### | kick   sp60 inv0  y137.1 x1404.8 sw0 f-1
+# B U hop kick (run 20)                          k31 ....####### | kick   sp60 inv0  y137.3 x1403.3 sw0 f-1
+# B U hop kick (run 20)                          k32 ....####### | kick   sp60 inv0  y137.6 x1401.9 sw0 f-1
+# B U hop kick (run 20)                          k33 ....####### | kick   sp60 inv0  y138.0 x1400.5 sw0 f-1
+# B U hop kick (run 20)                          k34 ....####### | kick   sp60 inv0  y138.6 x1399.1 sw0 f-1
+# B U hop kick (run 20)                          k35 ....####### | kick   sp60 inv0  y139.4 x1397.8 sw0 f-1
+# B U hop kick (run 20)                          k36 ....####### | kick   sp60 inv0  y140.3 x1396.5 sw0 f-1
+# B U hop kick (run 20)                          k37 .....###### | kick   sp60 inv0  y141.3 x1395.3 sw0 f-1
+# B U hop kick (run 20)                          k38 ....####### | kick   sp60 inv0  y142.5 x1394.0 sw0 f-1
+# B U hop kick (run 20)                          k39 ...######## | kick   sp60 inv0  y143.9 x1392.8 sw0 f-1
+# B U hop kick (run 20)                          k40 ...######## | stance sp25 inv0  y143.9 x1391.7 sw0 f-1
+# B U hop kick (run 20)                          k41 ...######## | run    sp9  inv0  y143.9 x1390.5 sw0 f-1
+# B U hop kick (run 20)                          k42 ...######## | run    sp9  inv0  y143.9 x1389.3 sw0 f-1
+# B U hop kick (run 20)                          k43 ...######## | run    sp9  inv0  y143.9 x1388.0 sw0 f-1
+# B U hop kick (run 20)                          k44 ...######## | run    sp9  inv0  y143.9 x1386.5 sw0 f-1
+## U air kick (jump, k8)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B U air kick (jump, k8)                        k1  ######ccccc | jump   sp8  inv0  y143.9 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k2  .#####ccccc | jump   sp8  inv0  y141.3 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k3  .#####ccccc | jump   sp8  inv0  y138.8 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k4  .#####ccccc | jump   sp8  inv0  y136.5 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k5  .######cccc | jump   sp8  inv0  y134.4 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k6  .######cccc | jump   sp8  inv0  y132.4 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k7  .######cccc | jump   sp8  inv0  y130.5 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k8  .#########. | jump   sp8  inv0  y128.8 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k9  ..########. | kick   sp18 inv0  y127.3 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k10 ..########. | kick   sp18 inv0  y125.8 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k11 ..########. | kick   sp18 inv0  y124.6 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k12 ..########. | kick   sp18 inv0  y123.5 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k13 ..######### | kick   sp18 inv0  y122.6 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k14 ..######### | kick   sp18 inv0  y121.8 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k15 ..######### | kick   sp18 inv0  y121.1 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k16 ...######## | kick   sp18 inv0  y120.6 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k17 ...######## | kick   sp18 inv0  y120.3 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k18 ...######## | kick   sp18 inv0  y120.1 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k19 ...######## | kick   sp18 inv0  y120.0 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k20 ...######## | kick   sp18 inv0  y120.1 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k21 ...######## | kick   sp18 inv0  y120.3 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k22 ...######## | kick   sp18 inv0  y120.8 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k23 ...######## | kick   sp18 inv0  y121.3 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k24 ...######## | kick   sp18 inv0  y122.0 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k25 ...######## | kick   sp18 inv0  y122.8 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k26 ....####### | kick   sp18 inv0  y123.8 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k27 ....####### | kick   sp18 inv0  y125.0 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k28 ....####### | kick   sp18 inv0  y126.3 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k29 ....####### | kick   sp18 inv0  y127.8 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k30 ....####### | kick   sp18 inv0  y129.4 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k31 ....####### | kick   sp18 inv0  y131.1 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k32 ....####### | kick   sp18 inv0  y133.0 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k33 ....####### | kick   sp18 inv0  y135.1 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k34 ....####### | kick   sp18 inv0  y137.3 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k35 ....####### | kick   sp18 inv0  y139.6 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k36 ....####### | kick   sp18 inv0  y142.1 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k37 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k38 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k39 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U air kick (jump, k8)                        k40 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+## U kicked (stun), p0 kick up gap 28
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B U kicked (stun), p0 kick up gap 28           k1  ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k2  ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k3  ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k4  ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k5  ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k6  ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k7  ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k8  ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k9  ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k10 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k11 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k12 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k13 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k14 ...######## | stance sp24 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k15 ...######## | stun   sp53 inv0  y143.9 x1300.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k16 ...######## | stun   sp53 inv0  y143.9 x1302.2 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k17 ...######## | stun   sp53 inv0  y143.9 x1304.2 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k18 ...######## | stun   sp53 inv0  y143.9 x1306.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k19 ...######## | stun   sp53 inv0  y143.9 x1307.8 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k20 ...######## | stun   sp53 inv0  y143.9 x1309.3 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k21 ...######## | stun   sp53 inv0  y143.9 x1310.8 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k22 ...######## | stun   sp53 inv0  y143.9 x1312.2 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k23 ...######## | stun   sp53 inv0  y143.9 x1313.4 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k24 ...######## | stun   sp53 inv0  y143.9 x1314.6 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k25 ...######## | stun   sp53 inv0  y143.9 x1315.7 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k26 ...######## | stun   sp53 inv0  y143.9 x1316.7 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k27 ...######## | stun   sp53 inv0  y143.9 x1317.6 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k28 ....####### | stun   sp53 inv0  y143.9 x1318.4 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k29 ....####### | stun   sp54 inv0  y143.9 x1319.2 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k30 ....####### | stun   sp54 inv0  y143.9 x1320.0 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k31 ....####### | stun   sp54 inv0  y143.9 x1320.6 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k32 ....####### | stun   sp54 inv0  y143.9 x1321.3 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k33 ....####### | stun   sp54 inv0  y143.9 x1321.8 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k34 ....####### | stun   sp54 inv0  y143.9 x1322.4 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k35 ....####### | stun   sp54 inv0  y143.9 x1322.9 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k36 ....####### | stun   sp54 inv0  y143.9 x1323.3 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k37 ....####### | stun   sp54 inv0  y143.9 x1323.7 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k38 ....####### | stun   sp54 inv0  y143.9 x1324.1 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k39 ....####### | stun   sp54 inv0  y143.9 x1324.5 sw0 f-1
+# B U kicked (stun), p0 kick up gap 28           k40 ...######## | stun   sp54 inv0  y143.9 x1324.8 sw0 f-1
+## A offbalanced (p0 stab H into mid bind gap 20)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A offbalanced (p0 stab H into mid bind gap 20) k1  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k2  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k3  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k4  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k5  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k6  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k7  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k8  ########### | stance sp0  inv0  y143.9 x1300.0 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k9  ########### | stun   sp51 inv0  y143.9 x1300.0 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k10 ...######## | stun   sp51 inv0  y143.9 x1303.0 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k11 ...######## | stun   sp51 inv0  y143.9 x1305.8 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k12 ...######## | stun   sp51 inv0  y143.9 x1308.3 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k13 ...######## | stun   sp51 inv0  y143.9 x1310.7 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k14 ...######## | stun   sp51 inv0  y143.9 x1312.9 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k15 ...######## | stun   sp51 inv0  y143.9 x1314.9 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k16 ...######## | stun   sp51 inv0  y143.9 x1316.8 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k17 ...######## | stun   sp51 inv0  y143.9 x1318.6 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k18 ...######## | stun   sp51 inv0  y143.9 x1320.2 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k19 ...######## | stun   sp51 inv0  y143.9 x1321.7 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k20 ...######## | stun   sp51 inv0  y143.9 x1323.0 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k21 ...######## | stun   sp51 inv0  y143.9 x1324.3 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k22 ...######## | stun   sp51 inv0  y143.9 x1325.5 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k23 ...######## | stun   sp51 inv0  y143.9 x1326.6 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k24 ...######## | stun   sp52 inv0  y143.9 x1327.6 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k25 ...######## | stun   sp52 inv0  y143.9 x1328.5 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k26 ...######## | stun   sp52 inv0  y143.9 x1329.4 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k27 ...######## | stun   sp52 inv0  y143.9 x1330.2 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k28 ...######## | stun   sp52 inv0  y143.9 x1330.9 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k29 ...######## | stun   sp52 inv0  y143.9 x1331.6 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k30 ...######## | stun   sp52 inv0  y143.9 x1332.2 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k31 ...######## | stun   sp52 inv0  y143.9 x1332.8 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k32 ...######## | stun   sp52 inv0  y143.9 x1333.3 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k33 ...######## | stun   sp52 inv0  y143.9 x1333.8 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k34 ...######## | stun   sp52 inv0  y143.9 x1334.3 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k35 ...######## | stun   sp52 inv0  y143.9 x1334.7 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k36 ...######## | stun   sp52 inv0  y143.9 x1335.1 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k37 ...######## | stun   sp52 inv0  y143.9 x1335.5 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k38 ...######## | stun   sp52 inv0  y143.9 x1335.8 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k39 ...######## | stance sp24 inv0  y143.9 x1336.1 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k40 ...######## | stance sp24 inv0  y143.9 x1336.4 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k41 ...######## | stance sp24 inv0  y143.9 x1336.6 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k42 ...######## | stance sp24 inv0  y143.9 x1336.8 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k43 ...######## | stance sp24 inv0  y143.9 x1336.9 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k44 ...######## | stance sp24 inv0  y143.9 x1337.0 sw0 f-1
+# B A offbalanced (p0 stab H into mid bind gap 20) k45 ...######## | stance sp24 inv0  y143.9 x1337.1 sw0 f-1
+## A wall cling (run right into wall, jump)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A wall cling (run right into wall, jump)     k1  ...######## | run    sp9  inv0  y143.9 x1440.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k2  ...######## | run    sp9  inv0  y143.9 x1440.2 sw1 f1
+# B A wall cling (run right into wall, jump)     k3  ...######## | run    sp9  inv0  y143.9 x1440.6 sw1 f1
+# B A wall cling (run right into wall, jump)     k4  ...######## | run    sp9  inv0  y143.9 x1441.2 sw1 f1
+# B A wall cling (run right into wall, jump)     k5  ...######## | run    sp9  inv0  y143.9 x1441.9 sw1 f1
+# B A wall cling (run right into wall, jump)     k6  ...######## | run    sp9  inv0  y143.9 x1442.8 sw1 f1
+# B A wall cling (run right into wall, jump)     k7  ...######## | run    sp9  inv0  y143.9 x1443.7 sw1 f1
+# B A wall cling (run right into wall, jump)     k8  ...######## | run    sp9  inv0  y143.9 x1444.8 sw1 f1
+# B A wall cling (run right into wall, jump)     k9  ...######## | run    sp9  inv0  y143.9 x1446.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k10 ...######## | run    sp10 inv0  y143.9 x1447.3 sw1 f1
+# B A wall cling (run right into wall, jump)     k11 ...######## | run    sp10 inv0  y143.9 x1448.7 sw1 f1
+# B A wall cling (run right into wall, jump)     k12 ...######## | run    sp10 inv0  y143.9 x1450.1 sw1 f1
+# B A wall cling (run right into wall, jump)     k13 ...######## | run    sp10 inv0  y143.9 x1451.6 sw1 f1
+# B A wall cling (run right into wall, jump)     k14 ...######## | run    sp10 inv0  y143.9 x1453.2 sw1 f1
+# B A wall cling (run right into wall, jump)     k15 ...######## | run    sp8  inv0  y143.9 x1454.8 sw1 f1
+# B A wall cling (run right into wall, jump)     k16 ...######## | run    sp8  inv0  y143.9 x1456.5 sw1 f1
+# B A wall cling (run right into wall, jump)     k17 ...######## | run    sp8  inv0  y143.9 x1458.2 sw1 f1
+# B A wall cling (run right into wall, jump)     k18 ...######## | run    sp8  inv0  y143.9 x1460.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k19 ..######### | run    sp8  inv0  y143.9 x1461.7 sw1 f1
+# B A wall cling (run right into wall, jump)     k20 ##########. | jump   sp29 inv0  y143.9 x1463.6 sw1 f1
+# B A wall cling (run right into wall, jump)     k21 .#########. | jump   sp29 inv0  y141.3 x1464.6 sw1 f1
+# B A wall cling (run right into wall, jump)     k22 .#########. | jump   sp29 inv0  y138.8 x1465.6 sw1 f1
+# B A wall cling (run right into wall, jump)     k23 .#########. | jump   sp29 inv0  y136.5 x1466.8 sw1 f1
+# B A wall cling (run right into wall, jump)     k24 .#########. | jump   sp29 inv0  y134.4 x1468.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k25 .#########. | jump   sp29 inv0  y132.4 x1469.3 sw1 f1
+# B A wall cling (run right into wall, jump)     k26 .#########. | jump   sp29 inv0  y130.5 x1470.6 sw1 f1
+# B A wall cling (run right into wall, jump)     k27 ..########. | jump   sp29 inv0  y128.8 x1471.9 sw1 f1
+# B A wall cling (run right into wall, jump)     k28 ..########. | jump   sp29 inv0  y127.3 x1471.9 sw1 f1
+# B A wall cling (run right into wall, jump)     k29 ..########. | jump   sp29 inv0  y125.8 x1471.8 sw1 f1
+# B A wall cling (run right into wall, jump)     k30 ..########. | jump   sp29 inv0  y124.6 x1471.8 sw1 f1
+# B A wall cling (run right into wall, jump)     k31 ..########. | jump   sp29 inv0  y123.5 x1472.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k32 ...######## | jump   sp29 inv0  y122.6 x1472.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k33 ...######## | jump   sp29 inv0  y121.8 x1472.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k34 ...######## | jump   sp29 inv0  y121.1 x1472.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k35 ...######## | jump   sp29 inv0  y120.6 x1472.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k36 ...######## | jump   sp29 inv0  y120.3 x1472.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k37 ...######## | jump   sp29 inv0  y120.1 x1472.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k38 ...######## | jump   sp29 inv0  y120.0 x1472.0 sw1 f1
+# B A wall cling (run right into wall, jump)     k39 ...######## | jump   sp40 inv0  y120.1 x1472.0 sw1 f-1
+# B A wall cling (run right into wall, jump)     k40 ...######## | jump   sp40 inv0  y120.2 x1472.0 sw1 f-1
+## A fall 40 px and land
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A fall 40 px and land                        k1  ...######## | jump   sp30 inv0  y100.0 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k2  ...######## | jump   sp30 inv0  y100.2 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k3  ...######## | jump   sp30 inv0  y100.5 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k4  ...######## | jump   sp30 inv0  y100.9 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k5  ...######## | jump   sp30 inv0  y101.5 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k6  ...######## | jump   sp30 inv0  y102.3 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k7  ...######## | jump   sp30 inv0  y103.2 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k8  ....####### | jump   sp30 inv0  y104.2 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k9  ....####### | jump   sp30 inv0  y105.4 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k10 ....####### | jump   sp30 inv0  y106.8 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k11 ....####### | jump   sp30 inv0  y108.3 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k12 ....####### | jump   sp30 inv0  y109.9 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k13 ....####### | jump   sp30 inv0  y111.7 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k14 ....####### | jump   sp30 inv0  y113.7 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k15 ....####### | jump   sp30 inv0  y115.8 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k16 ....####### | jump   sp30 inv0  y118.0 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k17 ....####### | jump   sp30 inv0  y120.4 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k18 ....####### | jump   sp30 inv0  y123.0 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k19 ....####### | jump   sp30 inv0  y125.7 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k20 ....####### | jump   sp30 inv0  y128.5 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k21 .....###### | jump   sp30 inv0  y131.5 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k22 .....###### | jump   sp30 inv0  y134.6 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k23 .....###### | jump   sp30 inv0  y137.8 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k24 ....####### | jump   sp30 inv0  y140.9 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k25 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k26 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k27 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k28 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k29 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A fall 40 px and land                        k30 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+## A squashed (p0 dropped on head)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A squashed (p0 dropped on head)              k1  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k2  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k3  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k4  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k5  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k6  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k7  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k8  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k9  ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k10 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k11 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k12 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k13 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k14 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k15 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k16 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k17 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k18 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k19 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k20 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k21 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k22 ...######## | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k23 .....###### | stance sp1  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k24 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k25 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k26 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k27 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k28 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k29 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k30 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k31 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k32 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k33 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k34 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k35 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k36 .....###### | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k37 ...######## | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k38 ...######## | duck   sp35 inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k39 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+# B A squashed (p0 dropped on head)              k40 ...######## | stance sp0  inv0  y143.9 x1300.0 sw1 f-1
+## A respawn (kill, scan from 115)
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# B A respawn (kill, scan from 115)              k1  xxxxxxxxxxx | dead   sp15 inv0  y143.9 x1300.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k2  xxxxxxxxxxx | dead   sp15 inv0  y143.9 x1300.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k3  xxxxxxxxxxx | dead   sp15 inv0  y143.9 x1300.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k4  xxxxxxxxxxx | dead   sp15 inv0  y143.9 x1300.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k5  xxxxxxxxxxx | dead   sp15 inv0  y143.9 x1300.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k6  ........... | jump   sp30 inv15 y128.0 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k7  ........... | jump   sp30 inv14 y130.0 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k8  ........... | jump   sp30 inv13 y132.1 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k9  ........... | jump   sp30 inv12 y134.4 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k10 ........... | jump   sp30 inv11 y136.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k11 ........... | jump   sp30 inv10 y139.5 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k12 ........... | jump   sp30 inv9  y142.3 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k13 ........... | stance sp1  inv8  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k14 ........... | stance sp1  inv7  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k15 ........... | stance sp1  inv6  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k16 ........... | stance sp1  inv5  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k17 ........... | stance sp1  inv4  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k18 ........... | stance sp1  inv3  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k19 ...######## | stance sp1  inv2  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k20 ...######## | stance sp1  inv1  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k21 ...######## | stance sp1  inv0  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k22 ...######## | stance sp1  inv0  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k23 ...######## | stance sp1  inv0  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k24 ...######## | stance sp1  inv0  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k25 ...######## | stance sp1  inv0  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k26 ...######## | stance sp1  inv0  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k27 ...######## | stance sp1  inv0  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k28 ...######## | stance sp1  inv0  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k29 ...######## | stance sp0  inv0  y143.9 x1176.0 sw1 f-1
+# B A respawn (kill, scan from 115)              k30 ...######## | stance sp0  inv0  y143.9 x1176.0 sw1 f-1
+## DONE

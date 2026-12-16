@@ -1,0 +1,28 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# X bx 1240 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1219.4600830078
+# X bx 1248 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1227.3408203125
+# X bx 1256 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1235.2214355469
+# X bx 1264 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1243.1024169922
+# X bx 1272 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1250.9829101563
+# X bx 1280 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1258.8637695313
+# X bx 1288 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1266.7446289063
+# X bx 1296 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1274.6253662109
+# X bx 1304 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1282.5062255859
+# X bx 1312 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1290.3869628906
+# X bx 1320 | p0L:S(27/40) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1298.267578125
+# X bx 1328 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1306.1485595703
+# X bx 1336 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:B(-40/-27) | leader nil cam 1314.0290527344
+# X bx 1344 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1315.2976074219
+# X bx 1352 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1323.1785888672
+# X bx 1360 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1331.0593261719
+# X bx 1368 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1338.9400634766
+# X bx 1376 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1346.8210449219
+# X bx 1384 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1354.7015380859
+# X bx 1392 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1362.5823974609
+# X bx 1400 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1370.4631347656
+# X bx 1408 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1378.3438720703
+# X bx 1416 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1386.2247314453
+# X bx 1424 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1394.1053466797
+# X bx 1432 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1401.9860839844
+# X bx 1440 | p0L:B(-40/-27) p0R:B(-40/-27) p1L:S(27/40) p1R:S(27/40) | leader nil cam 1409.8670654297
+## DONE

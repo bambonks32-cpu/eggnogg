@@ -1,0 +1,18 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# M1 corner kick-kick (2nd hit tick by press h+k): k6:. k7:. k8:. k9:. k10:27 k11:27 k12:27 k13:27 k14:27 k15:27 k16:27 k17:27 k18:27 k19:27 k20:28 k21:29 k22:30 k23:31 k24:31 k25:32 k26:33
+# M2 block punish gap 20 (death tick by press contact+k): k8:. k9:. k10:. k11:. k12:18 k13:19 k14:20 k15:21 k16:22 k17:23 k18:24 k19:25 k20:26 k21:27 k22:28 k23:29 k24:30 k25:31 k26:32 k27:33 k28:34 k29:35 k30:36
+# M2 block punish gap 26 (death tick by press contact+k): k8:. k9:. k10:. k11:19 k12:20 k13:21 k14:22 k15:23 k16:24 k17:25 k18:26 k19:27 k20:28 k21:29 k22:30 k23:31 k24:32 k25:33 k26:34 k27:35 k28:36 k29:37 k30:38
+# M2 block punish gap 36 (death tick by press contact+k): k8:. k9:. k10:22 k11:23 k12:25 k13:26 k14:27 k15:28 k16:29 k17:30 k18:31 k19:32 k20:33 k21:34 k22:35 k23:36 k24:37 k25:38 k26:39 k27:40 k28:41 k29:42 k30:43
+# M3 leap skewer vs stab up at t5 gap 16 (stabber death tick by jump tick): j1:v j2:. j3:. j4:. j5:57 j6:58 j7:58 j8:58 j9:58 j10:58 j11:58 j12:58 j13:58 j14:58 j15:58 j16:58
+# M3 leap skewer vs stab up at t5 gap 20 (stabber death tick by jump tick): j1:v j2:. j3:57 j4:58 j5:59 j6:60 j7:60 j8:60 j9:60 j10:60 j11:60 j12:60 j13:60 j14:60 j15:60 j16:60
+# M3 leap skewer vs stab up at t5 gap 22 (stabber death tick by jump tick): j1:v j2:57 j3:58 j4:59 j5:60 j6:. j7:. j8:. j9:. j10:. j11:. j12:. j13:. j14:. j15:. j16:.
+# M3 leap skewer vs stab up at t5 gap 24 (stabber death tick by jump tick): j1:v j2:60 j3:. j4:57 j5:58 j6:59 j7:60 j8:60 j9:60 j10:60 j11:60 j12:60 j13:60 j14:60 j15:60 j16:60
+# M3 leap skewer vs stab up at t5 gap 26 (stabber death tick by jump tick): j1:v j2:. j3:. j4:58 j5:59 j6:. j7:. j8:. j9:. j10:. j11:. j12:. j13:. j14:. j15:. j16:.
+# M3 leap skewer vs stab down at t5 gap 16 (stabber death tick by jump tick): j1:. j2:7 j3:8 j4:9 j5:57 j6:58 j7:58 j8:58 j9:58 j10:58 j11:58 j12:58 j13:58 j14:58 j15:58 j16:58
+# M3 leap skewer vs stab down at t5 gap 20 (stabber death tick by jump tick): j1:. j2:7 j3:8 j4:9 j5:59 j6:60 j7:60 j8:60 j9:60 j10:60 j11:60 j12:60 j13:60 j14:60 j15:60 j16:60
+# M3 leap skewer vs stab down at t5 gap 22 (stabber death tick by jump tick): j1:. j2:. j3:8 j4:9 j5:60 j6:. j7:. j8:. j9:. j10:. j11:. j12:. j13:. j14:. j15:. j16:.
+# M3 leap skewer vs stab down at t5 gap 24 (stabber death tick by jump tick): j1:. j2:. j3:. j4:9 j5:10 j6:59 j7:60 j8:60 j9:60 j10:60 j11:60 j12:60 j13:60 j14:60 j15:60 j16:60
+# M3 leap skewer vs stab down at t5 gap 26 (stabber death tick by jump tick): j1:. j2:. j3:. j4:. j5:10 j6:. j7:. j8:. j9:. j10:. j11:. j12:. j13:. j14:. j15:. j16:.
+# M4 bind offbalance then down stab at t (death tick): 20:. 22:. 24:. 26:. 28:. 30:. 32:. 34:. 36:. 38:. 40:.
+# M4 bind offbalance then mid stab at t (death tick): 20:. 22:. 24:. 26:. 28:. 30:. 32:. 34:. 36:. 38:. 40:.
+## DONE

@@ -1,0 +1,33 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# R 120 p1 x 1368.0 y 128.0 sw true unarmed 0
+# t1 p0 stab x1300.0 | p1 jump x1316.0 y143.9 inv 14 hp 100 sw false
+# t2 p0 stab x1303.0 | p1 stance x1316.0 y143.9 inv 13 hp 100 sw false
+# t3 p0 stab x1305.1 | p1 stance x1316.5 y143.9 inv 12 hp 100 sw false
+# t4 p0 stab x1306.2 | p1 stance x1317.6 y143.9 inv 11 hp 100 sw false
+# t5 p0 stab x1307.1 | p1 stance x1318.5 y143.9 inv 10 hp 100 sw false
+# t6 p0 stab x1307.9 | p1 stance x1319.3 y143.9 inv 9 hp 100 sw false
+# t7 p0 stab x1308.6 | p1 stance x1320.0 y143.9 inv 8 hp 100 sw false
+# t8 p0 stab x1309.2 | p1 stance x1320.6 y143.9 inv 7 hp 100 sw false
+# t9 p0 stab x1309.6 | p1 stance x1321.1 y143.9 inv 6 hp 100 sw false
+# t10 p0 stab x1310.1 | p1 stance x1321.5 y143.9 inv 5 hp 100 sw false
+# t11 p0 stab x1310.4 | p1 stance x1321.9 y143.9 inv 4 hp 100 sw false
+# t12 p0 stab x1310.7 | p1 stance x1322.2 y143.9 inv 3 hp 100 sw false
+# t13 p0 stab x1311.0 | p1 stance x1322.4 y143.9 inv 2 hp 100 sw false
+# t14 p0 stab x1311.2 | p1 stance x1322.6 y143.9 inv 1 hp 100 sw false
+# t15 p0 stab x1311.4 | p1 stance x1322.8 y143.9 inv 0 hp 100 sw false
+# t16 p0 stab x1311.6 | p1 stance x1323.0 y143.9 inv 0 hp 100 sw false
+# t17 p0 stab x1311.7 | p1 stance x1323.1 y143.9 inv 0 hp 100 sw false
+# t18 p0 stab x1308.8 | p1 stance x1323.3 y143.9 inv 0 hp 100 sw false
+# t19 p0 stab x1306.4 | p1 stance x1323.4 y143.9 inv 0 hp 100 sw false
+# t20 p0 stab x1304.3 | p1 stance x1323.4 y143.9 inv 0 hp 100 sw false
+# t21 p0 stab x1302.4 | p1 stance x1323.5 y143.9 inv 0 hp 100 sw false
+# t22 p0 stab x1300.9 | p1 stance x1323.6 y143.9 inv 0 hp 100 sw false
+# t23 p0 stab x1299.6 | p1 stance x1323.6 y143.9 inv 0 hp 100 sw false
+# t24 p0 stance x1298.5 | p1 stance x1323.7 y143.9 inv 0 hp 100 sw false
+# t25 p0 stance x1297.6 | p1 stance x1323.7 y143.9 inv 0 hp 100 sw false
+# t26 p0 stance x1297.0 | p1 stance x1323.7 y143.9 inv 0 hp 100 sw false
+# t27 p0 stance x1296.4 | p1 stance x1323.8 y143.9 inv 0 hp 100 sw false
+# t28 p0 stance x1295.9 | p1 stance x1323.8 y143.9 inv 0 hp 100 sw false
+# t29 p0 stance x1295.4 | p1 stance x1323.8 y143.9 inv 0 hp 100 sw false
+# t30 p0 stance x1295.1 | p1 stance x1323.8 y143.9 inv 0 hp 100 sw false
+## DONE

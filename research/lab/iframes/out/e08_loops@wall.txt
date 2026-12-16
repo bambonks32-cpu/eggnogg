@@ -1,0 +1,89 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+## L loops
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# L corner | mash atk up    | passive:K111/8  hold up:hp63/2  hold down:K111/8  mash jump:hp51/3  mash attack:K111/8  mash up+atk:K151/7!a5  hold toward:K111/8  mash jump twd:hp51/3  mash duck:K111/8
+# L corner | mash atk mid   | passive:hp63/2  hold up:K111/8  hold down:K111/8  mash jump:hp51/3  mash attack:K152/7!a6  mash up+atk:K111/8  hold toward:K111/8  mash jump twd:hp51/3  mash duck:K111/8
+# L corner | mash atk down  | passive:K111/8  hold up:K111/8  hold down:hp63/2  mash jump:hp51/3  mash attack:K111/8  mash up+atk:K111/8  hold toward:K111/8  mash jump twd:hp51/3  mash duck:K320/8
+# L corner | mash hop       | passive:hp63/2  hold up:K111/8  hold down:K111/8  mash jump:hp51/3  mash attack:K143/5!a4  mash up+atk:K111/8  hold toward:K111/8  mash jump twd:hp51/3  mash duck:K111/8
+# L corner | alt up/down 24 | passive:K172/8  hold up:K293/8  hold down:K317/8  mash jump:hp63/2  mash attack:hp63/2!a9  mash up+atk:hp14/5!a7  hold toward:K172/8  mash jump twd:hp63/2  mash duck:K178/8
+# L open   | mash atk up    | passive:K302/4  hold up:hp75/1  hold down:K302/4  mash jump:K301/4  mash attack:K169/8!a4  mash up+atk:K151/7!a3  hold toward:K121/4  mash jump twd:hp75/1  mash duck:K391/4
+# L open   | mash atk mid   | passive:hp75/1  hold up:K302/4  hold down:K302/4  mash jump:hp14/5  mash attack:K169/8!a4  mash up+atk:K151/7!a3  hold toward:K121/4  mash jump twd:hp75/1  mash duck:K300/4
+# L open   | mash atk down  | passive:K302/4  hold up:K302/4  hold down:hp75/1  mash jump:hp50/2  mash attack:K169/8!a4  mash up+atk:K151/7!a3  hold toward:K121/4  mash jump twd:hp75/1  mash duck:hp25/3
+# L open   | mash hop       | passive:hp75/1  hold up:K302/4  hold down:K302/4  mash jump:hp14/5  mash attack:K160/6!a3  mash up+atk:K154/7!a2  hold toward:K121/4  mash jump twd:hp75/1  mash duck:K300/4
+# L open   | alt up/down 24 | passive:K321/4  hold up:hp75/1  hold down:K321/4  mash jump:hp39/4  mash attack:hp51/3!a9  mash up+atk:hp1/5!a6  hold toward:K196/8  mash jump twd:hp75/1  mash duck:K393/4
+## M air kick -> hop
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# M d=0  | passive:hp51/3  hold up:K127/8  hold down:K127/8  mash jump:hp39/4  mash attack:hp1/5  mash up+atk:K127/8  hold toward:K127/8  mash jump twd:hp39/4  mash duck:K127/8
+# M d=2  | passive:hp51/3  hold up:K127/8  hold down:K127/8  mash jump:hp39/4  mash attack:hp1/5  mash up+atk:K127/8  hold toward:K127/8  mash jump twd:hp39/4  mash duck:K127/8
+# M d=4  | passive:hp51/3  hold up:hp26/4  hold down:hp26/4  mash jump:hp27/5  mash attack:K167/6  mash up+atk:K167/6  hold toward:K147/7  mash jump twd:hp51/3  mash duck:hp26/4
+# M d=6  | passive:hp51/3  hold up:K131/8  hold down:K131/8  mash jump:hp39/4  mash attack:K131/8  mash up+atk:K131/8  hold toward:K131/8  mash jump twd:hp39/4  mash duck:K131/8
+# M d=8  | passive:hp63/2  hold up:K133/8  hold down:K133/8  mash jump:hp51/3  mash attack:hp13/4  mash up+atk:K133/8  hold toward:K133/8  mash jump twd:hp51/3  mash duck:K133/8
+# M d=10 | passive:hp63/2  hold up:K135/8  hold down:K135/8  mash jump:hp51/3  mash attack:hp13/4  mash up+atk:K135/8  hold toward:K135/8  mash jump twd:hp51/3  mash duck:K135/8
+# M d=12 | passive:hp51/3  hold up:K137/8  hold down:K137/8  mash jump:hp39/4  mash attack:K137/8  mash up+atk:K137/8  hold toward:K137/8  mash jump twd:hp39/4  mash duck:K137/8
+## P punish blocked stab
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# P gap 20 | stab L      | k0..30 after block | BBssssssssdBBRRRRRRRRRRRRRRRRRR
+# P gap 20 | stab H      | k0..30 after block | BBssssssssdBBRRRRRRRRRRRRRRRRRR
+# P gap 20 | stab M      | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 20 | walk L      | k0..30 after block | BBBRRRRRRRRRRRRRKKKKKKKKKKKKKKK
+# P gap 20 | jstab       | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 20 | low after 5 | k0..30 after block | sssssdBRRRRRRRRRRRRRRRRRRRRRRRR
+# P gap 20 | fleche back | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 26 | stab L      | k0..30 after block | BBssssssBBBBRRRRRRRRRRRRRRRRRRR
+# P gap 26 | stab H      | k0..30 after block | BBssssssBBBBRRRRRRRRRRRRRRRRRRR
+# P gap 26 | stab M      | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 26 | walk L      | k0..30 after block | RRRRRRRRRRRRRKKKKKKKKKKKKKKKKKK
+# P gap 26 | jstab       | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 26 | low after 5 | k0..30 after block | sssBBBRRRRRRRRRRRRRRRRRRRRRRRRR
+# P gap 26 | fleche back | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 30 | stab L      | k0..30 after block | BBssBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 30 | stab H      | k0..30 after block | BBssBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 30 | stab M      | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 30 | walk L      | k0..30 after block | KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+# P gap 30 | jstab       | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 30 | low after 5 | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 30 | fleche back | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 36 | stab L      | k0..30 after block | BBsssBBBBBBRRRRRRRRRRRRRRRRRRRR
+# P gap 36 | stab H      | k0..30 after block | BBsssBBBBBBRRRRRRRRRRRRRRRRRRRR
+# P gap 36 | stab M      | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 36 | walk L      | k0..30 after block | KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+# P gap 36 | jstab       | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 36 | low after 5 | k0..30 after block | BBBBBBRRRRRRRRRRRRRRRRRRRRRRRRR
+# P gap 36 | fleche back | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 40 | stab L      | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 40 | stab H      | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 40 | stab M      | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 40 | walk L      | k0..30 after block | KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+# P gap 40 | jstab       | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 40 | low after 5 | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+# P gap 40 | fleche back | k0..30 after block | BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+## J jump counter
+#cols t in0 cm0 x0 y0 vx0 vy0 st0 tm0 an0 sp0 f0 sw0 jb0 ab0 co0 rm0 in1 cm1 x1 y1 vx1 vy1 st1 tm1 an1 sp1 f1 sw1 jb1 ab1 co1 rm1
+# J stab M | jump up     guard mid  | j-4..8 per gap | 20:..BBBBBBBBBBB 24:...BBBBBBBBBB 28:....KBBBBBBBB 32:.....KBBBBBBB 36:......KBBBBBB 40:.......KBBBBB 44:.............
+# J stab M | jump up     guard high | j-4..8 per gap | 20:KBsssssssssss 24:.Bsssssssssss 28:....KKKKKKKKK 32:.....KKKKKKKK 36:......KKKKKKK 40:.......KKKKKK 44:.............
+# J stab M | jump up     guard low  | j-4..8 per gap | 20:KKKBsssssssss 24:KKKBsssssssss 28:KKKKKKKKKKKKK 32:KKKKKKKKKKKKK 36:KKKKKKKKKKKKK 40:KKKKKKKKKKKKK 44:.............
+# J stab M | jump toward guard mid  | j-4..8 per gap | 20:..BBBBBBBBBBB 24:...BBBBBBBBBB 28:....KBBBBBBBB 32:.....KBBBBBBB 36:......KBBBBBB 40:.......KRRRRR 44:..........K..
+# J stab M | jump toward guard high | j-4..8 per gap | 20:KBsssssssssss 24:KBsssssssssss 28:....KKKKKKKKK 32:.....KKKKKKKK 36:......KKKKKKK 40:.......KKKKKK 44:..........K..
+# J stab M | jump toward guard low  | j-4..8 per gap | 20:sssssssssssss 24:sssssssssssss 28:KKKKKKKKKKKKK 32:KKKKKKKKKKKKK 36:KKKKKKKKKKKKK 40:KKKKKKKKKKKKK 44:KKKKKKKKKKKKK
+# J stab M | jump away   guard mid  | j-4..8 per gap | 20:..BBBBBBBBBBB 24:...BBBBBBBBBB 28:....KKBBBBBBB 32:.....KKBBBBBB 36:......KKBBBBB 40:........KBBBB 44:.............
+# J stab M | jump away   guard high | j-4..8 per gap | 20:KKsssssssssss 24:.Ksssssssssss 28:....KKKKKKKKK 32:.....KKKKKKKK 36:......KKKKKKK 40:........KKKKK 44:.............
+# J stab M | jump away   guard low  | j-4..8 per gap | 20:KKKBsssssssss 24:KKKBsssssssss 28:KKKKKKKKKKKKK 32:KKKKKKKKKKKKK 36:...KKKKKKKKKK 40:......KKKKKKK 44:.............
+# J stab H | jump up     guard mid  | j-4..8 per gap | 20:KSSSSSSSSSSSS 24:KSSSSSSSSSSSS 28:.KKBBBKKKKKKK 32:..KKBBBKKKKKK 36:...KKBBBKKKKK 40:....KKBBBKKKK 44:.............
+# J stab H | jump up     guard high | j-4..8 per gap | 20:KSBBBBBBBBBBB 24:KSBBBBBBBBBBB 28:.KKKKBBBBBBBB 32:..KKKKBBBBBBB 36:...KKKKBBBBBB 40:....KKKKBBBBB 44:.............
+# J stab H | jump up     guard low  | j-4..8 per gap | 20:KKKSSSSSSSSSS 24:.KKSSSSSSSSSS 28:.......KKKKKK 32:........KKKKK 36:.........KKKK 40:..........KKK 44:.............
+# J stab H | jump toward guard mid  | j-4..8 per gap | 20:KSRRRRRRRRRRR 24:KRSRRRRRRRRRR 28:KKBBBBKKKKKKK 32:.KKBBBKKKKKKK 36:..KKBBKKKKKKK 40:...KKKBBBKKKK 44:.....KKKBKB..
+# J stab H | jump toward guard high | j-4..8 per gap | 20:KSBBBBBBBBBBB 24:KSBBBBBBBBBBB 28:KKKKKBBBBBBBB 32:.KKKKKBBBBBBB 36:..KKKKKBBBBBB 40:...KKKKKKKKKK 44:.....KKKKKK..
+# J stab H | jump toward guard low  | j-4..8 per gap | 20:XXXXXXXXXXXXX 24:XXXXXXXXXXXXX 28:KKKKKKKKKKKKK 32:KKKKKKKKKKKKK 36:KKKKKKKKKKKKK 40:KKKKKKKKKKKKK 44:KKKKKKKKKKKKX
+# J stab H | jump away   guard mid  | j-4..8 per gap | 20:KKSSSSSSSSSSS 24:KKSSSSSSSSSSS 28:.KKKKKKKKKKKK 32:..KKKKKKKKKKK 36:....KKKKKKKKK 40:......KKKKKKK 44:.............
+# J stab H | jump away   guard high | j-4..8 per gap | 20:KKBBBBBBBBBBB 24:KKBBBBBBBBBBB 28:.KKKKKBBBBBBB 32:..KKKKKBBBBBB 36:....KKKKBBBBB 40:......KKKBBBB 44:.............
+# J stab H | jump away   guard low  | j-4..8 per gap | 20:KKKSSSSSSSSSS 24:KKKSSSSSSSSSS 28:KKKKKKKKKKKKK 32:KKKKKKKKKKKKK 36:...KKKKKKKKKK 40:......KKKKKKK 44:.............
+# J stab L | jump up     guard mid  | j-4..8 per gap | 20:..RRSSSSSSSSS 24:...RRSSSSSSSS 28:......KKKKKKK 32:.......KKKKKK 36:........KKKKK 40:.........KKKK 44:.............
+# J stab L | jump up     guard high | j-4..8 per gap | 20:.KSSSSSSSSSSS 24:..SSSSSSSSSSS 28:......KKKKKKK 32:.......KKKKKK 36:........KKKKK 40:.........KKKK 44:.............
+# J stab L | jump up     guard low  | j-4..8 per gap | 20:KKKSBBBBBBBBB 24:KKKSBBBBBBBBB 28:KKKKKKKBBBBBB 32:KKKKKKKKBBBBB 36:KKKKKKKKKBBBB 40:KKKKKKKKKKBBB 44:.............
+# J stab L | jump toward guard mid  | j-4..8 per gap | 20:.RRRRRRRRRRRR 24:...RRRRRRRRRR 28:......KKKKKKK 32:.......KKKKKK 36:........KKKKK 40:.........KKKK 44:.............
+# J stab L | jump toward guard high | j-4..8 per gap | 20:.KXXXXXXXXXXX 24:..XXXXXXXXXXX 28:......KKKKKKK 32:.......KKKKKK 36:........KKKKK 40:.........KKKK 44:.............
+# J stab L | jump toward guard low  | j-4..8 per gap | 20:BBBBBBBBBBBBB 24:BBBBBBBBBBBBB 28:BBBBBBBBBBBBB 32:BBBBBBBBBBBBB 36:BBBBBBBBBBBBB 40:BBBBBBBBBBBBB 44:BBBBBBBBBBBB.
+# J stab L | jump away   guard mid  | j-4..8 per gap | 20:....SSSSSSSSS 24:.....SSSSSSSS 28:......KKKKKKK 32:.......KKKKKK 36:........KKKKK 40:.........KKKK 44:.............
+# J stab L | jump away   guard high | j-4..8 per gap | 20:.KSSSSSSSSSSS 24:..SSSSSSSSSSS 28:......KKKKKKK 32:.......KKKKKK 36:........KKKKK 40:.........KKKK 44:.............
+# J stab L | jump away   guard low  | j-4..8 per gap | 20:KKKSBBBBBBBBB 24:KKKSBBBBBBBBB 28:KKKKKKKBBBBBB 32:KKKKKKKKBBBBB 36:...KKKKKKBBBB 40:......KKKKBBB 44:.............
+## DONE

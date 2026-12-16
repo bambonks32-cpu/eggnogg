@@ -1,0 +1,39 @@
+{
+  "format": "eggnogg-map/v1",
+  "id": "ifr_geo_up1",
+  "name": "Ifr geo up1",
+  "author": "bambonks32-cpu",
+  "description": "Research only: a plain arena with swords for scripted experiments.",
+  "sort_order": 0,
+  "rules": {
+    "mode": "swords",
+    "round_end_rooms": "inner_only",
+    "score_target": null,
+    "armed_respawn_limit": 4
+  },
+  "layout": {
+    "kind": "mirrored_source_rooms",
+    "room_format": "vanilla_33x12",
+    "order": [
+      "center",
+      "mid",
+      "outer"
+    ]
+  },
+  "defaults": {
+    "room": {
+      "ambient": "dust"
+    }
+  },
+  "rooms": {
+    "center": {
+      "ambient": "dust"
+    },
+    "mid": {
+      "ambient": "dust"
+    },
+    "outer": {
+      "ambient": "dust"
+    }
+  }
+}

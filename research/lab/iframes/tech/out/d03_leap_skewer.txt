@@ -1,0 +1,3 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# RESULT WORKS jump: stabber dead true, defender dead false | stand: stabber dead false
+## DONE

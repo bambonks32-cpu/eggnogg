@@ -1,0 +1,302 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# ENV p0 stab mid vs stand U | flat: K17/19 R0 par(K) 8..40
+# ENV p0 stab mid vs stand U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p0 stab mid vs stand U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p0 stab mid vs stand U | attacker on step +16: K12/19 R0 par(K) 8..38
+# ENV p0 stab mid vs stand U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab mid vs stand U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab mid vs stand U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p0 stab high vs stand U | flat: K17/19 R0 par(K) 8..40
+# ENV p0 stab high vs stand U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p0 stab high vs stand U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p0 stab high vs stand U | attacker on step +16: K9/19 R0 par(K) 8..24
+# ENV p0 stab high vs stand U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab high vs stand U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab high vs stand U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p0 stab low vs stand U | flat: K17/19 R0 par(K) 8..40
+# ENV p0 stab low vs stand U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p0 stab low vs stand U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p0 stab low vs stand U | attacker on step +16: K16/19 R0 par(K) 8..38
+# ENV p0 stab low vs stand U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab low vs stand U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab low vs stand U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p0 jump stab vs stand U | flat: K4/24 R0 par(K) 1..20
+# ENV p0 jump stab vs stand U | victim on step +16: K15/24 R0 par(K) 10..24
+# ENV p0 jump stab vs stand U | victim on step +32: K15/24 R0 par(K) 10..24
+# ENV p0 jump stab vs stand U | attacker on step +16: K1/24 R0 par(K) 1..1
+# ENV p0 jump stab vs stand U | victim back to wall: K1/24 R0 par(K) 1..1
+# ENV p0 jump stab vs stand U | attacker back to wall: K4/24 R0 par(K) 1..20
+# ENV p0 jump stab vs stand U | low ceiling (32px): K4/24 R0 par(K) 1..20
+# ENV p0 fleche vs stand U | flat: K26/30 R0 par(K) 2..30
+# ENV p0 fleche vs stand U | victim on step +16: K0/30 R0 par(K) nil..nil
+# ENV p0 fleche vs stand U | victim on step +32: K0/30 R0 par(K) nil..nil
+# ENV p0 fleche vs stand U | attacker on step +16: K16/30 R0 par(K) 1..27
+# ENV p0 fleche vs stand U | victim back to wall: K26/30 R0 par(K) 2..30
+# ENV p0 fleche vs stand U | attacker back to wall: K26/30 R0 par(K) 2..30
+# ENV p0 fleche vs stand U | low ceiling (32px): K26/30 R0 par(K) 2..30
+# ENV p0 walk in (held tip) vs stand U | flat: K1/1 R0 par(K) 0..0
+# ENV p0 walk in (held tip) vs stand U | victim on step +16: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs stand U | victim on step +32: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs stand U | attacker on step +16: K1/1 R0 par(K) 0..0
+# ENV p0 walk in (held tip) vs stand U | victim back to wall: K1/1 R0 par(K) 0..0
+# ENV p0 walk in (held tip) vs stand U | attacker back to wall: K1/1 R0 par(K) 0..0
+# ENV p0 walk in (held tip) vs stand U | low ceiling (32px): K1/1 R0 par(K) 0..0
+T == attacker p0 vs victim stand U: K=victim deaths/trials R=attacker deaths
+T                    | flat                  | victim on step +16    | victim on step +32    | attacker on step +16  | victim back to wall   | attacker back to wall | low ceiling (32px)   
+T stab mid           | K17/19 R0             | K14/19 R0             | K12/19 R0             | K12/19 R0             | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T stab high          | K17/19 R0             | K14/19 R0             | K12/19 R0             | K9/19 R0              | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T stab low           | K17/19 R0             | K14/19 R0             | K12/19 R0             | K16/19 R0             | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T jump stab          | K4/24 R0              | K15/24 R0             | K15/24 R0             | K1/24 R0              | K1/24 R0              | K4/24 R0              | K4/24 R0             
+T fleche             | K26/30 R0             | K0/30 R0              | K0/30 R0              | K16/30 R0             | K26/30 R0             | K26/30 R0             | K26/30 R0            
+T walk in (held tip) | K1/1 R0               | K0/1 R0               | K0/1 R0               | K1/1 R0               | K1/1 R0               | K1/1 R0               | K1/1 R0              
+# ENV p0 stab mid vs stand A | flat: K0/19 R0 par(K) nil..nil
+# ENV p0 stab mid vs stand A | victim on step +16: K0/19 R0 par(K) nil..nil
+# ENV p0 stab mid vs stand A | victim on step +32: K0/19 R0 par(K) nil..nil
+# ENV p0 stab mid vs stand A | attacker on step +16: K4/19 R1 par(K) 32..38
+# ENV p0 stab mid vs stand A | victim back to wall: K0/19 R0 par(K) nil..nil
+# ENV p0 stab mid vs stand A | attacker back to wall: K0/19 R0 par(K) nil..nil
+# ENV p0 stab mid vs stand A | low ceiling (32px): K0/19 R0 par(K) nil..nil
+# ENV p0 stab high vs stand A | flat: K8/19 R0 par(K) 28..42
+# ENV p0 stab high vs stand A | victim on step +16: K4/19 R0 par(K) 28..34
+# ENV p0 stab high vs stand A | victim on step +32: K2/19 R0 par(K) 28..30
+# ENV p0 stab high vs stand A | attacker on step +16: K0/19 R3 par(K) nil..nil
+# ENV p0 stab high vs stand A | victim back to wall: K8/19 R0 par(K) 28..42
+# ENV p0 stab high vs stand A | attacker back to wall: K8/19 R0 par(K) 28..42
+# ENV p0 stab high vs stand A | low ceiling (32px): K8/19 R0 par(K) 28..42
+# ENV p0 stab low vs stand A | flat: K8/19 R0 par(K) 28..42
+# ENV p0 stab low vs stand A | victim on step +16: K4/19 R0 par(K) 28..34
+# ENV p0 stab low vs stand A | victim on step +32: K2/19 R0 par(K) 28..30
+# ENV p0 stab low vs stand A | attacker on step +16: K8/19 R0 par(K) 26..40
+# ENV p0 stab low vs stand A | victim back to wall: K8/19 R0 par(K) 28..42
+# ENV p0 stab low vs stand A | attacker back to wall: K8/19 R0 par(K) 28..42
+# ENV p0 stab low vs stand A | low ceiling (32px): K8/19 R0 par(K) 28..42
+# ENV p0 jump stab vs stand A | flat: K6/24 R6 par(K) 18..23
+# ENV p0 jump stab vs stand A | victim on step +16: K12/24 R5 par(K) 8..24
+# ENV p0 jump stab vs stand A | victim on step +32: K12/24 R5 par(K) 8..24
+# ENV p0 jump stab vs stand A | attacker on step +16: K0/24 R4 par(K) nil..nil
+# ENV p0 jump stab vs stand A | victim back to wall: K0/24 R4 par(K) nil..nil
+# ENV p0 jump stab vs stand A | attacker back to wall: K6/24 R6 par(K) 18..23
+# ENV p0 jump stab vs stand A | low ceiling (32px): K6/24 R6 par(K) 18..23
+# ENV p0 fleche vs stand A | flat: K0/30 R0 par(K) nil..nil
+# ENV p0 fleche vs stand A | victim on step +16: K0/30 R0 par(K) nil..nil
+# ENV p0 fleche vs stand A | victim on step +32: K0/30 R0 par(K) nil..nil
+# ENV p0 fleche vs stand A | attacker on step +16: K10/30 R0 par(K) 1..19
+# ENV p0 fleche vs stand A | victim back to wall: K0/30 R0 par(K) nil..nil
+# ENV p0 fleche vs stand A | attacker back to wall: K0/30 R0 par(K) nil..nil
+# ENV p0 fleche vs stand A | low ceiling (32px): K0/30 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs stand A | flat: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs stand A | victim on step +16: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs stand A | victim on step +32: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs stand A | attacker on step +16: K1/1 R0 par(K) 0..0
+# ENV p0 walk in (held tip) vs stand A | victim back to wall: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs stand A | attacker back to wall: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs stand A | low ceiling (32px): K0/1 R0 par(K) nil..nil
+T == attacker p0 vs victim stand A: K=victim deaths/trials R=attacker deaths
+T                    | flat                  | victim on step +16    | victim on step +32    | attacker on step +16  | victim back to wall   | attacker back to wall | low ceiling (32px)   
+T stab mid           | K0/19 R0              | K0/19 R0              | K0/19 R0              | K4/19 R1              | K0/19 R0              | K0/19 R0              | K0/19 R0             
+T stab high          | K8/19 R0              | K4/19 R0              | K2/19 R0              | K0/19 R3              | K8/19 R0              | K8/19 R0              | K8/19 R0             
+T stab low           | K8/19 R0              | K4/19 R0              | K2/19 R0              | K8/19 R0              | K8/19 R0              | K8/19 R0              | K8/19 R0             
+T jump stab          | K6/24 R6              | K12/24 R5             | K12/24 R5             | K0/24 R4              | K0/24 R4              | K6/24 R6              | K6/24 R6             
+T fleche             | K0/30 R0              | K0/30 R0              | K0/30 R0              | K10/30 R0             | K0/30 R0              | K0/30 R0              | K0/30 R0             
+T walk in (held tip) | K0/1 R0               | K0/1 R0               | K0/1 R0               | K1/1 R0               | K0/1 R0               | K0/1 R0               | K0/1 R0              
+# ENV p0 stab mid vs duck U | flat: K17/19 R0 par(K) 8..40
+# ENV p0 stab mid vs duck U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p0 stab mid vs duck U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p0 stab mid vs duck U | attacker on step +16: K9/19 R0 par(K) 8..24
+# ENV p0 stab mid vs duck U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab mid vs duck U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab mid vs duck U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p0 stab high vs duck U | flat: K0/19 R0 par(K) nil..nil
+# ENV p0 stab high vs duck U | victim on step +16: K0/19 R0 par(K) nil..nil
+# ENV p0 stab high vs duck U | victim on step +32: K0/19 R0 par(K) nil..nil
+# ENV p0 stab high vs duck U | attacker on step +16: K0/19 R0 par(K) nil..nil
+# ENV p0 stab high vs duck U | victim back to wall: K0/19 R0 par(K) nil..nil
+# ENV p0 stab high vs duck U | attacker back to wall: K0/19 R0 par(K) nil..nil
+# ENV p0 stab high vs duck U | low ceiling (32px): K0/19 R0 par(K) nil..nil
+# ENV p0 stab low vs duck U | flat: K17/19 R0 par(K) 8..40
+# ENV p0 stab low vs duck U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p0 stab low vs duck U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p0 stab low vs duck U | attacker on step +16: K12/19 R0 par(K) 8..38
+# ENV p0 stab low vs duck U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab low vs duck U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p0 stab low vs duck U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p0 jump stab vs duck U | flat: K1/24 R0 par(K) 1..1
+# ENV p0 jump stab vs duck U | victim on step +16: K12/24 R0 par(K) 12..24
+# ENV p0 jump stab vs duck U | victim on step +32: K12/24 R0 par(K) 12..24
+# ENV p0 jump stab vs duck U | attacker on step +16: K1/24 R0 par(K) 1..1
+# ENV p0 jump stab vs duck U | victim back to wall: K1/24 R0 par(K) 1..1
+# ENV p0 jump stab vs duck U | attacker back to wall: K1/24 R0 par(K) 1..1
+# ENV p0 jump stab vs duck U | low ceiling (32px): K1/24 R0 par(K) 1..1
+# ENV p0 fleche vs duck U | flat: K27/30 R0 par(K) 2..30
+# ENV p0 fleche vs duck U | victim on step +16: K0/30 R0 par(K) nil..nil
+# ENV p0 fleche vs duck U | victim on step +32: K0/30 R0 par(K) nil..nil
+# ENV p0 fleche vs duck U | attacker on step +16: K9/30 R0 par(K) 1..26
+# ENV p0 fleche vs duck U | victim back to wall: K27/30 R0 par(K) 2..30
+# ENV p0 fleche vs duck U | attacker back to wall: K27/30 R0 par(K) 2..30
+# ENV p0 fleche vs duck U | low ceiling (32px): K27/30 R0 par(K) 2..30
+# ENV p0 walk in (held tip) vs duck U | flat: K1/1 R0 par(K) 0..0
+# ENV p0 walk in (held tip) vs duck U | victim on step +16: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs duck U | victim on step +32: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs duck U | attacker on step +16: K0/1 R0 par(K) nil..nil
+# ENV p0 walk in (held tip) vs duck U | victim back to wall: K1/1 R0 par(K) 0..0
+# ENV p0 walk in (held tip) vs duck U | attacker back to wall: K1/1 R0 par(K) 0..0
+# ENV p0 walk in (held tip) vs duck U | low ceiling (32px): K1/1 R0 par(K) 0..0
+T == attacker p0 vs victim duck U: K=victim deaths/trials R=attacker deaths
+T                    | flat                  | victim on step +16    | victim on step +32    | attacker on step +16  | victim back to wall   | attacker back to wall | low ceiling (32px)   
+T stab mid           | K17/19 R0             | K14/19 R0             | K12/19 R0             | K9/19 R0              | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T stab high          | K0/19 R0              | K0/19 R0              | K0/19 R0              | K0/19 R0              | K0/19 R0              | K0/19 R0              | K0/19 R0             
+T stab low           | K17/19 R0             | K14/19 R0             | K12/19 R0             | K12/19 R0             | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T jump stab          | K1/24 R0              | K12/24 R0             | K12/24 R0             | K1/24 R0              | K1/24 R0              | K1/24 R0              | K1/24 R0             
+T fleche             | K27/30 R0             | K0/30 R0              | K0/30 R0              | K9/30 R0              | K27/30 R0             | K27/30 R0             | K27/30 R0            
+T walk in (held tip) | K1/1 R0               | K0/1 R0               | K0/1 R0               | K0/1 R0               | K1/1 R0               | K1/1 R0               | K1/1 R0              
+# ENV p1 stab mid vs stand U | flat: K17/19 R0 par(K) 8..40
+# ENV p1 stab mid vs stand U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p1 stab mid vs stand U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p1 stab mid vs stand U | attacker on step +16: K12/19 R0 par(K) 8..38
+# ENV p1 stab mid vs stand U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab mid vs stand U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab mid vs stand U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p1 stab high vs stand U | flat: K17/19 R0 par(K) 8..40
+# ENV p1 stab high vs stand U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p1 stab high vs stand U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p1 stab high vs stand U | attacker on step +16: K9/19 R0 par(K) 8..24
+# ENV p1 stab high vs stand U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab high vs stand U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab high vs stand U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p1 stab low vs stand U | flat: K17/19 R0 par(K) 8..40
+# ENV p1 stab low vs stand U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p1 stab low vs stand U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p1 stab low vs stand U | attacker on step +16: K16/19 R0 par(K) 8..38
+# ENV p1 stab low vs stand U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab low vs stand U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab low vs stand U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p1 jump stab vs stand U | flat: K4/24 R0 par(K) 1..20
+# ENV p1 jump stab vs stand U | victim on step +16: K15/24 R0 par(K) 10..24
+# ENV p1 jump stab vs stand U | victim on step +32: K15/24 R0 par(K) 10..24
+# ENV p1 jump stab vs stand U | attacker on step +16: K1/24 R0 par(K) 1..1
+# ENV p1 jump stab vs stand U | victim back to wall: K1/24 R0 par(K) 1..1
+# ENV p1 jump stab vs stand U | attacker back to wall: K4/24 R0 par(K) 1..20
+# ENV p1 jump stab vs stand U | low ceiling (32px): K4/24 R0 par(K) 1..20
+# ENV p1 fleche vs stand U | flat: K26/30 R0 par(K) 2..30
+# ENV p1 fleche vs stand U | victim on step +16: K0/30 R0 par(K) nil..nil
+# ENV p1 fleche vs stand U | victim on step +32: K0/30 R0 par(K) nil..nil
+# ENV p1 fleche vs stand U | attacker on step +16: K16/30 R0 par(K) 1..27
+# ENV p1 fleche vs stand U | victim back to wall: K26/30 R0 par(K) 2..30
+# ENV p1 fleche vs stand U | attacker back to wall: K26/30 R0 par(K) 2..30
+# ENV p1 fleche vs stand U | low ceiling (32px): K26/30 R0 par(K) 2..30
+# ENV p1 walk in (held tip) vs stand U | flat: K1/1 R0 par(K) 0..0
+# ENV p1 walk in (held tip) vs stand U | victim on step +16: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs stand U | victim on step +32: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs stand U | attacker on step +16: K1/1 R0 par(K) 0..0
+# ENV p1 walk in (held tip) vs stand U | victim back to wall: K1/1 R0 par(K) 0..0
+# ENV p1 walk in (held tip) vs stand U | attacker back to wall: K1/1 R0 par(K) 0..0
+# ENV p1 walk in (held tip) vs stand U | low ceiling (32px): K1/1 R0 par(K) 0..0
+T == attacker p1 vs victim stand U: K=victim deaths/trials R=attacker deaths
+T                    | flat                  | victim on step +16    | victim on step +32    | attacker on step +16  | victim back to wall   | attacker back to wall | low ceiling (32px)   
+T stab mid           | K17/19 R0             | K14/19 R0             | K12/19 R0             | K12/19 R0             | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T stab high          | K17/19 R0             | K14/19 R0             | K12/19 R0             | K9/19 R0              | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T stab low           | K17/19 R0             | K14/19 R0             | K12/19 R0             | K16/19 R0             | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T jump stab          | K4/24 R0              | K15/24 R0             | K15/24 R0             | K1/24 R0              | K1/24 R0              | K4/24 R0              | K4/24 R0             
+T fleche             | K26/30 R0             | K0/30 R0              | K0/30 R0              | K16/30 R0             | K26/30 R0             | K26/30 R0             | K26/30 R0            
+T walk in (held tip) | K1/1 R0               | K0/1 R0               | K0/1 R0               | K1/1 R0               | K1/1 R0               | K1/1 R0               | K1/1 R0              
+# ENV p1 stab mid vs stand A | flat: K0/19 R0 par(K) nil..nil
+# ENV p1 stab mid vs stand A | victim on step +16: K0/19 R0 par(K) nil..nil
+# ENV p1 stab mid vs stand A | victim on step +32: K0/19 R0 par(K) nil..nil
+# ENV p1 stab mid vs stand A | attacker on step +16: K3/19 R1 par(K) 34..38
+# ENV p1 stab mid vs stand A | victim back to wall: K0/19 R0 par(K) nil..nil
+# ENV p1 stab mid vs stand A | attacker back to wall: K0/19 R0 par(K) nil..nil
+# ENV p1 stab mid vs stand A | low ceiling (32px): K0/19 R0 par(K) nil..nil
+# ENV p1 stab high vs stand A | flat: K8/19 R0 par(K) 28..42
+# ENV p1 stab high vs stand A | victim on step +16: K4/19 R0 par(K) 28..34
+# ENV p1 stab high vs stand A | victim on step +32: K2/19 R0 par(K) 28..30
+# ENV p1 stab high vs stand A | attacker on step +16: K0/19 R3 par(K) nil..nil
+# ENV p1 stab high vs stand A | victim back to wall: K8/19 R0 par(K) 28..42
+# ENV p1 stab high vs stand A | attacker back to wall: K8/19 R0 par(K) 28..42
+# ENV p1 stab high vs stand A | low ceiling (32px): K8/19 R0 par(K) 28..42
+# ENV p1 stab low vs stand A | flat: K8/19 R0 par(K) 28..42
+# ENV p1 stab low vs stand A | victim on step +16: K4/19 R0 par(K) 28..34
+# ENV p1 stab low vs stand A | victim on step +32: K2/19 R0 par(K) 28..30
+# ENV p1 stab low vs stand A | attacker on step +16: K8/19 R0 par(K) 26..40
+# ENV p1 stab low vs stand A | victim back to wall: K8/19 R0 par(K) 28..42
+# ENV p1 stab low vs stand A | attacker back to wall: K8/19 R0 par(K) 28..42
+# ENV p1 stab low vs stand A | low ceiling (32px): K8/19 R0 par(K) 28..42
+# ENV p1 jump stab vs stand A | flat: K5/24 R6 par(K) 18..23
+# ENV p1 jump stab vs stand A | victim on step +16: K12/24 R5 par(K) 8..24
+# ENV p1 jump stab vs stand A | victim on step +32: K12/24 R5 par(K) 8..24
+# ENV p1 jump stab vs stand A | attacker on step +16: K0/24 R4 par(K) nil..nil
+# ENV p1 jump stab vs stand A | victim back to wall: K0/24 R4 par(K) nil..nil
+# ENV p1 jump stab vs stand A | attacker back to wall: K5/24 R6 par(K) 18..23
+# ENV p1 jump stab vs stand A | low ceiling (32px): K5/24 R6 par(K) 18..23
+# ENV p1 fleche vs stand A | flat: K0/30 R0 par(K) nil..nil
+# ENV p1 fleche vs stand A | victim on step +16: K0/30 R0 par(K) nil..nil
+# ENV p1 fleche vs stand A | victim on step +32: K0/30 R0 par(K) nil..nil
+# ENV p1 fleche vs stand A | attacker on step +16: K10/30 R0 par(K) 1..19
+# ENV p1 fleche vs stand A | victim back to wall: K0/30 R0 par(K) nil..nil
+# ENV p1 fleche vs stand A | attacker back to wall: K0/30 R0 par(K) nil..nil
+# ENV p1 fleche vs stand A | low ceiling (32px): K0/30 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs stand A | flat: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs stand A | victim on step +16: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs stand A | victim on step +32: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs stand A | attacker on step +16: K1/1 R0 par(K) 0..0
+# ENV p1 walk in (held tip) vs stand A | victim back to wall: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs stand A | attacker back to wall: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs stand A | low ceiling (32px): K0/1 R0 par(K) nil..nil
+T == attacker p1 vs victim stand A: K=victim deaths/trials R=attacker deaths
+T                    | flat                  | victim on step +16    | victim on step +32    | attacker on step +16  | victim back to wall   | attacker back to wall | low ceiling (32px)   
+T stab mid           | K0/19 R0              | K0/19 R0              | K0/19 R0              | K3/19 R1              | K0/19 R0              | K0/19 R0              | K0/19 R0             
+T stab high          | K8/19 R0              | K4/19 R0              | K2/19 R0              | K0/19 R3              | K8/19 R0              | K8/19 R0              | K8/19 R0             
+T stab low           | K8/19 R0              | K4/19 R0              | K2/19 R0              | K8/19 R0              | K8/19 R0              | K8/19 R0              | K8/19 R0             
+T jump stab          | K5/24 R6              | K12/24 R5             | K12/24 R5             | K0/24 R4              | K0/24 R4              | K5/24 R6              | K5/24 R6             
+T fleche             | K0/30 R0              | K0/30 R0              | K0/30 R0              | K10/30 R0             | K0/30 R0              | K0/30 R0              | K0/30 R0             
+T walk in (held tip) | K0/1 R0               | K0/1 R0               | K0/1 R0               | K1/1 R0               | K0/1 R0               | K0/1 R0               | K0/1 R0              
+# ENV p1 stab mid vs duck U | flat: K17/19 R0 par(K) 8..40
+# ENV p1 stab mid vs duck U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p1 stab mid vs duck U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p1 stab mid vs duck U | attacker on step +16: K9/19 R0 par(K) 8..24
+# ENV p1 stab mid vs duck U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab mid vs duck U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab mid vs duck U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p1 stab high vs duck U | flat: K0/19 R0 par(K) nil..nil
+# ENV p1 stab high vs duck U | victim on step +16: K0/19 R0 par(K) nil..nil
+# ENV p1 stab high vs duck U | victim on step +32: K0/19 R0 par(K) nil..nil
+# ENV p1 stab high vs duck U | attacker on step +16: K0/19 R0 par(K) nil..nil
+# ENV p1 stab high vs duck U | victim back to wall: K0/19 R0 par(K) nil..nil
+# ENV p1 stab high vs duck U | attacker back to wall: K0/19 R0 par(K) nil..nil
+# ENV p1 stab high vs duck U | low ceiling (32px): K0/19 R0 par(K) nil..nil
+# ENV p1 stab low vs duck U | flat: K17/19 R0 par(K) 8..40
+# ENV p1 stab low vs duck U | victim on step +16: K14/19 R0 par(K) 8..34
+# ENV p1 stab low vs duck U | victim on step +32: K12/19 R0 par(K) 8..30
+# ENV p1 stab low vs duck U | attacker on step +16: K12/19 R0 par(K) 8..38
+# ENV p1 stab low vs duck U | victim back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab low vs duck U | attacker back to wall: K17/19 R0 par(K) 8..40
+# ENV p1 stab low vs duck U | low ceiling (32px): K17/19 R0 par(K) 8..40
+# ENV p1 jump stab vs duck U | flat: K1/24 R0 par(K) 1..1
+# ENV p1 jump stab vs duck U | victim on step +16: K12/24 R0 par(K) 12..24
+# ENV p1 jump stab vs duck U | victim on step +32: K12/24 R0 par(K) 12..24
+# ENV p1 jump stab vs duck U | attacker on step +16: K1/24 R0 par(K) 1..1
+# ENV p1 jump stab vs duck U | victim back to wall: K1/24 R0 par(K) 1..1
+# ENV p1 jump stab vs duck U | attacker back to wall: K1/24 R0 par(K) 1..1
+# ENV p1 jump stab vs duck U | low ceiling (32px): K1/24 R0 par(K) 1..1
+# ENV p1 fleche vs duck U | flat: K27/30 R0 par(K) 2..30
+# ENV p1 fleche vs duck U | victim on step +16: K0/30 R0 par(K) nil..nil
+# ENV p1 fleche vs duck U | victim on step +32: K0/30 R0 par(K) nil..nil
+# ENV p1 fleche vs duck U | attacker on step +16: K9/30 R0 par(K) 1..26
+# ENV p1 fleche vs duck U | victim back to wall: K27/30 R0 par(K) 2..30
+# ENV p1 fleche vs duck U | attacker back to wall: K27/30 R0 par(K) 2..30
+# ENV p1 fleche vs duck U | low ceiling (32px): K27/30 R0 par(K) 2..30
+# ENV p1 walk in (held tip) vs duck U | flat: K1/1 R0 par(K) 0..0
+# ENV p1 walk in (held tip) vs duck U | victim on step +16: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs duck U | victim on step +32: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs duck U | attacker on step +16: K0/1 R0 par(K) nil..nil
+# ENV p1 walk in (held tip) vs duck U | victim back to wall: K1/1 R0 par(K) 0..0
+# ENV p1 walk in (held tip) vs duck U | attacker back to wall: K1/1 R0 par(K) 0..0
+# ENV p1 walk in (held tip) vs duck U | low ceiling (32px): K1/1 R0 par(K) 0..0
+T == attacker p1 vs victim duck U: K=victim deaths/trials R=attacker deaths
+T                    | flat                  | victim on step +16    | victim on step +32    | attacker on step +16  | victim back to wall   | attacker back to wall | low ceiling (32px)   
+T stab mid           | K17/19 R0             | K14/19 R0             | K12/19 R0             | K9/19 R0              | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T stab high          | K0/19 R0              | K0/19 R0              | K0/19 R0              | K0/19 R0              | K0/19 R0              | K0/19 R0              | K0/19 R0             
+T stab low           | K17/19 R0             | K14/19 R0             | K12/19 R0             | K12/19 R0             | K17/19 R0             | K17/19 R0             | K17/19 R0            
+T jump stab          | K1/24 R0              | K12/24 R0             | K12/24 R0             | K1/24 R0              | K1/24 R0              | K1/24 R0              | K1/24 R0             
+T fleche             | K27/30 R0             | K0/30 R0              | K0/30 R0              | K9/30 R0              | K27/30 R0             | K27/30 R0             | K27/30 R0            
+T walk in (held tip) | K1/1 R0               | K0/1 R0               | K0/1 R0               | K0/1 R0               | K1/1 R0               | K1/1 R0               | K1/1 R0              
+## DONE

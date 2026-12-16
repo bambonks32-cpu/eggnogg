@@ -1,0 +1,800 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# G wall | vic wall w0 | p0 | sA mid | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p0 | sA mid | stab H | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w0 | p0 | sA mid | stab L | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w0 | p0 | sA mid | fleche M | 16:4 | BBRRBBBBBBBBBBBB. | K -
+# G wall | vic wall w0 | p0 | sA mid | fleche H | 16:4 | RRRRKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w0 | p0 | sA mid | fleche L | 16:4 | RRRRKKBBBRRRBKK.. | K 90..101
+# G wall | vic wall w0 | p0 | sA mid | jstab k6 | 20:4 | ................ | K -
+# G wall | vic wall w0 | p0 | sA mid | jstab k12 | 20:4 | ....RR.......... | K -
+# G wall | vic wall w0 | p0 | sA mid | jstab k18 | 20:4 | BB.....KKK...... | K 34
+# G wall | vic wall w0 | p0 | sA mid | jstabL k12 | 20:4 | ....BB...RRR.... | K -
+# G wall | vic wall w0 | p0 | sA mid | walk M | 14:4 | ...........BB | K -
+# G wall | vic wall w0 | p0 | sA mid | walk H | 14:4 | ....RRRRRRRRR | K -
+# G wall | vic wall w0 | p0 | sA mid | walk L | 14:4 | ....RRRRRRRRR | K -
+# G wall | vic wall w0 | p0 | sA mid | fist M | 6:2 | DDDRRRRRDDDDDD.... | K -
+# G wall | vic wall w0 | p0 | sA mid | fist U | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | vic wall w0 | p0 | sA mid | fist D | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | vic wall w0 | p0 | sA mid | hop | 16:4 | RRDDHHRRHRRRR | K -
+# G wall | vic wall w0 | p0 | sA mid | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w0 | p0 | sA mid | akick k14 | 20:4 | DDDDDDDDDRRRRR | K -
+# G wall | vic wall w0 | p0 | sA high | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p0 | sA high | stab H | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p0 | sA high | stab L | 8:2 | BBBBBBBBBBKKKKKKKK......... | K 4..9
+# G wall | vic wall w0 | p0 | sA high | fleche M | 16:4 | KKRKKKBBKKKKKKK.. | K 82..134
+# G wall | vic wall w0 | p0 | sA high | fleche H | 16:4 | BRRBBBBBBBBBBBBB. | K -
+# G wall | vic wall w0 | p0 | sA high | fleche L | 16:4 | XRRKKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w0 | p0 | sA high | jstab k6 | 20:4 | ......KKKKKKKK.. | K 49..66
+# G wall | vic wall w0 | p0 | sA high | jstab k12 | 20:4 | ....RB...KKKK... | K 56..67
+# G wall | vic wall w0 | p0 | sA high | jstab k18 | 20:4 | BB....BBBB.KK... | K 61..65
+# G wall | vic wall w0 | p0 | sA high | jstabL k12 | 20:4 | XK..BBBXXXXKK... | K 65..70
+# G wall | vic wall w0 | p0 | sA high | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | vic wall w0 | p0 | sA high | walk H | 14:4 | ............B | K -
+# G wall | vic wall w0 | p0 | sA high | walk L | 14:4 | ....XXXXXXXXX | K -
+# G wall | vic wall w0 | p0 | sA high | fist M | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | vic wall w0 | p0 | sA high | fist U | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | vic wall w0 | p0 | sA high | fist D | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | vic wall w0 | p0 | sA high | hop | 16:4 | RDDDDDDDDRRRR | K -
+# G wall | vic wall w0 | p0 | sA high | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w0 | p0 | sA high | akick k14 | 20:4 | DDDDDRRDDRRRRR | K -
+# G wall | vic wall w0 | p0 | sA low | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p0 | sA low | stab H | 8:2 | BBBBBBBBBBKKKKKKKK......... | K 4..9
+# G wall | vic wall w0 | p0 | sA low | stab L | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p0 | sA low | fleche M | 16:4 | KKRKKKKKKKKKKKK.. | K 82..101
+# G wall | vic wall w0 | p0 | sA low | fleche H | 16:4 | XRRKKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w0 | p0 | sA low | fleche L | 16:4 | BRRBBBBBBBBBBBBB. | K -
+# G wall | vic wall w0 | p0 | sA low | jstab k6 | 20:4 | KK.KKKKKKKKKKK.. | K 37..66
+# G wall | vic wall w0 | p0 | sA low | jstab k12 | 20:4 | KKKK..KKKKKKK... | K 44..67
+# G wall | vic wall w0 | p0 | sA low | jstab k18 | 20:4 | .......KKKKKK... | K 34..65
+# G wall | vic wall w0 | p0 | sA low | jstabL k12 | 20:4 | ....BB.......... | K -
+# G wall | vic wall w0 | p0 | sA low | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | vic wall w0 | p0 | sA low | walk H | 14:4 | ....XXXXXXXXX | K -
+# G wall | vic wall w0 | p0 | sA low | walk L | 14:4 | ............B | K -
+# G wall | vic wall w0 | p0 | sA low | fist M | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | vic wall w0 | p0 | sA low | fist U | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | vic wall w0 | p0 | sA low | fist D | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | vic wall w0 | p0 | sA low | hop | 16:4 | RHRRHHRRHRRRR | K -
+# G wall | vic wall w0 | p0 | sA low | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w0 | p0 | sA low | akick k14 | 20:4 | DDDDDDDDDRRRRR | K -
+# G wall | vic wall w0 | p0 | sU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p0 | sU | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p0 | sU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p0 | sU | fleche M | 16:4 | KKKKKKKKKKKKKKKKK | K 82..131
+# G wall | vic wall w0 | p0 | sU | fleche H | 16:4 | KKKKKKKKKKKKKKKKK | K 90..131
+# G wall | vic wall w0 | p0 | sU | fleche L | 16:4 | KKKKKKKKKKKKKKKKK | K 90..131
+# G wall | vic wall w0 | p0 | sU | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | vic wall w0 | p0 | sU | jstab k12 | 20:4 | K.KK.KKKKKKK.... | K 44..64
+# G wall | vic wall w0 | p0 | sU | jstab k18 | 20:4 | .......KKKKKK... | K 34..69
+# G wall | vic wall w0 | p0 | sU | jstabL k12 | 20:4 | K.KK.KKKKKKK.... | K 45..67
+# G wall | vic wall w0 | p0 | sU | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w0 | p0 | sU | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p0 | sU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p0 | sU | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w0 | p0 | sU | fist U | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p0 | sU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p0 | sU | hop | 16:4 | BBBHHHHH..... | K -
+# G wall | vic wall w0 | p0 | sU | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p0 | sU | akick k14 | 20:4 | HHHHHHHH...... | K -
+# G wall | vic wall w0 | p0 | sU up | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p0 | sU up | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p0 | sU up | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p0 | sU up | fleche M | 16:4 | KKKKKKKKKKKKKKKKK | K 82..131
+# G wall | vic wall w0 | p0 | sU up | fleche H | 16:4 | KKKKKKKKKKKKKKKKK | K 90..131
+# G wall | vic wall w0 | p0 | sU up | fleche L | 16:4 | KKKKKKKKKKKKKKKKK | K 90..131
+# G wall | vic wall w0 | p0 | sU up | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | vic wall w0 | p0 | sU up | jstab k12 | 20:4 | K.KK.KKKKKKK.... | K 44..64
+# G wall | vic wall w0 | p0 | sU up | jstab k18 | 20:4 | .......KKKKKK... | K 34..69
+# G wall | vic wall w0 | p0 | sU up | jstabL k12 | 20:4 | K.KK.KKKKKKK.... | K 45..67
+# G wall | vic wall w0 | p0 | sU up | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w0 | p0 | sU up | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p0 | sU up | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p0 | sU up | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w0 | p0 | sU up | fist U | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w0 | p0 | sU up | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p0 | sU up | hop | 16:4 | BBBBBBBB..... | K -
+# G wall | vic wall w0 | p0 | sU up | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p0 | sU up | akick k14 | 20:4 | BBBBBBBB...... | K -
+# G wall | vic wall w0 | p0 | dA | stab M | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 6..13
+# G wall | vic wall w0 | p0 | dA | stab H | 8:2 | ........................... | K -
+# G wall | vic wall w0 | p0 | dA | stab L | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 2..9
+# G wall | vic wall w0 | p0 | dA | fleche M | 16:4 | KKKKKKKKKKKKKKK.K | K 86..118
+# G wall | vic wall w0 | p0 | dA | fleche H | 16:4 | ................. | K -
+# G wall | vic wall w0 | p0 | dA | fleche L | 16:4 | ................. | K -
+# G wall | vic wall w0 | p0 | dA | jstab k6 | 20:4 | KKKKKKKKKKKK.... | K 41..70
+# G wall | vic wall w0 | p0 | dA | jstab k12 | 20:4 | KKKKKKKKKKK..... | K 44..67
+# G wall | vic wall w0 | p0 | dA | jstab k18 | 20:4 | ......KKKKKK.... | K 50..68
+# G wall | vic wall w0 | p0 | dA | jstabL k12 | 20:4 | KKKKKKKKKKKKKKKK | K 13..64
+# G wall | vic wall w0 | p0 | dA | walk M | 14:4 | KKKKKKKKKKKKK | K 7..40
+# G wall | vic wall w0 | p0 | dA | walk H | 14:4 | ............. | K -
+# G wall | vic wall w0 | p0 | dA | walk L | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w0 | p0 | dA | fist M | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | vic wall w0 | p0 | dA | fist U | 6:2 | HHHHHHHH.H........ | K -
+# G wall | vic wall w0 | p0 | dA | fist D | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | vic wall w0 | p0 | dA | hop | 16:4 | HHHHRR....... | K -
+# G wall | vic wall w0 | p0 | dA | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p0 | dA | akick k14 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p0 | dU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 6..13
+# G wall | vic wall w0 | p0 | dU | stab H | 8:2 | ........................... | K -
+# G wall | vic wall w0 | p0 | dU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p0 | dU | fleche M | 16:4 | KKKKKKKKKKKKKK..K | K 87..118
+# G wall | vic wall w0 | p0 | dU | fleche H | 16:4 | ................. | K -
+# G wall | vic wall w0 | p0 | dU | fleche L | 16:4 | ................. | K -
+# G wall | vic wall w0 | p0 | dU | jstab k6 | 20:4 | KKKKKKKKKKK..... | K 41..67
+# G wall | vic wall w0 | p0 | dU | jstab k12 | 20:4 | KKKKKKKKKKH..... | K 44..64
+# G wall | vic wall w0 | p0 | dU | jstab k18 | 20:4 | ......KKKKK..... | K 50..65
+# G wall | vic wall w0 | p0 | dU | jstabL k12 | 20:4 | KKKKKKKKKKKK.KKK | K 14..66
+# G wall | vic wall w0 | p0 | dU | walk M | 14:4 | KKKKKKKKKKKKK | K 7..42
+# G wall | vic wall w0 | p0 | dU | walk H | 14:4 | ............. | K -
+# G wall | vic wall w0 | p0 | dU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p0 | dU | fist M | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p0 | dU | fist U | 6:2 | .................. | K -
+# G wall | vic wall w0 | p0 | dU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p0 | dU | hop | 16:4 | HH........... | K -
+# G wall | vic wall w0 | p0 | dU | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p0 | dU | akick k14 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p1 | sA mid | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p1 | sA mid | stab H | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w0 | p1 | sA mid | stab L | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w0 | p1 | sA mid | fleche M | 16:4 | BBRRBBBBBBBBBBBB. | K -
+# G wall | vic wall w0 | p1 | sA mid | fleche H | 16:4 | RRRRKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w0 | p1 | sA mid | fleche L | 16:4 | RRRRKKBBBRRRBKK.. | K 90..101
+# G wall | vic wall w0 | p1 | sA mid | jstab k6 | 20:4 | ................ | K -
+# G wall | vic wall w0 | p1 | sA mid | jstab k12 | 20:4 | ....RR.......... | K -
+# G wall | vic wall w0 | p1 | sA mid | jstab k18 | 20:4 | BB.....KKK...... | K 34
+# G wall | vic wall w0 | p1 | sA mid | jstabL k12 | 20:4 | ....BB...RRR.... | K -
+# G wall | vic wall w0 | p1 | sA mid | walk M | 14:4 | ...........BB | K -
+# G wall | vic wall w0 | p1 | sA mid | walk H | 14:4 | ....RRRRRRRRR | K -
+# G wall | vic wall w0 | p1 | sA mid | walk L | 14:4 | ....RRRRRRRRR | K -
+# G wall | vic wall w0 | p1 | sA mid | fist M | 6:2 | DDDRRRRRRRDDDD.... | K -
+# G wall | vic wall w0 | p1 | sA mid | fist U | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | vic wall w0 | p1 | sA mid | fist D | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | vic wall w0 | p1 | sA mid | hop | 16:4 | RRRDHHRHHRRRR | K -
+# G wall | vic wall w0 | p1 | sA mid | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w0 | p1 | sA mid | akick k14 | 20:4 | DDDDDDDDDRRRRR | K -
+# G wall | vic wall w0 | p1 | sA high | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p1 | sA high | stab H | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p1 | sA high | stab L | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w0 | p1 | sA high | fleche M | 16:4 | KKRKKKBBKKKKKKK.. | K 82..134
+# G wall | vic wall w0 | p1 | sA high | fleche H | 16:4 | BBRBBBBBBBBBBBBB. | K -
+# G wall | vic wall w0 | p1 | sA high | fleche L | 16:4 | XRRKKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w0 | p1 | sA high | jstab k6 | 20:4 | ......KKKKKKKK.. | K 49..66
+# G wall | vic wall w0 | p1 | sA high | jstab k12 | 20:4 | ....RB...KKKK... | K 56..67
+# G wall | vic wall w0 | p1 | sA high | jstab k18 | 20:4 | BB....BBBB.KK... | K 61..65
+# G wall | vic wall w0 | p1 | sA high | jstabL k12 | 20:4 | XK..BBBXXXXKK... | K 65..70
+# G wall | vic wall w0 | p1 | sA high | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | vic wall w0 | p1 | sA high | walk H | 14:4 | ............B | K -
+# G wall | vic wall w0 | p1 | sA high | walk L | 14:4 | ....XXXXXXXXX | K -
+# G wall | vic wall w0 | p1 | sA high | fist M | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | vic wall w0 | p1 | sA high | fist U | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | vic wall w0 | p1 | sA high | fist D | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | vic wall w0 | p1 | sA high | hop | 16:4 | RRDDDDDDDRRRR | K -
+# G wall | vic wall w0 | p1 | sA high | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w0 | p1 | sA high | akick k14 | 20:4 | DDDDDRRDDRRRRR | K -
+# G wall | vic wall w0 | p1 | sA low | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p1 | sA low | stab H | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w0 | p1 | sA low | stab L | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w0 | p1 | sA low | fleche M | 16:4 | KKRKKKKKKKKKKKK.. | K 82..101
+# G wall | vic wall w0 | p1 | sA low | fleche H | 16:4 | XRRKKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w0 | p1 | sA low | fleche L | 16:4 | BBRBBBBBBBBBBBBB. | K -
+# G wall | vic wall w0 | p1 | sA low | jstab k6 | 20:4 | XKRKKKKKKKKKKK.. | K 37..66
+# G wall | vic wall w0 | p1 | sA low | jstab k12 | 20:4 | KKKKR.KKKKKKK... | K 44..67
+# G wall | vic wall w0 | p1 | sA low | jstab k18 | 20:4 | .......KKKKKK... | K 34..65
+# G wall | vic wall w0 | p1 | sA low | jstabL k12 | 20:4 | ....BB.......... | K -
+# G wall | vic wall w0 | p1 | sA low | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | vic wall w0 | p1 | sA low | walk H | 14:4 | ....XXXXXXXXX | K -
+# G wall | vic wall w0 | p1 | sA low | walk L | 14:4 | ............B | K -
+# G wall | vic wall w0 | p1 | sA low | fist M | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | vic wall w0 | p1 | sA low | fist U | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | vic wall w0 | p1 | sA low | fist D | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | vic wall w0 | p1 | sA low | hop | 16:4 | RRHRHHRHHRRRR | K -
+# G wall | vic wall w0 | p1 | sA low | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w0 | p1 | sA low | akick k14 | 20:4 | DDDDDDDDDRRRRR | K -
+# G wall | vic wall w0 | p1 | sU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p1 | sU | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p1 | sU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p1 | sU | fleche M | 16:4 | KKKKKKKKKKKKKKKKK | K 82..131
+# G wall | vic wall w0 | p1 | sU | fleche H | 16:4 | KKKKKKKKKKKKKKKKK | K 90..131
+# G wall | vic wall w0 | p1 | sU | fleche L | 16:4 | KKKKKKKKKKKKKKKKK | K 90..131
+# G wall | vic wall w0 | p1 | sU | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | vic wall w0 | p1 | sU | jstab k12 | 20:4 | K.KK.KKKKKKK.... | K 44..64
+# G wall | vic wall w0 | p1 | sU | jstab k18 | 20:4 | .......KKKKKK... | K 34..69
+# G wall | vic wall w0 | p1 | sU | jstabL k12 | 20:4 | K.KK.KKKKKKK.... | K 45..67
+# G wall | vic wall w0 | p1 | sU | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w0 | p1 | sU | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p1 | sU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p1 | sU | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w0 | p1 | sU | fist U | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p1 | sU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p1 | sU | hop | 16:4 | BBBHHHHH..... | K -
+# G wall | vic wall w0 | p1 | sU | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p1 | sU | akick k14 | 20:4 | HHHHHHHH...... | K -
+# G wall | vic wall w0 | p1 | sU up | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p1 | sU up | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p1 | sU up | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p1 | sU up | fleche M | 16:4 | KKKKKKKKKKKKKKKKK | K 82..131
+# G wall | vic wall w0 | p1 | sU up | fleche H | 16:4 | KKKKKKKKKKKKKKKKK | K 90..131
+# G wall | vic wall w0 | p1 | sU up | fleche L | 16:4 | KKKKKKKKKKKKKKKKK | K 90..131
+# G wall | vic wall w0 | p1 | sU up | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | vic wall w0 | p1 | sU up | jstab k12 | 20:4 | K.KK.KKKKKKK.... | K 44..64
+# G wall | vic wall w0 | p1 | sU up | jstab k18 | 20:4 | .......KKKKKK... | K 34..69
+# G wall | vic wall w0 | p1 | sU up | jstabL k12 | 20:4 | K.KK.KKKKKKK.... | K 45..67
+# G wall | vic wall w0 | p1 | sU up | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w0 | p1 | sU up | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p1 | sU up | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p1 | sU up | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w0 | p1 | sU up | fist U | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w0 | p1 | sU up | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p1 | sU up | hop | 16:4 | BBBBBBBB..... | K -
+# G wall | vic wall w0 | p1 | sU up | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p1 | sU up | akick k14 | 20:4 | BBBBBBBB...... | K -
+# G wall | vic wall w0 | p1 | dA | stab M | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 6..13
+# G wall | vic wall w0 | p1 | dA | stab H | 8:2 | ........................... | K -
+# G wall | vic wall w0 | p1 | dA | stab L | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 2..9
+# G wall | vic wall w0 | p1 | dA | fleche M | 16:4 | KKKKKKKKKKKKKKK.K | K 86..118
+# G wall | vic wall w0 | p1 | dA | fleche H | 16:4 | ................. | K -
+# G wall | vic wall w0 | p1 | dA | fleche L | 16:4 | ................. | K -
+# G wall | vic wall w0 | p1 | dA | jstab k6 | 20:4 | KKKKKKKKKKKK.... | K 41..70
+# G wall | vic wall w0 | p1 | dA | jstab k12 | 20:4 | KKKKKKKKKKK..... | K 44..67
+# G wall | vic wall w0 | p1 | dA | jstab k18 | 20:4 | ......KKKKKK.... | K 50..68
+# G wall | vic wall w0 | p1 | dA | jstabL k12 | 20:4 | KKKKKKKKKKKKKKKK | K 13..64
+# G wall | vic wall w0 | p1 | dA | walk M | 14:4 | KKKKKKKKKKKKK | K 7..40
+# G wall | vic wall w0 | p1 | dA | walk H | 14:4 | ............. | K -
+# G wall | vic wall w0 | p1 | dA | walk L | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w0 | p1 | dA | fist M | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | vic wall w0 | p1 | dA | fist U | 6:2 | HHHHHHHH.H........ | K -
+# G wall | vic wall w0 | p1 | dA | fist D | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | vic wall w0 | p1 | dA | hop | 16:4 | HRRHRH....... | K -
+# G wall | vic wall w0 | p1 | dA | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p1 | dA | akick k14 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p1 | dU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 6..13
+# G wall | vic wall w0 | p1 | dU | stab H | 8:2 | ........................... | K -
+# G wall | vic wall w0 | p1 | dU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w0 | p1 | dU | fleche M | 16:4 | KKKKKKKKKKKKKK..K | K 87..118
+# G wall | vic wall w0 | p1 | dU | fleche H | 16:4 | ................. | K -
+# G wall | vic wall w0 | p1 | dU | fleche L | 16:4 | ................. | K -
+# G wall | vic wall w0 | p1 | dU | jstab k6 | 20:4 | KKKKKKKKKKK..... | K 41..67
+# G wall | vic wall w0 | p1 | dU | jstab k12 | 20:4 | KKKKKKKKKKH..... | K 44..64
+# G wall | vic wall w0 | p1 | dU | jstab k18 | 20:4 | ......KKKKK..... | K 50..65
+# G wall | vic wall w0 | p1 | dU | jstabL k12 | 20:4 | KKKKKKKKKKKK.KKK | K 14..66
+# G wall | vic wall w0 | p1 | dU | walk M | 14:4 | KKKKKKKKKKKKK | K 7..42
+# G wall | vic wall w0 | p1 | dU | walk H | 14:4 | ............. | K -
+# G wall | vic wall w0 | p1 | dU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w0 | p1 | dU | fist M | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p1 | dU | fist U | 6:2 | .................. | K -
+# G wall | vic wall w0 | p1 | dU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w0 | p1 | dU | hop | 16:4 | HH........... | K -
+# G wall | vic wall w0 | p1 | dU | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w0 | p1 | dU | akick k14 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p0 | sA mid | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p0 | sA mid | stab H | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w8 | p0 | sA mid | stab L | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w8 | p0 | sA mid | fleche M | 16:4 | BBRRBBBBBBBBBBBB. | K -
+# G wall | vic wall w8 | p0 | sA mid | fleche H | 16:4 | RRRRKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w8 | p0 | sA mid | fleche L | 16:4 | RRRRKKRRRRRRRKK.. | K 90..101
+# G wall | vic wall w8 | p0 | sA mid | jstab k6 | 20:4 | ................ | K -
+# G wall | vic wall w8 | p0 | sA mid | jstab k12 | 20:4 | BBBBRR.......... | K -
+# G wall | vic wall w8 | p0 | sA mid | jstab k18 | 20:4 | BBBBBKKKKK...... | K 34
+# G wall | vic wall w8 | p0 | sA mid | jstabL k12 | 20:4 | BBBBBB...RRR.... | K -
+# G wall | vic wall w8 | p0 | sA mid | walk M | 14:4 | ...........BB | K -
+# G wall | vic wall w8 | p0 | sA mid | walk H | 14:4 | ....RRRRRRRRR | K -
+# G wall | vic wall w8 | p0 | sA mid | walk L | 14:4 | ....RRRRRRRRR | K -
+# G wall | vic wall w8 | p0 | sA mid | fist M | 6:2 | DDDRRRRRDDDDDD.... | K -
+# G wall | vic wall w8 | p0 | sA mid | fist U | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | vic wall w8 | p0 | sA mid | fist D | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | vic wall w8 | p0 | sA mid | hop | 16:4 | RRDDHRHHHRRRR | K -
+# G wall | vic wall w8 | p0 | sA mid | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w8 | p0 | sA mid | akick k14 | 20:4 | ...DDDDDDRRRRR | K -
+# G wall | vic wall w8 | p0 | sA high | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p0 | sA high | stab H | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p0 | sA high | stab L | 8:2 | BBBBBBBBBBKKKKKKKK......... | K 4..9
+# G wall | vic wall w8 | p0 | sA high | fleche M | 16:4 | KKRKKKKKKKKKKKK.. | K 82..143
+# G wall | vic wall w8 | p0 | sA high | fleche H | 16:4 | BRRBBBBBBBBBBBBB. | K -
+# G wall | vic wall w8 | p0 | sA high | fleche L | 16:4 | XRRKKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w8 | p0 | sA high | jstab k6 | 20:4 | BB....KKKKKKKK.. | K 49..66
+# G wall | vic wall w8 | p0 | sA high | jstab k12 | 20:4 | BBRRRB...KKKK... | K 56..67
+# G wall | vic wall w8 | p0 | sA high | jstab k18 | 20:4 | BBBBBRRBBB.KK... | K 61..65
+# G wall | vic wall w8 | p0 | sA high | jstabL k12 | 20:4 | BBBBBBBXXXXKK... | K 65..70
+# G wall | vic wall w8 | p0 | sA high | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | vic wall w8 | p0 | sA high | walk H | 14:4 | ............B | K -
+# G wall | vic wall w8 | p0 | sA high | walk L | 14:4 | ....XXXXXXXXX | K -
+# G wall | vic wall w8 | p0 | sA high | fist M | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | vic wall w8 | p0 | sA high | fist U | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | vic wall w8 | p0 | sA high | fist D | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | vic wall w8 | p0 | sA high | hop | 16:4 | RDDDDDDDDRRRR | K -
+# G wall | vic wall w8 | p0 | sA high | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w8 | p0 | sA high | akick k14 | 20:4 | ...DDRRDDRRRRR | K -
+# G wall | vic wall w8 | p0 | sA low | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p0 | sA low | stab H | 8:2 | BBBBBBBBBBKKKKKKKK......... | K 4..9
+# G wall | vic wall w8 | p0 | sA low | stab L | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p0 | sA low | fleche M | 16:4 | KKRKKKKKKKKKKKK.. | K 82..101
+# G wall | vic wall w8 | p0 | sA low | fleche H | 16:4 | XRRKKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w8 | p0 | sA low | fleche L | 16:4 | BRRBBBBBBBBBBBBB. | K -
+# G wall | vic wall w8 | p0 | sA low | jstab k6 | 20:4 | ...KKKKKKKKKKK.. | K 37..66
+# G wall | vic wall w8 | p0 | sA low | jstab k12 | 20:4 | KK....KKKKKKK... | K 44..67
+# G wall | vic wall w8 | p0 | sA low | jstab k18 | 20:4 | .....KKKKKKKK... | K 34..65
+# G wall | vic wall w8 | p0 | sA low | jstabL k12 | 20:4 | BBBBBB.......... | K -
+# G wall | vic wall w8 | p0 | sA low | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | vic wall w8 | p0 | sA low | walk H | 14:4 | ....XXXXXXXXX | K -
+# G wall | vic wall w8 | p0 | sA low | walk L | 14:4 | ............B | K -
+# G wall | vic wall w8 | p0 | sA low | fist M | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | vic wall w8 | p0 | sA low | fist U | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | vic wall w8 | p0 | sA low | fist D | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | vic wall w8 | p0 | sA low | hop | 16:4 | RHHRHRHHHRRRR | K -
+# G wall | vic wall w8 | p0 | sA low | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w8 | p0 | sA low | akick k14 | 20:4 | ...DDDDDDRRRRR | K -
+# G wall | vic wall w8 | p0 | sU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p0 | sU | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p0 | sU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p0 | sU | fleche M | 16:4 | KKKKKKKKKKKKKKK.K | K 82..114
+# G wall | vic wall w8 | p0 | sU | fleche H | 16:4 | KKKKKKKKKKKKKKK.K | K 90..115
+# G wall | vic wall w8 | p0 | sU | fleche L | 16:4 | KKKKKKKKKKKKKKK.K | K 90..115
+# G wall | vic wall w8 | p0 | sU | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | vic wall w8 | p0 | sU | jstab k12 | 20:4 | KKKK.KKKKKKK.... | K 44..64
+# G wall | vic wall w8 | p0 | sU | jstab k18 | 20:4 | .....KKKKKKKK... | K 34..69
+# G wall | vic wall w8 | p0 | sU | jstabL k12 | 20:4 | KKKK.KKKKKKK.... | K 45..67
+# G wall | vic wall w8 | p0 | sU | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w8 | p0 | sU | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p0 | sU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p0 | sU | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w8 | p0 | sU | fist U | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p0 | sU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p0 | sU | hop | 16:4 | BBBHHHHH..... | K -
+# G wall | vic wall w8 | p0 | sU | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p0 | sU | akick k14 | 20:4 | ...HHHHH...... | K -
+# G wall | vic wall w8 | p0 | sU up | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p0 | sU up | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p0 | sU up | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p0 | sU up | fleche M | 16:4 | KKKKKKKKKKKKKKK.K | K 82..114
+# G wall | vic wall w8 | p0 | sU up | fleche H | 16:4 | KKKKKKKKKKKKKKK.K | K 90..115
+# G wall | vic wall w8 | p0 | sU up | fleche L | 16:4 | KKKKKKKKKKKKKKK.K | K 90..115
+# G wall | vic wall w8 | p0 | sU up | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | vic wall w8 | p0 | sU up | jstab k12 | 20:4 | KKKK.KKKKKKK.... | K 44..64
+# G wall | vic wall w8 | p0 | sU up | jstab k18 | 20:4 | .....KKKKKKKK... | K 34..69
+# G wall | vic wall w8 | p0 | sU up | jstabL k12 | 20:4 | KKKK.KKKKKKK.... | K 45..67
+# G wall | vic wall w8 | p0 | sU up | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w8 | p0 | sU up | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p0 | sU up | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p0 | sU up | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w8 | p0 | sU up | fist U | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w8 | p0 | sU up | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p0 | sU up | hop | 16:4 | BBBBBBBB..... | K -
+# G wall | vic wall w8 | p0 | sU up | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p0 | sU up | akick k14 | 20:4 | ...BBBBB...... | K -
+# G wall | vic wall w8 | p0 | dA | stab M | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 6..13
+# G wall | vic wall w8 | p0 | dA | stab H | 8:2 | ........................... | K -
+# G wall | vic wall w8 | p0 | dA | stab L | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 2..9
+# G wall | vic wall w8 | p0 | dA | fleche M | 16:4 | KKKKKKKKKKKKKKK.K | K 86..118
+# G wall | vic wall w8 | p0 | dA | fleche H | 16:4 | ................. | K -
+# G wall | vic wall w8 | p0 | dA | fleche L | 16:4 | ................. | K -
+# G wall | vic wall w8 | p0 | dA | jstab k6 | 20:4 | KKKKKKKKKKKK.... | K 41..70
+# G wall | vic wall w8 | p0 | dA | jstab k12 | 20:4 | KKKKKKKKKKK..... | K 44..67
+# G wall | vic wall w8 | p0 | dA | jstab k18 | 20:4 | ...KK.KKKKKK.... | K 50..68
+# G wall | vic wall w8 | p0 | dA | jstabL k12 | 20:4 | KKKKKKKKKKKKKKKK | K 13..64
+# G wall | vic wall w8 | p0 | dA | walk M | 14:4 | KKKKKKKKKKKKK | K 7..40
+# G wall | vic wall w8 | p0 | dA | walk H | 14:4 | ............. | K -
+# G wall | vic wall w8 | p0 | dA | walk L | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w8 | p0 | dA | fist M | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | vic wall w8 | p0 | dA | fist U | 6:2 | HHHHHHHH.H........ | K -
+# G wall | vic wall w8 | p0 | dA | fist D | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | vic wall w8 | p0 | dA | hop | 16:4 | RHRHHH....... | K -
+# G wall | vic wall w8 | p0 | dA | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p0 | dA | akick k14 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p0 | dU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 6..13
+# G wall | vic wall w8 | p0 | dU | stab H | 8:2 | ........................... | K -
+# G wall | vic wall w8 | p0 | dU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p0 | dU | fleche M | 16:4 | KKKKKKKKKKKKKK..K | K 87..118
+# G wall | vic wall w8 | p0 | dU | fleche H | 16:4 | ................. | K -
+# G wall | vic wall w8 | p0 | dU | fleche L | 16:4 | ................. | K -
+# G wall | vic wall w8 | p0 | dU | jstab k6 | 20:4 | KKKKKKKKKKK..... | K 41..67
+# G wall | vic wall w8 | p0 | dU | jstab k12 | 20:4 | KKKKKKKKKKH..... | K 44..64
+# G wall | vic wall w8 | p0 | dU | jstab k18 | 20:4 | ...KK.KKKKK..... | K 50..65
+# G wall | vic wall w8 | p0 | dU | jstabL k12 | 20:4 | KKKKKKKKKKKK.KKK | K 14..66
+# G wall | vic wall w8 | p0 | dU | walk M | 14:4 | KKKKKKKKKKKKK | K 7..42
+# G wall | vic wall w8 | p0 | dU | walk H | 14:4 | ............. | K -
+# G wall | vic wall w8 | p0 | dU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p0 | dU | fist M | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p0 | dU | fist U | 6:2 | .................. | K -
+# G wall | vic wall w8 | p0 | dU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p0 | dU | hop | 16:4 | HH........... | K -
+# G wall | vic wall w8 | p0 | dU | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p0 | dU | akick k14 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p1 | sA mid | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p1 | sA mid | stab H | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w8 | p1 | sA mid | stab L | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w8 | p1 | sA mid | fleche M | 16:4 | BBRRBBBBBBBBBBBB. | K -
+# G wall | vic wall w8 | p1 | sA mid | fleche H | 16:4 | RRRRKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w8 | p1 | sA mid | fleche L | 16:4 | RRRRKKRRRRRRRKK.. | K 90..101
+# G wall | vic wall w8 | p1 | sA mid | jstab k6 | 20:4 | ................ | K -
+# G wall | vic wall w8 | p1 | sA mid | jstab k12 | 20:4 | BBBBRR.......... | K -
+# G wall | vic wall w8 | p1 | sA mid | jstab k18 | 20:4 | BBBBBKKKKK...... | K 34
+# G wall | vic wall w8 | p1 | sA mid | jstabL k12 | 20:4 | BBBBBB...RRR.... | K -
+# G wall | vic wall w8 | p1 | sA mid | walk M | 14:4 | ...........BB | K -
+# G wall | vic wall w8 | p1 | sA mid | walk H | 14:4 | ....RRRRRRRRR | K -
+# G wall | vic wall w8 | p1 | sA mid | walk L | 14:4 | ....RRRRRRRRR | K -
+# G wall | vic wall w8 | p1 | sA mid | fist M | 6:2 | DDDRRRRRRRDDDD.... | K -
+# G wall | vic wall w8 | p1 | sA mid | fist U | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | vic wall w8 | p1 | sA mid | fist D | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | vic wall w8 | p1 | sA mid | hop | 16:4 | RRRDRHRHRRRRR | K -
+# G wall | vic wall w8 | p1 | sA mid | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w8 | p1 | sA mid | akick k14 | 20:4 | ...DDDDDDRRRRR | K -
+# G wall | vic wall w8 | p1 | sA high | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p1 | sA high | stab H | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p1 | sA high | stab L | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w8 | p1 | sA high | fleche M | 16:4 | KKRKKKKKKKKKKKK.. | K 82..143
+# G wall | vic wall w8 | p1 | sA high | fleche H | 16:4 | BBRBBBBBBBBBBBBB. | K -
+# G wall | vic wall w8 | p1 | sA high | fleche L | 16:4 | XRRKKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w8 | p1 | sA high | jstab k6 | 20:4 | BH....KKKKKKKK.. | K 49..66
+# G wall | vic wall w8 | p1 | sA high | jstab k12 | 20:4 | BBRRRB...KKKK... | K 56..67
+# G wall | vic wall w8 | p1 | sA high | jstab k18 | 20:4 | BBBBBRRBBB.KK... | K 61..65
+# G wall | vic wall w8 | p1 | sA high | jstabL k12 | 20:4 | BBBBBBBXXXXKK... | K 65..70
+# G wall | vic wall w8 | p1 | sA high | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | vic wall w8 | p1 | sA high | walk H | 14:4 | ............B | K -
+# G wall | vic wall w8 | p1 | sA high | walk L | 14:4 | ....XXXXXXXXX | K -
+# G wall | vic wall w8 | p1 | sA high | fist M | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | vic wall w8 | p1 | sA high | fist U | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | vic wall w8 | p1 | sA high | fist D | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | vic wall w8 | p1 | sA high | hop | 16:4 | RRDDDDDDDRRRR | K -
+# G wall | vic wall w8 | p1 | sA high | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w8 | p1 | sA high | akick k14 | 20:4 | ...DDRRDDRRRRR | K -
+# G wall | vic wall w8 | p1 | sA low | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p1 | sA low | stab H | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | vic wall w8 | p1 | sA low | stab L | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | vic wall w8 | p1 | sA low | fleche M | 16:4 | KKRKKKKKKKKKKKK.. | K 82..101
+# G wall | vic wall w8 | p1 | sA low | fleche H | 16:4 | XRRKKKKKKKKKKKK.. | K 90..101
+# G wall | vic wall w8 | p1 | sA low | fleche L | 16:4 | BBRBBBBBBBBBBBBB. | K -
+# G wall | vic wall w8 | p1 | sA low | jstab k6 | 20:4 | ..RKKKKKKKKKKK.. | K 37..66
+# G wall | vic wall w8 | p1 | sA low | jstab k12 | 20:4 | KK..R.KKKKKKK... | K 44..67
+# G wall | vic wall w8 | p1 | sA low | jstab k18 | 20:4 | .....KKKKKKKK... | K 34..65
+# G wall | vic wall w8 | p1 | sA low | jstabL k12 | 20:4 | BBBBBB.......... | K -
+# G wall | vic wall w8 | p1 | sA low | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | vic wall w8 | p1 | sA low | walk H | 14:4 | ....XXXXXXXXX | K -
+# G wall | vic wall w8 | p1 | sA low | walk L | 14:4 | ............B | K -
+# G wall | vic wall w8 | p1 | sA low | fist M | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | vic wall w8 | p1 | sA low | fist U | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | vic wall w8 | p1 | sA low | fist D | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | vic wall w8 | p1 | sA low | hop | 16:4 | RRHHRHRHRRRRR | K -
+# G wall | vic wall w8 | p1 | sA low | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | vic wall w8 | p1 | sA low | akick k14 | 20:4 | ...DDDDDDRRRRR | K -
+# G wall | vic wall w8 | p1 | sU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p1 | sU | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p1 | sU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p1 | sU | fleche M | 16:4 | KKKKKKKKKKKKKKK.K | K 82..114
+# G wall | vic wall w8 | p1 | sU | fleche H | 16:4 | KKKKKKKKKKKKKKK.K | K 90..115
+# G wall | vic wall w8 | p1 | sU | fleche L | 16:4 | KKKKKKKKKKKKKKK.K | K 90..115
+# G wall | vic wall w8 | p1 | sU | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | vic wall w8 | p1 | sU | jstab k12 | 20:4 | KKKK.KKKKKKK.... | K 44..64
+# G wall | vic wall w8 | p1 | sU | jstab k18 | 20:4 | .....KKKKKKKK... | K 34..69
+# G wall | vic wall w8 | p1 | sU | jstabL k12 | 20:4 | KKKK.KKKKKKK.... | K 45..67
+# G wall | vic wall w8 | p1 | sU | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w8 | p1 | sU | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p1 | sU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p1 | sU | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w8 | p1 | sU | fist U | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p1 | sU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p1 | sU | hop | 16:4 | BBBHHHHH..... | K -
+# G wall | vic wall w8 | p1 | sU | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p1 | sU | akick k14 | 20:4 | ...HHHHH...... | K -
+# G wall | vic wall w8 | p1 | sU up | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p1 | sU up | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p1 | sU up | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p1 | sU up | fleche M | 16:4 | KKKKKKKKKKKKKKK.K | K 82..114
+# G wall | vic wall w8 | p1 | sU up | fleche H | 16:4 | KKKKKKKKKKKKKKK.K | K 90..115
+# G wall | vic wall w8 | p1 | sU up | fleche L | 16:4 | KKKKKKKKKKKKKKK.K | K 90..115
+# G wall | vic wall w8 | p1 | sU up | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | vic wall w8 | p1 | sU up | jstab k12 | 20:4 | KKKK.KKKKKKK.... | K 44..64
+# G wall | vic wall w8 | p1 | sU up | jstab k18 | 20:4 | .....KKKKKKKK... | K 34..69
+# G wall | vic wall w8 | p1 | sU up | jstabL k12 | 20:4 | KKKK.KKKKKKK.... | K 45..67
+# G wall | vic wall w8 | p1 | sU up | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w8 | p1 | sU up | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p1 | sU up | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p1 | sU up | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w8 | p1 | sU up | fist U | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | vic wall w8 | p1 | sU up | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p1 | sU up | hop | 16:4 | BBBBBBBB..... | K -
+# G wall | vic wall w8 | p1 | sU up | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p1 | sU up | akick k14 | 20:4 | ...BBBBB...... | K -
+# G wall | vic wall w8 | p1 | dA | stab M | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 6..13
+# G wall | vic wall w8 | p1 | dA | stab H | 8:2 | ........................... | K -
+# G wall | vic wall w8 | p1 | dA | stab L | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 2..9
+# G wall | vic wall w8 | p1 | dA | fleche M | 16:4 | KKKKKKKKKKKKKKK.K | K 86..118
+# G wall | vic wall w8 | p1 | dA | fleche H | 16:4 | ................. | K -
+# G wall | vic wall w8 | p1 | dA | fleche L | 16:4 | ................. | K -
+# G wall | vic wall w8 | p1 | dA | jstab k6 | 20:4 | KKKKKKKKKKKK.... | K 41..70
+# G wall | vic wall w8 | p1 | dA | jstab k12 | 20:4 | KKKKKKKKKKK..... | K 44..67
+# G wall | vic wall w8 | p1 | dA | jstab k18 | 20:4 | ...KK.KKKKKK.... | K 50..68
+# G wall | vic wall w8 | p1 | dA | jstabL k12 | 20:4 | KKKKKKKKKKKKKKKK | K 13..64
+# G wall | vic wall w8 | p1 | dA | walk M | 14:4 | KKKKKKKKKKKKK | K 7..40
+# G wall | vic wall w8 | p1 | dA | walk H | 14:4 | ............. | K -
+# G wall | vic wall w8 | p1 | dA | walk L | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | vic wall w8 | p1 | dA | fist M | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | vic wall w8 | p1 | dA | fist U | 6:2 | HHHHHHHH.H........ | K -
+# G wall | vic wall w8 | p1 | dA | fist D | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | vic wall w8 | p1 | dA | hop | 16:4 | HRRRHH....... | K -
+# G wall | vic wall w8 | p1 | dA | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p1 | dA | akick k14 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p1 | dU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 6..13
+# G wall | vic wall w8 | p1 | dU | stab H | 8:2 | ........................... | K -
+# G wall | vic wall w8 | p1 | dU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | vic wall w8 | p1 | dU | fleche M | 16:4 | KKKKKKKKKKKKKK..K | K 87..118
+# G wall | vic wall w8 | p1 | dU | fleche H | 16:4 | ................. | K -
+# G wall | vic wall w8 | p1 | dU | fleche L | 16:4 | ................. | K -
+# G wall | vic wall w8 | p1 | dU | jstab k6 | 20:4 | KKKKKKKKKKK..... | K 41..67
+# G wall | vic wall w8 | p1 | dU | jstab k12 | 20:4 | KKKKKKKKKKH..... | K 44..64
+# G wall | vic wall w8 | p1 | dU | jstab k18 | 20:4 | ...KK.KKKKK..... | K 50..65
+# G wall | vic wall w8 | p1 | dU | jstabL k12 | 20:4 | KKKKKKKKKKKK.KKK | K 14..66
+# G wall | vic wall w8 | p1 | dU | walk M | 14:4 | KKKKKKKKKKKKK | K 7..42
+# G wall | vic wall w8 | p1 | dU | walk H | 14:4 | ............. | K -
+# G wall | vic wall w8 | p1 | dU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | vic wall w8 | p1 | dU | fist M | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p1 | dU | fist U | 6:2 | .................. | K -
+# G wall | vic wall w8 | p1 | dU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | vic wall w8 | p1 | dU | hop | 16:4 | HH........... | K -
+# G wall | vic wall w8 | p1 | dU | akick k8 | 20:4 | .............. | K -
+# G wall | vic wall w8 | p1 | dU | akick k14 | 20:4 | .............. | K -
+# G wall | att wall w0 | p0 | sA mid | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p0 | sA mid | stab H | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | att wall w0 | p0 | sA mid | stab L | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | att wall w0 | p0 | sA mid | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sA mid | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sA mid | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sA mid | jstab k6 | 20:4 | ................ | K -
+# G wall | att wall w0 | p0 | sA mid | jstab k12 | 20:4 | .BBBRR.......... | K -
+# G wall | att wall w0 | p0 | sA mid | jstab k18 | 20:4 | ...BBKKKKK...... | K 34
+# G wall | att wall w0 | p0 | sA mid | jstabL k12 | 20:4 | .BBBBB...RRR.... | K -
+# G wall | att wall w0 | p0 | sA mid | walk M | 14:4 | ...........BB | K -
+# G wall | att wall w0 | p0 | sA mid | walk H | 14:4 | ....RRRRRRRRR | K -
+# G wall | att wall w0 | p0 | sA mid | walk L | 14:4 | ....RRRRRRRRR | K -
+# G wall | att wall w0 | p0 | sA mid | fist M | 6:2 | DDDRRRRRDDDDDD.... | K -
+# G wall | att wall w0 | p0 | sA mid | fist U | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | att wall w0 | p0 | sA mid | fist D | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | att wall w0 | p0 | sA mid | hop | 16:4 |               | K -
+# G wall | att wall w0 | p0 | sA mid | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | att wall w0 | p0 | sA mid | akick k14 | 20:4 | ...DDDDDDRRRRR | K -
+# G wall | att wall w0 | p0 | sA high | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p0 | sA high | stab H | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p0 | sA high | stab L | 8:2 | BBBBBBBBBBKKKKKKKK......... | K 4..9
+# G wall | att wall w0 | p0 | sA high | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sA high | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sA high | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sA high | jstab k6 | 20:4 | BB....KKKKKKKK.. | K 49..66
+# G wall | att wall w0 | p0 | sA high | jstab k12 | 20:4 | .BRRRB...KKKK... | K 56..67
+# G wall | att wall w0 | p0 | sA high | jstab k18 | 20:4 | ...BRRRBBB.KK... | K 61..65
+# G wall | att wall w0 | p0 | sA high | jstabL k12 | 20:4 | ..BBBBBXXXXKK... | K 65..70
+# G wall | att wall w0 | p0 | sA high | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | att wall w0 | p0 | sA high | walk H | 14:4 | ............B | K -
+# G wall | att wall w0 | p0 | sA high | walk L | 14:4 | ....XXXXXXXXX | K -
+# G wall | att wall w0 | p0 | sA high | fist M | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | att wall w0 | p0 | sA high | fist U | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | att wall w0 | p0 | sA high | fist D | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | att wall w0 | p0 | sA high | hop | 16:4 |               | K -
+# G wall | att wall w0 | p0 | sA high | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | att wall w0 | p0 | sA high | akick k14 | 20:4 | ...DDRRDDRRRRR | K -
+# G wall | att wall w0 | p0 | sA low | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p0 | sA low | stab H | 8:2 | BBBBBBBBBBKKKKKKKK......... | K 4..9
+# G wall | att wall w0 | p0 | sA low | stab L | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p0 | sA low | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sA low | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sA low | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sA low | jstab k6 | 20:4 | ...KKKKKKKKKKK.. | K 37..66
+# G wall | att wall w0 | p0 | sA low | jstab k12 | 20:4 | ......KKKKKKK... | K 44..67
+# G wall | att wall w0 | p0 | sA low | jstab k18 | 20:4 | ...KKKKKKKKKK... | K 34..65
+# G wall | att wall w0 | p0 | sA low | jstabL k12 | 20:4 | .BBBBB.......... | K -
+# G wall | att wall w0 | p0 | sA low | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | att wall w0 | p0 | sA low | walk H | 14:4 | ....XXXXXXXXX | K -
+# G wall | att wall w0 | p0 | sA low | walk L | 14:4 | ............B | K -
+# G wall | att wall w0 | p0 | sA low | fist M | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | att wall w0 | p0 | sA low | fist U | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | att wall w0 | p0 | sA low | fist D | 6:2 | DDDRDDDDDDDDDD.... | K -
+# G wall | att wall w0 | p0 | sA low | hop | 16:4 |               | K -
+# G wall | att wall w0 | p0 | sA low | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | att wall w0 | p0 | sA low | akick k14 | 20:4 | ...DDDDDDRRRRR | K -
+# G wall | att wall w0 | p0 | sU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p0 | sU | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p0 | sU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p0 | sU | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sU | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sU | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sU | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | att wall w0 | p0 | sU | jstab k12 | 20:4 | .KKK.KKKKKKK.... | K 44..64
+# G wall | att wall w0 | p0 | sU | jstab k18 | 20:4 | ...KKKKKKKKKK... | K 34..69
+# G wall | att wall w0 | p0 | sU | jstabL k12 | 20:4 | .KKK.KKKKKKK.... | K 45..67
+# G wall | att wall w0 | p0 | sU | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | att wall w0 | p0 | sU | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p0 | sU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p0 | sU | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | att wall w0 | p0 | sU | fist U | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p0 | sU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p0 | sU | hop | 16:4 |               | K -
+# G wall | att wall w0 | p0 | sU | akick k8 | 20:4 | .............. | K -
+# G wall | att wall w0 | p0 | sU | akick k14 | 20:4 | ...HHHHH...... | K -
+# G wall | att wall w0 | p0 | sU up | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p0 | sU up | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p0 | sU up | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p0 | sU up | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sU up | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sU up | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | sU up | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | att wall w0 | p0 | sU up | jstab k12 | 20:4 | .KKK.KKKKKKK.... | K 44..64
+# G wall | att wall w0 | p0 | sU up | jstab k18 | 20:4 | ...KKKKKKKKKK... | K 34..69
+# G wall | att wall w0 | p0 | sU up | jstabL k12 | 20:4 | .KKK.KKKKKKK.... | K 45..67
+# G wall | att wall w0 | p0 | sU up | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | att wall w0 | p0 | sU up | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p0 | sU up | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p0 | sU up | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | att wall w0 | p0 | sU up | fist U | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | att wall w0 | p0 | sU up | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p0 | sU up | hop | 16:4 |               | K -
+# G wall | att wall w0 | p0 | sU up | akick k8 | 20:4 | .............. | K -
+# G wall | att wall w0 | p0 | sU up | akick k14 | 20:4 | ...BBBBB...... | K -
+# G wall | att wall w0 | p0 | dA | stab M | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 6..13
+# G wall | att wall w0 | p0 | dA | stab H | 8:2 | ........................... | K -
+# G wall | att wall w0 | p0 | dA | stab L | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 2..9
+# G wall | att wall w0 | p0 | dA | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | dA | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | dA | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | dA | jstab k6 | 20:4 | KKKKKKKKKKKK.... | K 41..70
+# G wall | att wall w0 | p0 | dA | jstab k12 | 20:4 | KKKKKKKKKKK..... | K 44..67
+# G wall | att wall w0 | p0 | dA | jstab k18 | 20:4 | ..KKK.KKKKKK.... | K 50..68
+# G wall | att wall w0 | p0 | dA | jstabL k12 | 20:4 | KKKKKKKKKKKKKKKK | K 13..64
+# G wall | att wall w0 | p0 | dA | walk M | 14:4 | KKKKKKKKKKKKK | K 7..40
+# G wall | att wall w0 | p0 | dA | walk H | 14:4 | ............. | K -
+# G wall | att wall w0 | p0 | dA | walk L | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | att wall w0 | p0 | dA | fist M | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | att wall w0 | p0 | dA | fist U | 6:2 | HHHHHHHH.H........ | K -
+# G wall | att wall w0 | p0 | dA | fist D | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | att wall w0 | p0 | dA | hop | 16:4 |               | K -
+# G wall | att wall w0 | p0 | dA | akick k8 | 20:4 | .............. | K -
+# G wall | att wall w0 | p0 | dA | akick k14 | 20:4 | .............. | K -
+# G wall | att wall w0 | p0 | dU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 6..13
+# G wall | att wall w0 | p0 | dU | stab H | 8:2 | ........................... | K -
+# G wall | att wall w0 | p0 | dU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p0 | dU | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | dU | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | dU | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p0 | dU | jstab k6 | 20:4 | KKKKKKKKKKK..... | K 41..67
+# G wall | att wall w0 | p0 | dU | jstab k12 | 20:4 | KKKKKKKKKKH..... | K 44..64
+# G wall | att wall w0 | p0 | dU | jstab k18 | 20:4 | ..KKK.KKKKK..... | K 50..65
+# G wall | att wall w0 | p0 | dU | jstabL k12 | 20:4 | KKKKKKKKKKKK.KKK | K 14..66
+# G wall | att wall w0 | p0 | dU | walk M | 14:4 | KKKKKKKKKKKKK | K 7..42
+# G wall | att wall w0 | p0 | dU | walk H | 14:4 | ............. | K -
+# G wall | att wall w0 | p0 | dU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p0 | dU | fist M | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p0 | dU | fist U | 6:2 | .................. | K -
+# G wall | att wall w0 | p0 | dU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p0 | dU | hop | 16:4 |               | K -
+# G wall | att wall w0 | p0 | dU | akick k8 | 20:4 | .............. | K -
+# G wall | att wall w0 | p0 | dU | akick k14 | 20:4 | .............. | K -
+# G wall | att wall w0 | p1 | sA mid | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p1 | sA mid | stab H | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | att wall w0 | p1 | sA mid | stab L | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | att wall w0 | p1 | sA mid | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sA mid | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sA mid | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sA mid | jstab k6 | 20:4 | ................ | K -
+# G wall | att wall w0 | p1 | sA mid | jstab k12 | 20:4 | .BBBRR.......... | K -
+# G wall | att wall w0 | p1 | sA mid | jstab k18 | 20:4 | ...BBKKKKK...... | K 34
+# G wall | att wall w0 | p1 | sA mid | jstabL k12 | 20:4 | .BBBBB...RRR.... | K -
+# G wall | att wall w0 | p1 | sA mid | walk M | 14:4 | ...........BB | K -
+# G wall | att wall w0 | p1 | sA mid | walk H | 14:4 | ....RRRRRRRRR | K -
+# G wall | att wall w0 | p1 | sA mid | walk L | 14:4 | ....RRRRRRRRR | K -
+# G wall | att wall w0 | p1 | sA mid | fist M | 6:2 | DDDRRRRRRRDDDD.... | K -
+# G wall | att wall w0 | p1 | sA mid | fist U | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | att wall w0 | p1 | sA mid | fist D | 6:2 | HHHRRRRRRRHHHH.... | K -
+# G wall | att wall w0 | p1 | sA mid | hop | 16:4 |               | K -
+# G wall | att wall w0 | p1 | sA mid | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | att wall w0 | p1 | sA mid | akick k14 | 20:4 | ...DDDDDDRRRRR | K -
+# G wall | att wall w0 | p1 | sA high | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p1 | sA high | stab H | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p1 | sA high | stab L | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | att wall w0 | p1 | sA high | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sA high | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sA high | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sA high | jstab k6 | 20:4 | BB....KKKKKKKK.. | K 49..66
+# G wall | att wall w0 | p1 | sA high | jstab k12 | 20:4 | .BRRRB...KKKK... | K 56..67
+# G wall | att wall w0 | p1 | sA high | jstab k18 | 20:4 | ...BRRRBBB.KK... | K 61..65
+# G wall | att wall w0 | p1 | sA high | jstabL k12 | 20:4 | ..BBBBBXXXXKK... | K 65..70
+# G wall | att wall w0 | p1 | sA high | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | att wall w0 | p1 | sA high | walk H | 14:4 | ............B | K -
+# G wall | att wall w0 | p1 | sA high | walk L | 14:4 | ....XXXXXXXXX | K -
+# G wall | att wall w0 | p1 | sA high | fist M | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | att wall w0 | p1 | sA high | fist U | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | att wall w0 | p1 | sA high | fist D | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | att wall w0 | p1 | sA high | hop | 16:4 |               | K -
+# G wall | att wall w0 | p1 | sA high | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | att wall w0 | p1 | sA high | akick k14 | 20:4 | ...DDRRDDRRRRR | K -
+# G wall | att wall w0 | p1 | sA low | stab M | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p1 | sA low | stab H | 8:2 | SSSSSSSSSSKKKKKKKK......... | K 4..9
+# G wall | att wall w0 | p1 | sA low | stab L | 8:2 | BBBBBBBBBBBBBBBBBB......... | K -
+# G wall | att wall w0 | p1 | sA low | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sA low | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sA low | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sA low | jstab k6 | 20:4 | ..RKKKKKKKKKKK.. | K 37..66
+# G wall | att wall w0 | p1 | sA low | jstab k12 | 20:4 | ....R.KKKKKKK... | K 44..67
+# G wall | att wall w0 | p1 | sA low | jstab k18 | 20:4 | ...KKKKKKKKKK... | K 34..65
+# G wall | att wall w0 | p1 | sA low | jstabL k12 | 20:4 | .BBBBB.......... | K -
+# G wall | att wall w0 | p1 | sA low | walk M | 14:4 | .......KKKKKK | K 25..33
+# G wall | att wall w0 | p1 | sA low | walk H | 14:4 | ....XXXXXXXXX | K -
+# G wall | att wall w0 | p1 | sA low | walk L | 14:4 | ............B | K -
+# G wall | att wall w0 | p1 | sA low | fist M | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | att wall w0 | p1 | sA low | fist U | 6:2 | HHHRRRHHHHHHHH.... | K -
+# G wall | att wall w0 | p1 | sA low | fist D | 6:2 | DDDRRRDDDDDDDD.... | K -
+# G wall | att wall w0 | p1 | sA low | hop | 16:4 |               | K -
+# G wall | att wall w0 | p1 | sA low | akick k8 | 20:4 | ...RRRRRRRRRRR | K -
+# G wall | att wall w0 | p1 | sA low | akick k14 | 20:4 | ...DDDDDDRRRRR | K -
+# G wall | att wall w0 | p1 | sU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p1 | sU | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p1 | sU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p1 | sU | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sU | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sU | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sU | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | att wall w0 | p1 | sU | jstab k12 | 20:4 | .KKK.KKKKKKK.... | K 44..64
+# G wall | att wall w0 | p1 | sU | jstab k18 | 20:4 | ...KKKKKKKKKK... | K 34..69
+# G wall | att wall w0 | p1 | sU | jstabL k12 | 20:4 | .KKK.KKKKKKK.... | K 45..67
+# G wall | att wall w0 | p1 | sU | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | att wall w0 | p1 | sU | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p1 | sU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p1 | sU | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | att wall w0 | p1 | sU | fist U | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p1 | sU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p1 | sU | hop | 16:4 |               | K -
+# G wall | att wall w0 | p1 | sU | akick k8 | 20:4 | .............. | K -
+# G wall | att wall w0 | p1 | sU | akick k14 | 20:4 | ...HHHHH...... | K -
+# G wall | att wall w0 | p1 | sU up | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p1 | sU up | stab H | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p1 | sU up | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p1 | sU up | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sU up | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sU up | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | sU up | jstab k6 | 20:4 | KKKKKKKKKKKKKK.. | K 37..68
+# G wall | att wall w0 | p1 | sU up | jstab k12 | 20:4 | .KKK.KKKKKKK.... | K 44..64
+# G wall | att wall w0 | p1 | sU up | jstab k18 | 20:4 | ...KKKKKKKKKK... | K 34..69
+# G wall | att wall w0 | p1 | sU up | jstabL k12 | 20:4 | .KKK.KKKKKKK.... | K 45..67
+# G wall | att wall w0 | p1 | sU up | walk M | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | att wall w0 | p1 | sU up | walk H | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p1 | sU up | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p1 | sU up | fist M | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | att wall w0 | p1 | sU up | fist U | 6:2 | BBBBBBBBBBBBB..... | K -
+# G wall | att wall w0 | p1 | sU up | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p1 | sU up | hop | 16:4 |               | K -
+# G wall | att wall w0 | p1 | sU up | akick k8 | 20:4 | .............. | K -
+# G wall | att wall w0 | p1 | sU up | akick k14 | 20:4 | ...BBBBB...... | K -
+# G wall | att wall w0 | p1 | dA | stab M | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 6..13
+# G wall | att wall w0 | p1 | dA | stab H | 8:2 | ........................... | K -
+# G wall | att wall w0 | p1 | dA | stab L | 8:2 | KKKKKKKKKKKKKKKKKK......... | K 2..9
+# G wall | att wall w0 | p1 | dA | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | dA | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | dA | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | dA | jstab k6 | 20:4 | KKKKKKKKKKKK.... | K 41..70
+# G wall | att wall w0 | p1 | dA | jstab k12 | 20:4 | KKKKKKKKKKK..... | K 44..67
+# G wall | att wall w0 | p1 | dA | jstab k18 | 20:4 | ..KKK.KKKKKK.... | K 50..68
+# G wall | att wall w0 | p1 | dA | jstabL k12 | 20:4 | KKKKKKKKKKKKKKKK | K 13..64
+# G wall | att wall w0 | p1 | dA | walk M | 14:4 | KKKKKKKKKKKKK | K 7..40
+# G wall | att wall w0 | p1 | dA | walk H | 14:4 | ............. | K -
+# G wall | att wall w0 | p1 | dA | walk L | 14:4 | KKKKKKKKKKKKK | K 3..35
+# G wall | att wall w0 | p1 | dA | fist M | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | att wall w0 | p1 | dA | fist U | 6:2 | HHHHHHHH.H........ | K -
+# G wall | att wall w0 | p1 | dA | fist D | 6:2 | HHHHHHHHHHHHHH.... | K -
+# G wall | att wall w0 | p1 | dA | hop | 16:4 |               | K -
+# G wall | att wall w0 | p1 | dA | akick k8 | 20:4 | .............. | K -
+# G wall | att wall w0 | p1 | dA | akick k14 | 20:4 | .............. | K -
+# G wall | att wall w0 | p1 | dU | stab M | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 6..13
+# G wall | att wall w0 | p1 | dU | stab H | 8:2 | ........................... | K -
+# G wall | att wall w0 | p1 | dU | stab L | 8:2 | KKKKKKKKKKKKKKKKK.......... | K 2..9
+# G wall | att wall w0 | p1 | dU | fleche M | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | dU | fleche H | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | dU | fleche L | 16:4 |                   | K -
+# G wall | att wall w0 | p1 | dU | jstab k6 | 20:4 | KKKKKKKKKKK..... | K 41..67
+# G wall | att wall w0 | p1 | dU | jstab k12 | 20:4 | KKKKKKKKKKH..... | K 44..64
+# G wall | att wall w0 | p1 | dU | jstab k18 | 20:4 | ..KKK.KKKKK..... | K 50..65
+# G wall | att wall w0 | p1 | dU | jstabL k12 | 20:4 | KKKKKKKKKKKK.KKK | K 14..66
+# G wall | att wall w0 | p1 | dU | walk M | 14:4 | KKKKKKKKKKKKK | K 7..42
+# G wall | att wall w0 | p1 | dU | walk H | 14:4 | ............. | K -
+# G wall | att wall w0 | p1 | dU | walk L | 14:4 | KKKKKKKKKKKKK | K 4..37
+# G wall | att wall w0 | p1 | dU | fist M | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p1 | dU | fist U | 6:2 | .................. | K -
+# G wall | att wall w0 | p1 | dU | fist D | 6:2 | HHHHHHHHHHHHH..... | K -
+# G wall | att wall w0 | p1 | dU | hop | 16:4 |               | K -
+# G wall | att wall w0 | p1 | dU | akick k8 | 20:4 | .............. | K -
+# G wall | att wall w0 | p1 | dU | akick k14 | 20:4 | .............. | K -
+## DONE

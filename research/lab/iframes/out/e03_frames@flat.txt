@@ -1,0 +1,56 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# F stab M whiff (gap 90 vs U)                 | out . contact nil | att jump 24 atk 25 | vic jump 2 atk 2 | adv -22
+#   states 1:stab/stance 24:stance/stance
+# F stab M blocked gap 20                      | out B contact 2 | att jump 33 atk 34 | vic jump 3 atk 3 | adv -30
+#   states 1:stab/stance 33:stance/stance
+# F stab M blocked gap 30                      | out B contact 4 | att jump 33 atk 34 | vic jump 5 atk 5 | adv -28
+#   states 1:stab/stance 33:stance/stance
+# F stab M blocked gap 40                      | out B contact 7 | att jump 33 atk 34 | vic jump 8 atk 8 | adv -25
+#   states 1:stab/stance 33:stance/stance
+# F stab H blocked gap 30                      | out B contact 6 | att jump 33 atk 34 | vic jump 7 atk 7 | adv -26
+#   states 1:stab/stance 33:stance/stance
+# F stab L blocked gap 30                      | out B contact 6 | att jump 61 atk 34 | vic jump nil atk 7 | adv -27
+#   states 1:stab/stance 33:stance/stance
+# F stab H into mid bind gap 20 (offbalance)   | out S contact 2 | att jump 26 atk 27 | vic jump 32 atk 33 | adv 6
+#   states 1:stab/stance 2:stab/stun 26:stance/stun 32:stance/stance
+# F stab M into high bind gap 20 (self-offb.)  | out s contact 2 | att jump 32 atk 33 | vic jump 3 atk 3 | adv -29
+#   states 1:stab/stance 2:stun/stance 32:stance/stance
+# F press disarm gap 20 (up 4 then attack)     | out D contact 6 | att jump 32 atk 33 | vic jump 36 atk 37 | adv 4
+#   states 1:stance/stance 5:stab/stance 6:stab/stun 32:stance/stun 36:stance/stance
+# F fleche M blocked (trig 40)                 | out B contact 92 | att jump 121 atk 122 | vic jump 93 atk 93 | adv -28
+#   states 1:run/stance 83:throw/stance 89:stab/stance 121:stance/stance
+# F fleche M whiff (vs far U)                  | out . contact nil | att jump 2 atk 2 | vic jump 2 atk 2 | adv 0
+#   states 1:run/stance 23:throw/stance 29:stab/stance 52:stance/stance 53:run/stance
+# F throw M blocked (trig 120)                 | out R contact 160 | att jump nil atk nil | vic jump 161 atk 161 | adv ?
+#   states 1:run/stance 20:throw/stance 50:run/stance 161:dead/stance
+# F jstab k12 blocked gap 28                   | out B contact 37 | att jump 51 atk 52 | vic jump 38 atk 38 | adv -13
+#   states 1:jump/stance 13:throw/stance 19:stab/stance 51:stance/stance
+# F jstab k12 whiff                            | out . contact nil | att jump 42 atk 2 | vic jump 2 atk 2 | adv 0
+#   states 1:jump/stance 13:throw/stance 19:stab/stance 42:stance/stance 43:run/stance 61:stance/stance
+# F punch U hit gap 14                         | out H contact 3 | att jump 15 atk 16 | vic jump 16 atk 17 | adv 1
+#   states 1:punch/stance 4:punch/stun 15:stance/stun 16:stance/stance
+# F punch M blocked gap 14                     | out B contact 3 | att jump 20 atk 21 | vic jump 4 atk 4 | adv -16
+#   states 1:punch/stance 20:stance/stance
+# F punch U whiff over ducker gap 14           | out . contact nil | att jump 14 atk 15 | vic jump nil atk 5 | adv -9
+#   states 1:punch/duck 14:stance/duck
+# F kick U hit gap 28                          | out H contact 6 | att jump 25 atk 26 | vic jump 34 atk 35 | adv 9
+#   states 1:kick/stance 7:kick/stun 25:stance/stun 34:stance/stance
+# F kick M blocked gap 28                      | out B contact 7 | att jump 25 atk 26 | vic jump 8 atk 8 | adv -17
+#   states 1:kick/stance 25:stance/stance
+# F kick whiff gap 60                          | out . contact nil | att jump 23 atk 24 | vic jump 2 atk 2 | adv -21
+#   states 1:kick/stance 23:stance/stance
+# F hop kick hit (trig 30, victim up)          | out B contact 76 | att jump 93 atk 93 | vic jump 77 atk 77 | adv -16
+#   states 1:run/stance 71:kick/stance 93:stance/stance
+# F hop kick blocked (trig 30)                 | out H contact 75 | att jump 93 atk 93 | vic jump 103 atk 104 | adv 10
+#   states 1:run/stance 71:kick/stance 76:kick/stun 93:stance/stun 103:stance/stance
+# F air kick hit (jump gap 44 k14, victim up)  | out B contact 34 | att jump 39 atk 39 | vic jump 35 atk 35 | adv -4
+#   states 1:jump/stance 15:kick/stance 39:stance/stance
+# F air kick blocked (jump gap 44 k14)         | out H contact 33 | att jump 39 atk 39 | vic jump 61 atk 62 | adv 22
+#   states 1:jump/stance 15:kick/stance 34:kick/stun 39:stance/stun 61:stance/stance
+# F air kick vs armed mid (disarm)             | out D contact 33 | att jump 39 atk 39 | vic jump 64 atk 65 | adv 25
+#   states 1:jump/stance 15:kick/stance 34:kick/stun 39:stance/stun 64:stance/stance
+# F kick vs armed mid gap 30 (disarm)          | out D contact 7 | att jump 25 atk 26 | vic jump 37 atk 38 | adv 12
+#   states 1:kick/stance 7:kick/stun 25:stance/stun 37:stance/stance
+# F punch vs armed high gap 16 (offbalance)    | out H contact 2 | att jump 15 atk 16 | vic jump 15 atk 16 | adv 0
+#   states 1:punch/stance 3:punch/stun 15:stance/stance
+## DONE

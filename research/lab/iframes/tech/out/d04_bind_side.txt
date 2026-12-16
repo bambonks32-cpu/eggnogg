@@ -1,0 +1,3 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# RESULT WORKS left attacker: victim stunned at 2; right attacker: nil
+## DONE

@@ -1,0 +1,3 @@
+# lab ready after 90 ticks, state blob 167792 bytes
+# RESULT WORKS hits on ticks 6,27, victim hp 63
+## DONE
