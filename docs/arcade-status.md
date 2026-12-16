@@ -115,7 +115,22 @@ What works, each checked in the game:
   leads into a room behind a cover; on entering, the room's card is shown and its teacher
   plays the room; a press makes the room the player's; the game is held until the first
   press after that; the clock counts game ticks; eggs and the cup end the run; the medal
-  (a coloured sword) falls and sticks in the floor; jump = again, attack = next room.
+  (a coloured sword) falls and sticks in the floor; jump = again, attack = next room,
+  down = back to the hall, left and right = the ghost to race.
+- The result (`lib/hud.lua` `result`): the time, the medal's name between two of its
+  swords, the best time or what was gained on it, the next medal's time, what can be
+  pressed (the buttons as the game's own pictures) and the ghost that is raced. A shade
+  comes down behind it and thins out towards the floor, and the view settles so that the
+  player's feet are in the lower fifth of the picture: the result is readable over any
+  wall and never lies on the player (before, a finish near a room's top put the time on
+  the player's head, and the walls of the `walls` wing made the small lines hard to read).
+- The ghost to race is a choice of three, made on the result with left and right: the
+  player's own best run, the developer's run (`mods/arcade/dev/<room>.txt`, in a pale
+  rose), or none. It is one choice for all rooms, kept in the mod's storage
+  (`hall.ghost`). The ghost just chosen runs the room once more to be watched: the result
+  makes way for the ghost's clock, the view goes to the room's start (the ghost waits for
+  it, half a second at most), follows the ghost to the end, and comes back. Any button of
+  the result still works meanwhile. (`tests/d14_choice.lua`.)
 - The card and the teacher (`lib/arcade.lua` "the teacher", drawn by `lib/hud.lua`): first
   the whole card (name, goal as pictures, five medals with times, the best time), with the
   view moved so the player stands between its bars; then the card draws back to two thin
@@ -181,7 +196,9 @@ What works, each checked in the game:
   ticks slow until its route jumped from the ledge's edge).
 - Best runs persist: time and tape in `mod.storage` (forgotten when the room's layout hash
   changes), the ghost as a pose file `mods/arcade/ghosts/<room>.txt`. The ghost is drawn by
-  the game itself: the idle second player is posed as the recording around each frame.
+  the game itself: the idle second player is posed as the recording around each frame
+  (and is itself again before every tick: a script, like the game, only ever meets it in
+  its closet).
 - Sounds (`lib/sound.lua`), with no sound files: everything is played on the game's own
   synth through `mod.audio.play_sfx` with the built-in ids, in the voices the game itself
   uses (the tone of its jump, the hiss of its slide, the thud of its landing, the ring of
@@ -190,12 +207,13 @@ What works, each checked in the game:
   and the medal plays its notes (more and higher the better its colour, the top note again
   an octave up for a new best); a medal's time passing is one low note; the hall's doors
   tick like menu entries, three notes to a set; chains rattle and snap; a card's letters
-  tick and its medal swords ring. Notes are played one after another (the synth's voices
+  tick and its medal swords ring; a step of the ghost choice is a note of the menu's
+  cursor. Notes are played one after another (the synth's voices
   add up and clip), small things on the sword's ring (the one voice with a loudness).
   Checked by recording: `tests/d13_sounds.lua` plays every sound and logs it,
-  `tools/arcade/check_sounds.py` finds each one in the recording (287 logged, all there,
-  5 clipped samples in 68 s). Nobody has listened to them yet: they are designed from
-  measurements and need ears.
+  `tools/arcade/check_sounds.py` finds each one in the recording (290 logged, all there,
+  no sample at full scale in 69 s). Nobody has listened to them yet: they are designed
+  from measurements and need ears.
 - The hall says NEW DOORS OPEN when the medals are enough for a set whose chains are still
   on: after the medals in sight have gone up and a beat of nothing, on every visit until
   the player has walked to the set. (Found by the sound test: it used to be said only when
@@ -206,6 +224,13 @@ What works, each checked in the game:
   room: tap = start over, held 40 ticks = back to the hall; in the hall it is the game's own
   pause. F5 restarts the match and lands in the hall again. Quitting to the title (Ctrl+Q or
   the pause menu's QUIT) switches the Arcade off; it starts cleanly when launched again.
+- Holding the menu button is seen as well as heard: from its tenth tick the cover that
+  will close over the room leans in from its corner (`fx.lean`), and closes from where it
+  leans when the hold is long enough; let go, it falls back open. Before a run, a line at
+  the foot of the picture says what the button does (MENU: AGAIN, HOLD: HALL).
+- Found while testing that: a hold that lasted until the hall was on the screen (about a
+  second and a half) opened the game's pause menu there, because in the hall the button
+  is handed to the game. It is now the game's only after it was let go once.
 
 Facts about Yule and the game found on the way (not in the docs, or different from them):
 
@@ -255,7 +280,9 @@ are in `tools/arcade/tests/`: `d4_slice` (the loop: hall, door, runs, back, the 
 `d8_noise` (how loud a tape played under the cover is), `d9_keys`, `d10_pause`, `d11_quit`
 (real key presses and mouse clicks through xdotool: `dev.real()`, `dev.keys(...)`,
 `dev.wait_frames(n)`, `dev.snap(name)`), `d12_start` (a room's first tick after different
-ways of getting there), `d13_sounds` (every sound once, logged; run it with `AUDIO=` and
+ways of getting there), `d14_choice` (the result's buttons, the ghost choice and its
+watched replay, the menu button held into the hall; run twice, the second time with
+`KEEP=1`; it ends with ALL OK or a count of BAD lines), `d13_sounds` (every sound once, logged; run it with `AUDIO=` and
 give the recording and the output to `tools/arcade/check_sounds.py`, which also draws the
 spectrogram with `--picture`; put `music_volume=0` into the test game's
 `mods/modframework.cfg` first), `check_dev` (every
@@ -264,9 +291,8 @@ every solved room, whole, with the developer run's path, its button presses and 
 popped each egg: `.game/inst/0/shots/trace_<room>.png`).
 Offline: `luajit tools/arcade/test_tape.lua`, `luajit tools/arcade/test_ghost.lua`.
 
-Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): ghost
-choice (best, developer, none); a hold-to-leave indicator (it is heard now, not yet
-seen); THE RANGE and DANGER (swords lying in rooms, blasts pop eggs); dummy
+Next, roughly in this order (`docs/arcade-challenges.md` section 8 has the plan): THE
+RANGE and DANGER (swords lying in rooms, blasts pop eggs); dummy
 drills (with the spawn seed); bots; full-map speedruns; dares, hat-tricks, the cellar.
 For the hall: more of a room than a wall of doors (its walls are bare), and map particles
 (v2 maps can define their own, drawn by the game; the test game has the feature, not yet
@@ -281,7 +307,12 @@ per room instead of one per set, every room of an open set open at once, sets 3 
 and 6 medals; the rooms that replaced the dropped ones; the teacher is the player's own
 character playing live (not a ghost) and shows the room's written route, which is close to
 the best medals in the simplest rooms; a tip in words on every room; sounds played on the
-game's own synth, with no sound files and no volume setting of the mod's own.
+game's own synth, with no sound files and no volume setting of the mod's own; the ghost
+choice lives on the result screen (no settings menu), is one choice for all rooms, and
+the developer's ghost can be raced and watched from the first finish on (the design had
+it locked until gold: dropped, because showing how a room is done is what the ghosts
+are for); a shade behind the result; the button is called MENU on the screen (the game
+itself never names it; Yule calls it CMD_MENU, the default key is P).
 
 Open product questions for the user: the mod's name; whether an online leaderboard is wanted
 for the competition build (`mod.http` is GET-only and a server is needed) or shareable ghost

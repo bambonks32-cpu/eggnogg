@@ -12,6 +12,7 @@ return function(draw)
   local parts, rings, texts, chunks, drops = {}, {}, {}, {}, {}
   local shake, flash, flash_len = 0, 0, 1
   local wipe, wipe_goal = 0, 0             -- the cover between rooms: 0 open, 1 shut
+  local lean, lean_goal = 0, 0             -- ... and how far it leans in while the way out is being asked for
   local seed = 1
 
   -- The mod's own random numbers: effects must not draw from the game's stream.
@@ -49,7 +50,7 @@ return function(draw)
   -- F.covered() is true once nothing of the game shows.
   function F.shut(at_once)
     wipe_goal = 1
-    if at_once then wipe = 1 end
+    wipe = at_once and 1 or math.max(wipe, lean)       -- (it goes on from where it leans)
   end
   function F.open(at_once)
     wipe_goal = 0
@@ -57,6 +58,9 @@ return function(draw)
   end
   function F.covered() return wipe >= 1 end
   function F.uncovered() return wipe <= 0 end
+  -- The cover leans in, `part` of the way (0..1), for as long as this is called
+  -- on every tick; let go, it falls back open.
+  function F.lean(part) lean_goal = part end
 
   -- One particle: a small square that flies, falls and shrinks away.
   -- o: vx, vy, life (ticks), size (world pixels), gravity, drag, grey (0..1), fade
@@ -159,6 +163,7 @@ return function(draw)
     for i = k, #drops do drops[i] = nil end
     if wipe < wipe_goal then wipe = math.min(wipe_goal, wipe + 1 / 10)
     elseif wipe > wipe_goal then wipe = math.max(wipe_goal, wipe - 1 / 10) end
+    lean, lean_goal = math.max(lean_goal, lean - 1 / 10), 0
     if shake > 0.05 then
       F.shake_x, F.shake_y = math.floor(range(-shake, shake) + 0.5), math.floor(range(-shake, shake) + 0.5)
       shake = shake * 0.82
@@ -221,6 +226,7 @@ return function(draw)
       local w, h = draw.screen()
       draw.box(0, 0, w, h, 1, 1, 1, math.min(1, flash))
     end
+    local wipe = math.max(wipe, lean)
     if wipe > 0 then
       -- black squares on a 16-pixel grid that grow in a wave from one corner to the other
       local gw, gh = draw.gui_size()

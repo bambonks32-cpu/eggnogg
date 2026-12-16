@@ -13,9 +13,12 @@
 --            until a press, which makes the room the player's
 --   ready    the game is held still until the player presses something
 --   run      the clock counts game ticks; the room's objects are checked
---   won      the clock has stopped; the medal falls, the result is shown
+--   won      the clock has stopped; the medal falls, the result is shown:
+--            jump = again, attack = the next room, down = the hall, left and
+--            right = the ghost to race (see "the ghost")
 --   dead     the player died: a short moment, then the room starts over
 -- The hall ("hub") is a room without a clock, where doors lead to the others.
+-- In a room the menu button starts over; held, it leads back to the hall.
 --
 -- A run is its tape: the buttons held on each of its ticks (lib/tape.lua).
 -- The mod reads the devices itself, hands the game exactly those buttons, and
@@ -29,10 +32,13 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
   local A = {
     state = "off", room = nil, room_id = nil, tick = 0, clock = 0, since = 0, view = nil,
     best = {}, result = nil, things = things, menu_held = 0,
+    ghost = 1, ghost_at = -100,               -- the ghost to race: 1 the player's own best run, 2 the developer's, 3 none; the tick it was chosen
     card = { whole = 0, thin = 0, age = 0, wanted = false },    -- a room's card: how far all of it and its strips are in (0..1), ...
     PRIZE_FALLS = 16, PRIZE_LANDS = 28,       -- ticks into the result: the medal sword starts to fall, lands
+    PROMPTS = 48,                             -- ... and what can be pressed is written out
     GHOST_SAVED = 50,                         -- ... and the new best run's ghost is written to its file
     HOLD_TO_LEAVE = 40,                       -- ticks the menu button is held to go back to the hall
+    HOLD_SHOWS = 10,                          -- ... of which the first few show nothing (a press only starts the room over)
   }
 
   local FEET = 0.15                       -- a standing player's y is this far above the floor's top edge
@@ -43,8 +49,9 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
   local CARD_READ, CARD_AGAIN = 85, 55    -- ticks the whole card is up before the teacher sets off: the first time, later
   local CARD_LEAVES = 10                  -- ... of which the last few see it draw back to its strips
   local MARKS = 32                        -- button marks the teacher leaves behind, at most
+  local WATCH_WAITS, WATCH_NEAR = 30, 10  -- a ghost to be watched sets off when the view is this near its start (ticks at most; pixels)
   local TEACHER_STAYS = 50                -- ticks the teacher stands at the end of its run
-  local ATTACK, JUMP, UP, MENU = 0x01, 0x02, 0x20, 0x40
+  local ATTACK, JUMP, RIGHT, LEFT, DOWN, UP, MENU = 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40
 
   local wanted = false                    -- launched from the menu: a match on the hall's map has just been started
   local start_blob, pending
@@ -58,11 +65,13 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
   local cam = { x = 0, y = 0, zoom = 1 }
   local want_retry, want_back = false, false
   local held = false                      -- this tick's game update is being held still
+  local menu_free = true                  -- the menu button was let go since it was last the Arcade's own (see the hall)
   local paused = false                    -- the game stood still in the middle of a run
   local tier_shown = 0
   local mask_now = 0                      -- the buttons handed to the game for this tick
   local masks, poses                      -- this attempt, per tick: the buttons, and what the ghost needs of player 0
   local actor = { posed = false, parked = nil }   -- player 1, lent to the ghost while a frame is drawn
+  local watch                             -- on the result: the ghost just chosen runs the room once more (see "the ghost")
   local checked = {}                      -- rooms whose saved run was looked up this session
   local unsaved                           -- the room whose new ghost is not in its file yet
   local save_ghost, teach                 -- (defined with the tapes and the teacher, below)
@@ -136,14 +145,20 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     local vw, vh = game.view()
     local zoom = cam.zoom
     if A.whole_room then zoom = math.min(1, vw / room.w, vh / room.h) end     -- (for the tools: all of a room in one picture)
-    local tx = fit(p.x + (p.facing or 1) * 20, room.x, room.w, vw / zoom)
-    local ty = fit(p.y - 16, room.y, room.h, vh / zoom)
+    local at, ahead = p, p.facing or 1
+    if A.state == "won" and watch and watch.x then at, ahead = watch, watch.dir end     -- (a ghost that is being watched)
+    local tx = fit(at.x + ahead * 20, room.x, room.w, vw / zoom)
+    local ty = fit(at.y - 16, room.y, room.h, vh / zoom)
     if A.card.wanted then
       -- all of the card leaves a band of the picture free: the player stands in it
       ty = math.max(p.y + vh / 2 - hud.BAND_LOW, math.min(p.y + vh / 2 - hud.BAND_HIGH, ty))
+    elseif A.state == "won" and at == p then
+      -- the result is written over the upper part of the picture: the player stands under it
+      ty = math.min(ty, p.y + vh / 2 - hud.RESULT_FEET)
     end
     if snap then cam.x, cam.y = tx, ty
     else cam.x, cam.y = cam.x + (tx - cam.x) * 0.1, cam.y + (ty - cam.y) * 0.1 end
+    cam.far = math.max(math.abs(tx - cam.x), math.abs(ty - cam.y))
     -- whole screen pixels, so the mod's drawings never shimmer against the game's
     local scale = draw.unit() * zoom
     local x = math.floor((cam.x + fx.shake_x) * scale + 0.5) / scale
@@ -180,7 +195,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     things.reset(A.room)
     fx.clear()
     A.tick, A.result, A.since, A.prize = 0, nil, 0, nil
-    masks, poses = {}, {}
+    masks, poses, watch, A.watch = {}, {}, nil, nil
     released = false
     tier_shown = 5
     A.state = A.room_id == "hub" and "hub" or (first and "card" or "ready")
@@ -239,6 +254,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
       or right and spot_of(right[1], 1, armed) or spot_of(left[1], -1, armed) }
     spots[1] = marks.d and spot_of(marks.d[1], -1, true) or closet(closets[1])
     A.room, A.room_id, A.state = room, id, "settle"
+    A.can_ghost = id ~= "hub" and not marks.d      -- (a dummy needs the second player itself)
     if room.map == current_map and pristine then
       rest()
     elseif open_map(room.map, launched) then
@@ -435,18 +451,58 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
   -- and the game draws it like any player: sword, sword arm, idle bounce and
   -- all. Before the next tick it gets its own state back, field for field, so
   -- the game never computes anything with the ghost in the room.
-  local GHOST_SKIN, GHOST_CLOTHES, GHOST_ALPHA = { 1, 1, 1 }, { 0.55, 0.57, 0.66 }, 0.42
+  --
+  -- Which run is shown is the player's choice (A.ghost), the same for every
+  -- room and kept between sessions: their own best run, the developer's, or
+  -- none. It is made on the result screen with left and right, and the ghost
+  -- chosen there runs the room once more at once, to be watched: the view
+  -- goes to the room's start, the ghost sets off when it is there, and the
+  -- view follows it to the end and then comes back (`watch`: at, the tick of
+  -- the result it was chosen on; from, the tick it set off; t and len, the tick
+  -- of its run being shown and the run's length; x, y, dir, where it is and
+  -- which way it goes; over, once it has faded).
+  local GHOST_SKIN, GHOST_ALPHA = { 1, 1, 1 }, 0.42
+  local GHOST_CLOTHES = { { 0.55, 0.57, 0.66 }, { 0.76, 0.54, 0.63 } }     -- the player's own run; the developer's
 
   local f32 = ghost.f32
-  local tints = {}                         -- alpha step -> the two colours as the game stores them
-  local function tint(alpha)
-    local key = math.floor(alpha * 32 + 0.5)
+  local tints = {}                         -- whose run and alpha step -> the two colours as the game stores them
+  local function tint(whose, alpha)
+    local step = math.floor(alpha * 32 + 0.5)
+    local key = whose * 64 + step
     if not tints[key] then
-      local a = f32(key / 32)
-      tints[key] = f32(GHOST_SKIN[1]) .. f32(GHOST_SKIN[2]) .. f32(GHOST_SKIN[3]) .. a
-        .. f32(GHOST_CLOTHES[1]) .. f32(GHOST_CLOTHES[2]) .. f32(GHOST_CLOTHES[3]) .. a
+      local a, c = f32(step / 32), GHOST_CLOTHES[whose]
+      tints[key] = f32(GHOST_SKIN[1]) .. f32(GHOST_SKIN[2]) .. f32(GHOST_SKIN[3]) .. a .. f32(c[1]) .. f32(c[2]) .. f32(c[3]) .. a
     end
     return tints[key]
+  end
+
+  -- The developer's run of a room: a ghost file that comes with the mod
+  -- (dev/<room>.txt, written by tools/arcade/solve.py), read when first wanted.
+  local dev_runs = {}
+  local function dev_run(id)
+    if dev_runs[id] == nil then
+      dev_runs[id] = ghost.unpack(ghost.load(game.path(("dev/%s.txt"):format(id))), id, rooms[id]) or false
+    end
+    return dev_runs[id] or nil
+  end
+
+  -- The run that is raced in this room, if there is one.
+  local function raced()
+    if A.ghost == 1 then
+      local best = A.best[A.room_id]
+      return best and best.poses
+    elseif A.ghost == 2 then
+      return dev_run(A.room_id)
+    end
+  end
+
+  local function choose_ghost(step)
+    A.ghost, A.ghost_at = (A.ghost - 1 + step) % 3 + 1, A.clock
+    store.set_note("ghost", A.ghost)
+    local g = raced()
+    watch = g and { at = A.since, t = 0, len = #g, dir = spots[0].facing } or nil
+    A.watch = watch
+    sound.pick(A.ghost)
   end
 
   local function unpose()
@@ -457,23 +513,41 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
 
   local look = {}
   local function pose_ghost()
-    local best = A.best[A.room_id]
-    local g = best and best.poses
     local state = A.state
-    if not g or A.room.marks.d or not (state == "ready" or state == "run" or state == "won" or state == "dead") then return end
-    local t = math.max(1, A.tick + ((state == "won" or state == "dead") and A.since or 0))
+    if not A.can_ghost or not (state == "ready" or state == "run" or state == "won" or state == "dead") then return end
+    local g = raced()
+    if not g then return end
+    local t = A.tick + ((state == "won" or state == "dead") and A.since or 0)
+    local w = state == "won" and watch
+    if w then
+      local waited = A.since - w.at
+      if not w.from and (waited >= WATCH_WAITS or (waited >= 6 and cam.far < WATCH_NEAR)) then w.from = A.since end
+      t = w.from and A.since - w.from or 0
+      w.t = t
+    end
+    t = math.max(1, t)
     local fade = 1
     if t > #g then
       fade = 1 - (t - #g) / 30
       t = #g
     end
     local own = game.pose(1)
-    if fade <= 0 or not own then return end
+    if fade <= 0 or not own then
+      if w and not w.over then
+        -- the view goes back to the player, the result is written again
+        w.over, w.x, A.watch, A.ghost_at = true, nil, nil, A.clock
+      end
+      return
+    end
     local p = g[t]
+    if w and not w.over then
+      local dx = t > 1 and p.x - g[t - 1].x or 0
+      w.x, w.y, w.dir = p.x, p.y, dx > 0.2 and 1 or (dx < -0.2 and -1 or w.dir)
+    end
     look.x, look.y, look.prev_x, look.prev_y = p.x, p.y, p.prev_x, p.prev_y
     look.sprite_index, look.has_sword, look.anim_phase = p.sprite_index, p.has_sword, p.anim_phase
     look.action_blob = p.action_blob
-    look.state_blob = p.state_blob .. tint(GHOST_ALPHA * fade)
+    look.state_blob = p.state_blob .. tint(A.ghost, GHOST_ALPHA * fade)
     actor.parked, actor.posed = own, true
     game.set_pose(1, look)
   end
@@ -567,6 +641,8 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     A.state, A.room, A.room_id, pending, start_blob, back_from = "boot", nil, nil, nil, nil, nil
     pristine, current_map = nil, nil
     actor.posed = false
+    local kept = tonumber(store.note("ghost"))
+    A.ghost = (kept == 2 or kept == 3) and kept or 1
     fx.shut(true)
   end
 
@@ -601,11 +677,18 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
     end
 
     -- the menu button, in a room: a press starts over, holding it leads back to the hall
-    if bit.band(raw, MENU) ~= 0 and A.state ~= "hub" and A.state ~= "boot" then
+    -- (where it is the game's own again, but not before it was let go: the hold
+    -- that led there must not open the pause menu on arriving)
+    local menu = bit.band(raw, MENU) ~= 0
+    if not menu then menu_free = true end
+    if menu and A.state ~= "hub" and A.state ~= "boot" then
+      menu_free = false
       A.menu_held = A.menu_held + 1
       if A.menu_held == 1 then want_retry = true
       elseif A.menu_held == A.HOLD_TO_LEAVE then want_back = true
       elseif A.menu_held % 10 == 0 and A.menu_held < A.HOLD_TO_LEAVE then sound.hold(A.menu_held / 10) end
+      -- what holding it does is seen coming: the cover that will close over the room leans in
+      fx.lean(0.6 * math.max(0, math.min(1, (A.menu_held - A.HOLD_SHOWS) / (A.HOLD_TO_LEAVE - A.HOLD_SHOWS))))
     else
       A.menu_held = 0
     end
@@ -674,7 +757,14 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
       if buttons == 0 then released = true
       elseif released and A.since > 14 then
         if bit.band(buttons, JUMP) ~= 0 then A.retry()
-        elseif bit.band(buttons, ATTACK) ~= 0 then A.go(A.room.next or "hub") end
+        elseif bit.band(buttons, ATTACK) ~= 0 then A.go(A.room.next or "hub")
+        elseif A.since > A.PROMPTS then
+          if bit.band(buttons, DOWN) ~= 0 then A.go("hub")
+          elseif A.can_ghost and bit.band(buttons, LEFT + RIGHT) ~= 0 then
+            released = false               -- (one step a press)
+            choose_ghost(bit.band(buttons, RIGHT) ~= 0 and 1 or -1)
+          end
+        end
       end
     elseif state == "dead" then
       A.since = A.since + 1
@@ -701,7 +791,7 @@ return function(game, draw, rooms, things, fx, hud, tape, store, ghost, art, hal
       teacher_holds(mask_now)
       game.seed(seed_for(demo.t + 1))
     elseif state == "hub" then
-      mask_now = bit.band(raw, ACTION + MENU)        -- in the hall the menu button is the game's own (pause)
+      mask_now = bit.band(raw, menu_free and ACTION + MENU or ACTION)     -- in the hall the menu button is the game's own (pause)
     else
       mask_now = 0
     end

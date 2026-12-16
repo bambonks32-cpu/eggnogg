@@ -30,8 +30,10 @@ starts with your first button.
   4%, platinum is 1.1 times the developer medal's time, gold 1.3, silver 1.75, bronze 2.6.
   Bronze asks only that you know the way. Gold asks for the room's technique. Developer
   asks for the best line.
-- **Ghosts.** Your best run races you as a ghost. The developer's run can be raced once
-  you hold gold.
+- **Ghosts.** Your best run races you as a ghost; or the developer's run does, or nobody.
+  The choice is made after a run, with left and right, and holds for every room. The
+  ghost just chosen runs the room once more while you watch, so the developer's line can
+  be studied as soon as a room was finished once.
 - **Same room, same run.** Nothing is random: the same buttons give the same run, in every
   session. A run is stored as its buttons (a few dozen characters), so a run can be
   shared as a short code and checked by anyone.
@@ -407,7 +409,15 @@ medals' swords the only colour, one art pixel per game pixel. What is felt, per 
   bounce, the letters as quick rising ticks, the swords as five small rings (the medals
   already won ring brighter); taking a room over is a short white flash, a ring, and the
   bars leaving.
-- **Holding the button that leads back to the hall**: three rising ticks, then the door.
+- **The result**: a shade comes down over the upper part of the picture and the view
+  settles so that you stand under it, with the cup and the medal's sword; what can be
+  pressed is written with the game's own pictures of its buttons.
+- **Choosing a ghost**: each step is a note of the menu's cursor and the line drops into
+  its place; the result makes way, the view travels to the room's start, and the chosen
+  ghost runs the room under its own clock, then the result is back.
+- **Holding the button that leads back to the hall**: three rising ticks while the cover
+  that will close over the room leans in from its corner, then the door. Let go early and
+  it falls back.
 - The ghosts are drawn by the game itself, as a second player; the teacher is the player's
   own character.
 

@@ -39,9 +39,23 @@ return function(draw, art)
   -- While all of the card is up, the view keeps the player's feet between these
   -- two heights of the picture (lib/arcade.lua), so they stand between the bars.
   H.BAND_HIGH, H.BAND_LOW = TOP + 22, 160 - STRIP_BOTTOM - PANEL_BEST - 14
+  -- ... and on the result the feet are no higher than this: the result is written above the player's head.
+  H.RESULT_FEET = 136
+  -- Writing that lies over the room itself has a shade behind it, which thins out towards
+  -- the room, so that it reads over any wall: the result's comes down over the upper part
+  -- of the picture, a hint's stands at its foot.
+  local SHADE, SHADE_WHOLE, SHADE_THINS = 0.74, 104, 16     -- how dark; how far down the result's is whole; and thinner over this many pixels more
   local INK, LINE = { 0.02, 0.015, 0.05 }, { 0.36, 0.34, 0.4 }
   local LANDS = { -8, -6, -3, 0, 1, 0 }         -- a letter or a sword dropping into its place, tick by tick
   local PICTURES = { up = "\144", down = "\145", right = "\146", left = "\147", attack = "\148", jump = "\149" }
+  -- What can be pressed, with the buttons as those pictures: after a run, and before one.
+  local PROMPT_NEXT = ("%s AGAIN  %s NEXT  %s HALL"):format(PICTURES.jump, PICTURES.attack, PICTURES.down)
+  local PROMPT_LAST = ("%s AGAIN  %s HALL"):format(PICTURES.jump, PICTURES.attack)
+  local MENU_HINT = "MENU: AGAIN   HOLD: HALL"
+  local GHOSTS = {}                             -- the ghost to race (A.ghost): left and right change it
+  for i, name in ipairs({ "YOUR GHOST", "DEVELOPER GHOST", "NO GHOST" }) do
+    GHOSTS[i] = ("%s %s %s"):format(PICTURES.left, name, PICTURES.right)
+  end
 
   local function bar(y, h, gw) if h > 0 then draw.gbox(0, y, gw, h, INK[1], INK[2], INK[3], 1) end end
   local function line(y, gw) draw.gbox(0, y, gw, 1, LINE[1], LINE[2], LINE[3], 1) end
@@ -196,8 +210,35 @@ return function(draw, art)
     buttons(math.max(left, math.min(left + v.vw - 6 - w, p.x - w / 2)), math.max(top, p.y - PAD_UP), d.attacks, d, A.clock)
   end
 
+  -- The ghost that is raced: a new choice drops into its place.
+  local function ghost_line(A, mid, y)
+    local t = A.clock - A.ghost_at
+    local grey = t < 20 and 1 or 0.75
+    draw.gtext(GHOSTS[A.ghost], mid, y + math.floor(landing(t) / 2), 1, grey, grey, grey, 1, 0.5)
+  end
+
+  -- `from`: the edge of the picture a shade hangs from (0: the top) or stands on (the picture's height);
+  -- `whole`: how many pixels of it are fully dark; `k`: how far it is in (0..1).
+  local function shade(gw, from, whole, k)
+    local a, down = SHADE * k, from == 0 and 1 or -1
+    draw.gbox(0, from == 0 and 0 or from - whole, gw, whole, INK[1], INK[2], INK[3], a)
+    for i = 1, SHADE_THINS / 2 do
+      local y = from + down * (whole + i * 2) - (down > 0 and 2 or 0)
+      draw.gbox(0, y, gw, 2, INK[1], INK[2], INK[3], a * (1 - i / (SHADE_THINS / 2 + 1)))
+    end
+  end
+
   local function result(A, gw, gh, room, medals)
     local r, since, mid = A.result, A.since, gw / 2
+    if A.watch then
+      -- the chosen ghost runs the room once more: its clock and whose it is, as in a run, and nothing else in the way
+      local w = A.watch
+      draw.gtext(H.time(math.min(w.t, w.len)), mid, 5, 2, 1, 1, 1, 1, 0.5)
+      ghost_line(A, mid, 25)
+      return
+    end
+    if since < 5 then return end
+    shade(gw, 0, SHADE_WHOLE, math.min(1, (since - 4) / 12))
     if since < 6 then return end
     local size = since < 9 and 4 or 3
     draw.gtext(H.time(r.ticks), mid, 12 - (size - 3) * 4, size, 1, 1, 1, 1, 0.5)
@@ -225,9 +266,11 @@ return function(draw, art)
       draw.gsprite("arcade", H.sword_cell(r.medal + 1), mid - w / 2 + 8, 76)
       draw.gtext(text, mid - w / 2 + 18, 72, 1, 0.75, 0.75, 0.78, 1)
     end
-    if since > A.PRIZE_LANDS + 20 and math.floor(A.clock / 28) % 2 == 0 then
-      draw.gtext("JUMP AGAIN  ATTACK NEXT", mid, 88, 1, 1, 1, 1, 1, 0.5)
+    if since <= A.PROMPTS then return end
+    if math.floor(A.clock / 28) % 2 == 0 then
+      draw.gtext(room.next and PROMPT_NEXT or PROMPT_LAST, mid, 88, 1, 1, 1, 1, 1, 0.5)
     end
+    if A.can_ghost then ghost_line(A, mid, 100) end
   end
 
   function H.draw(A)
@@ -275,12 +318,17 @@ return function(draw, art)
       if tier > 0 then draw.gsprite("arcade", H.sword_cell(tier), gw - 14 - draw.gtext_width(text, 1), 10) end
     end
 
-    -- waiting for the first press: an arrow bobs over the player
+    -- waiting for the first press: an arrow bobs over the player, and the one
+    -- button that is not for playing is explained (once the card's strip has gone)
     if state == "ready" then
       local p = A.player
       if p then
         local bob = math.floor(math.sin(A.clock / 9) * 1.5 + 0.5)
         draw.sprite("glyphs", DOWN, p.x, p.y - 22 + bob)
+      end
+      if A.card.thin <= 0 and A.card.whole <= 0 then
+        shade(gw, gh, 13, 0.8)
+        draw.gtext(MENU_HINT, mid, gh - 11, 1, 0.6, 0.6, 0.65, 1, 0.5)
       end
     end
   end

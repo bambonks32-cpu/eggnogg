@@ -1,5 +1,6 @@
 -- Real keys in a room: the pause menu and the game's own pause key during a
--- run (the run must start over), the menu button (tap = again, hold = hall),
+-- run (the run must start over), the menu button (tap = again, hold = hall;
+-- in the hall it is the game's own pause, but not for the hold that led there),
 -- and F5 (the match starts over: back to the hall).
 return function(dev)
   local A, game = dev.arcade, dev.game
@@ -83,6 +84,21 @@ return function(dev)
   frames_until("in the hall", function() return A.state == "hub" end, 300)
   dev.wait_frames(30)
   dev.log("in the hall:", where())
+
+  dev.log("--- the menu button held all the way into the hall, then pressed anew there")
+  into_room()
+  dev.keys("keydown p")
+  frames_until("in the hall", function() return A.state == "hub" end, 600)
+  dev.wait_frames(60)
+  dev.log("still held in the hall:", where(), ui() == "game" and "NOT PAUSED" or "PAUSED BY THE HOLD")
+  dev.keys("keyup p")
+  dev.wait_frames(20)
+  tap("p")
+  frames_until("pause menu", function() return ui() ~= "game" end, 120)
+  dev.log("pressed anew:", where(), ui() ~= "game" and "PAUSED" or "NOT PAUSED")
+  tap("Escape")
+  frames_until("resumed", function() return ui() == "game" end, 240)
+  dev.wait_frames(20)
 
   dev.log("--- F5 in a room")
   into_room()

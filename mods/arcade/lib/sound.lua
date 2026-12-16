@@ -168,6 +168,9 @@ return function(game)
   -- A press on the card: the room is the player's.
   function S.yours() now("ching", 0.6, 0.5) end
 
+  -- A choice was moved to its entry `i` (the ghost to race): the game's menu cursor, a note to each entry.
+  function S.pick(i) now("pip", note(DOORS[i] or 0), 10) end
+
   -- The button that leads back to the hall is being held: a third of the way, two thirds, nearly there.
   function S.hold(part) now("pip", note(DOORS[part] or 7), 10) end
 

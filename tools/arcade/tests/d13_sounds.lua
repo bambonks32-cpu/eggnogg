@@ -1,7 +1,7 @@
 -- Every sound of the Arcade, played once and logged (lib/sound.lua): the hall's
 -- doors, a card and its teacher, a finish without a medal, with one, new bests,
--- the button held to leave, the medals going up in the hall, "NEW DOORS OPEN",
--- a set's chains breaking, a door that is still shut.
+-- the choice of a ghost, the button held to leave, the medals going up in the
+-- hall, "NEW DOORS OPEN", a set's chains breaking, a door that is still shut.
 --
 -- Run it with a recording, then check the recording against the log:
 --   AUDIO=/tmp/s.wav tools/arcade/run.sh tools/arcade/tests/d13_sounds.lua 0 300
@@ -72,6 +72,11 @@ return function(dev)
   run(60)                                   -- a new best
   take()
   run(0)                                    -- the developer's medal, a new best
+  at("the ghost to race: the developer's, none, the player's own")
+  for _ = 1, 3 do
+    dev.hold("right", 2)
+    dev.wait(40)
+  end
   for _ = 1, 2 do
     dev.hold("attack", 2)                   -- on to the next room
     dev.wait_until(function() return A.state == "card" end, 900)

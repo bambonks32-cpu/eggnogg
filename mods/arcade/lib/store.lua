@@ -10,7 +10,8 @@
 -- What the run looked like, for its ghost, is a file of its own (lib/ghost.lua).
 --
 -- The hall's notes ("hall.<what>": which medals it has shown the player, which
--- sets it has opened) live in the same file; no room may be called "hall".
+-- sets it has opened, and which ghost the player has chosen to race) live in
+-- the same file; no room may be called "hall".
 
 return function(tape)
   local storage = mod.storage
